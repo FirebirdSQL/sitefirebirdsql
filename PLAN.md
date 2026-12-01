@@ -38,7 +38,7 @@ Date: 2026-11-21 (version 2, after review). Source: origin `$ORIGIN_URL` (direct
 | SSH: `$ORIGIN_HOST`, port `$ORIGIN_PORT` (administrator). Ubuntu 22.04, disk 38 GB (56 % used) | Static folders are copied with **rsync**; for CI we create a separate read-only user (stage 0) |
 | `www.firebirdsql.org` and `cms.firebirdsql.org` are **the same site**: the `www` docroot is made of symlinks to the `cms` docroot. Only `robots.txt` (www: `Allow: /`, cms: `Disallow: /`) and `/cms/` (admin panel, 404 on www) are different | One source. **Take `robots.txt` from www**, otherwise the new site drops out of search |
 | Service files in the root: `favicon.ico`, `google27b5d15e48805187.html` (SendPulse), `68854C93`, `security/`, `rss/` → `static/rss/{en,pt}/news.xml`, `404.html`, `50x.html` | Move them to the same paths. The SendPulse service worker works only from the root. RSS: the same URL `/rss/en/news.xml` (subscribers); `/rss/pt/news.xml` → 301 to en |
-| There is a Portuguese section: `/pt/news` → 200, `/pt/` → 404; no other languages | **pt is not moved** (decision 9). The crawler collects `/pt/...` URLs only for the redirect table: 301 to the English page or to `/en/news` |
+| There is a Portuguese section: `/pt/news` → 200, `/pt/` → 404; no other languages | **pt is not moved** (decision 9). The crawler collects `/pt/...` URLs only for the redirect table: 301 to the English page or to `/en/news`. Exception: one pt article in `site/content/extra/`; the converter writes no redirect for a pt URL that a `content/extra` page serves |
 | Static files on the server: `file/` **1.1 GB, 9482 files** (6404 html, 625 pdf, 1292 png, 125 zip, `.svn` garbage), `img/` 114 MB, `css/` 24 MB, `doclibs/` 26 MB, `template/` 13 MB, `js/` 4 MB, `plugins/` 3.6 MB, `book/` 3.3 MB | All of this is copied with rsync, as is. The crawler downloads only CMS HTML pages |
 | **Two page formats.** New (`/`, `/en/firebird-5-0`): `/template/css/style.css`, `header-area`, `stellarnav`. Old (`/map`): `/css/site.css`, `bootstrap-grid`, `content_menu*`, often a path without `/en/` | The format is written to the URL table; legacy is converted to the new format (stage 3a) |
 | Template: Bootstrap 4, **jQuery 1.12.4** (known XSS vulnerabilities), slick, stellarnav, magnific-popup, nice-select, Font Awesome 4 | In R1 we keep it as is, to look the same; the jQuery update is a separate task after R1 |
@@ -312,7 +312,7 @@ firebirdsql/
 | 6 | Shop / payment | Later (R3), until then — as now |
 | 7 | `/file/` files and other static files | rsync over SSH; the crawler only checks links |
 | 8 | Content source | Transition period — CMS + sync; then — Markdown (R4) |
-| 9 | Languages | Only **en**. `/pt/...` and `/rss/pt/news.xml` → 301 to English pages |
+| 9 | Languages | Only **en**. `/pt/...` and `/rss/pt/news.xml` → 301 to English pages. Exception (2026-12-01): the article `/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong/` stays in Portuguese (`site/content/extra/`), next to its EN and DE versions |
 | 10 | Modules | Ask a question (A, R2); calculator (B), trace/statistics analysis (C), exam demo (C) — R3 |
 | 11 | Transition period | 1 month, sync with the CMS once a day |
 | 12 | Test site | **`newtest.firebirdsql.org`** on the DO droplet (DNS — after the droplet is created); locally — `hugo server` + `docker compose` |
