@@ -7,6 +7,7 @@
 "/donate" "/en/donate";
 "/emberwings-magazine" "/en/emberwings-magazine";
 "/en/" "/";
+"/en/certificate" "/en/firebird-foundation/";
 "/en/certificate/" "/en/firebird-foundation/";
 "/en/community-news/fx/1/" "/en/community-news/";
 "/en/consider-your-contribution/" "/en/donate/";
@@ -552,6 +553,7 @@
 "/pt/news/emberwings-magazine-2025-3-is-here" "/en/news/emberwings-magazine-2025-3-is-here";
 "/pt/news/emberwings-magazine-2025-4-is-here" "/en/news/emberwings-magazine-2025-4-is-here";
 "/pt/news/entity-framework-core-10-provider-for-firebird-is-ready" "/en/news/entity-framework-core-10-provider-for-firebird-is-ready";
+"/pt/news/entity-framework-core-11-provider-for-firebird-is-ready" "/en/news/entity-framework-core-11-provider-for-firebird-is-ready";
 "/pt/news/experimental-builds-of-php-driver-ready-for-testing" "/en/news/experimental-builds-of-php-driver-ready-for-testing";
 "/pt/news/fast-conversion-from-firebird-2-5-to-3-0-with-streamed-backup-restore" "/en/news/fast-conversion-from-firebird-2-5-to-3-0-with-streamed-backup-restore";
 "/pt/news/fb-2-5-language-reference-77388" "/en/news/fb-2-5-language-reference-77388";
