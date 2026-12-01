@@ -21,7 +21,7 @@
 					<div class="categories-share"><ul><li><i class="fas fa-calendar"></i> {{ .Date.Format "Jan 2, 2006" }}</li></ul></div>
 				</div>
 				<div class="post-content"><h3 class="title">{{ .Title }}</h3></div>
-				<div class="post-text mt-30">
+				<div class="post-text md-content mt-30">
 {{ .Content }}
 				</div>
 				<div class="post-tags">
@@ -34,10 +34,7 @@
 			</div>
 		</div>
 		<div class="col-lg-4 mt-20">
-			<div class="all-post-sidebar">
-				<div class="banners-wrapper mt-45"><div id="banners_PRIGHT"></div></div>
-				<script type="text/javascript">$(document).ready(function(){ GetBanners ('PRIGHT',0) });</script>
-			</div>
+			{{ partial "news-sidebar.html" . }}
 		</div>
 	</div>
 </div>

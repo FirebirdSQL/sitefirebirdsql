@@ -14,6 +14,40 @@
 .site-search-results .search-hit p { margin: 0; color: #5f6b72; font-size: 0.92rem; }
 .site-search-results .search-hit mark { padding: 0 0.15em; background: rgba(46, 100, 116, 0.14); color: #1f4a57; }
 
+/* Markdown news (layouts/news/single.html): match the CMS news text and style tables and lists. */
+.md-content p { text-align: justify; }
+.md-content h2 { font-size: 24px; margin: 30px 0 15px; }
+.md-content ul, .md-content ol { padding-left: 22px; margin-bottom: 1rem; }
+.md-content ul { list-style: disc; }
+.md-content ol { list-style: decimal; }
+.md-content li { margin-bottom: 6px; }
+.md-content table { width: 100%; margin: 10px 0 25px; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.md-content th { padding: 10px 12px; background: #2e6474; color: #fff; font-weight: 500; text-align: left; }
+.md-content td { padding: 10px 12px; border-bottom: 1px solid #e1e4e6; vertical-align: top; }
+.md-content tbody tr:nth-child(even) td { background: #f6f8f9; }
+.md-content td:first-child { white-space: nowrap; color: #5f6b72; }
+.md-content td a { font-weight: 500; }
+@media (max-width: 575px) {
+  .md-content table { font-size: 14px; }
+  .md-content th, .md-content td { padding: 8px 6px; }
+}
+.md-content .cta-box { display: flex; gap: 24px; align-items: flex-start; margin: 30px 0 10px; padding: 24px 28px; border-left: 5px solid #f26722; border-radius: 6px; background: #f1f6f8; }
+.md-content .cta-box p { margin-bottom: 12px; text-align: left; }
+.md-content .cta-box .cta-title { font-size: 21px; font-weight: 500; color: #1c2b33; }
+.md-content .cta-box .cta-buttons { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.md-content .cta-btn { display: inline-block; padding: 10px 22px; border: 2px solid #2e6474; border-radius: 5px; background: #2e6474; color: #fff !important; font-weight: 500; text-decoration: none; }
+.md-content .cta-btn:hover { background: #1f4a57; border-color: #1f4a57; text-decoration: none; }
+.md-content .cta-logo { flex: 0 0 90px; }
+.md-content .cta-logo img { display: block; width: 90px; height: auto; }
+.md-content .cta-body { flex: 1 1 auto; min-width: 0; }
+.md-content .cta-box .cta-buttons { align-items: center; }
+.md-content .cta-more { color: #2e6474; text-decoration: underline; }
+@media (max-width: 575px) {
+  .md-content .cta-box { flex-direction: column; align-items: center; text-align: center; padding: 22px 18px; }
+  .md-content .cta-box p { text-align: center; }
+  .md-content .cta-box .cta-buttons { justify-content: center; }
+}
+
 /* Firebird Associate landing page (content/pages/firebird-associate.html). */
 .assoc { --teal:#2e6474; --teal-d:#1f4a57; --teal-l:#e3eef1; --orange:#f26722; --ink:#1c2b33; --text:#3a434b; --muted:#5f6b72; --line:#e1e4e6; --soft:#f4f7f8; color:var(--text); font-size:16px; line-height:1.55; }
 .assoc h1, .assoc h2, .assoc h3 { color:var(--ink); letter-spacing:0; }

@@ -1,0 +1,22 @@
+{{- /* Right column of a news page: the same "Popular" list and banners as the CMS news pages. */ -}}
+<div class="all-post-sidebar">
+	<div class="most-share-post">
+		<div class="section-title"><h3 class="title">Popular</h3></div>
+	</div>
+	<div class="most-share-post-items">
+		{{- range $i, $p := slice
+			(dict "t" "Shop" "u" "/en/shop-products")
+			(dict "t" "All Reference Manuals" "u" "/en/reference-manuals")
+			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4")
+			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine")
+			(dict "t" "Firebird Roadmap" "u" "/en/roadmap")
+			(dict "t" "Support Firebird" "u" "/en/donate") }}
+		<div class="most-share-post-item">
+			<h3 class="title"><a href="{{ $p.u }}">{{ $p.t }}</a></h3>
+			<div class="count"><span>{{ add $i 1 }}</span></div>
+		</div>
+		{{- end }}
+	</div>
+	<div class="banners-wrapper mt-45"><div id="banners_PRIGHT"></div></div>
+	<script type="text/javascript">$(document).ready(function(){ GetBanners ('PRIGHT',0) });</script>
+</div>
