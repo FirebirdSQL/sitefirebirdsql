@@ -10,3 +10,4 @@ BROWSER="${BROWSER:-/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe
   --screenshot="$(pwd -W 2>/dev/null || pwd)/join-firebird-team.png" "file:///$(pwd -W 2>/dev/null || pwd)/banner.html"
 cp join-firebird-team.png ../../../site/static/68854C93/join-firebird-team/join-firebird-team.png
 echo "Done: site/static/68854C93/join-firebird-team/join-firebird-team.png"
+echo "Now increase ?v= in site/static/68854C93/join-firebird-team/join-firebird-team.html"
