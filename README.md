@@ -17,7 +17,7 @@ are not in git: the server gets them from the origin by a daily rsync.
 1. Get the code:
 
    ```
-   git clone https://github.com/alexeykovyazin/sitefirebirdsql.git
+   git clone https://github.com/FirebirdSQL/sitefirebirdsql.git
    cd sitefirebirdsql
    ```
 
