@@ -136,3 +136,10 @@
 .assoc-band-bronze { border-color:#b0713a; }
 @media (max-width: 991px) { .assoc-tiers { grid-template-columns:1fr; max-width:420px; } .assoc-bands { grid-template-columns:repeat(2,1fr); } }
 @media (max-width: 575px) { .assoc-hero-icon { width:84px; height:84px; flex-basis:84px; font-size:36px; } .assoc-table { font-size:14px; } .assoc-table th, .assoc-table td { padding:9px 8px; } }
+
+/* News lists (/en/news/, /en/news/fx/N/, community news, newsletter): compact cards.
+   CMS items have an empty thumb block that only adds white space; hide it when it has no image. */
+.about-post-items .trending-news-item.technology-item { margin-bottom: 16px; }
+.about-post-items .trending-news-item .trending-news-thumb:not(:has(img)) { display: none; }
+.about-post-items .trending-news-item.technology-item .trending-news-content { padding: 18px 22px; }
+.about-post-items .trending-news-item .trending-news-content p:last-child { margin-bottom: 0; }
