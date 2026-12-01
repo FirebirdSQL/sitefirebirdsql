@@ -110,6 +110,25 @@ HOST=$DROPLET_HOST ./deploy/deploy.sh
 
 `deploy.sh` uploads `public/` as a new release and switches the `current` link. It keeps 5 releases.
 
+## Production server
+
+- `firebirdsql.org` is the canonical name (`baseURL`). `www.firebirdsql.org` redirects to it with 301.
+- Both names go through Cloudflare (proxy on, SSL mode **Full (strict)**). `newtest.firebirdsql.org`
+  has its own DNS record without the proxy, shows the same release with `noindex`. Deploy uses newtest.
+- nginx files in `deploy/nginx/` and where they go on the server:
+
+| Repo file | Server path |
+|---|---|
+| `firebirdsql.org.conf` | `/etc/nginx/sites-available/firebirdsql.org` (linked in `sites-enabled`) |
+| `fb-site.conf` | `/etc/nginx/snippets/fb-site.conf` |
+| `docs_redirects.conf` | `/etc/nginx/snippets/fb-docs-redirects.conf` |
+| `cloudflare-realip.conf` | `/etc/nginx/conf.d/cloudflare-realip.conf` |
+
+- Certificates: Let's Encrypt, webroot `/var/www/certbot`. Cloudflare does not redirect
+  `/.well-known/acme-challenge/`, so HTTP-01 works through the proxy. `certbot renew` reloads nginx.
+- `deploy/fb-cert-expand.sh` (cron every 10 minutes, `/etc/cron.d/fb-cert-expand`) adds
+  `firebirdsql.org` to the certificate when its DNS points to the droplet. Log: `/var/log/fb-cert-expand.log`.
+
 ## Check links and orphan files
 
 On the server, after a deploy:

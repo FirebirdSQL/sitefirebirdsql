@@ -14,7 +14,8 @@ Date: 2026-11-21 (version 2, after review). Source: origin `$ORIGIN_URL` (direct
 | Origin nginx rules for documentation | `docs_redirects.conf` copied as is |
 | URL check on the droplet | All 200 pages → 200 or 301 to the canonical URL; 11 files 404 — also broken on origin |
 | CMS database | Found: alias `fbsite7` → `/var/fb/fbsite7.fdb30` (1 GB). Not needed yet: HTML covers all pages |
-| Not done | DNS `newtest` + TLS, Playwright comparison, Pagefind, CI and daily sync, monitoring, backups |
+| Production (2026-12-01) | nginx serves `firebirdsql.org` + `www` (301 → apex) through Cloudflare, Full (strict). Let's Encrypt for `www` done; apex is added by `fb-cert-expand.sh` after its DNS switch |
+| Not done | Playwright comparison, Pagefind, CI and daily sync, monitoring, backups |
 
 ## 0. Goal and acceptance criteria
 
@@ -198,7 +199,7 @@ Each stage has a **result** — the condition that closes the stage.
 3. TLS: Let's Encrypt (certbot), auto-renewal, expiry monitoring.
 4. DNS switch:
    - 2 days before, lower TTL to 300 s;
-   - move `firebirdsql.org` and `www` from Cloudflare (proxy) to the droplet Reserved IP;
+   - in Cloudflare, point `firebirdsql.org` and `www` (proxy stays on, SSL Full (strict)) to the droplet Reserved IP;
    - **rollback:** point DNS back to Cloudflare / the old server (do not turn off the old server before R4).
 5. Monitoring: uptime (external service), 5xx in nginx logs, free disk space.
 6. Backups: DO Backups (weekly, +$1.20/month) + a copy of `/srv/firebirdsql/assets` in **DO Spaces** (`rclone sync`, $5/month for 250 GB). After R4 this is the **only** copy of the files. Alternative to Spaces — keep a copy on the current origin server for free.
