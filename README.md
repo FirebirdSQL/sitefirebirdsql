@@ -21,7 +21,7 @@ are not in git: the server gets them from the origin by a daily rsync.
    cd sitefirebirdsql
    ```
 
-2. Download the theme files (CSS, JS, fonts, logo, about 5 MB) into `assets/`:
+2. Download the theme files (CSS, JS, fonts, logo, about 5 MB) and the CMS banners into `assets/`:
 
    ```
    python tools/fetch_assets.py
@@ -34,7 +34,7 @@ are not in git: the server gets them from the origin by a daily rsync.
    hugo server --config hugo.toml,hugo.local.toml
    ```
 
-4. Open http://localhost:1313/en/start/
+4. Open http://localhost:1313/ (on the server, nginx redirects `/en/start/` to `/`; `hugo server` does not).
 
 `hugo.local.toml` adds `../assets` as a second static folder. Hugo reloads the page when you change a file.
 
