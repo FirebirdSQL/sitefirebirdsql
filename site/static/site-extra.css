@@ -69,3 +69,36 @@
   .assoc-plans, .assoc-grid { grid-template-columns:1fr; }
   .assoc-final { padding:24px 20px; text-align:center; justify-content:center; }
 }
+
+/* Support Firebird page (content/pages/en-donate.html); uses the .assoc styles above. */
+.assoc-hero-icon { flex:0 0 110px; display:inline-flex; align-items:center; justify-content:center; width:110px; height:110px; border-radius:50%; background:#fff; color:var(--orange); font-size:48px; box-shadow:0 4px 14px rgba(46,100,116,.12); }
+.assoc-tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:stretch; }
+.assoc-tier { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 18px 20px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.assoc-tier-main { border:2px solid var(--teal); box-shadow:0 6px 18px rgba(46,100,116,.12); }
+.assoc-tier img { width:64px; height:auto; margin-bottom:10px; }
+.assoc-tier h3 { font-size:21px; font-weight:700; margin:0; }
+.assoc-tier-for { font-size:14px; color:var(--muted); margin:2px 0 12px !important; min-height:21px; }
+.assoc-tier .assoc-price b { font-size:32px; }
+.assoc-tier-buttons { display:flex; flex-direction:column; gap:8px; width:100%; margin:16px 0 12px; }
+.assoc-tier-buttons .assoc-btn { text-align:center; padding:9px 12px; }
+.assoc-more { margin-top:auto; font-size:14px; font-weight:600; }
+.assoc-tier .assoc-badge { left:50%; right:auto; transform:translateX(-50%); white-space:nowrap; }
+.assoc-small { margin-top:12px !important; font-size:14px; color:var(--muted); }
+.assoc-text { margin-bottom:14px !important; }
+.assoc-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+.assoc-table { width:100%; border-collapse:collapse; font-size:15px; }
+.assoc-table th { padding:12px 14px; background:var(--teal); color:#fff; font-weight:600; text-align:center; }
+.assoc-table th:first-child, .assoc-table td:first-child { text-align:left; }
+.assoc-table td { padding:11px 14px; border-top:1px solid var(--line); text-align:center; vertical-align:middle; }
+.assoc-table tbody tr:nth-child(even) td { background:var(--soft); }
+.assoc-table td .fa-check { color:#23845a; }
+.assoc-table td.assoc-no { color:#b4bbc0; }
+.assoc-bands { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.assoc-band { display:flex; flex-direction:column; gap:2px; padding:16px; border-radius:10px; border-top:5px solid; background:var(--soft); font-size:14px; color:var(--muted); }
+.assoc-band b { font-size:18px; color:var(--ink); margin-bottom:4px; }
+.assoc-band-platinum { border-color:#7d8a93; }
+.assoc-band-gold { border-color:#d4a017; }
+.assoc-band-silver { border-color:#aab3b9; }
+.assoc-band-bronze { border-color:#b0713a; }
+@media (max-width: 991px) { .assoc-tiers { grid-template-columns:1fr; max-width:420px; } .assoc-bands { grid-template-columns:repeat(2,1fr); } }
+@media (max-width: 575px) { .assoc-hero-icon { width:84px; height:84px; flex-basis:84px; font-size:36px; } .assoc-table { font-size:14px; } .assoc-table th, .assoc-table td { padding:9px 8px; } }
