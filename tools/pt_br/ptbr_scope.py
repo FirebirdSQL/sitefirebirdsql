@@ -82,6 +82,8 @@ for _n in ("en-ff-reports", "en-ff-reports-archives"):
 for _n in ("en-developers-reports", "en-developers-reports-archive"):
     NOT_TRANSLATED[P + _n + ".html"] = "developer reports"
 NOT_TRANSLATED[P + "en-saturnin.html"] = "not translated (decision)"
+for _n in ("en-archives",):
+    NOT_TRANSLATED[P + _n + ".html"] = "redirected to the documentation page (was empty, no inbound links)"
 NOT_TRANSLATED[P + "migration-von-firebird-zu-postgresql-was-kann-schiefgehen.html"] = "German page"
 
 NOT_TRANSLATED_RE = [
