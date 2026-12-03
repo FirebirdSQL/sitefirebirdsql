@@ -31,8 +31,8 @@ MONTHS_ABBR = {
     "aug": "ago", "sep": "set", "sept": "set", "oct": "out", "nov": "nov", "dec": "dez",
 }
 _M = r"(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)"
-DATE_MDY = re.compile(r"\b" + _M + r"\.? (\d{1,2})(?:st|nd|rd|th)?, (\d{4})\b")
-DATE_DMY = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)? " + _M + r"\.? (\d{4})\b")
+DATE_MDY = re.compile(r"\b" + _M + r"\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s+(\d{4})\b")
+DATE_DMY = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+" + _M + r"\.?\s+(\d{4})\b")
 
 
 def norm(s):
