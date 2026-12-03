@@ -247,13 +247,15 @@ def main():
             conv.append((r["url"], "", "redirect -> " + r["location"], ""))
 
     # Portuguese pages -> same slug in English if it exists, else English news.
-    # A pt page that has its own hand-made page in content/extra (url: in the front matter) is served, not redirected.
+    # A pt page that has its own hand-made page is served, not redirected: in content/extra,
+    # or in the Portuguese content directory site/content-pt-br/ (url: in the front matter).
     extra_urls = set()
-    extra_dir = os.path.join(args.site, "content", "extra")
-    for n in os.listdir(extra_dir) if os.path.isdir(extra_dir) else []:
-        m = re.search(r'^url:\s*"?([^"\n]+)"?\s*$', read(os.path.join(extra_dir, n)), re.M)
-        if m:
-            extra_urls.add(m.group(1).rstrip("/"))
+    for extra_dir in (os.path.join(args.site, "content", "extra"), os.path.join(args.site, "content-pt-br")):
+        for d, _, names in os.walk(extra_dir) if os.path.isdir(extra_dir) else []:
+            for n in names:
+                m = re.search(r'^url:\s*"?([^"\n]+)"?\s*$', read(os.path.join(d, n)), re.M)
+                if m:
+                    extra_urls.add(m.group(1).rstrip("/"))
     for r in rows:
         if r["kind"] == "page" and r["lang"] == "pt" and r["status"] == "200" and r["url"].rstrip("/") not in extra_urls:
             en = "/en/" + r["url"][len("/pt/"):]
