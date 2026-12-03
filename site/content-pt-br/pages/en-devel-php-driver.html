@@ -1,0 +1,572 @@
+---
+title: "Firebird: Driver PHP"
+html_title: "Firebird: Driver PHP"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Driver PHP"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/devel-php-driver/"
+source_format: new
+url: "/pt-br/devel-php-driver/"
+translation_of: "pages/en-devel-php-driver.html"
+source_sha256: "e39e058fb2476aed0977bd6c76bd3193a3ed1ecfaf4dd5627adf8da6c92b2c9a"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/drivers/">Drivers</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Driver PHP</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h2>Por onde começar com PHP e Firebird</h2>
+
+<ul>
+	<li><a href="https://github.com/FirebirdSQL/php-firebird/releases">https://github.com/FirebirdSQL/php-firebird/releases</a></li>
+	<li><a href="https://github.com/harrygulliford/laravel-firebird">Laravel Firebird</a></li>
+	<li><a href="/file/documentation/html/en/refdocs/fbdevgd30/firebird-30-developers-guide.html#fbdevgd30-php">Desenvolvendo aplicações web com PHP e Firebird</a></li>
+	<li>Driver alternativo orientado a objetos:<a href="https://github.com/mlazdans/firebird-php" target="_blank">https://github.com/mlazdans/firebird-php</a></li>
+</ul>
+
+<h3>Histórico</h3>
+
+<p>O antigo driver iBase do PHP para Firebird e, por tradição, InterBase 6, ficou abandonado por vários anos por falta de um desenvolvedor para mantê-lo. Ele mal suporta o PHP 6 e tem alguns bugs com o PHP 7.</p>
+
+<h2>Retomada em 2019</h2>
+
+<table border="0" cellpadding="3" cellspacing="1" height="160" width="639">
+	<tbody>
+		<tr>
+			<td><img alt="Martin Koeditz" src="/img/community/MartinKoeditz.png" />
+			<div style="text-align: center;"><em>Martin Koeditz,<br />
+			desenvolvedor</em></div>
+			</td>
+			<td>Em 2019, o papel de consertador e mantenedor está em processo de ser assumido por Martin Koeditz, com um conjunto de correções de bugs a fazer inicialmente e depois um período mais longo de recuperação. Martin já é bem conhecido dos aficionados de língua alemã pelo Firebird, por meio das suas atividades como tradutor da documentação do Firebird e do <a href="https://firebirdforum.de">fórum de suporte</a> que ele administra para falantes de alemão.<br />
+			Financiamento inicial para apoiar a retomada foi disponibilizado, se necessário, pela empresa <a href="https://kimdata.de">KIMData GmbH</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<h3>Notícias</h3>
+
+<table border="0" cellpadding="3" cellspacing="1" height="29" width="639">
+	<tbody>
+		<tr>
+			<td style="vertical-align: top;">2020-08-13</td>
+			<td>Adicionado suporte ao tipo de dados booleano. A versão beta está disponível em <a href="/en/php-driver/">download</a> seção.</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2019-12-01</td>
+			<td>Nova página do driver PHP<a href="https://github.com/FirebirdSQL/php-firebird">https://github.com/FirebirdSQL/php-firebird</a></td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2019-06-07</td>
+			<td>O kit de teste do Linux foi atualizado para resolver algumas incompatibilidades.</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2019-05-31</td>
+			<td>Adicionada extensão PHP para Linux de 64 bits para teste (link abaixo).</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2019-05-16</td>
+			<td>Versões experimentais do driver PHP Interbase / Firebird com o bug #72175 corrigido, como descrito em <a href="https://bugs.php.net/bug.php?id=72175">https://bugs.php.net/bug.php?id=72175</a>. Volker Rehn testou versões em 32 e 64 bits e não relatou nenhum problema. As compilações para Linux virão em breve.<br />
+			<strong>Note</strong>, não é o driver PHP oficial. O nosso próprio driver dedicado para Firebird está em desenvolvimento, com compilações de teste esperadas em breve.<br />
+			&nbsp;</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2019-05-06</td>
+			<td>Em 2019, a comunidade PHP decidiu remover o driver PHP "ibase" do núcleo do PHP e terceirizá-lo para o repositório PECL. Com esse passo, queremos nos orientar, à medida que o driver avança, principalmente pelas necessidades da comunidade Firebird.<br />
+			<br />
+			A mudança do driver ainda não está concluída. Quando isso acontecer, forneceremos links e instruções para baixar e compilar o driver PHP.</td>
+		</tr>
+	</tbody>
+</table>
+
+<h3>Links PHP</h3>
+
+<ul>
+	<li><a href="https://www.php.net/manual/en/book.ibase.php">Introdução ao driver PHP Firebird</a></li>
+</ul>
+
+<h3>Articles</h3>
+
+<ul>
+	<li>Lester Caine reuniu uma série de links para artigos sobre <a href="https://lsces.uk/search/index.php?content_type_guid=bitpage&amp;highlight=firebird">o uso do Firebird com as várias stacks PHP</a> ao longo de muitos anos. (Role para baixo até a lista de resultados da busca.)</li>
+	<li>An <a href="https://smallbrook.uk/ibtest.php">teste on-line</a> usando vários comandos do Firebird com o driver mais antigo (use a senha <em>masterkey</em> para conectar)</li>
+</ul>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Development Lab</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

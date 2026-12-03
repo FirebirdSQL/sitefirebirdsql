@@ -1,0 +1,240 @@
+---
+title: "Firebird: Workbook Chess (wbchess.com)"
+html_title: "Firebird: Workbook Chess (wbchess.com) — uma plataforma de xadrez para treinadores no Firebird"
+description: "Estudo de caso: Workbook Chess, uma plataforma online de xadrez para treinadores, alunos e autores, guarda 11 milhões de partidas e 6,4 milhões de puzzles no Firebird 5."
+og_title: "Workbook Chess: uma plataforma online de xadrez no Firebird"
+og_description: "Aulas online, cursos, puzzles e um banco de dados de 11 milhões de partidas de xadrez, no Firebird 5: até 1000 aulas ao mesmo tempo em um único servidor."
+og_image: "/img/case_studies/wbchess/home.jpg"
+og_site_name: "Workbook Chess"
+menu_active: ""
+url: "/pt-br/case-studies-catalog/wbchess/"
+translation_of: "extra/case-study-wbchess.html"
+source_sha256: "387b00c89df32d257426ee5002ff8202f7e06b5f6168ccf20558d3191dcd3dd5"
+---
+<!--
+  Case study written from the public site https://wbchess.com (December 1, 2026).
+  Screenshots: /img/case_studies/wbchess/ (taken December 1, 2026, 1440x900, scaled to 1200 px).
+  Firebird facts (version, 112 tables, 8 GB, 1000 lessons on 8 cores / 32 GB) are from the project team, December 1, 2026.
+-->
+<style>
+.cs-wb figure{margin:24px 0}
+.cs-wb figure img{width:100%;height:auto;border:1px solid #dcdedf;border-radius:6px}
+.cs-wb figcaption{font-size:14px;color:#6b7680;margin-top:6px}
+.cs-wb h4{color:rgb(6,134,173);font-size:18px;margin:32px 0 12px}
+.cs-wb ul{margin:0 0 16px 20px;list-style:disc}
+.cs-wb li{margin-bottom:4px}
+.cs-wb table{border-collapse:collapse;margin:8px 0 16px;width:100%}
+.cs-wb th,.cs-wb td{border:1px solid #dcdedf;padding:6px 10px;text-align:left;vertical-align:top}
+.cs-wb th{background:#f4f6f7}
+.cs-wb .cs-facts td:first-child{white-space:nowrap;font-weight:600}
+</style>
+<section class="post-layout-1-area post-layout-3-area pb-80">
+<div class="container custom-container">
+<div class="row">
+<div class="col-lg-12">
+<div class="about-author-content">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+<li class="breadcrumb-item"><a href="/en/case-studies/">Estudos de caso</a></li>
+<li class="breadcrumb-item"><a href="/en/case-studies-catalog/">Catálogo de estudos de caso</a></li>
+<li class="breadcrumb-item active">Workbook Chess</li>
+</ol>
+</nav>
+</div>
+</div>
+<div class="col-lg-8">
+<div class="post-layout-top-content post-layout-top-content-3">
+<div class="post-categories d-flex justify-content-between align-content-center">
+<div class="categories-share">
+<ul>
+<li><i class="fas fa-calendar"></i> 1 de dez de 2026</li>
+</ul>
+</div>
+</div>
+<div class="post-content">
+<h3 class="title">Workbook Chess: uma plataforma online de xadrez para treinadores, alunos e autores</h3>
+</div>
+<div class="post-text mt-30 cs-wb">
+
+<p><strong>Workbook Chess</strong> (<a href="https://wbchess.com/" target="_blank" rel="noopener">wbchess.com</a>) é uma plataforma online de ensino de xadrez. Treinadores dão aulas ao vivo em tabuleiros compartilhados, atribuem puzzles e tarefas de casa, vendem seus cursos e acompanham o progresso de cada aluno. Alunos resolvem puzzles e estudam cursos. Blogueiros e autores usam o Studio para mostrar partidas em vídeos e transmissões. A plataforma guarda todos esses dados em um <strong>Firebird 5</strong> banco de dados, incluindo mais de 11 milhões de partidas de xadrez e cerca de 6,4 milhões de puzzles. Um servidor com 8 núcleos de CPU e 32 GB de RAM atende até <strong>1000 aulas ao mesmo tempo</strong>.</p>
+
+<table class="cs-facts">
+<tr><td>Empresa</td><td>DOO StudyChessBoard, Novi Sad, Serbia</td></tr>
+<tr><td>Site</td><td><a href="https://wbchess.com/" target="_blank" rel="noopener">wbchess.com</a> (desde 2024)</td></tr>
+<tr><td>Usuários</td><td>treinadores de xadrez, escolas e clubes, alunos, blogueiros e autores de xadrez</td></tr>
+<tr><td>Idiomas</td><td>10 idiomas de interface: inglês, alemão, espanhol, francês, híndi, português, russo, sérvio, turco, chinês</td></tr>
+<tr><td>Dados</td><td>11 023 704 partidas, 6 369 500 puzzles, 30 clubes ativos, 289 alunos (números da página inicial, 1º de dezembro de 2026)</td></tr>
+<tr><td>Banco de dados</td><td>Firebird 5.0: 112 tabelas, 8 GB</td></tr>
+<tr><td>Carga</td><td>até 1000 aulas ao mesmo tempo</td></tr>
+<tr><td>Servidor</td><td>8 núcleos de CPU, 32 GB de RAM</td></tr>
+<tr><td>Tecnologia</td><td>Firebird 5.0, PHP 8.2, nginx, cliente no navegador (HTML e JavaScript)</td></tr>
+</table>
+
+<figure>
+<img src="/img/case_studies/wbchess/home.jpg" alt="Home page of wbchess.com with the puzzle of the day" width="1200" height="750" loading="lazy">
+<figcaption>Página inicial: três papéis (treinador, aluno, autor) e o puzzle do dia.</figcaption>
+</figure>
+
+<h4>A tarefa</h4>
+
+<p>Um treinador de xadrez geralmente trabalha com muitas ferramentas separadas: uma chamada de vídeo, um tabuleiro para mostrar posições, um site de puzzles, um banco de dados de partidas, uma planilha com os resultados dos alunos e um serviço de pagamento. A Workbook Chess reúne essas ferramentas em uma única aplicação web. A plataforma precisa:</p>
+<ul>
+<li>mostrar os tabuleiros de todos os alunos em uma aula em grupo em tempo real;</li>
+<li>manter uma grande biblioteca de partidas e puzzles e encontrar registros nela rapidamente;</li>
+<li>registrar cada tentativa de cada aluno, para que o treinador veja estatísticas e progresso;</li>
+<li>manter cursos, traduções e textos de locução em 10 idiomas;</li>
+<li>manter contas, clubes, grupos, assinaturas e pagamentos.</li>
+</ul>
+
+<h4>O que a plataforma faz</h4>
+
+<p><strong>Para treinadores e escolas.</strong> O painel do treinador tem salas para aulas online, uma lista de alunos, grupos e clubes, tarefas de casa, estatísticas e pagamentos. Em uma aula em grupo, o treinador vê todos os tabuleiros dos alunos ao mesmo tempo, atribui tarefas, trava lances e desenha setas. O treinador escreve anotações sobre um aluno diretamente durante a aula. O "Histórico de aulas" mostra aulas, tarefas de casa, trabalhos independentes e presença por dia.</p>
+
+<figure>
+<img src="/img/case_studies/wbchess/coaches.jpg" alt="Page for chess coaches on wbchess.com" width="1200" height="750" loading="lazy">
+<figcaption>A página para treinadores: aulas em grupo e individuais, cursos, puzzles e tabuleiros interativos.</figcaption>
+</figure>
+
+<figure>
+<img src="/img/case_studies/wbchess/board.jpg" alt="Online board for lessons with call, microphone, camera, hand and chat buttons" width="1200" height="750" loading="lazy">
+<figcaption>O tabuleiro online para aulas: um aluno entra com um código, com voz, vídeo e chat.</figcaption>
+</figure>
+
+<p><strong>Cursos e puzzles.</strong> Os treinadores criam cursos a partir de seus próprios puzzles e partidas, traduzem-nos para 9 idiomas e adicionam locução. Outros treinadores e escolas podem comprar esses cursos. A biblioteca de puzzles é organizada por temas táticos (garfos, cravadas, mate em N lances e outros) e por nível. Para cada aluno, o sistema registra soluções bem-sucedidas, variantes de solução e o número de tentativas. Os alunos recebem classificações dentro do seu grupo e clube.</p>
+
+<p><strong>Banco de dados de partidas.</strong> Mais de 11 milhões de partidas estão disponíveis diretamente na plataforma. O usuário encontra partidas por jogador, Brancas, Pretas, ano, evento, abertura (ECO), resultado e número de lances, depois percorre os lances no tabuleiro, copia o PGN ou abre a partida no Studio. Os treinadores também importam partidas de arquivos do Lichess, Chess.com, PGN e ChessBase. Treinadores autenticados veem suas próprias partidas e as partidas de seus alunos.</p>
+
+<figure>
+<img src="/img/case_studies/wbchess/game-board.jpg" alt="Game viewer: a game from the database with the move list" width="1200" height="750" loading="lazy">
+<figcaption>Visualizador de partidas: uma partida encontrada no banco de dados de 11 milhões de partidas (busca: Brancas "Carlsen", ano 2019).</figcaption>
+</figure>
+
+<p><strong>Studio para blogueiros e autores.</strong> O Studio mostra partidas em uma segunda tela ou TV, com cenas, planos de fundo, setas, marcas e reprodução lance a lance. Um autor pode gravar um vídeo a partir de um roteiro, com locução e conjuntos de sons. Os usuários autenticados guardam seus roteiros e planos de fundo em sua conta.</p>
+
+<figure>
+<img src="/img/case_studies/wbchess/studio.jpg" alt="Studio: board, tabs Game, Markup, Look, Stage, Show and record" width="1200" height="750" loading="lazy">
+<figcaption>Studio: a partida pode vir de um PGN, de um arquivo ou do banco de dados de partidas.</figcaption>
+</figure>
+
+<p><strong>Serviços gratuitos.</strong> FEN para imagem (PNG ou JPEG para livros e slides), animação de lances em GIF ou MP4 para redes sociais, conversão de ChessBase para PGN e o visualizador de partidas. Esses serviços não exigem registro.</p>
+
+<figure>
+<img src="/img/case_studies/wbchess/services.jpg" alt="Free chess services on wbchess.com" width="1200" height="750" loading="lazy">
+<figcaption>Serviços gratuitos: FEN para imagem, animação, ChessBase para PGN e o visualizador de partidas.</figcaption>
+</figure>
+
+<h4>Como funciona</h4>
+
+<p>A Workbook Chess é uma aplicação web. O navegador mostra os tabuleiros, o Studio e o painel do treinador. A parte do servidor é escrita em PHP 8.2 e roda atrás do nginx. Todos os dados ficam armazenados em um único banco de dados Firebird 5.0, com 112 tabelas e tamanho de 8 GB:</p>
+
+<table>
+<tr><th>Dados</th><th>O que está armazenado</th></tr>
+<tr><td>Banco de dados de partidas</td><td>mais de 11 milhões de partidas: jogadores, evento, data, código ECO, resultado, número de lances e lances</td></tr>
+<tr><td>Biblioteca de puzzles</td><td>cerca de 6,4 milhões de puzzles com temas e dificuldade</td></tr>
+<tr><td>Cursos</td><td>tópicos, puzzles, textos e traduções, roteiros de locução</td></tr>
+<tr><td>Tarefas e histórico de aprendizado</td><td>tarefas para os alunos, cada tentativa de cada aluno, tarefas de casa, anotações de aula, presença</td></tr>
+<tr><td>Usuários e clubes</td><td>treinadores, alunos, grupos, clubes, papéis, assinaturas</td></tr>
+</table>
+
+<p>A equipe lança novas versões com frequência: a página "What's new" (novidades) lista os builds 80 a 92 de 22 de outubro a 1º de dezembro de 2026, cerca de dois builds por semana. Novos recursos, como tarefas de casa, anotações de aula, histórico de aulas e cenas do Studio, usam o mesmo banco de dados Firebird.</p>
+
+<figure>
+<img src="/img/case_studies/wbchess/home-stats.jpg" alt="Platform numbers: 11 023 704 games in database, 6 369 500 chess puzzles" width="1200" height="150" loading="lazy">
+<figcaption>Números da plataforma na página inicial, 1º de dezembro de 2026.</figcaption>
+</figure>
+
+<h4>O Firebird no projeto</h4>
+
+<p>A plataforma usa <strong>Firebird 5.0</strong>. Um banco de dados de 8 GB com 112 tabelas guarda cursos, tarefas, puzzles, partidas e usuários. Ele atende dois tipos de trabalho ao mesmo tempo:</p>
+<ul>
+<li><strong>Busca em tabelas grandes com predominância de leitura</strong>: o banco de dados de partidas e a biblioteca de puzzles, com busca por muitos campos (jogador, ano, abertura, evento, resultado, número de lances).</li>
+<li><strong>Muitas transações curtas de escrita</strong>: tentativas de puzzles, eventos de aula, tarefas de casa, anotações e pagamentos de treinadores e alunos em diferentes fusos horários.</li>
+</ul>
+<p>A arquitetura multigeracional (MGA) do Firebird permite que leitores e escritores trabalhem sem se bloquear mutuamente, de modo que buscas longas no banco de dados de partidas não impedem os alunos de salvar suas respostas.</p>
+<p><strong>Capacity.</strong> Um servidor com <strong>8 núcleos de CPU e 32 GB de RAM</strong> atende até
+<strong>1000 aulas online ao mesmo tempo</strong>. Em cada aula, o treinador e os alunos movem peças, resolvem tarefas e salvam resultados, e cada uma dessas ações é uma transação no Firebird. Todo o banco de dados de 8 GB pode permanecer no cache de arquivos desse servidor, então as leituras não precisam esperar o disco.</p>
+<p>O Firebird é livre e de código aberto, sem custo de licença por servidor nem por usuário.</p>
+
+<h4>Results</h4>
+<ul>
+<li>Uma única plataforma substitui várias ferramentas para treinadores de xadrez: aulas, puzzles, cursos, estatísticas e pagamentos.</li>
+<li>Treinadores e alunos em 10 idiomas usam uma única biblioteca compartilhada de 11 milhões de partidas e 6,4 milhões de puzzles.</li>
+<li>Um único servidor Firebird 5.0 (8 núcleos, 32 GB de RAM) atende até 1000 aulas ao mesmo tempo.</li>
+<li>A equipe adiciona novas funções cerca de duas vezes por semana no mesmo banco de dados Firebird.</li>
+</ul>
+
+<p>Experimente a plataforma: <a href="https://wbchess.com/" target="_blank" rel="noopener">wbchess.com</a>
+(o painel do treinador está disponível sem registro).</p>
+
+</div>
+</div>
+</div>
+            <div class="col-lg-4 mt-20">
+                <div class="all-post-sidebar">
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+</div>
+</div>
+</section>

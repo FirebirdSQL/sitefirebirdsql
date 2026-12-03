@@ -73,12 +73,20 @@ layouts; the page texts live in the content files.
 
 | Category | Pages | How |
 |---|---|---|
-| core | ≈ 100 site pages | full translation |
+| core | 104 site pages | full translation |
 | releases | 46 release pages | script (`chrome.tsv`); the version-specific notes stay English |
 | certified | 13 lists of specialists | script; the names stay |
-| technical, events, dev, history, misc | ≈ 80 pages | full translation |
+| technical | 24 technical articles | full translation; code and SQL stay English |
+| events | 19 past events | full translation |
+| dev | 19 core-development pages | full translation |
+| history | 5 history essays | full translation |
+| misc | 6 small pages | full translation |
 | emberwings | 10 magazines | a separate stage at the end |
 | — not translated — | ≈ 999 pages | the news archive, developer reports, Firebird Butler, the legal and internal documents of the Foundation, Saturnin, the German page, the documentation under `/file/documentation/` |
+
+As of 2026-12-04 everything above is translated except the 10 EmberWings magazines
+(the final stage): 236 of the 246 in-scope pages, `tools/pt_br/check.py` reports
+0 errors over the whole set.
 
 ## The tools (`tools/pt_br/`)
 

@@ -1,0 +1,563 @@
+---
+title: "Firebird: Metodologia e ferramentas"
+html_title: "Firebird: Metodologia e ferramentas"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Metodologia e ferramentas"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/methodology-and-tools"
+source_format: new
+url: "/pt-br/methodology-and-tools"
+translation_of: "pages/en-methodology-and-tools.html"
+source_sha256: "c466064e51409c65472ea01570a0314d8a4aef8b1c943203ac72ebace882c349"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-qa/">Garantia de qualidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Metodologia e ferramentas</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Revisão por pares</span></strong>
+
+<div style="text-align: justify;">A revisão por pares é o aspecto mais citado do modelo de desenvolvimento de código aberto, especialmente em relação à qualidade. Por isso é natural que a revisão por pares tenha o seu lugar no Projeto Firebird.</div>
+<br />
+<strong>Como funciona no projeto Firebird:</strong>
+
+<div style="text-align: justify;">As mudanças no CVS são revisadas assim que aparecem (veja a <a href="/en/development-mailing-lists">Firebird-checkins</a> lista de discussão e o newsgroup) por outros desenvolvedores. Todos os problemas são imediatamente reportados e discutidos na <a href="/en/development-mailing-lists">Firebird-devel</a>.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">A Firebird Foundation concedeu um financiamento para garantir uma pessoa dedicada (atualmente Claudio Valderrama C.) a essa tarefa. Atualmente, apenas as mudanças no core engine são revisadas e, embora as mudanças em outros módulos muitas vezes sejam revisadas por outros desenvolvedores, devido a restrições de tempo, pode acontecer de algumas mudanças passarem despercebidas. Portanto, se você tiver interesse em acompanhar de perto o desenvolvimento de um determinado subprojeto, gostaríamos de incentivá-lo a observar as mudanças no firebird-chekins e reportar imediatamente qualquer coisa que considere suspeita na <a href="/en/development-mailing-lists">lista de discussão ou newsgroup apropriados</a>.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Auditoria de código</span></strong>
+
+<div style="text-align: justify;">A auditoria de código é apenas uma forma de revisão por pares. Mas, enquanto a revisão por pares pode abranger apenas mudanças de código e pequenas partes da base de código em que se está trabalhando, a auditoria de código estende a revisão por pares a toda a base de código.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Este método de QA não é usado regularmente (exceto para sistemas críticos) porque é muito caro em termos de trabalho humano e de conhecimento exigido.</div>
+<br />
+<strong>Como funciona no projeto Firebird:</strong>
+
+<div style="text-align: justify;">Não tivemos recursos para fazer uma revisão completa do código do tipo "parar tudo" no passado, mas durante o desenvolvimento da v3.0 a base de código foi inteiramente examinada. O código-fonte a partir desta versão também deve ser mais limpo e bem estruturado, para poder ser documentado. Isso significa ambos: <a href="http://www.stack.nl/~dimitri/doxygen/" target="_blank">doxygen</a> documentação por meio de comentários no código e um documento separado sobre os internos do FB, em que as principais estruturas de dados e subsistemas seriam documentados, incluindo as suas relações mútuas.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Essa tarefa é enorme e vai levar tempo, então nós agradeceríamos qualquer ajuda, especialmente na parte de documentação. Todo o código-fonte já contém comentários no código e descrições para todas as funções públicas (embora um pouco escassos em documentação para estruturas de dados), então só precisamos formatá-los para <a href="http://www.stack.nl/~dimitri/doxygen/" target="_blank">doxygen</a>. Se você quiser se voluntariar para essa tarefa, não hesite em <a href="http://sourceforge.net/sendmessage.php?touser=210526" target="_blank">entrar em contato conosco</a>!<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Cada arquivo-fonte que foi revisado por completo deve ser marcado como tal no cabeçalho, com o apelido do auditor e a data da revisão completa.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Casos de teste de desenvolvimento</span></strong>
+
+<div style="text-align: justify;">Os desenvolvedores costumam usar aplicações de teste caseiras para testar a funcionalidade básica das partes em que estão trabalhando. Elas nem sempre são desenvolvidas nem completas, mas, se são desenvolvidas, não são apagadas depois e podem ser reutilizadas no sistema de testes ou pelo grupo de QA. Elas não precisam ser tão extremas como na programação eXtreme, nem desenvolvidas *antes* de qualquer desenvolvimento real acontecer (embora a abordagem XP seria boa :) ), mas *qualquer* aplicação desse tipo tem o seu valor.</div>
+<br />
+<strong>Como funciona no projeto Firebird:</strong>
+
+<div style="text-align: justify;">No momento, os casos de teste de desenvolvimento são usados apenas nos grupos de desenvolvimento do "JDBC type 4 driver", do ".NET Data Provider" e do "FDB Python driver". Esses testes são baseados em frameworks UnitTest para Java, .NET e Python.</div>
+<br />
+Devido à estrutura interna do Firebird, não é prático iniciar o desenvolvimento de testes de unidade para a base de código do mecanismo do Firebird.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Testes automatizados de caixa-preta</span></strong><br />
+<br />
+O objetivo é verificar a correção e os limites do produto final. Isso significa:
+<ol>
+	<li>Entrada correta produz resultado correto.</li>
+	<li>Entrada incorreta produz resultado de erro correto.</li>
+	<li>O produto reage corretamente a condições e valores limite (memória, espaço em disco, tamanho de arquivo, valores na fronteira de mudança de comportamento etc.)</li>
+	<li>O produto reage corretamente a condições inesperadas (falta de energia, pouca memória, erro de E/S)</li>
+	<li>Consistência. Os resultados dos testes 1) a 4) são consistentes ao longo do tempo e com diferentes ordens de execução. Isso também significa testes de concorrência.</li>
+	<li>Usabilidade (desempenho, ergonomia, documentação)</li>
+</ol>
+
+<div style="text-align: justify;">Quando possível, sistemas de teste automatizados são usados para os testes 1), 2), 3) e 5). Os testes 4) e 6) geralmente dependem completamente de trabalho manual. Todos os bugs e problemas detectados pelo departamento de QA são rastreados em algum tipo de sistema de resolução de problemas. Esse sistema é uma parte crucial de todo o ciclo de QA/desenvolvimento, e qualquer procedimento de QA implementado não pode funcionar com sucesso por muito tempo sem ele.</div>
+<br />
+<strong>Como funciona no projeto Firebird:</strong>
+
+<div style="text-align: justify;">Nós herdamos um sistema de testes automatizado chamado TCS, lançado pela Borland junto com cerca de 390 testes quando o código do InterBase foi liberado. Como o TCS é difícil de operar e estender, decidimos usar outro sistema. Por algum tempo usamos o QMTest, mas os nossos requisitos específicos nos obrigaram a desenvolver a nossa própria solução (<em>fbtest</em>). Você pode saber mais sobre <em>fbtest</em> e sobre a nossa nova suíte de testes neste <a href="/en/firebird-test-suite">document</a>.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Os nossos esforços atuais de QA nessa área estão focados no desenvolvimento de novos casos de teste, especialmente em testes de referência completos de SQL para os novos recursos do Firebird e em testes de regressão para os problemas resolvidos. É muito trabalho, e nós apreciaríamos qualquer ajuda, especialmente com o design correto dos testes, que é a parte que mais consome tempo dessa tarefa. Para nos ajudar, você não precisa de habilidades ou ferramentas especiais, apenas de boa vontade, tempo e um editor de texto. Você pode saber mais sobre os nossos requisitos para novos casos de teste em nosso <a href="https://fbtest.readthedocs.io/en/latest/new-test-design.html">How-To de design de testes</a>.</div>
+<br />
+<a name="issue_tracking_system"><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Sistema de rastreamento de problemas</span></strong></a>
+
+<div style="text-align: justify;">Usamos extensivamente o <a href="http://www.atlassian.com/software/jira/" target="_blank">JIRA</a> da Atlassian. Há vários grupos de rastreamento para separar os diferentes tipos de problemas. Por favor, investigue o site do Tracker a fundo se você não estiver acostumado com ele. A vida é curta demais para "limpar" todas as entradas inválidas/redundantes.</div>
+<br />
+<a href="http://tracker.firebirdsql.org/" target="_blank"><img alt="fbtracker" height="45" src="/img/development/fbtracker.gif" width="166" /></a>
+
+<div style="text-align: justify;">Se você pretende trabalhar com o JIRA extensivamente, talvez aprecie o <a href="http://almworks.com/jiraclient/overview.html" target="_blank">JIRA Client</a> que se integra perfeitamente a ele e traz mais poder de busca e interatividade para os usuários frequentes do JIRA. É um produto comercial com avaliação de 30 dias, mas você pode usar a nossa <a href="/file/development/jiraclient_firebird.license">licença open-source ilimitada</a> que está "travada" para funcionar apenas com o tracker JIRA do Firebird.</div>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

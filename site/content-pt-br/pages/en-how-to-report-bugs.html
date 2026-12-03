@@ -1,0 +1,665 @@
+---
+title: "Firebird: Como reportar bugs"
+html_title: "Firebird: Como reportar bugs"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Como reportar bugs"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/how-to-report-bugs"
+source_format: new
+url: "/pt-br/how-to-report-bugs"
+translation_of: "pages/en-how-to-report-bugs.html"
+source_sha256: "5366f0c8d15ff7c5a59000a4d53fde629cfd067d96174237211051c34898f0a9"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-qa/">Garantia de qualidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Como reportar bugs</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <em>by </em><a href="http://pobox.com/~anakin/" target="_blank"><em>Simon Tatham</em></a><em>, programador profissional e de software livre</em><br />
+<br />
+Você pode encontrar a versão original / mais recente deste artigo <a href="http://www.chiark.greenend.org.uk/~sgtatham/bugs.html" target="_blank">aqui</a>.
+
+<div style="color: rgb(86, 86, 86); font-size: 11px; padding: 10px 15px 10px 25px;">NOTA: Simon Tatham não é membro do Firebird Project! Reproduzimos o artigo dele sobre relatórios de bugs aqui porque é excelente, e seria inútil tentar escrever um melhor.</div>
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Introduction</span></strong>
+
+<div style="text-align: justify;">Qualquer pessoa que já escreveu software para uso público provavelmente recebeu pelo menos um mau relatório de bug. Relatórios que não dizem nada (“Não funciona!”); relatórios que não fazem sentido; relatórios que não dão informação suficiente; relatórios que dão informação errada. Relatórios de problemas que acabam sendo erro do usuário; relatórios de problemas que acabam sendo culpa do programa de outra pessoa; relatórios de problemas que acabam sendo falhas de rede.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Há um motivo pelo qual o suporte técnico é visto como um trabalho horrível, e esse motivo são os maus relatórios de bugs. No entanto, nem todos os relatórios de bugs são desagradáveis: mantenho software livre, quando não estou ganhando a vida com isso, e às vezes recebo relatórios de bugs maravilhosamente claros, úteis e informativos.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Neste artigo tentarei deixar claro o que faz um bom relatório de bug. Idealmente, eu gostaria que todos no mundo lessem este artigo antes de relatar quaisquer bugs a qualquer pessoa. Certamente gostaria que todos que me relatam bugs o tivessem lido.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Em resumo, o objetivo de um relatório de bug é permitir que o programador veja o programa falhando diante dele. Você pode mostrá-lo a ele pessoalmente ou dar instruções cuidadosas e detalhadas sobre como fazê-lo falhar. Se ele puder fazê-lo falhar, tentará reunir informações extras até conhecer a causa. Se não puder fazê-lo falhar, terá que pedir a você que reúna essa informação por ele.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Em relatórios de bugs, tente deixar muito claro o que são fatos reais (“Eu estava no computador e isso aconteceu”) e o que são especulações (“Acho que o problema pode ser este”). Deixe as especulações de lado se quiser, mas não omita os fatos.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Quando você relata um bug, faz isso porque quer que o bug seja corrigido. Não adianta xingar o programador ou ser deliberadamente pouco prestativo. Pode ser culpa dele e problema seu, e você pode ter razão de estar com raiva dele, mas o bug será corrigido mais rápido se você ajudar fornecendo todas as informações de que ele precisa. Lembre-se também de que, se o programa é gratuito, o autor o disponibiliza por gentileza; então, se muitas pessoas forem grosseiras com ele, ele pode deixar de se sentir gentil.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Não funciona</span></strong>
+
+<div style="text-align: justify;">Dê ao programador algum crédito por inteligência básica. Se o programa realmente não funcionasse de forma alguma, ele provavelmente teria notado. Como não notou, deve estar funcionando para ele. Portanto, ou você está fazendo algo de maneira diferente, ou o seu ambiente é diferente do dele. Ele precisa de informações; fornecer essas informações é o propósito de um relatório de bug. Mais informação é quase sempre melhor do que menos.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Muitos programas, especialmente os gratuitos, publicam a sua lista de bugs conhecidos. Se você puder encontrar uma lista de bugs conhecidos, vale a pena lê-la para ver se o bug que você acabou de encontrar já é conhecido ou não. Se já é conhecido, provavelmente não vale a pena relatar de novo, mas se você acha que tem mais informações do que o relatório na lista de bugs, talvez queira contatar o programador mesmo assim. Ele poderá corrigir o bug mais facilmente se você puder dar informações que ele ainda não tinha.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Este artigo está cheio de diretrizes. Nenhuma delas é uma regra absoluta. Programadores específicos têm maneiras particulares de preferir que bugs sejam relatados. Se o programa vem com o seu próprio conjunto de diretrizes para relatar bugs, leia-as. Se as diretrizes que acompanham o programa contradizem as diretrizes deste artigo, siga as que acompanham o programa!<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se você não está relatando um bug, mas apenas pedindo ajuda para usar o programa, deve indicar onde já procurou a resposta para a sua pergunta. (“Procurei no capítulo 4 e na seção 5.2, mas não encontrei nada que me dissesse se isso é possível.”) Isso permitirá que o programador saiba onde as pessoas esperarão encontrar a resposta, para que ele possa tornar a documentação mais fácil de usar.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Mostre para mim</span></strong>
+
+<div style="text-align: justify;">Uma das melhores maneiras de relatar um bug é mostrá-lo ao programador. Coloque-o diante do seu computador, inicie o software dele e demonstre a coisa que dá errado. Deixe que ele veja você ligar a máquina, veja você executar o software, veja como você interage com o software e veja o que o software faz em resposta às suas entradas.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Ele conhece o software como a palma da mão. Ele sabe em quais partes confia e sabe quais partes provavelmente têm falhas. Ele sabe intuitivamente o que observar. Quando o software faz algo evidentemente errado, ele pode muito bem já ter notado antes algo sutilmente errado, o que pode lhe dar uma pista. Ele pode observar tudo o que o computador faz durante a execução do teste e escolher sozinho as partes importantes.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Isso pode não ser suficiente. Ele pode decidir que precisa de mais informações e pedir que você mostre a mesma coisa de novo. Ele pode pedir que você o guie pelo procedimento, para que ele possa reproduzir o bug sozinho quantas vezes quiser. Ele pode tentar variar o procedimento algumas vezes, para ver se o problema ocorre em apenas um caso ou em uma família de casos relacionados. Se você não tiver sorte, ele pode precisar sentar por algumas horas com um conjunto de ferramentas de desenvolvimento e começar de verdade a investigar. Mas o mais importante é ter o programador olhando para o computador quando ele dá errado. Uma vez que ele possa ver o problema acontecendo, geralmente pode prosseguir daí e começar a tentar corrigi-lo.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Mostre-me como ver por mim mesmo</span></strong>
+
+<div style="text-align: justify;">Esta é a era da Internet. Esta é a era da comunicação mundial. Esta é a era em que posso enviar o meu software para alguém na Rússia ao toque de um botão, e essa pessoa pode me enviar comentários sobre ele com a mesma facilidade. Mas, se ela tiver um problema com o meu programa, não pode ter eu parado diante dele enquanto ele falha. “Mostre para mim” é bom quando você pode, mas muitas vezes não pode.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se você tiver que relatar um bug a um programador que não pode estar presente pessoalmente, o objetivo do exercício é permitir que ele reproduza o problema. Você quer que o programador execute a própria cópia do programa, faça as mesmas coisas nela e a faça falhar da mesma maneira. Quando ele puder ver o problema acontecendo diante dos olhos, poderá lidar com ele.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Então diga a ele exatamente o que você fez. Se for um programa gráfico, diga a ele quais botões você pressionou e em que ordem os pressionou. Se for um programa que você executa digitando um comando, mostre a ele precisamente qual comando digitou. Sempre que possível, você deve fornecer uma transcrição literal da sessão, mostrando quais comandos você digitou e o que o computador exibiu em resposta.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Dê ao programador toda a entrada que você puder imaginar. Se o programa lê de um arquivo, você provavelmente precisará enviar uma cópia do arquivo. Se o programa conversa com outro computador pela rede, você provavelmente não pode enviar uma cópia desse computador, mas pode pelo menos dizer que tipo de computador é e (se puder) qual software está sendo executado nele.</div>
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Comigo funciona. Então, o que dá errado?</strong></span>
+
+<div style="text-align: justify;">Se você der ao programador uma longa lista de entradas e ações, e ele iniciar a própria cópia do programa e nada der errado, então você não deu informação suficiente a ele. Possivelmente a falha não aparece em todos os computadores; o seu sistema e o dele podem diferir de alguma forma. Possivelmente você entendeu mal o que o programa deveria fazer, e vocês dois estão olhando exatamente para a mesma exibição, mas você acha que ela está errada e ele sabe que ela está certa.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Então descreva também o que aconteceu. Diga a ele exatamente o que você viu. Diga a ele por que você acha que o que viu está errado; melhor ainda, diga a ele exatamente o que você esperava ver. Se você disser “e então deu errado”, omitiu uma informação muito importante.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se você viu mensagens de erro, diga ao programador, com cuidado e precisão, quais eram elas. Elas são importantes! Nesta fase, o programador não está tentando corrigir o problema; ele está apenas tentando encontrá-lo. Ele precisa saber o que deu errado, e essas mensagens de erro são o melhor esforço do computador para lhe dizer isso. Anote os erros se não tiver outra maneira fácil de lembrá-los, mas não vale a pena relatar que o programa gerou um erro a menos que você também possa relatar qual era a mensagem de erro.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Em particular, se a mensagem de error tem números, permita que o programador os conheça. O fato de você não ver significado neles não significa que não haja. Os números contêm todos os tipos de informação que podem ser lidos por programadores, e é provável que contenham pistas vitais. Os números nas mensagens de erro estão lá porque o computador está muito confuso para relatar o erro em palavras, mas está fazendo o melhor que pode para lhe passar a informação importante de alguma forma.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Nesta fase, o programador está efetivamente fazendo um trabalho de detetive. Ele não sabe o que aconteceu e não pode chegar perto o suficiente para assistir isso acontecer por si mesmo, então está procurando pistas que possam revelá-lo. Mensagens de erro, sequências incompreensíveis de números e até atrasos inexplicáveis são todos tão importantes quanto impressões digitais na cena de um crime. Guarde-os!<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se você estiver usando Unix, o programa pode ter produzido um core dump. Os core dumps são uma fonte particularmente boa de pistas, então não os jogue fora. Por outro lado, a maioria dos programadores não gosta de receber arquivos core enormes por e-mail sem aviso prévio, então pergunte antes de enviar um a qualquer pessoa. Esteja ciente também de que o arquivo core contém um registro do estado completo do programa: quaisquer “segredos” envolvidos (talvez o programa estivesse manipulando uma mensagem pessoal ou lidando com dados confidenciais) podem estar contidos no arquivo core.</div>
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Então eu tentei...</strong></span>
+
+<div style="text-align: justify;">Há muitas coisas que você pode fazer quando surge um erro ou bug. Muitas delas pioram o problema. Uma amiga minha na escola apagou todos os seus documentos do Word por engano e, antes de chamar qualquer ajuda especializada, tentou reinstalar o Word e, depois, tentou executar o Defrag. Nenhuma dessas ações ajudou a recuperar os arquivos dela e, entre elas, embaralharam o disco dela a ponto de nenhum programa de recuperação no mundo seria capaz de recuperar qualquer coisa. Se ela simplesmente tivesse deixado quieto, talvez tivesse tido uma chance.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Usuários assim são como um mangusto encurralado: de costas para a parede e vendo a morte certa encarando-o, ele ataca freneticamente, porque fazer alguma coisa tem que ser melhor do que não fazer nada. Isso não é bem adaptado ao tipo de problemas que os computadores produzem.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Em vez de ser um mangusto, seja um antílope. Quando um antílope se depara com algo inesperado ou assustador, ele congela. Fica absolutamente imóvel e tenta não chamar nenhuma atenção, enquanto para, pensa e calcula a melhor coisa a fazer. (Se os antílopes tivessem uma linha de suporte técnico, estariam telefonando para ela neste momento.) Então, uma vez que decidiu qual é a coisa mais segura a fazer, faz.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Quando algo dá errado, pare imediatamente de fazer qualquer coisa. Não toque em nenhum botão absolutamente. Olhe para a tela e note tudo que estiver fora do comum, e lembre ou anote. Então, talvez, comece a pressionar cautelosamente “OK” ou “Cancelar”, o que parecer mais seguro. Tente desenvolver um reflexo — se o computador fizer qualquer coisa inesperada, congele.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se você conseguir sair do problema, seja fechando o programa afetado ou reiniciando o computador, uma boa coisa a fazer é tentar fazê-lo acontecer de novo. Os programadores gostam de problemas que podem reproduzir mais de uma vez. Programadores felizes corrigem bugs mais rápido e com mais eficiência.</div>
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Acho que a modulação de táquions deve estar polarizada erradamente</strong></span>
+
+<div style="text-align: justify;">Não são apenas os não programadores que produzem maus relatórios de bugs. Alguns dos piores relatórios de bugs que já vi vêm de programadores, e até de bons programadores.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Trabalhei certa vez com outro programador que vivia encontrando bugs no próprio código e tentando corrigi-los. De vez em quando ele se deparava com um bug que não conseguia resolver e me chamava para ajudar. “O que deu errado?”, eu perguntava. Ele respondia me contando a opinião atual dele sobre o que havia causado o problema.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Isso funcionava bem quando a opinião atual dele estava certa. Significava que ele já tinha feito metade do trabalho e podíamos terminar a tarefa juntos. Era eficiente e útil.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Mas, com bastante frequência, ele estava errado. Passávamos algum tempo tentando descobrir por que alguma parte específica do programa estava produzindo dados incorretos e, eventualmente, descobríamos que não estava, que tínhamos investigado por meia hora um pedaço de código perfeitamente bom e que o problema real estava em outro lugar.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Tenho certeza de que ele não faria isso com um médico. “Doutor, acho que tenho a doença de Perkins.” As pessoas sabem que não devem dizer isso a um médico: você descreve os sintomas, os desconfortos reais, as dores e aflições, as erupções e as febres, e deixa o médico fazer o diagnóstico do que causou o problema. Caso contrário, o médico o dispensa como hipocondríaco ou excêntrico, e com toda a razão.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">É o mesmo com programadores. Fornecer o seu próprio diagnóstico pode ser útil às vezes, mas sempre indique os sintomas. O diagnóstico é um opcional extra, e não uma alternativa ao fornecimento dos sintomas. Da mesma forma, enviar uma modificação no código para corrigir o problema é um acréscimo útil a um relatório de bug, mas não um substituto adequado de um.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Se um programador pedir informações extras, não as invente! Certa vez alguém relatou um bug a mim, e eu pedi que ele tentasse um comando que eu sabia que não funcionaria. O motivo de eu ter pedido que ele tentasse era que eu queria saber qual das duas mensagens de erro diferentes ele daria. Saber qual mensagem de erro voltaria daria uma pista vital. Mas ele não tentou de fato; apenas me respondeu por e-mail dizendo “Não, isso não vai funcionar”. Levei algum tempo para persuadi-lo a tentar de verdade.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Usar a sua inteligência para ajudar o programador é ótimo. Mesmo que as suas deduções estejam erradas, o programador deve ficar grato porque você ao menos tentou facilitar a vida dele. Mas relate também os sintomas, ou você provavelmente tornará a vida dele muito mais difícil.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Que estranho, isso aconteceu agora há pouco</span></strong>
+
+<div style="text-align: justify;">Diga “falha intermitente” a qualquer programador e veja o rosto dele cair. Os problemas fáceis são aqueles em que a falha é causada por uma sequência simples de ações. O programador pode então repetir essas ações sob condições de teste estreitamente observadas e ver em grandes detalhes o que acontece. Muitos problemas simplesmente não funcionam assim: haverá programas que falham uma vez por semana, ou falham raramente, ou nunca falham quando você os tenta na frente do programador, mas sempre falham quando você tem um prazo se aproximando.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">A maioria das falhas intermitentes não é verdadeiramente intermitente. A maioria delas tem alguma lógica em algum lugar. Algumas podem ocorrer quando a máquina está ficando sem memória, algumas podem ocorrer quando outro programa tenta modificar um arquivo crítico no momento errado, e algumas podem ocorrer apenas na primeira meia hora de cada hora! (Eu realmente vi uma dessas.)<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Além disso, se você consegue reproduzir o bug, mas o programador não consegue, bem pode ser que o computador dele e o seu sejam diferentes de alguma forma e essa diferença esteja causando o problema. Tive um programa certa vez cuja janela se enrolava formando uma bolinha no canto superior esquerdo da tela e ficava ali, amuada. Mas ele só fazia isso em telas de 800x600; ficava bem no meu monitor de 1024x768.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">O programador vai querer saber tudo o que você puder descobrir sobre o problema. Tente em outra máquina, talvez. Tente duas ou três vezes e veja com que frequência ele falha. Se ele dá errado quando você está fazendo um trabalho sério, mas não quando está tentando demonstrá-lo, podem ser os longos tempos de execução ou os arquivos grandes que o fazem tombar. Tente lembrar o máximo de detalhes possível sobre o que você estava fazendo com ele quando ele tombou e, se notar quaisquer padrões, mencione-os. Tudo o que você puder fornecer tem que ajudar de alguma forma. Mesmo que seja apenas probabilístico (como “ele tende a travar com mais frequência quando o Emacs está em execução”), pode não fornecer pistas diretas para a causa do problema, mas pode ajudar o programador a reproduzi-lo.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">O mais importante: o programador vai querer ter certeza de se está lidando com uma falha verdadeiramente intermitente ou com uma falha específica da máquina. Ele vai querer saber muitos detalhes sobre o seu computador, para poder calcular como ele difere do dele. Muitos desses detalhes dependerão do programa específico, mas uma coisa que você definitivamente deve estar pronto para fornecer são os números de versão. O número da versão do próprio programa, o número da versão do sistema operacional e, provavelmente, os números de versão de quaisquer outros programas envolvidos no problema.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Então carreguei o disco no meu Windows...</span></strong>
+
+<div style="text-align: justify;">Escrever com clareza é essencial em um relatório de bug. Se o programador não puder entender o que você quis dizer, tanto faz ter dito qualquer coisa.<br />
+&nbsp;</div>
+
+<div style="text-align: justify;">Eu recebo relatórios de bugs de todo o mundo. Muitos vêm de falantes não nativos de inglês, e muitos deles pedem desculpas pelo inglês ruim. Em geral, os relatórios de bugs com desculpas pelo inglês ruim são na verdade muito claros e úteis. Todos os relatórios mais confusos vêm de falantes nativos de inglês, que assumem que vou entendê-los mesmo que não façam nenhum esforço para ser claros ou precisos.</div>
+
+<ul>
+	<li style="text-align: justify;"><strong>Seja específico.</strong> Se você pode fazer a mesma coisa de duas maneiras diferentes, indique qual usou. “Eu selecionei Load” pode significar “Eu cliquei em Load” ou “Eu pressionei Alt-L”. Diga qual você fez. Às vezes isso importa.</li>
+	<li style="text-align: justify;"><strong>Seja detalhado.</strong> Dê mais informação em vez de menos. Se você disser demais, o programador pode ignorar parte dela. Se você disser de menos, eles terão que voltar e fazer mais perguntas. Um relatório de bug que recebi era uma única frase; toda vez que eu pedia mais informação, o autor respondia com outra frase única. Levei várias semanas para obter uma quantidade útil de informação, porque ela aparecia uma frase curta por vez.</li>
+	<li style="text-align: justify;"><strong>Cuidado com os pronomes.</strong> Não use palavras como “ele” ou referências como “a janela” quando não está claro a que elas se referem. Considere isto: “Iniciei o FooApp. Ele exibiu uma janela de aviso. Tentei fechá-la e ele travou.” Não está claro o que o usuário tentou fechar. Ele tentou fechar a janela de aviso ou o FooApp inteiro? Isso faz diferença. Em vez disso, você poderia dizer “Iniciei o FooApp, que exibiu uma janela de aviso. Tentei fechar a janela de aviso, e o FooApp travou.” É mais longo e mais repetitivo, mas também mais claro e menos sujeito a mal-entendidos.</li>
+	<li style="text-align: justify;"><strong>Leia o que você escreveu.</strong> Leia o relatório para você mesmo e veja se <strong>você </strong>acha que está claro. Se você tiver listado uma sequência de ações que deve produzir a falha, tente segui-las você mesmo, para ver se deixou algum passo de lado.</li>
+</ul>
+Summary:
+
+<ul>
+	<li style="text-align: justify;">O primeiro objetivo de um relatório de bug é deixar o programador ver a falha com os próprios olhos. Se você não pode estar com ele para fazê-lo falhar na frente dele, dê a ele instruções detalhadas para que ele possa fazê-lo falhar por si mesmo.</li>
+	<li style="text-align: justify;">Caso o primeiro objetivo não tenha sucesso e o programador não consiga vê-lo falhar por si mesmo, o segundo objetivo de um relatório de bug é descrever o que deu errado. Descreva tudo em detalhes. Indique o que você viu e também indique o que esperava ver. Anote as mensagens de erro, especialmente se elas tiverem números.</li>
+	<li style="text-align: justify;">Quando o seu computador fizer algo inesperado, congele. Não faça nada até se acalmar e não faça nada que você ache que possa ser perigoso.</li>
+	<li style="text-align: justify;">Por todos os meios, tente diagnosticar a falha você mesmo se achar que pode, mas, se o fizer, ainda assim deve relatar os sintomas também.</li>
+	<li style="text-align: justify;">Esteja pronto para fornecer informações extras se o programador precisar. Se ele não precisasse, não estaria pedindo. Ele não está sendo deliberadamente difícil. Tenha os números de versão à mão, porque provavelmente serão necessários.</li>
+	<li style="text-align: justify;">Escreva com clareza. Diga o que você quer dizer e certifique-se de que não pode ser mal interpretado.</li>
+	<li style="text-align: justify;">Acima de tudo, seja preciso. Os programadores gostam de precisão.</li>
+</ul>
+<em>Isenção de responsabilidade: nunca vi de fato um mangosto ou um antílope. A minha zoologia pode ser imprecisa.</em>
+
+<hr /><br />
+Copyright &copy; 1999 Simon Tatham.<br />
+Este documento é <a href="http://www.opencontent.org/" target="_blank">OpenContent</a>.<br />
+Você pode copiar e usar o texto sob os termos da <a href="http://www.opencontent.org/opl.shtml" target="_blank">OpenContent Licence</a>.<br />
+Envie comentários e críticas sobre este artigo para <a href="mailto:anakin@pobox.com">anakin@pobox.com</a>.<br />
+Não envie relatórios de bugs de produtos do Firebird Project para o endereço acima. Em vez disso, siga este <a href="/en/methodology-and-tools#issue_tracking_system">link</a>.<br />
+&nbsp;
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

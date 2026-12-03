@@ -1,0 +1,178 @@
+---
+title: "Firebird: Segurança de produção na indústria gráfica"
+html_title: "Firebird: Segurança de produção na indústria gráfica"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Segurança de produção na indústria gráfica"
+menu_active: ""
+source_url: "/pt-br/case-studies-catalog/production-safety-in-the-graphic-industry-15334"
+source_format: new
+url: "/pt-br/case-studies-catalog/production-safety-in-the-graphic-industry-15334"
+translation_of: "pages/en-case-studies-catalog-production-safety-in-the-graphic-industry-15334.html"
+source_sha256: "159a49cb6d04823223af91bd3d41719b5a18ef3802bfa2566f7f9f2e2791a145"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+ 
+    <section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/case-studies/">Estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/case-studies-catalog/">Catálogo de estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Segurança de produção na indústria gráfica</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-8">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <div class="post-categories d-flex justify-content-between align-content-center">
+                        <div class="categories-share">
+                            <ul>
+                                <li><i class="fas fa-calendar"></i> 31 de jan de 2012</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3 class="title">Segurança de produção na indústria gráfica</h3>
+                                            </div>
+                    <div class="post-text mt-30">
+                        Veja este estudo de caso em formato PDF: <a href="/file/case_studies/Production%20Safety%20in%20the%20Graphic%20Industry.pdf" target="_blank">Inglês</a> | <a href="/file/case_studies/Production%20Safety%20in%20the%20Graphic%20Industry%20DE.pdf" target="_blank">Alemão</a><br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Perfil da empresa</span></strong><br /> <br /> <table cellspacing="1" cellpadding="1" border="0" width="100%">     <tbody>         <tr>             <td>A wobe-systems GmbH é uma casa de desenvolvimento de software para a indústria gráfica. Em especial, os requisitos especiais da produção comercial de jornais são cobertos pelos nossos produtos. Fundada em 2001, a wobe-systems GmbH assumiu o desenvolvimento das soluções antes produzidas pela wobe-team GmbH (fundada em 1999) e as vem aprimorando continuamente</td>             <td width="5">&nbsp;</td>             <td><img height="51" width="160" src="/img/case_studies/wobe-systems.png" alt="wobe-systems" /></td>         </tr>     </tbody> </table> o software desde então. Portanto, podemos olhar para trás e ver mais de uma década de desenvolvimento bem-sucedido com o banco de dados FirebirdSQL.<br /> <br /> Nossos produtos para gerenciamento de fluxo de trabalho, garantia de qualidade e integração com sistemas de vários fabricantes de prensas, gravadoras CTP e máquinas de dobragem de chapas de impressão são hospedados em servidores baseados em Microsoft Windows. Hardware de ponta é usado no lado do servidor, frequentemente incluindo a tecnologia Microsoft Cluster, Direct Attached Storage (DAS), Storage Area Networks (SAN) ou ambientes virtuais.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Objetivos</span></strong> <br /> <br /> A produção de jornais exige processar uma grande quantidade de dados de imagens digitais em um curto espaço de tempo. Para atender aos objetivos de manipular, por exemplo, arquivos TIFF grandes, com resoluções de até 2500dpi e tamanhos na faixa de 1,5 pé quadrado, em um tempo tolerável, decidimos criar uma arquitetura que nos permitisse distribuir os<br /> <table cellspacing="1" cellpadding="1" border="0" width="100%">     <tbody>         <tr>             <td>processos de computação em um número escalável de servidores. Como o tempo líquido de processamento por arquivo era bastante alto, também precisávamos de um sistema que permitisse o processamento paralelo. Em nossas decisões de arquitetura, enfrentamos dois desafios principais:             <ul>                 <li>Tínhamos de evitar problemas de armazenamento de arquivos no sistema de arquivos comum, com acesso de leitura/escrita paralelo ao mesmo arquivo (especialmente a escrita).</li>                 <li>Acessibilidade dos dados de produção e das metainformações em todo um ambiente de LAN possivelmente com múltiplos segmentos.</li>             </ul>             Usar o sistema de transações fornecido pelos servidores de banco de dados pareceu uma escolha natural para esse tipo de requisito. O banco de dados era destinado não apenas a fornecer o armazenamento das metainformações, mas também dos dados binários.</td>             <td width="10">&nbsp;</td>             <td><img height="284" width="400" src="/img/case_studies/Control-Client-Station-wobe-400px.jpg" alt="Control-Client-Station-wobe" /></td>         </tr>     </tbody> </table> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Solução</span></strong><br /> <br /> Dois requisitos principais levaram à escolha do Interbase e, posteriormente, do Firebird SQL como nosso motor de banco de dados principal: <ul>     <li>Com o Interbase, obtivemos a capacidade de processar e armazenar BLOBs (grandes objetos binários, como dados de imagem) de forma rápida e confiável. Naquela época, armazenar arquivos no sistema de arquivos comum e dar acesso a eles por meio de compartilhamentos de rede era o método preferido dos softwares comparáveis. Os bancos de dados eram considerados inadequados para gerenciar dados binários. </li> </ul> <table cellspacing="0" cellpadding="0" border="0" width="100%">     <tbody>         <tr>             <td><div style="margin-left: 40px;">Nossos testes mostraram que a leitura de arquivos do banco de dados não era afetada por nenhuma penalidade de desempenho em comparação com lê-los diretamente do sistema de arquivos. A taxa de gravação era reduzida apenas ligeiramente. Assim, o requisito de acessibilidade em toda a rede e de isolamento transacional, além de durabilidade, pôde ser atendido. Um banco de dados de produção de 100 GB ou mais contendo BLOBs não é nada incomum nos sites de nossos clientes.</div>             <ul>                 <li>O Firebird oferecia um mecanismo de notificação de eventos que permitia sinalizar às aplicações cliente as operações de processamento no servidor. Implementar atualizações automáticas no lado do cliente sem consultar o banco de dados constantemente foi bastante simplificado com isso.</li>             </ul></td>             <td width="10">&nbsp;</td>             <td><img height="265" width="400" src="/img/case_studies/Control-Client-In-Production-400px.png" alt="Control-Client-In-Production" /></td>         </tr>     </tbody> </table> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Conclusão</span></strong><br /> <br /> O servidor Firebird SQL está no núcleo do nosso sistema, ajudando nossos clientes a passar pelo trabalho diário de forma rápida e segura. Equipado com administração quase zero e amplas possibilidades de escalabilidade, o banco de dados Firebird SQL oferece uma confiabilidade operacional que atende aos requisitos de aplicações industriais e críticas em termos de tempo.<br /> <br /> Vale muito a pena financiar a comunidade Firebird em vez de gastar a mesma quantia puramente com custos de licenciamento para implantar um motor de banco de dados. Além disso, a estrutura organizacional da Firebird Foundation oferece uma proteção importante contra mudanças de licenciamento ou até mesmo o abandono do produto.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Contato</span></strong><br /> <br /> Maik Wojcieszak, CDO<br /> <a href="mailto:mw@wobe-systems.com">mw@wobe-systems.com</a><br /> wobe-systems GmbH<br /> <a href="http://www.wobe-team.com" target="_blank">www.wobe-team.com</a><br /> <br />
+                    </div>
+                  	<div>
+                    	<div>
+  <iframe frameborder="0"
+    height="150" 
+    scrolling="no" 
+    src="https://firebirdfoundation.substack.com/embed" 
+    style="border:1px solid #EEE; background:white;" 
+    width="100%" 
+    allow="encrypted-media"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>  
+                  	</div>
+                    <div class="post-tags">
+                        <ul>
+                            <li><a><i class="fa fa-share"></i> Compartilhar:</a></li>
+                            <li style="cursor: pointer;"><a class="share-icon fb" data-url="/en/case-studies-catalog/production-safety-in-the-graphic-industry-15334"><i class="fab fa-facebook-f"></i></a></li>
+                          
+                            <li style="cursor: pointer;"><a class="share-icon lin" data-url="/en/case-studies-catalog/production-safety-in-the-graphic-industry-15334"><i class="fab fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="post-reader-text post-reader-text-2 post-reader-text-3 pt-50">
+                    <div class="row">
+                                                    <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>NOTÍCIA ANTERIOR <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/point-of-sale-systems-for-the-carwash-industry-12664">Sistemas de ponto de venda para o setor de lavagem de carros</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                                                            <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>PRÓXIMA NOTÍCIA <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/masa---statistical-analysis-and-plan-optimization-solution-for-industrial-plants-53264">MASA — análise estatística e otimização de planos para plantas industriais</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-20">
+                <div class="all-post-sidebar">
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

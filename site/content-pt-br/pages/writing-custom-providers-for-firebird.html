@@ -1,0 +1,1211 @@
+---
+title: "Firebird: Escrevendo provedores personalizados para o Firebird"
+html_title: "Firebird: Escrevendo provedores personalizados para o Firebird"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Escrevendo provedores personalizados para o Firebird"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/writing-custom-providers-for-firebird"
+source_format: new
+url: "/pt-br/writing-custom-providers-for-firebird"
+translation_of: "pages/writing-custom-providers-for-firebird.html"
+source_sha256: "e950e58086a5b23b78290a694603e8627ec0ed80f9bee783687b25397fde2064"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/third-party-docs-and-articles/">Documentação e artigos de terceiros</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Escrevendo provedores personalizados para o Firebird</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h1>Escrevendo providers personalizados para o Firebird para acessar bancos de dados externos (ODBC, MySQL)</h1>
+
+<p><strong>Author:</strong> Simonov Denis</p>
+
+<p><strong>Version:</strong> 1.0 by 2025-06-25</p>
+
+<ul>
+	<li><a href="#preface">Prefácio</a></li>
+	<li><a href="#how-did-it-all-start">1. Como tudo começou?</a></li>
+	<li><a href="#how-can-the-functionality-of-eds-be-extended">2. Como a funcionalidade do EDS pode ser estendida?</a></li>
+	<li><a href="#extension-of-the-eds-mechanism">3. Extensão do mecanismo EDS</a></li>
+	<li><a href="#plugin-type-provider">4. O tipo de plugin Provider</a></li>
+	<li><a href="#provider-implementation">5. Implementação do Provider</a></li>
+	<li><a href="#what-provider-implementations-exist">6. Quais implementações de provedores existem?</a></li>
+	<li><a href="#examples-of-work">7. Exemplos de funcionamento</a></li>
+	<li><a href="#what-are-the-problems-with-existing-implementations">8. Quais são os problemas das implementações existentes?</a></li>
+	<li><a href="#conclusion">9. Conclusão</a></li>
+</ul>
+
+<div>
+<p><strong>Dedicatória:</strong></p>
+
+<p>Este material é patrocinado e criado com o patrocínio e o apoio da IBSurgeon <a href="https://www.ib-aid.com">https://www.ib-aid.com</a>, fornecedora da <a href="/hqbird">HQbird </a>(distribuição avançada do Firebird) e provedora de serviços de otimização de desempenho, migração e suporte técnico para o Firebird.</p>
+
+<p>O material é licenciado sob a Public Documentation License <a href="/file/documentation/html/en/licenses/pdl/public-documentation-license.html">https://www.firebirdsql.org/file/documentation/html/en/licenses/pdl/public-documentation-license.html</a></p>
+</div>
+
+<h2 id="preface">Prefácio</h2>
+
+<p>A partir do Firebird 3.0, você pode escrever várias extensões (plugins) para o Firebird SQL. A extensão mais simples é uma procedure/função externa (UDR) (veja o artigo <a href="/file/documentation/html/en/firebirddocs/udr-pascal/udr-pascal.html">Escrevendo UDF em Pascal</a>). Uma UDR não é um plugin do Firebird no sentido estrito da palavra, mas permite expandir significativamente as capacidades do SGBD. No entanto, o motor do Firebird tem mais capacidades para estender a funcionalidade com vários plugins.</p>
+
+<p>O Firebird tem os seguintes tipos de plugins (constantes de classe do<code>IPluginManager</code> ):</p>
+
+<ul>
+	<li><code>TYPE_PROVIDER</code> — provedores;</li>
+	<li><code>TYPE_AUTH_SERVER</code> — autenticação no lado do servidor;</li>
+	<li><code>TYPE_AUTH_CLIENT</code> — autenticação no lado do cliente;</li>
+	<li><code>TYPE_AUTH_USER_MANAGEMENT</code> — gerenciamento de usuários;</li>
+	<li><code>TYPE_EXTERNAL_ENGINE</code> — motores externos (external engines). São intermediários entre o código de procedures/funções/triggers externas escritas em qualquer linguagem de programação e o Firebird. Exemplos de tais plugins são <code>udr_engine</code> para interagir com UDRs escritas em C++/Delphi ou <code>libfbjava</code> para UDRs em Java;</li>
+	<li><code>TYPE_TRACE</code> — plugin de rastreamento (tracing);</li>
+	<li><code>TYPE_WIRE_CRYPT</code> — criptografia do tráfego de rede;</li>
+	<li><code>TYPE_DB_CRYPT</code> — criptografia do banco de dados;</li>
+	<li><code>TYPE_KEY_HOLDER</code> — key holder para o plugin de criptografia de banco de dados;</li>
+	<li><code>TYPE_REPLICATOR</code> — plugin replicador.</li>
+</ul>
+
+<p>Neste artigo, examinaremos talvez o tipo de plugin mais complexo e interessante — os provedores (providers).</p>
+
+<h2 id="how-did-it-all-start">1. Como tudo começou?</h2>
+
+<p>Em 2023 comecei a trabalhar no desenvolvimento de um plugin para<a href="/hqbird">HQbird </a>para acessar bancos de dados de outros SGBDs (não Firebird) via <code>EXECUTE STATEMENT ON EXTERNAL DATA SOURCE</code> (daqui em diante, EDS). Vlad Khorsun, desenvolvedor central do Firebird, foi o consultor deste projeto.</p>
+
+<p>Atualmente, no HQbird 2024, dois plugins estão disponíveis para o Firebird 4.0 e 5.0: <code>MySQLEngine</code> e <code>ODBCEngine</code>. <code>MySQLEngine</code> foi criado primeiro e serviu de cobaia; os principais esforços se concentraram no <code>ODBCEngine</code>.</p>
+
+<h2 id="how-can-the-functionality-of-eds-be-extended">2. Como a funcionalidade do EDS pode ser estendida?</h2>
+
+<p>Há duas opções:</p>
+
+<ul>
+	<li>Estender o mecanismo EDS no núcleo do Firebird;</li>
+	<li>Implementar um dos plugins do Firebird.</li>
+</ul>
+
+<p>Serei direto com você — não importa qual caminho você tome, será preciso mergulhar no código-fonte do Firebird. Simplesmente não há como escapar disso, porque você não encontrará essas coisas documentadas em nenhum outro lugar.</p>
+
+<p>Primeiro, vamos considerar a primeira opção.</p>
+
+<h2 id="extension-of-the-eds-mechanism">3. Extensão do mecanismo EDS</h2>
+
+<p>A implementação do EDS está localizada no diretório <code>/src/jrd/extds/</code>. The <code>EXECUTE STATEMENT</code> pode ser estendido a partir do Firebird 2.5. Para esse propósito, os chamados EDS Providers foram inventados. Há dois provedores EDS no Firebird:</p>
+
+<ul>
+	<li>Provider <strong>Firebird</strong>. <code>EXECUTE STATEMENT</code> é usado para acessar bancos de dados Firebird externos.</li>
+	<li>Provider <strong>Internal</strong>. <code>EXECUTE STATEMENT</code> é usado para acessar o banco de dados atual.</li>
+</ul>
+
+<p>O código fornece a capacidade de adicionar novos provedores (veja <code>/src/jrd/extds/ExtDS.cpp</code>).</p>
+
+<pre>
+void Manager::addProvider(Provider* provider)
+{
+    // TODO: if\when usage of user providers will be implemented,
+    // need to check provider name for allowed chars (file system rules ?)
+    // ...
+}
+    </pre>
+
+<p>Embora esses provedores estejam ocultos para você, você pode especificar explicitamente o provedor a usar na <code>EXECUTE STATEMENT ON EXTERNAL</code> string de conexão.</p>
+
+<pre>
+SQL = &#39;SELECT MON$ATTACHMENT_NAME FROM MON$ATTACHMENTS&#39;;
+
+FOR
+  EXECUTE STATEMENT :SQL
+  ON EXTERNAL &#39;Firebird::inet://localhost/ext_db&#39;
+  AS USER &#39;SYSDBA&#39; PASSWORD &#39;masterkey&#39;
+  INTO NAME
+DO SUSPEND;
+-- returns ext_db
+
+FOR
+  EXECUTE STATEMENT :SQL
+  ON EXTERNAL &#39;Internal::inet://localhost/ext_db&#39;
+  AS USER &#39;SYSDBA&#39; PASSWORD &#39;masterkey&#39;
+  INTO NAME
+DO SUSPEND;
+-- returns self_db (connection string is ignored)
+    </pre>
+
+<p>Então, se planejamos estender o mecanismo do provedor EDS ODBC, <code>EXECUTE STATEMENT ON EXTERNAL</code> ficaria assim:</p>
+
+<pre>
+FOR
+  EXECUTE STATEMENT :SQL
+  ON EXTERNAL &#39;ODBC::<conn_string>&#39;
+  AS USER &#39;user&#39; PASSWORD &#39;secret&#39;
+  INTO NAME
+DO SUSPEND;
+    </conn_string></pre>
+
+<p>Isso é possível, mas há desvantagens significativas nessa abordagem:</p>
+
+<ul>
+	<li>Os dados dos EDS Providers não são implementados como plugins (bibliotecas dinâmicas), o que significa que é necessária a modificação dos códigos-fonte do motor do Firebird.</li>
+	<li>A solução é muito mais difícil de manter. É necessário portar a funcionalidade manualmente para novas versões, por exemplo, quando o Firebird 6.0 for lançado e posteriormente.</li>
+</ul>
+
+<p>No entanto, tendo estudado as características do <code>EXECUTE STATEMENT ON EXTERNAL</code>, pode-se notar um detalhe importante — o <code>Firebird::</code> provider funciona pela API usual do Firebird, que é usada nas aplicações, ou seja, o EDS age como um cliente comum. E isso leva a outro pensamento: e se a API de uma fonte de dados externa fosse encapsulada na API usada para acessar o banco de dados Firebird?</p>
+
+<h2 id="plugin-type-provider">4. O tipo de plugin Provider</h2>
+
+<p>Se você estudar com atenção a documentação existente do Firebird, descobrirá que, para esses fins, a partir do Firebird 3.0, foi previsto um tipo especial de plugins chamado Provider (não confundir com EDS Provider). Uma breve descrição do que ele é pode ser encontrada em <code>doc/README.providers.html</code>.</p>
+
+<p>Um plugin Provider fornece uma única API para interagir com o Firebird. Não importa como a interação física ocorre — pela rede ou diretamente com o motor do Firebird.</p>
+
+<p>Onde você encontra provedores? Abra o <code>firebird.conf</code> e você verá a seguinte linha nele:</p>
+
+<pre>
+Providers = Remote, Engine13, Loopback    </pre>
+
+<p>O <code>Remote</code> provider é responsável pela interação pela rede, e <code>Engine13</code> é o núcleo para a interação com ODS13, usado diretamente ao trabalhar no modo embutido. Os provedores são tentados em sequência, e aquele que não se recusa a funcionar é o ativo.</p>
+
+<p>Talvez o exemplo mais conhecido que demonstre o funcionamento dos provedores seja a configuração:</p>
+
+<pre>
+Providers = Remote,Engine13,Engine12,Loopback    </pre>
+
+<p>Essa configuração permite que o Firebird 5.0 trabalhe tanto com bancos de dados ODS 13.1 nativos quanto com bancos de dados ODS 12.0 (Firebird 3.0).</p>
+
+<p>Se fornecermos a API do Firebird para trabalhar com MySQL ou ODBC com a ajuda do nosso provedor, a configuração pode ser a seguinte:</p>
+
+<pre>
+Providers = Remote,Engine13,ODBCEngine,Loopback
+Providers = ODBCEngine,Remote,Engine13,Loopback
+Providers = MySQLEngine,Remote,Engine13,Loopback
+    </pre>
+
+<h2 id="provider-implementation">5. Implementação do Provider</h2>
+
+<p>Agora vamos falar diretamente sobre a implementação dos nossos próprios provedores. Quais interfaces de API precisam ser implementadas?</p>
+
+<ul>
+	<li><code>IProvider</code></li>
+	<li><code>IAttachment</code></li>
+	<li><code>ITransaction</code></li>
+	<li><code>IStatement</code></li>
+	<li><code>IResultSet</code></li>
+	<li><code>IBlob</code></li>
+</ul>
+
+<p>Observe que nem todos os métodos dessas interfaces precisam ser implementados. Implementaremos apenas aqueles que são exigidos para o <code>EXECUTE STATEMENT ON EXTERNAL</code> funcionar, e faremos stubs para o restante.</p>
+
+<p>Além do próprio provedor, sua fábrica (factory) deve ser implementada. Você pode ver a implementação da fábrica e o registro de provedores usando o exemplo dos provedores EngineXX em <code>/src/jrd/jrd.cpp</code> (<code>.h</code>).</p>
+
+<pre>
+namespace {
+
+template <class p="">
+class Factory : public IPluginFactoryImpl<factory<p>, CheckStatusWrapper&gt;
+{
+public:
+    // IPluginFactory implementation
+    IPluginBase* createPlugin(CheckStatusWrapper* status, IPluginConfig* factoryParameter)
+    {
+        try {
+            IPluginBase* p = new P(factoryParameter);
+            p-&gt;addRef();
+            return p;
+        }
+        catch (const std::exception&amp; e) {
+            Firebird::setStatusError(status, e.what());
+        }
+        return nullptr;
+    }
+};
+
+static Factory<odbcengine::odbcprovider> engineFactory;
+
+} // namespace
+
+void registerEngine(IPluginManager* iPlugin)
+{
+    UnloadDetectorHelper* module = getUnloadDetector();
+    module-&gt;setCleanup(shutdownBeforeUnload);
+    module-&gt;setThreadDetach(threadDetach);
+    iPlugin-&gt;registerPluginFactory(IPluginManager::TYPE_PROVIDER, ODBC_ENGINE_NAME, &amp;engineFactory);
+    module-&gt;registerMe();
+}
+
+extern &quot;C&quot; FB_DLL_EXPORT void FB_PLUGIN_ENTRY_POINT(IMaster * master)
+{
+    CachedMasterInterface::set(master);
+    registerEngine(PluginManagerInterfacePtr());
+}
+    </odbcengine::odbcprovider></factory<p></class></pre>
+
+<h3>5.1. Implementação da interface IProvider</h3>
+
+<p>O que precisa ser implementado na interface <code>IProvider</code> (<code>ODBCProvider</code>, <code>MySQLProvider</code>)?</p>
+
+<p>O <code>IProvider</code> tem as seguintes funções:</p>
+
+<ul>
+	<li><code>IAttachment* attachDatabase(...)</code> (mandatory)</li>
+	<li><code>IAttachment* createDatabase(...)</code> (dispara o erro <code>isc_unavailable</code>)</li>
+	<li><code>IService* attachServiceManager(...)</code> (dispara o erro <code>isc_unavailable</code>)</li>
+	<li><code>void shutdown(...)</code> (não obrigatório)</li>
+	<li><code>void setDbCryptCallback(...)</code> (não obrigatório)</li>
+</ul>
+
+<p>Nesta interface, o principal é implementar o <code>IProvider::attachDatabase</code> método. Ele deve fazer o seguinte:</p>
+
+<ul>
+	<li>Analisar a string de conexão e extrair o prefixo nela</li>
+	<li>Se o prefixo corresponder ao nosso prefixo, então criar uma conexão ao banco de dados; caso contrário, disparar o <code>isc_unavailable</code> error.</li>
+	<li>O prefixo é necessário para determinar rapidamente se vale a pena fazer uma tentativa de conexão, que pode não ser barata, ou deixar o próximo provedor tentar se conectar ao banco de dados.</li>
+	<li>Os seguintes prefixos são fornecidos:
+	<ul>
+		<li>Para ODBC, é: <code>:odbc:</code> ou <code>odbc://</code></li>
+		<li>Para MySQL, é: <code>:mysql:</code> ou <code>mysql://</code></li>
+	</ul>
+	</li>
+</ul>
+
+<p>Aqui está um pequeno fragmento dessa função:</p>
+
+<pre>
+IAttachment* ODBCProvider::attachDatabase(CheckStatusWrapper* status, const char* fileName,
+    unsigned dpbLength, const unsigned char* dpb)
+{
+    debug_print_call();
+
+    status-&gt;clearException();
+
+    std::string dbFileName(fileName);
+
+    auto poviderPos = dbFileName.find(&quot;:odbc:&quot;);
+    std::string connStr;
+    if (poviderPos == 0) {
+        connStr = dbFileName.substr(6);
+    }
+    else if (poviderPos = dbFileName.find(&quot;odbc://&quot;); poviderPos == 0) {
+        connStr = dbFileName.substr(7);
+    }
+    else {
+        // It is important to set the error with the status isc_unavailable
+        // to pass control to the next provider
+        const ISC_STATUS statusVector[] = {
+            isc_arg_gds, isc_unavailable,
+            isc_arg_end
+        };
+
+        status-&gt;setErrors(statusVector);
+        return nullptr;
+    }
+
+    ....
+}
+    </pre>
+
+<p>As funções <code>IProvider::createDatabase</code> e <code>IProvider::attachServiceManager</code> não são necessárias para o funcionamento do EDS, mas ainda precisam ser implementadas e o <code>isc_unavailable</code> erro deve ser disparado nelas. Isso é necessário para que o funcionamento das cadeias de provedores não seja interrompido.</p>
+
+<h3>5.2. Implementação da interface IAttachment</h3>
+
+<p>Os seguintes métodos devem ser implementados na interface <code>IAttachment</code> (<code>MySQLAttachment</code>, <code>ODBCAttachment</code>):</p>
+
+<ul>
+	<li><code>void getInfo(status, ...)</code></li>
+	<li><code>ITransaction* startTransaction(status, ...)</code></li>
+	<li><code>IBlob* createBlob(status, ...)</code></li>
+	<li><code>IBlob* openBlob(status, ...)</code></li>
+	<li><code>IStatement* prepare(status, ...)</code></li>
+	<li><code>ITransaction* execute(status, ...)</code></li>
+	<li><code>IResultSet* openCursor(status, ...)</code> — este método nunca é chamado no EDS, pois ele sempre executa apenas instruções preparadas</li>
+	<li><code>void detach(status)</code></li>
+	<li><code>void dropDatabase(status)</code> — em teoria, este método não é necessário, mas às vezes o fluxo de controle entra nele, então simplesmente chamamos <code>IProvider::detach</code> nele.</li>
+</ul>
+
+<h4>5.2.1. Implementação de IAttachment::getInfo</h4>
+
+<p>Neste método, você precisa retornar uma resposta para as solicitações com as <code>isc_info_db_sql_dialect</code> e <code>fb_info_features</code> tags. A <code>fb_info_features</code> tag é usada para retornar a funcionalidade suportada pelo seu provedor. Os valores possíveis são descritos pela seguinte enumeração:</p>
+
+<pre>
+enum info_features // response to fb_info_features
+{
+    fb_feature_multi_statements = 1, // Multiple prepared statements in single attachment
+    fb_feature_multi_transactions= 2, // Multiple concurrent transaction in single attachment
+    fb_feature_named_parameters= 3, // Query parameters can be named
+    fb_feature_session_reset= 4, // ALTER SESSION RESET is supported
+    fb_feature_read_consistency= 5, // Read consistency TIL is supported
+    fb_feature_statement_timeout= 6, // Statement timeout is supported
+    fb_feature_statement_long_life = 7, // Prepared statements are not dropped on transaction end
+    fb_feature_max // Not really a feature. Keep this last.
+};
+    </pre>
+
+<h4>5.2.2. Implementação de IAttachment::startTransaction</h4>
+
+<p>O <code>IAttachment::startTransaction</code> deve fazer o seguinte:</p>
+
+<ul>
+	<li>Deve retornar uma instância de <code>ITransaction</code> , mesmo que as transações não sejam suportadas.</li>
+	<li>Incrementa o contador interno de transações.</li>
+	<li>Deve processar o Transaction Parameter Buffer (tpb). Ou seja, definir os parâmetros de transação no driver de destino (nível de isolamento, modo de leitura/gravação, parâmetros de espera pela resolução de locks etc.) de acordo com os parâmetros do Firebird.</li>
+</ul>
+
+<p>Os seguintes métodos <code>ITransaction</code> devem ser implementados na própria interface:</p>
+
+<ul>
+	<li><code>void commit(status)</code></li>
+	<li><code>void commitRetaining(status)</code></li>
+	<li><code>void rollback(status)</code></li>
+	<li><code>void rollbackRetaining(status)</code></li>
+</ul>
+
+<p>Há uma particularidade aqui. Quando uma transação é concluída, é necessário liberar os recursos associados a ela, por exemplo, BLOBs. Voltaremos a essa particularidade mais tarde.</p>
+
+<h4>5.2.3. Implementação de IAttachment::prepare</h4>
+
+<p>O <code>IAttachment::prepare</code> deve fazer o seguinte:</p>
+
+<ul>
+	<li>Criar e retornar uma instância da <code>IStatement</code> interface;</li>
+	<li>Preparar a consulta</li>
+	<li>Determinar qual é o tipo da consulta: <code>isc_info_sql_stmt_select</code>, <code>isc_info_sql_stmt_ddl</code>, <code>isc_info_sql_stmt_exec_procedure</code>, <code>isc_info_sql_stmt_insert</code>.</li>
+	<li>Preparar as flags da consulta:
+	<ul>
+		<li><code>IStatement::FLAG_HAS_CURSOR</code> — se for um cursor</li>
+		<li><code>IStatement::FLAG_REPEAT_EXECUTE</code> — se houver parâmetros de entrada</li>
+	</ul>
+	</li>
+	<li>Preparar as mensagens de entrada e saída</li>
+</ul>
+
+<p>Ao preparar as mensagens de entrada e saída, você deve determinar qual tipo de dados do Firebird corresponde ao tipo do seu provedor, e vice-versa.</p>
+
+<table border="1">
+	<caption><strong>Tabela 1. Correspondência de tipos de dados</strong></caption>
+	<tbody>
+		<tr>
+			<th>Firebird</th>
+			<th>MySQL</th>
+			<th>ODBC</th>
+		</tr>
+		<tr>
+			<td><code>VARCHAR(N)</code>, tamanho < 32765 bytes</td>
+			<td><code>VARCHAR(N)</code>, <code>BIT(N)</code></td>
+			<td><code>SQL_VARCHAR</code>, <code>SQL_WVARCHAR</code></td>
+		</tr>
+		<tr>
+			<td><code>CHAR(N)</code>, tamanho < 32767 bytes</td>
+			<td><code>CHAR(N)</code>, <code>BIT(N)</code></td>
+			<td><code>SQL_CHAR</code>, <code>SQL_WCHAR</code></td>
+		</tr>
+		<tr>
+			<td><code>VARBINARY(N)</code>, tamanho < 32765 bytes</td>
+			<td><code>VARBINARY(N)</code></td>
+			<td><code>SQL_VARBINARY</code></td>
+		</tr>
+		<tr>
+			<td><code>BINARY(N)</code>, tamanho < 32767 bytes</td>
+			<td><code>BINARY(N)</code></td>
+			<td><code>SQL_BINARY</code></td>
+		</tr>
+		<tr>
+			<td><code>SMALLINT</code> (sem sinal: <code>INTEGER</code>)</td>
+			<td><code>TINYINT</code>, <code>SMALLINT</code>, <code>YEAR</code></td>
+			<td><code>SQL_TINYINT</code>, <code>SQL_SMALLINT</code></td>
+		</tr>
+		<tr>
+			<td><code>INTEGER</code> (sem sinal: <code>BIGINT</code>)</td>
+			<td><code>MEDIUMINT</code>, <code>INTEGER</code></td>
+			<td><code>SQL_INTEGER</code></td>
+		</tr>
+		<tr>
+			<td><code>BIGINT</code> (sem sinal: <code>VARCHAR(20)</code>)</td>
+			<td><code>BIGINT</code></td>
+			<td><code>SQL_BIGINT</code></td>
+		</tr>
+		<tr>
+			<td><code>FLOAT</code></td>
+			<td><code>FLOAT</code></td>
+			<td><code>SQL_REAL</code></td>
+		</tr>
+		<tr>
+			<td><code>DOUBLE PRECISION</code></td>
+			<td><code>DOUBLE</code></td>
+			<td><code>SQL_DOUBLE</code>, <code>SQL_FLOAT</code></td>
+		</tr>
+		<tr>
+			<td><code>DATE</code></td>
+			<td><code>DATE</code></td>
+			<td><code>SQL_TYPE_DATE</code></td>
+		</tr>
+		<tr>
+			<td><code>TIME</code></td>
+			<td><code>TIME</code></td>
+			<td><code>SQL_TYPE_TIME</code></td>
+		</tr>
+		<tr>
+			<td><code>TIMESTAMP</code></td>
+			<td><code>TIMESTAMP</code>, <code>DATETIME</code></td>
+			<td><code>SQL_TYPE_TIMESTAMP</code></td>
+		</tr>
+		<tr>
+			<td><code>VARCHAR(N)</code>, onde N = precisão + 2</td>
+			<td><code>DECIMAL</code></td>
+			<td><code>SQL_DECIMAL</code>, <code>SQL_NUMERIC</code></td>
+		</tr>
+		<tr>
+			<td><code>BLOB SUB_TYPE TEXT</code></td>
+			<td><code>TINYTEXT</code>, <code>TEXT</code>, <code>MEDIUMTEXT</code>, <code>LONGTEXT</code>, <code>JSON</code></td>
+			<td><code>SQL_LONGVARCHAR</code>, <code>SQL_WLONGVARCHAR</code></td>
+		</tr>
+		<tr>
+			<td><code>BLOB SUB_TYPE 0</code></td>
+			<td><code>TYNYBLOB</code>, <code>BLOB</code>, <code>MEDIUMBLOB</code>, <code>LONGBLOB</code></td>
+			<td><code>SQL_LONGVARBINARY</code></td>
+		</tr>
+		<tr>
+			<td><code>BINARY(16)</code></td>
+			<td><code>SQL_GUID</code></td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr>
+			<td><code>BOOLEAN</code></td>
+			<td><code>SQL_BIT</code></td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+
+<h3>5.3. Implementação da interface IStatement</h3>
+
+<p>Os seguintes métodos devem ser implementados na interface <code>IStatement</code> (<code>MySQLStatement</code>, <code>ODBCStatement</code>):</p>
+
+<ul>
+	<li><code>void getInfo(status, ...)</code></li>
+	<li><code>void free(status)</code></li>
+	<li><code>ISC_UINT64 getAffectedRecords(status)</code></li>
+	<li><code>IMessageMetadata* getOutputMetadata(status)</code></li>
+	<li><code>IMessageMetadata* getInputMetadata(status)</code></li>
+	<li><code>unsigned getType(status)</code></li>
+	<li><code>ITransaction* execute(status, ...)</code></li>
+	<li><code>IResultSet* openCursor(status, ...)</code></li>
+	<li><code>unsigned getFlags(status)</code></li>
+	<li><code>unsigned int getTimeout(status)</code></li>
+	<li><code>void setTimeout(status, timeout)</code></li>
+</ul>
+
+<p>O <code>IStatement::getOutputMetadata</code>, <code>IStatement::getInputMetadata</code>, <code>IStatement::getType</code> e <code>IStatement::getFlags</code> simplesmente retornam os valores preparados dos campos da classe, já que as flags, o tipo e os metadados de entrada e saída foram preparados durante a execução do <code>IAttachment::prepare</code>.</p>
+
+<h4>5.3.1. Implementação de IStatement::execute</h4>
+
+<p>O <code>IStatement::execute</code> faz o seguinte:</p>
+
+<ul>
+	<li>Converter os parâmetros de entrada para os tipos necessários</li>
+	<li>Copiar os parâmetros de entrada do tipo BLOB</li>
+	<li>Executar a consulta</li>
+	<li>Converter os parâmetros de saída para os tipos necessários</li>
+	<li>Copiar os parâmetros de saída de alguns tipos para BLOB</li>
+</ul>
+
+<h4>5.3.2. Implementação de IStatement::openCursor</h4>
+
+<p>O <code>IStatement::openCursor</code> faz o seguinte:</p>
+
+<ul>
+	<li>Converter os parâmetros de entrada para os tipos necessários</li>
+	<li>Copiar os parâmetros de entrada do tipo BLOB</li>
+	<li>Executar a consulta</li>
+	<li>Criar e retornar uma instância de <code>IResultSet</code></li>
+</ul>
+
+<h3>5.4. Implementação da interface IResultSet</h3>
+
+<p>Os seguintes métodos devem ser implementados na interface <code>IResultSet</code> (<code>MySQLResultSet</code>, <code>ODBCResultSet</code>):</p>
+
+<ul>
+	<li><code>int fetchNext(Status* status, void* message)</code></li>
+	<li><code>IMessageMetadata* getMetadata(Status* status)</code></li>
+	<li><code>void close(Status* status)</code></li>
+	<li><code>void setDelayedOutputFormat(Status* status, IMessageMetadata* format)</code></li>
+</ul>
+
+<p>Os métodos <code>IResultSet::fetchFirst</code>, <code>IResultSet::fetchPrior</code>, <code>IResultSet::fetchLast</code>, <code>IResultSet::fetchAbsolute</code> e <code>IResultSet::fetchRelative</code> nunca são chamados dentro do subsistema EDS, então simplesmente criamos stubs para eles.</p>
+
+<h4>5.4.1. Implementação de IStatement::fetchNext</h4>
+
+<p>O <code>IStatement::fetchNext</code> deve fazer o seguinte:</p>
+
+<ul>
+	<li>Mover para o próximo registro no cursor</li>
+	<li>Converter os parâmetros de saída para os tipos necessários</li>
+	<li>Copiar os parâmetros de saída de alguns tipos para BLOB</li>
+	<li>Return <code>IStatus::RESULT_OK</code> se o registro do cursor foi buscado com sucesso e <code>IStatus::RESULT_NO_DATA</code> se o cursor esgotou os registros.</li>
+</ul>
+
+<h4>5.4.2. Implementação de IStatement::setDelayedOutputFormat</h4>
+
+<p>O <code>IStatement::setDelayedOutputFormat</code> é destinado a definir a mensagem de saída do cursor. Em princípio, a mensagem de saída do cursor poderia ser criada no construtor, mas a implementação do EDS ainda chama <code>IStatement::setDelayedOutputFormat</code> e poderia potencialmente sobrescrever a nossa mensagem.</p>
+
+<h3>5.5. Implementação da interface IBlob</h3>
+
+<p>Os seguintes métodos devem ser implementados na interface <code>IBlob</code> (<code>MySQLBlob</code>, <code>ODBCBlob</code>):</p>
+
+<ul>
+	<li><code>int getSegment(Status* status, ...)</code></li>
+	<li><code>void putSegment(Status* status, ...)</code></li>
+	<li><code>void close(Status* status)</code></li>
+	<li><code>void cancel(Status* status)</code></li>
+	<li><code>void seek(Status* status, int mode, int offset)</code></li>
+</ul>
+
+<p>Características do <code>IBlob</code> implementation:</p>
+
+<ul>
+	<li>O conteúdo do tipo BLOB é armazenado na memória no <code>IAttachment</code> level</li>
+	<li>Os BLOBs têm um identificador do <code>ISC_QUAD</code> tipo. Ele é formado da seguinte maneira:
+	<ul>
+		<li><code>gds_quad_high</code> — número da transação (incrementado em <code>IAttachment::startTransaction</code>)</li>
+		<li><code>gds_quad_low</code> — número do BLOB dentro da transação (incremento)</li>
+	</ul>
+	</li>
+	<li>A criação de uma nova instância de BLOB é feita pelo <code>IBlob* IAttachment::createBlob(status, ...)</code> método. Esse método é chamado tanto para retornar campos de alguns tipos mapeados para BLOB dentro do provedor quanto, no lado do Firebird, na implementação do EDS, ao passar parâmetros de entrada do tipo BLOB.</li>
+	<li>A abertura de uma instância de BLOB existente pelo seu identificador é feita pelo <code>IBlob* IAttachment::openBlob(status, ...)</code> method</li>
+	<li>Quando uma transação é concluída (<code>ITransaction::commit</code>, <code>ITransaction::rollback</code>), o conteúdo dos BLOBs que pertencem a essa transação deve ser limpo.</li>
+</ul>
+
+<h4>5.5.1. Otimizando o tempo de vida do BLOB</h4>
+
+<p>Ao investigar o funcionamento do <code>EXECUTE STATEMENT ON EXTERNAL</code>, foi descoberto o seguinte:</p>
+
+<ul>
+	<li>O conteúdo dos BLOBs é sempre copiado por completo entre o EDS e o provedor (sem encaminhamento de segmentos);</li>
+	<li>O EDS implementa apenas cursores unidirecionais</li>
+</ul>
+
+<p>Isso me levou à ideia de que o tempo de vida dos BLOBs na memória pode ser reduzido. Ou seja, o conteúdo dos campos BLOB dos cursores só precisa ser armazenado até a próxima chamada ao <code>IResultSet::fetchNext</code> método, após o qual os BLOBs antigos podem ser limpos. Isso nos permitiu reduzir o consumo de memória do provedor ao buscar cursores com campos BLOB.</p>
+
+<p>Isso é tudo sobre a implementação.</p>
+
+<h2 id="what-provider-implementations-exist">6. Quais implementações de provedores existem?</h2>
+
+<p>Existem as seguintes implementações de acesso a bancos de dados externos via EDS:</p>
+
+<ul>
+	<li>ODBCEngine, MySQLEngine (HQbird)</li>
+	<li>jdbc_provider (Red Database)</li>
+	<li>Magpie (ODBC Dmitry Sibiryakov)</li>
+</ul>
+
+<h2 id="examples-of-work">7. Examples</h2>
+
+<p>Agora vejamos exemplos de acesso ao banco de dados via MySQL e ODBC.</p>
+
+<p>Você pode baixar a versão de avaliação do HQbird para Windows em <a href="/hqbird">https://firebirdsql.org/hqbird</a>&nbsp;</p>
+
+<p>Instale o HQbird marcando as caixas ODBCEngine e MySQLEngine no instalador.</p>
+
+<p>Plugins ODBCEngine e MySQLEngine a partir do Firebird 4.0 e superiores.</p>
+
+<p>Edite o <code>firebird.conf</code> arquivo alterando o <code>Providers</code> parâmetro de configuração da seguinte forma</p>
+
+<pre>
+Providers = MySQLEngine,Remote,Engine13,Loopback
+    </pre>
+
+<p>Agora você pode executar consultas SQL no seu banco de dados MariaDB ou MySQL:</p>
+
+<pre>
+dsn_mysql = &#39;mysql://host=localhost;port=3306;database=employees&#39;;
+
+for
+  execute statement (q&#39;{
+select
+  emp_no, birth_date,
+  first_name, last_name,
+  gender, hire_date
+from employees
+where emp_no = ?
+}&#39;) (10020)
+  on external dsn_mysql
+  as user &#39;root&#39; password &#39;sa&#39;
+  into
+    emp_no, birth_date, first_name, last_name, gender, hire_date
+do
+  suspend;
+    </pre>
+
+<p>O mesmo, mas usando parâmetros nomeados:</p>
+
+<pre>
+dsn_mysql = &#39;mysql://host=localhost;port=3306;database=employees&#39;;
+
+for
+  execute statement (q&#39;{
+select
+  emp_no, birth_date,
+  first_name, last_name,
+  gender, hire_date
+from employees
+where emp_no = :emp_no
+}&#39;) (emp_no := 10020)
+  on external dsn_mysql
+  as user &#39;root&#39; password &#39;sa&#39;
+  into
+  emp_no, birth_date, first_name, last_name, gender, hire_date
+do
+  suspend;
+    </pre>
+
+<p>Se você precisar de acesso via ODBC, edite o <code>firebird.conf</code> arquivo e altere o <code>Providers</code> parâmetro de configuração da seguinte forma:</p>
+
+<pre>
+Providers = ODBCEngine,Remote,Engine13,Loopback
+    </pre>
+
+<p>Agora você pode executar consultas SQL no banco de dados MariaDB ou MySQL via interface ODBC:</p>
+
+<pre>
+conn_str = &#39;odbc://DRIVER={MariaDB ODBC 3.1 Driver};SERVER=server;PORT=3306;DATABASE=test;CHARSET=utf8mb4&#39;;
+
+sql = Q&#39;{
+SELECT
+  id, title,
+  body, bydate
+FROM article
+}&#39;;
+
+for execute statement (:sql)
+    on external :conn_str
+    as user &#39;root&#39; password &#39;play&#39;
+    into id, title, body, bydate
+do
+  suspend;
+    </pre>
+
+<p>ODBC com parâmetros nomeados:</p>
+
+<pre>
+xConnStr = &#39;odbc://DRIVER={MariaDB ODBC 3.1 Driver};SERVER=server;PORT=3306;DATABASE=test;TCPIP=1;CHARSET=utf8mb4&#39;;
+
+xSQL = &#39;
+SELECT
+  CODE_SEX, NAME, NAME_EN
+FROM sex
+WHERE CODE_SEX = :A_CODE_SEX
+&#39;;
+
+for
+  execute statement (:xSQL) (A_CODE_SEX := xCODE_SEX)
+  on external xConnStr
+  as user &#39;test&#39; password &#39;12345&#39;
+  into CODE_SEX, NAME, NAME_EN
+do
+  suspend;
+    </pre>
+
+<p>Usando a interface ODBC, você pode executar consultas SQL em qualquer banco de dados para o qual exista um driver ODBC.</p>
+
+<h2 id="what-are-the-problems-with-existing-implementations">8. Quais são os problemas das implementações existentes?</h2>
+
+<ul>
+	<li>O prefixo na string de conexão depende da configuração</li>
+	<li>Transmissão de parâmetros de autenticação dependente da configuração</li>
+	<li>Tratamento de erros de conexão</li>
+	<li>Nem todos os SGBDs podem retornar os tipos dos parâmetros de entrada</li>
+	<li>Parâmetros nomeados são processados apenas para operadores SQL cuja sintaxe é semelhante à do Firebird</li>
+	<li>O operador CALL não funciona com stored procedures que retornam um conjunto de dados</li>
+	<li>É necessário garantir que a codificação dos parâmetros de string corresponda</li>
+</ul>
+
+<p>Vejamos mais de perto por que isso acontece.</p>
+
+<h3>8.1. Prefixos na string de conexão</h3>
+
+<p>Para que servem os prefixos na string de conexão?</p>
+
+<ul>
+	<li>Os provedores tentam abrir uma conexão na ordem especificada na <code>Provider</code> parameter (<code>firebird.conf</code>)</li>
+	<li>Se a tentativa de conexão falha, o próximo provedor é tentado</li>
+	<li>Tentar estabelecer uma conexão pode não ser barato</li>
+	<li>O prefixo na string de conexão permite determinar rapidamente se o provedor é adequado ou não</li>
+</ul>
+
+<p>Temos dois tipos de prefixos na implementação atual:</p>
+
+<ul>
+	<li>Para ODBC, é: <code>:odbc:</code> ou <code>odbc://</code></li>
+	<li>Para MySQL, é: <code>:mysql:</code> ou <code>mysql://</code></li>
+</ul>
+
+<p>Cada prefixo tem suas vantagens e desvantagens.</p>
+
+<p>Um prefixo no formato de URL mais familiar exige que o nosso provedor seja especificado antes do <code>Remote</code> provider, ou seja,</p>
+
+<pre>
+Providers = ODBCEngine,Remote,Engine13,Loopback
+    </pre>
+
+<p>Um provedor cujo prefixo da string de conexão começa com dois-pontos pode ser especificado em qualquer lugar antes do provedor Loopback. Dois-pontos antes e depois do prefixo impedem que esse prefixo seja interpretado como um nome de host.</p>
+
+<p>Além disso, a ordem dos provedores afeta como os parâmetros de autenticação são passados. Se for usado um prefixo de string de conexão que começa com dois-pontos, o nome do usuário deve ser passado na string de conexão, e não usando a <code>USER</code> palavra-chave (EDS). Nesse caso, <code>NULL</code> é passado em <code>USER</code>.</p>
+
+<p>A razão: se um nome de usuário é passado e o host não é especificado na string de conexão, o EDS considera que se trata de um banco de dados Firebird localizado no servidor atual e, portanto, tenta aplicar a autenticação do Firebird a ele. Ou seja, o usuário é procurado no <code>security.db</code> (see <code>/src/jrd/extds/ValidatePassword.cpp</code>).</p>
+
+<h3>8.2. Tratamento de erros de conexão</h3>
+
+<p>Outro problema é obter um erro de conexão. O algoritmo de enumeração de provedores funciona de modo que, se a tentativa de conexão não tem sucesso, passamos para o próximo provedor. Nesse caso, o erro real que ocorre durante a tentativa de conexão é perdido. Em vez disso, é retornado um erro do último provedor da lista.</p>
+
+<p>A seguinte solução (uma gambiarra) foi inventada:</p>
+
+<ul>
+	<li>O prefixo da string de conexão é verificado e, se não corresponder, disparamos o erro <code>isc_unavailable</code>;</li>
+	<li>Se o prefixo da string de conexão corresponde, então tentamos nos conectar ao banco de dados;</li>
+	<li>Se ocorrer um erro durante a conexão ao banco de dados, então é criada uma instância de pseudo-conexão, chamada <code>ErrorAttachment</code> (herdada de <code>IAttachment</code>);</li>
+	<li>Quando uma instância dessa conexão é criada, o erro original é salvo nela;</li>
+	<li>O erro é disparado ao chamar qualquer método dessa conexão.</li>
+</ul>
+
+<h3>8.3. Nem todos os SGBDs podem retornar os tipos dos parâmetros de entrada</h3>
+
+<p>O próximo grande problema é que nem todos os SGBDs podem retornar os tipos dos parâmetros de entrada ao preparar uma consulta SQL. Por exemplo:</p>
+
+<ul>
+	<li>A API do MySQL tem a função <code>mysql_stmt_param_count</code> para retornar o número de parâmetros de entrada;</li>
+	<li>A função para descrever os parâmetros de entrada <code>mysql_stmt_param_metadata</code> é apenas um stub sem implementação.</li>
+</ul>
+
+<p>Uma gambiarra: usar o tipo de maior capacidade para o parâmetro — <code>VARCHAR(32765)</code>.</p>
+
+<p>Outro exemplo do ODBCEngine:</p>
+
+<ul>
+	<li>O ODBC tem a função <code>SQLDescribeParam</code></li>
+	<li>Nem todos os drivers retornam uma descrição real do parâmetro. Por exemplo, <strong>myodbc</strong> returns <code>VARCHAR(255)</code> para todos os parâmetros</li>
+</ul>
+
+<h3>8.4. Parâmetros nomeados não podem ser usados com todas as consultas</h3>
+
+<p>Parâmetros nomeados só podem ser usados com consultas SQL cuja sintaxe é semelhante à do Firebird.</p>
+
+<p>Observe o seguinte exemplo:</p>
+
+<pre>
+dsn_mysql = &#39;mysql://host=localhost;port=3306;database=employees&#39;;
+
+execute statement
+  (&#39;CALL sp_conn_audit(:A_CONN_ID, :A_USER, :A_DT)&#39;)
+  (
+    A_CONN_ID := current_connection,
+    A_USER := current_user,
+    A_DT := localtimestamp
+  )
+on external dsn_mysql
+as user &#39;root&#39; password &#39;sa&#39;;
+    </pre>
+
+<p>A execução deste exemplo produzirá o seguinte erro:</p>
+
+<pre>
+Statement failed, SQLSTATE = 42000
+Execute statement error at isc_dsql_prepare :
+335544382 : You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server
+version for the right syntax to use near &#39;:A_CONN_ID, :A_USER, :A_DT)&#39; at line 1
+Statement : CALL sp_conn_audit(:A_CONN_ID, :A_USER, :A_DT)
+Data source : Firebird::mysql://host=localhost;port=3306;database=employees
+-At block line: 7, col: 3
+    </pre>
+
+<p>A razão é que o pré-analisador de consultas SQL para extração de parâmetros nomeados no <code>EXECUTE STATEMENT</code> não conhece a sintaxe de chamada de uma stored procedure via a <code>CALL</code> instrução. Isso será corrigido no Firebird 6.0, que suporta tal sintaxe.</p>
+
+<h2 id="conclusion">9. Conclusão</h2>
+
+<p class="whitespace-normal break-words">A funcionalidade do Firebird pode ser estendida significativamente por meio da implementação de plugins personalizados, permitindo a adição de inúmeros recursos úteis.</p>
+
+<p class="whitespace-normal break-words">&nbsp;</p>
+
+<p class="whitespace-normal break-words" style="text-align: center;">Por favor, envie comentários e perguntas para support@ib-aid.com.</p>
+
+<p>&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

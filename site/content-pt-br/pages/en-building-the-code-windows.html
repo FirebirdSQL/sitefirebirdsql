@@ -1,0 +1,499 @@
+---
+title: "Firebird: Compilando o código no Windows"
+html_title: "Firebird: Compilando o código no Windows"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Compilando o código no Windows"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/building-the-code-windows/"
+source_format: new
+url: "/pt-br/building-the-code-windows/"
+translation_of: "pages/en-building-the-code-windows.html"
+source_sha256: "9c5acc44d5d894983dd6fe32b2d7d5a70569176fd1cf720ab33272f78417d3c6"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-core/">Servidor Firebird</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/get-involved/">Participe</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/building-the-code/">Compilando o código</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Compilando o código no Windows</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Última atualização: 25 de ago de 2010<br /> Autor: Blas Rodriguez Somoza <a href="">blas@puertareal.com</a><br /> Atualizado por: Popa Adrian Marius (mapopa at gmail.com) <h3><span style="color: rgb(6, 134, 173); font-size: 16px;">0. Introdução</span></h3> <blockquote> <p>Há três compilações do VisualStudio: msvc8, msvc9 e msvc10. A compilação msvc8 é usada como a compilação oficial do Firebird 2.x e a msvc10 é usada como a compilação oficial do Firebird 3.0.</p> <p>Sob o diretório onde você colocou os fontes do Firebird, você verá os seguintes diretórios</p> <ul>     <li>builds     <ul>         <li>mac_os_x (scripts de compilação do Mac os X)</li>         <li>posix (scripts de compilação do Posix)</li>         <li>win32 (scripts de compilação do Msvc)</li>         <li>.....</li>     </ul></li>     <li>doc     <ul>         <li>sql.extensions</li>     </ul></li>     <li>src     <ul>         <li>....</li>     </ul></li>     <li>lang_helpers     <ul>         <li>....</li>     </ul></li>     <li>examples     <ul>         <li>....</li>     </ul></li> </ul> <p>Depois de compilar o Firebird, você também verá os seguintes diretórios temporários</p> <ul>     <li>gen (arquivos cpp gerados a partir de epp, exe e fdb's.)</li>     <li>temp (temporários do compilador)</li>     <li>output_Win32 (saída da compilação)</li> </ul> </blockquote> <h3><span style="color: rgb(6, 134, 173); font-size: 16px;">1. TODO</span></h3> <blockquote>  </blockquote> <h3><span style="color: rgb(6, 134, 173); font-size: 16px;">2. Pré-requisitos</span></h3> <blockquote> <p>Para preparar a compilação msvc padrão do FB, você precisa de:</p> <ul>     <li>Microsoft VisualStudio 8 (2005) ou superior</li>     <li>utilitário sed do Unix</li> </ul> <p>Se você pretende preparar uma compilação instalável, vai precisar do <a href="http://www.jrsoftware.org/isdl.php">innosetup 5</a></p> <p>Para baixar os utilitários, use os seguintes links</p> <ul>     <li>Innosetup (Nota: esta é a versão clássica, não a nova versão unicode.) <a href="http://www.jrsoftware.org/download.php/is.exe">http://www.jrsoftware.org/download.php/is.exe</a></li>     <li>Innosetup pack <a href="http://files.jrsoftware.org/ispack/ispack-5.3.10.exe">http://files.jrsoftware.org/ispack/ispack-5.3.10.exe</a></li>     <li>Sed <a href="http://gnuwin32.sourceforge.net/packages/sed.htm">http://gnuwin32.sourceforge.net/packages/sed.htm</a></li> </ul> </blockquote> <h3><span style="color: rgb(6, 134, 173); font-size: 16px;">2. Instalando os utilitários</span></h3> <blockquote> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">2.1. Visual Studio</span></h4> <ol>     <li>Instale o VisualStudio 20xx</li>     <li>Você pode compilá-lo com <a href="http://www.microsoft.com/express/downloads/#Visual_Studio_2008_Express_Downloads">Visual C++ 2008 Studio Express</a> mas ele não será capaz de compilar o <a href="http://firebird.1100200.n4.nabble.com/building-head-with-visual-studio-2008-vc9-td1127168.html">applet do painel de controle</a> mas para o servidor Firebird e o restante dos utilitários, a compilação funciona sem problemas</li> </ol> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">2.2. Sed</span></h4> <ol>     <li class="level1"><div class="li">Download <a href="http://sourceforge.net/projects/gnuwin32/files/sed/4.2-1/sed-4.2-1-setup.exe/download" class="urlextern" title="http://sourceforge.net/projects/gnuwin32/files/sed/4.2-1/sed-4.2-1-setup.exe/download" rel="nofollow">Instalação do Sed</a> from <a href="http://gnuwin32.sourceforge.net/packages/sed.htm" class="urlextern" title="http://gnuwin32.sourceforge.net/packages/sed.htm" rel="nofollow">projeto GnuWin32</a> Eu precisei executar o instalador e extrair em c:\gnuwin32</div></li>     <li class="level1"><div class="li">Adicione sed c:\gnuwin32\bin à variável de ambiente PATH e teste a partir de um novo console se funciona, digitando sed — deve aparecer algo sobre a ajuda do gnu sed</div></li> </ol> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">2.3. Inno setup</span></h4> <ol>     <li>Execute o instalador do Innosetup 5 que você baixou acima: setup-5.3.xx.exe</li>     <li>Execute o instalador do Innosetup pack, ispack-5.3.10.exe, com as opções padrão (next, next, next)</li> </ol> </blockquote> <h3><span style="color: rgb(6, 134, 173); font-size: 16px;">4. Compilação</span></h3><blockquote><h4><span style="color: rgb(71, 71, 71); font-size: 15px;">4.1. Compilação padrão</span></h4> <ol>     <li>Elimine o fb2control da solução firebird3 se você estiver usando o Visual Studio Express (que não suporta MFC) — ele é apenas o applet do painel de controle — e tente compilar; não deve dar nenhum erro quando você compilar a solução.</li>     <li>Abra uma janela de linha de comando.</li>     <li>Vá para o diretório builds\win32.</li>     <li>Execute os seguintes arquivos em lote na ordem (a sua versão do VisualStudio é detectada automaticamente)     <ol>         <li>make_icu.bat [DEBUG] [CLEAN]</li>         <li>make_boot.bat [DEBUG] [CLEAN]</li>         <li>make_all.bat [DEBUG] [CLEAN]</li>     </ol></li> </ol> <ul>     <p>Depois que a compilação termina, um diretório output com os binários é criado abaixo do seu diretório firebird3.</p>     <li>Para fazer uma compilação limpa do zero depois de fazer alterações no código, use o script clean_all.bat</li> </ul> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">4.2. Reconstrução do parser</span></h4> <p>Se você alterar o parser.y, será necessário reconstruir o parser.cpp; para isso, use o parse.bat</p> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">4.3. Compilação dos exemplos</span></h4> <p>A compilação dos exemplos prepara dois bancos de dados que serão necessários para compilar os exemplos em uma distribuição. Se você pretende preparar uma distribuição, então execute o arquivo em lote dos exemplos antes:</p> <ol>     <li>make_examples.bat</li> </ol> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">4.4. Compilação do instalador</span></h4> <p>Lembre-se: você precisa do sed e do innosetup no path para compilar o instalador</p> <ul>     <li>Abra uma janela de linha de comando.</li>     <li>Vá para o diretório builds\install\arch-specific\win32.</li>     <li>O arquivo em lote para compilar o instalador é<br />     BuildExecutableInstall.bat [DEBUG] [CS]<br />     Em que DEBUG significa se a compilação é de depuração ou não, e CS significa instalador do classic server.</li>     <li>Depois de iniciar o arquivo em lote, você verá uma janela do InnoSetup. Para gerar o exe de instalação, selecione a opção compile, e um novo exe aparecerá em builds/win32/install_image</li> </ul> <h4><span style="color: rgb(71, 71, 71); font-size: 15px;">4.5. Compilando os exemplos</span></h4> <p>Depois que a compilação padrão termina, um diretório output com a mesma estrutura do diretório FB instalado é criado.</p> <p>Se você quiser compilar os exemplos, basta ir com cd para firebird3\output\examples\build_win32 e executar run_all.bat</p> <p>O Run_all.bat chama outros quatro arquivos em lote para gerar os conjuntos de exemplos. Qualquer conjunto de exemplos pode ser compilado de forma independente com o seu script make_XXX.</p> <p>Os conjuntos de exemplos são:</p> <ul>     <li>api (Interface API)</li>     <li>dyn (SQL dinâmico embarcado)</li>     <li>stat (SQL estático embarcado)</li>     <li>udf (funções definidas pelo usuário)</li> </ul> </blockquote>
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

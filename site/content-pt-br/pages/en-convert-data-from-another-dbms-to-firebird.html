@@ -1,0 +1,408 @@
+---
+title: "Firebird: Convertendo dados de outro SGBD para o Firebird"
+html_title: "Firebird: Convertendo dados de outro SGBD para o Firebird"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Convertendo dados de outro SGBD para o Firebird"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/convert-data-from-another-dbms-to-firebird"
+source_format: new
+url: "/pt-br/convert-data-from-another-dbms-to-firebird"
+translation_of: "pages/en-convert-data-from-another-dbms-to-firebird.html"
+source_sha256: "efb56451b12797cfa238140d21bac15fe4e27ebb0d9b36397dbdeba57c00778b"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Convertendo dados de outro SGBD para o Firebird</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    22 de setembro de 2006<br /> Henrique Netzka [henrique AT vetorsistemas DOT com DOT br] descreve uma técnica que ele desenvolveu para converter dados de outro SGBD para o Firebird.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Abstract</span></strong><br /> <br /> Quando precisamos converter dados entre dois bancos de dados, sendo o Firebird o destino, é bastante comum usar o recurso EXTERNAL FILE do Firebird (aqui referenciado como EF), para tornar todo o processo mais rápido e fácil. Por exemplo, se quiséssemos converter uma tabela de dados de Clientes de um arquivo em formato dBase para um banco de dados Firebird, usaríamos uma EF para intermediar a conversão: um software seria responsável por ler a tabela dBase e armazenar os dados em um arquivo de texto simples como campos de texto de comprimento fixo (semelhantes a CHAR); então o arquivo seria vinculado a um banco de dados Firebird como uma tabela EF; e, finalmente, os dados seriam inseridos nas tabelas reais, aquelas dentro do banco de dados e com os tipos de campos diretos.<br /> <br /> Contudo, quem trabalha com esse método sabe que ele está longe de ser tão fácil assim. Há um grande problema em todo esse processo, que seriam as conversões de tipos e os outros tratamentos que a última etapa exigiria: você teria cada linha (da tabela EF) preenchida com valores CHAR, mas na sua tabela REAL teria INTEGERs, VARCHARs, DATEs, NUMERICs e assim por diante.<br /> <br /> Este artigo, então, vai apresentar a você uma nova maneira de fazer tudo isso. Não vamos ignorar as três etapas descritas acima (gravar os dados em um arquivo; carregar em uma tabela EF; importar os dados para uma tabela real), mas vamos pular a etapa difícil e entediante de converter os campos de CHAR para outros tipos. Escreveremos arquivos BINARY, com formato nativo (em vez de arquivos de texto simples) e, ao fazer isso, reduziremos significativamente o tempo do processo de conversão.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">A pesquisa e este artigo</span></strong><br /> <br /> Para descobrir tudo isso, usei o método de engenharia reversa. Criei uma nova tabela EF vazia, inseri um registro e estudei o que ela realmente havia armazenado no arquivo. Além disso, tive que usar algumas das informações fornecidas pelos sites IBPhoenix e FirebirdSQL.org.<br /> <br /> É importante que você perceba que o código apresentado aqui não é tão bom quanto poderia ser. Você deve considerar que estamos em circunstâncias didáticas, e às vezes não é interessante ter um código otimizado. Mesmo assim, há muitas otimizações, e o código como é apresentado aqui funciona bem rápido.<br /> <br /> Há também alguns campos que não são abordados por este artigo. Contudo, fique à vontade para implementá-los por conta própria. : )<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">O caminho<br /> </span></strong><br /> Fica a seu cargo escolher a melhor (e mais rápida) maneira de armazenar um arquivo. Aqui, a maneira apresentada usa a classe TStringList, que já implementa o procedimento SaveToFile.<br /> <br /> Não obstante, tudo o que você precisará fazer é empilhar os registros e armazená-los em um arquivo físico.<br /> <br /> Usando esse arquivo, você criará sua tabela EF dentro de um banco de dados Firebird e, então, simplesmente importará os dados para sua tabela definitiva. Além disso, como usaremos uma StringList, teremos que criar uma coluna de dois caracteres (char) no final da definição da tabela. Ela será responsável por armazenar os caracteres CR e LF, adicionados pelo objeto TStringList, garantindo que os dados se encaixem perfeitamente dentro de nossa tabela EF.<br /> <br /> <strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Entendendo isso e trabalhando com a classe TIBRecord<br /> </span></strong><br /> Para o método de conversão, então, definiremos uma nova classe: a TIBRecord. É uma classe bastante simples que funciona exatamente como um stream: ela tem um buffer interno (mas este é de tamanho estático) e um ponteiro inteiro para a posição atual dele. À medida que você anexa coisas ao registro, ele aumenta o ponteiro e armazena a nova informação.<br /> <br /> Aqui, o tamanho do registro pode ser de até 4096 (4k). Se você precisar de um registro maior (lembre-se: registro = linha), tudo o que você tem a fazer é aumentar o tamanho de FLine.<br /> <br /> <span style="font-family: Courier New;"> TIBRecord = class<br /> private<br /> <div style="margin-left: 40px;">FLine: array[1..4096] of Char;<br /> FPos: Integer;<br /> function GetLine: String;</div> protected <div style="margin-left: 40px;">procedure CheckOffset(ANextSize: Integer; AChar: Boolean = False);</div> public <div style="margin-left: 40px;">procedure AppendInteger(AValor: Integer);<br /> procedure AppendSmallInt(AValor: SmallInt);<br /> procedure AppendFloat(AValor: Int64); overload;<br /> procedure AppendFloat(AValor: Integer); overload;<br /> procedure AppendDate(AValor: TDate);<br /> procedure AppendTimeStamp(AValor: TDateTime);<br /> procedure AppendChar(AValor: String; ASize: Integer);<br /> procedure AppendVarChar(AValor: String; ASize: Integer);<br /> <br /> procedure Reset;<br /> <br /> constructor Create;<br /> <br /> property Line: String read GetLine;<br /> property Pos: Integer read FPos write FPos;</div> end;<br /> </span> <br /> A primeira coisa que você terá que fazer para usar a classe é (obviamente) declarar uma variável de seu tipo e criá-la no seu processo de conversão (como mostrado abaixo):<br /> <br /> <span style="font-family: Courier New;">Var<br /> <div style="margin-left: 40px;">IBRec: TIBRecord;<br /> strArquivo: TStringList;</div> begin <div style="margin-left: 40px;">(...)<br /> IBRec := TIBRecord.Create;<br /> strFile := TStringList.Create;<br /> (...)</div> end; <br /> </span> <br /> Então, para construir um registro, faça uso das funções AppendXXXX. Elas farão todo o trabalho para você, e tudo o que você terá que fazer é passar o valor correto para elas. No final, para obter o valor do registro, leia a propriedade Line; para começar outro, use o procedimento Reset.<br /> <br /> <span style="font-family: Courier New;"> (...)<br /> while (not EOF) do<br /> begin<br /> <div style="margin-left: 40px;">IBRec.Reset;<br /> IBRec.AppendInteger(dbTabela.FieldByName('Code').AsInteger);<br /> IBRec.AppendVarchar(dbTabela.FieldByName('Name').AsString, 40);<br /> <br /> strFile.Add(IBRec.Line);<br /> <br /> Next;</div> end;<br /> <br /> strFile.SaveToFile('\ExternalFileTable.Ext');<br /> (...)<br /> </span> <br /> Depois de ter o arquivo armazenado, crie sua tabela EXTERNAL FILE:<br /> <br /> <span style="font-family: Courier New;"> CREATE TABLE <br /> <div style="margin-left: 40px;">TableName</div> EXTERNAL FILE <br /> <div style="margin-left: 40px;">'\ExternalFileTable.Ext'</div> (<br /> <div style="margin-left: 40px;">Code INTEGER, <br /> Name VARCHAR(40),<br /> DELIMIT CHAR(2)</div> );<br /> </span> <br /> Lembre-se: se você estiver usando o método TStringList, terá que manter um campo CHAR(2) no final da tabela (como mostrado acima). Eles armazenarão os caracteres CR e LF.<br /> <br /> <strong><span style="color: rgb(71, 71, 71); font-size: 16px;"> Implementação da classe</span></strong><br /> <br /> Finalmente, aqui temos a implementação de cada função da classe, e alguns comentários relevantes (por favor, leia os comentários).<br /> <br /> <span style="font-family: Courier New;"> procedure TIBRecord.AppendChar(AValor: String; ASize: Integer);<br /> var<br /> <div style="margin-left: 40px;">Tam: Integer;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(ASize, True);<br /> <br /> Tam := Min(Length(AValor), ASize);<br /> <br /> SetLength(AValor, ASize); <br /> FillChar(FLine[FPos], ASize, #32); <br /> CopyMemory(@FLine[FPos], PChar(AValor), Tam);<br /> <br /> Inc(FPos, ASize);</div> end;<br /> <br /> procedure TIBRecord.AppendDate(AValor: TDate);<br /> Var<br /> <div style="margin-left: 40px;">dAux: Integer;<br /> BaseDate: TDate;<br /> <br /> buf: array[1..4] of Byte;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(4);<br /> <br /> BaseDate := -15018; // = 17/11/1858<br /> <br /> dAux := Trunc(AValor - BaseDate);<br /> <br /> buf[1] := dAux and 255;<br /> buf[2] := ((dAux AND (255 SHL 8)) SHR 8);<br /> buf[3] := ((dAux AND (255 SHL 16)) SHR 16);<br /> buf[4] := ((dAux AND (255 SHL 24)) SHR 24);<br /> <br /> CopyMemory(@FLine[FPos], @buf, 4);<br /> Inc(FPos, 4);</div> end;<br /> <br /> { This function appends a NUMERIC field in the record. PAY ATTENTION: the value MUST be passed as an INTEGER. Consider, for example, a $1,99 price; you'll have to pass this value as &ldquo;199&rdquo;, and not 1,99. A easy way to get it would be using something like: Trunc(1,99 * 100) }<br /> <br /> procedure TIBRecord.AppendFloat(AValor: Int64);<br /> var<br /> <div style="margin-left: 40px;">buf: array[1..8] of Byte;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(8);<br /> <br /> buf[1] := AValor and 255;<br /> buf[2] := ((AValor AND (Int64(255) SHL 8)) SHR 8);<br /> buf[3] := ((AValor AND (Int64(255) SHL 16)) SHR 16);<br /> buf[4] := ((AValor AND (Int64(255) SHL 24)) SHR 24);<br /> buf[5] := ((AValor AND (Int64(255) SHL 32)) SHR 32);<br /> buf[6] := ((AValor AND (Int64(255) SHL 40)) SHR 40);<br /> buf[7] := ((AValor AND (Int64(255) SHL 48)) SHR 48);<br /> buf[8] := ((AValor AND (Int64(255) SHL 56)) SHR 56);<br /> <br /> CopyMemory(@FLine[FPos], @buf, 8);<br /> Inc(FPos, 8);</div> end;<br /> <br /> procedure TIBRecord.AppFloat(AValor: Integer);<br /> begin<br /> <div style="margin-left: 40px;">AppFloat(Int64(AValor));</div> end;<br /> <br /> // Remember: Firebird's INTEGER is 32 bits, just as Delphi's<br /> <br /> procedure TIBRecord.AppendInteger(AValor: Integer);<br /> var<br /> <div style="margin-left: 40px;">buf: array[1..4] of Byte;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(4);<br /> <br /> buf[1] := (AValor and 255);<br /> buf[2] := ((AValor and (255 shl 8)) shr 8);<br /> buf[3] := ((AValor and (255 shl 16)) shr 16);<br /> buf[4] := ((AValor and (255 shl 24)) shr 24);<br /> <br /> CopyMemory(@FLine[FPos], @buf, 4);<br /> Inc(FPos, 4);</div> end;<br /> <br /> // Smallint, also like Delphi's; 16 bits.<br /> <br /> procedure TIBRecord.AppendSmallInt(AValor: SmallInt);<br /> var<br /> <div style="margin-left: 40px;">buf: array[1..2] of Byte;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(2);<br /> <br /> buf[1] := (AValor and 255);<br /> buf[2] := ((AValor and (255 shl 8)) shr 8);<br /> <br /> CopyMemory(@FLine[FPos], @buf, 2);<br /> Inc(FPos, 2);</div> end;<br /> <br /> // Timestamp fields; the HOUR part is NOT implemented<br /> <br /> procedure TIBRecord.AppTimeStamp(AValor: TDateTime);<br /> // base: 1858-11-17 01:24:08.456<br /> Var<br /> <div style="margin-left: 40px;">BaseDate: TDateTime;<br /> dAux: Integer;<br /> <br /> buf: array[1..8] of Byte;</div> begin<br /> <div style="margin-left: 40px;">CheckOffset(8);<br /> <br /> BaseDate := -15018;//EncodeDateTime(1858, 11, 17, 1, 24, 08, 456);  <br /> <br /> // date<br /> dAux := Trunc(AValor - BaseDate);<br /> <br /> buf[1] := dAux and 255;<br /> buf[2] := ((dAux AND (255 SHL 8)) SHR 8);<br /> buf[3] := ((dAux AND (255 SHL 16)) SHR 16);<br /> buf[4] := ((dAux AND (255 SHL 24)) SHR 24);<br /> <br /> ZeroMemory(@buf[5], 4);<br /> <br /> CopyMemory(@FLine[FPos], @buf, 8);<br /> Inc(FPos, 8);</div> end;<br /> <br /> procedure TIBRecord.AppendVarChar(AValor: String; ASize: Integer);<br /> var<br /> <div style="margin-left: 40px;">Tam: Integer;</div> begin<br /> <div style="margin-left: 40px;">Tam := Min(Length(AValor), ASize);<br /> <br /> CheckOffset(ASize + 2);<br /> <br /> SetLength(AValor, ASize); <br /> <br /> FLine[FPos] := Chr(Lo(Tam));<br /> FLine[FPos+1] := Chr(Hi(Tam));<br /> Inc(FPos, 2);<br /> <br /> FillChar(FLine[FPos], ASize, #0); <br /> CopyMemory(@FLine[FPos], PChar(AValor), Tam);<br /> <br /> Inc(FPos, ASize);</div> end;<br /> <br /> { Not everytime the next field begins right in the end of the last; eventually, some bytes must be nulled between two fields. This function will be responsible for that... }<br /> <br /> procedure TIBRecord.CheckOffset(ANextSize: Integer; AChar: Boolean);<br /> begin<br /> <div style="margin-left: 40px;">if ((FPos and 3) &lt;&gt; 1) then<br /> begin<br /> <div style="margin-left: 40px;">if (((FPos + ANextSize) and 3) &lt;&gt; 1) then<br /> begin<br /> <div style="margin-left: 40px;">if (ANextSize &gt;= 4) then<br /> begin<br /> <div style="margin-left: 40px;">if not AChar and ((ANextSize = 4) or ((ANextSize and 7) = 0)) then <br /> begin<br />        <div style="margin-left: 40px;">while ((FPos and 3) &lt;&gt; 1) do // (M&uacute;ltiplos de 4) + 1<br />                  <div style="margin-left: 40px;">Inc(FPos);</div></div> end<br /> else<br />        <div style="margin-left: 40px;">while ((FPos and 1) &lt;&gt; 1) do // (M&uacute;ltiplos de 2) + 1<br />                   <div style="margin-left: 40px;">Inc(FPos);</div></div></div> end;</div> end;</div> end;</div> end; <br /><br /> constructor TIBRecord.Create;<br /> begin<br /> <div style="margin-left: 40px;">Reset;</div> end;<br /> <br /> function TIBRecord.GetLine: String;<br /> begin<br /> <div style="margin-left: 40px;">SetLength(Result, Pred(FPos));<br /> CopyMemory(@Result[1], @FLine, Pred(FPos));</div> end;<br /> <br /> procedure TIBRecord.Reset;<br /> begin<br /> <div style="margin-left: 40px;">FPos := 1;<br /> ZeroMemory(@FLine, Length(FLine));</div> end;<br /> </span><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

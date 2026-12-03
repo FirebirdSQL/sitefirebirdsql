@@ -1,0 +1,408 @@
+---
+title: "Firebird: Escrevendo UDFs em Delphi para Interbase/Firebird"
+html_title: "Firebird: Escrevendo UDFs em Delphi para Interbase/Firebird"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Escrevendo UDFs em Delphi para Interbase/Firebird"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/writing-udfs-in-delphi-for-interbase-firebird"
+source_format: new
+url: "/pt-br/writing-udfs-in-delphi-for-interbase-firebird"
+translation_of: "pages/en-writing-udfs-in-delphi-for-interbase-firebird.html"
+source_sha256: "de6ba0cf955b81c8f8b93d8b6bdfa161f2419dd978025a4d03e40c9c208934cf"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Escrevendo UDFs em Delphi para Interbase/Firebird</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Gerhardus Geldenhuis descreve como ele aprendeu por conta própria a escrever UDFs, usando os recursos disponíveis nos sites da comunidade<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Primeiro, o essencial</span></strong><br /> <br /> Este documento é um resumo das minhas experiências e das funções que escrevi. Não pretende ser um guia completo para escrever UDFs, mas apenas uma introdução. Se você tem algo a acrescentar, fique à vontade; posso ser contatado em <a href="mailto:flooder@global.co.za">flooder@global.co.za</a>. Se você encontrar quaisquer erros, também agradeceria que me avisasse. <em>Por favor, inclua UDFPAPER em algum lugar da linha de assunto ao enviar um e-mail; isso me ajuda a filtrar e responder em tempo hábil.<br /> </em><br /> Antes de mergulhar e escrever código, comece lendo primeiro. Isto é o que deve ser lido sem exceção:<br /> <ul>     <li>Interbase 6.0 Language Reference</li>     <li>InterBase 6.0 Developer&rsquo;s Guide</li> </ul> Isto é o que eu acho que também deve ser lido, ou sobre o que se deve ter algum conhecimento, dependendo da função que você quer escrever:<br /> <ul>     <li>Pointers</li>     <li>Parâmetros var</li>     <li>PChars</li>     <li>Threads</li> </ul> Estou assumindo que você está usando pelo menos Delphi4, de preferência Delphi5. Também IB6 ou FB1.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">O que realmente importa</span></strong><br /> <br /> Vamos assumir que o IB não consegue somar dois números, então precisamos escrever uma função que faça isso.<br /> <br /> Crie um novo projeto de dll. Se a sua dll só conversa com o IB, então você pode ignorar a cláusula ShareMem, porque o IB usa PChars.<br /> <br /> Você pode escrever o código da função diretamente na dll, mas é mais organizado escrevê-lo em uma unit e incluir a unit na cláusula uses; isso facilita quando a sua dll começa a conter mais de 20 funções.<br /> <br /> Aqui está um código de exemplo:<br /> <br /> <span style="font-family: Courier New;"> library Project1;<br /> uses<br /> <div style="margin-left: 40px;">Unit1 in 'Unit1.pas';</div> exports <br /> <div style="margin-left: 40px;">AddFunction;</div> begin<br /> end. </span><br /> <br /> Aqui está o código de <span style="font-family: Courier New;">unit 1</span>.<br /> <br /> <span style="font-family: Courier New;">unit Unit1;<br /> interface<br /> <div style="margin-left: 40px;">function AddFunction(var Width,Height:Integer):Integer;stdcall;</div> implementation <div style="margin-left: 40px;">function AddFunction(var Width,Height:Integer):Integer;<br /> begin<br /> <div style="margin-left: 40px;">Result:=Width+Height;</div> end;</div> end. </span><br /> <br /> Basicamente, é tudo o que há para fazer. É muito importante lembrar que todos os parâmetros passados do IB são passados por referência, daí o uso de parâmetros var. Outra coisa importante a lembrar é que pchar já é uma referência, então não deve ser passado como parâmetro var, o que resultaria em um ponteiro para um ponteiro para dados — uma receita para o desastre. Se você não quiser usar o parâmetro var, seu código ficará assim. Há duas versões de <span style="font-family: Courier New;">AddFunction</span><br /> <br /> <span style="font-family: Courier New;"> unit Unit1;<br /> interface<br /> <div style="margin-left: 40px;">type<br /> <div style="margin-left: 40px;">PInteger = ^Integer;</div> function AddFunction(Width,Height:PInteger):Integer;stdcall;</div> implementation<br /> <div style="margin-left: 40px;">function AddFunction(Width,Height:PInteger):Integer;<br /> begin<br /> <div style="margin-left: 40px;">Result:=Width^+Height^;</div> end;<br /> function AddFunction(Width,Height:Integer):Integer;<br /> var<br /> <div style="margin-left: 40px;">K,J:^Integer;</div> begin<br /> <div style="margin-left: 40px;">K:=Pointer(Width);<br /> J:=Pointer(Height);<br /> Result:=K^+J^;</div> end;</div> end. </span> <br /> <br /> <span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Como faço para importá-la?<br /> </strong></span><br /> Importar uma função é na verdade a parte mais fácil. Novamente, primeiro leia a documentação. Aqui está o script para importar a função.<br /> <br /> <span style="font-family: Courier New;"> declare external function f_AddFunction<br /> <div style="margin-left: 40px;">Integer, Integer<br /> returns<br /> Integer by value<br /> entry_point 'AddFunction' module_name 'Project1.dll';</div> </span> <br /> Apenas algumas coisas para observar:<br /> <ul>     <li>O nome da função e o entry point podem ser os mesmos.</li>     <li>Você pode retornar <em>por valor</em> ou <em>por referência</em> nesse caso, você deve fazer o resultado da sua função ser de um tipo ponteiro.</li>     <li>Não fiz por referência, então não posso dar um exemplo; provavelmente é muito parecido com o segundo exemplo. Por exemplo:</li> </ul> <span style="font-family: Courier New;"> <div style="margin-left: 40px;">AddFunction(Width,Height:PInteger):PInteger;<br /> begin<br /> <div style="margin-left: 40px;">Result^:=Width^+Height^;</div> end;</div> </span> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Usando PChars<br /> </span></strong><br /> Usar PChars na verdade não é tão difícil. Não os usei extensivamente, então este não é um exemplo completo, mas vai fazer você começar.<br /> <br /> <span style="font-family: Courier New;">  unit Unit1; <br /> interface<br /> <div style="margin-left: 40px;">uses <div style="margin-left: 40px;">SysUtils;</div> type<br /> <div style="margin-left: 40px;">PInteger = ^Integer;</div> function AddFunction(var Width,Height:Integer;Operation:PChar):Double;stdcall;</div> implementation<br /> <div style="margin-left: 40px;">function AddFunction(var Width,Height:Integer;Operation:PChar):Double;<br /> var<br /> <div style="margin-left: 40px;">S:String;</div> begin<br /> <div style="margin-left: 40px;">S:=Trim(UpperCase(String(Operation)));<br /> Result:=0;<br /> if S = 'DIVIDE' then <div style="margin-left: 40px;">Result:=Width/Height</div> else<br /> <div style="margin-left: 40px;">if S = 'MULTIPLY' then<br /> <div style="margin-left: 40px;">Result:=Width*Height;</div></div></div> end;</div> end. </span> <br /> <br /> Quando você passa pchars, é melhor remover espaços, dependendo do que você vai fazer. Isso me deu algum trabalho até eu perceber que havia espaços extras indesejados na variável. Além disso, <span style="font-family: Courier New;">mystring:=String(ThePCharVariable)</span> é a maneira nova e correta de fazer cast de pchars, de acordo com o arquivo de ajuda do Delphi. Por favor, leia-o para mais informações.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Como faço para importá-la?<br /> </span></strong><br /> PChars também é muito fácil; aqui está o script para o procedimento.<br /> <br /> <span style="font-family: Courier New;"> declare external function f_AddFunction<br /> <div style="margin-left: 40px;">Integer, Integer, CString(15)<br /> returns<br /> Double Precision by value<br /> entry_point 'AddFunction' module_name 'Project1.dll';</div> </span> <br /> Apenas algumas coisas para observar:<br /> <ul>     <li>O comprimento de CString deve ser o mesmo valor do tamanho máximo do campo cujo valor você usará para enviar dados. Se você sabe 100% que nunca enviará uma string mais longa que x caracteres, então faça com x caracteres.</li> </ul>  <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Things<br /> </span></strong> <ul>     <li>O compilador do IB também usa a <span style="font-family: Courier New;">stdcall</span> convenção de chamada, então essa é a certa a usar</li>     <li><span style="font-family: Courier New;">Near</span>, <span style="font-family: Courier New;">far</span> e <span style="font-family: Courier New;">export</span> não têm efeito, então não use.</li>     <li>Quando você perde uma conexão durante a depuração (chamada do procedimento), isso significa que a sua dll lançou uma exceção ou realizou uma operação ilegal. Basicamente, significa que você ainda não terminou de codificar.</li>     <li>A dll deve ser colocada sob o diretório UDF do IB; caso contrário, você precisa especificá-la nos arquivos de inicialização do IB. Veja o Language Reference</li>     <li>Tipos correspondentes</li> </ul><table width="200" cellspacing="1" cellpadding="1" border="1" align="center"><tbody><tr><td><strong>Delphi</strong></td><td><strong>Interbase</strong></td></tr><tr><td>Integer</td><td>Integer</td></tr><tr><td>PChar</td><td>Char ou VarChar</td></tr><tr><td>Double</td><td>Double Precision</td></tr></tbody></table><br />      <ul><li>Mudar os parâmetros de um procedimento depois de tê-lo importado, e então descartá-lo e reimportá-lo, pode criar problemas. A melhor solução para mim foi remover toda referência à UDF, depois descartá-la e então reimportá-la.</li>     <li>Lembre-se de copiar a dll para o diretório UDF depois de compilar. Quando o IB estiver usando a UDF, o Windows não deixará você copiar a dll; saia de todos os programas relevantes ou desconecte-se e então copie o arquivo.</li>     <li>Você não precisa reimportar uma UDF depois de compilar e copiar uma dll.</li> </ul>  <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Debugging<br /> </span></strong><br /> Um erro bobo que cometi durante a depuração foi usar MessageDlg. Funciona, mas, se o seu servidor não estiver muito perto, você precisará correr até ele toda vez para pressionar Ok. Além disso, ele efetivamente interrompe sua sessão, porque espera que a UDF saia, e ela não o fará até você pressionar OK ou qualquer um dos outros botões que especificou.<br /> <br /> Usei um arquivo de texto com grande sucesso. Aqui está um trecho de código de como você poderia fazer isso. Se o procedimento for chamado várias vezes em sucessão, você não deve chamar rewrite, mas sim append, para adicionar os dados ao final. Lembre-se de verificar a existência do arquivo ao fazer append.<br /> <br /> <span style="font-family: Courier New;"> unit Unit1;<br /> interface<br /> <div style="margin-left: 40px;">uses<br /> <div style="margin-left: 40px;">SysUtils;</div> type<br /> <div style="margin-left: 40px;">PInteger = ^Integer;</div> function AddFunction(var Width,Height:Integer;Operation:PChar):Double;stdcall;</div> implementation<br /> <div style="margin-left: 40px;">function AddFunction(var Width,Height:Integer;Operation:PChar):Double;<br /> var<br /> <div style="margin-left: 40px;">S:String;<br /> K:TextFile;</div> begin<br /> <div style="margin-left: 40px;">try<br /> <div style="margin-left: 40px;">AssignFile(K,'C:\ProgramFiles\Borland\Interbase\UDF\Debug.txt');<br /> Rewrite(K);<br /> Writeln(K,'In Width:'+IntToStr(Width));<br /> //or<br /> Writeln(K,Width);<br /> Writeln(K,String(Operation));</div> finally<br /> <div style="margin-left: 40px;">CloseFile(K);</div> end;//try finally<br /> S:=Trim(UpperCase(String(Operation)));<br /> Result:=0;<br /> if S = 'DIVIDE' then<br /> <div style="margin-left: 40px;">Result:=Width/Height</div> else<br /> <div style="margin-left: 40px;">if S = 'MULTIPLY' then<br /> <div style="margin-left: 40px;">Result:=Width*Height;</div></div></div> end;</div> end.<br /> </span><br /> <span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Opinions<br /> </strong></span> <ul>     <li>Uso UDFs quando preciso fazer muitos cálculos entre <span style="font-family: Courier New;">Double Precision</span> e <span style="font-family: Courier New;">Integer</span> porque <em>no Delphi você não precisa fazer cast o tempo todo</em>.</li>     <li>Quando um valor double no Delphi é muito, muito, muito pequeno, ele será 0 no IB mesmo se passado como <span style="font-family: Courier New;">Double Precision</span>. Não confirmei isso conclusivamente, então é uma opinião.</li> </ul>  <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Referências e leituras adicionais<br /> </span></strong><br /> A maioria desses sites tem seções em que você pode participar de listas de discussão para obter mais informações. A lista de discussão é um lugar muito valioso para conseguir ajuda. Apenas não seja preguiçoso: tente encontrar a resposta você mesmo primeiro e, se isso não der certo, faça sua pergunta com clareza e diga o que já tentou.<br /> <ul>     <li>Mers.com</li>     <li><a href="http://www.ibphoenix.com/">IB Phoenix</a></li>     <li><a href="http://www.ibobjects.com/">IBObjects</a></li> </ul>  <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Thanks<br /> </span></strong> <ul>     <li><a href="http://www.interbaseworkbench.com/">Interbase Workbench</a> minha ferramenta exclusiva para modificar/criar meus bancos de dados!</li>     <li><a href="http://www.interbaseworkbench.com/">IB Expert</a> por uma ferramenta de depuração de procedimentos muito boa.</li>     <li>Obrigado pela ajuda das pessoas do ib-support@egroups.com.</li>     <li>Obrigado a <a href="mailto:gdeatz@hlmdd.com">Gregory Deatz</a> programador do FreeUDFLib, por tornar seu código aberto para que eu pudesse estudá-lo e ver como as coisas eram feitas.</li>     <li>Obrigado a <a href="http://www.ibobjects.com/">IBObjects</a> pela melhor maneira de acessar o Interbase/Firebird.</li> </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

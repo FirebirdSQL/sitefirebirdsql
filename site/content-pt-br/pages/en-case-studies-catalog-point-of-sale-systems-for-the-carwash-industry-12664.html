@@ -1,0 +1,178 @@
+---
+title: "Firebird: Sistemas de ponto de venda para o setor de lavagem de carros"
+html_title: "Firebird: Sistemas de ponto de venda para o setor de lavagem de carros"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Sistemas de ponto de venda para o setor de lavagem de carros"
+menu_active: ""
+source_url: "/pt-br/case-studies-catalog/point-of-sale-systems-for-the-carwash-industry-12664"
+source_format: new
+url: "/pt-br/case-studies-catalog/point-of-sale-systems-for-the-carwash-industry-12664"
+translation_of: "pages/en-case-studies-catalog-point-of-sale-systems-for-the-carwash-industry-12664.html"
+source_sha256: "d2f980c2b4ed916166841521f471774b71ceff33b7793fbd8c13041b4ae37640"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+ 
+    <section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/case-studies/">Estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/case-studies-catalog/">Catálogo de estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Sistemas de ponto de venda para o setor de lavagem de carros</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-8">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <div class="post-categories d-flex justify-content-between align-content-center">
+                        <div class="categories-share">
+                            <ul>
+                                <li><i class="fas fa-calendar"></i> 17 de set de 2011</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3 class="title">Sistemas de ponto de venda para o setor de lavagem de carros</h3>
+                                            </div>
+                    <div class="post-text mt-30">
+                        <a href="/file/case_studies/Point%20of%20Sale%20Systems%20-%20Carwash%20Industry.pdf" target="_blank">Veja este estudo de caso em formato PDF</a><br /> <br /><div style="text-align: right;"><img width="384" height="80" alt="DRBSystems" src="/img/case_studies/DRBSystems80px.jpg" /></div><br />                            <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Informações sobre a empresa</span></strong><br /><br />  A DRB Systems é a principal fornecedora de software de mercado vertical (sistemas de ponto de venda e de controle de túnel) para o setor de lavagem de carros nos Estados Unidos. Fundada em 1984, instalamos mais de 2400 sistemas POS baseados em MS DOS (CarWatch) e quase tantos sistemas de controle de túnel baseados em DOS (TunnelWatch) antes de substituir esses produtos por sistemas baseados em MS Windows a partir do final da década de 1990.<br /><br />Atualmente temos quase 1500 sistemas POS baseados em Windows instalados, suportando muitos tipos diferentes de terminais (de "terminais de teclado" muito simples e à prova d'água, passando por computadores convencionais de tela de toque e terminais baseados em Windows Mobile, até sofisticados terminais de autopagamento com telas de toque, aceitadores e dispensadores de cédulas e moedas, leitores de cartão de crédito e de código de barras, dispensadores de cartão-presente, impressoras de recibo, sistemas de controle de cancela etc.). Nossos produtos Windows são construídos com Delphi e usam o Firebird (atualmente a versão 2.1, em modo Classic) como motor de banco de dados.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Descrição do problema</span></strong> <br /> <br /><table width="100%" cellspacing="1" cellpadding="1" border="0"><tbody><tr><td>Quando começamos a vender nosso produto SiteWatch, ele era construído sobre o Interbase 5.6. (O Firebird ainda não existia.) Embora não fosse particularmente caro (especialmente em comparação com alternativas como Oracle e MS SQL Server), os relatórios e o acompanhamento das vendas de licenças eram uma tarefa demorada, e eram necessárias taxas contínuas de "manutenção" para obter atualizações sem ter de comprar o produto novamente.<br /><br />Pior, à medida que o conjunto de recursos do nosso produto crescia — e, junto com ele, o número de tabelas, stored procedures, UDFs personalizadas e a manipulação geral de dados —, começamos a ter sérios problemas de estabilidade.<br /><br />Migrar nossa base de clientes para o InterBase 6.5 custaria mais de US$ 100.000 e, se isso não resolvesse os problemas, teríamos de gastar <em>outros </em>US$ 100.000 ou mais para atualizar para a versão 7.0 quando ela fosse lançada, ou até mesmo migrar para algum outro banco de dados (com <em>custos bem </em>mais altos, dado o fato de que já dependíamos dos recursos de stored procedure, trigger e evento do produto.)<br />&nbsp;</td><td width="10">&nbsp;</td><td><img width="216" height="250" alt="DRBSystemsCollage" src="/img/case_studies/DRBSystemsCollage250px.jpg" /></td></tr></tbody></table><br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Solução</span></strong><br /> <br /> Depois que nosso arquiteto-chefe fez um projeto experimental com o Firebird 1.0, percebemos que poderíamos obter quase as mesmas melhorias que as da versão IB 6.5, além do benefício do acesso ao código-fonte se precisássemos, por mais de US$ 100.000 a menos. :-) Se <em>isso </em>não resolvesse nossos problemas de estabilidade, pelo menos não teríamos desperdiçado todo esse dinheiro para descobrir, então migramos nosso sistema de POS Windows para o Firebird (com a versão 1.5, naquela época.)<br /><br />A portabilidade foi muito simples — o Firebird é (mesmo agora, na versão 2.5) altamente compatível com o InterBase. À medida que o número de sites atualizados para as versões baseadas no Firebird crescia como percentual da base instalada total, os problemas de estabilidade de nossos clientes diminuíam na mesma proporção. Em comparação com o InterBase 5.6, o Firebird 1.5 era uma <em>rocha</em>. Os bancos de dados ainda ocasionalmente se corrompiam, mas na maioria dos casos as causas podem ser rastreadas até problemas de hardware, e não apenas a bugs internos do motor. Enquanto isso, o Firebird mantém todas as vantagens do InterBase sobre outros produtos comerciais — pegada minúscula, administração simples, baixa complexidade, linguagem de stored procedures e triggers poderosa e fácil de usar, extensibilidade por meio de User Defined Functions (graváveis em Delphi, é claro!), etc.<br /><br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Conclusões</span></strong><br /> <br />Neste ponto, toda a nossa base de clientes roda, no mínimo, o Firebird 1.5, com a maioria na versão 2.0 ou 2.1. A modificação do nosso sistema SiteWatch para usar o Firebird versão 2.5 começará em breve, para aproveitar as melhorias de desempenho que teremos com a nova arquitetura "Super Classic".<br /><br /><table width="100%" cellspacing="1" cellpadding="1" border="0"><tbody><tr><td>Até agora, nossa experiência com o Firebird tem sido muito positiva. Problemas de corrupção de banco de dados são raros, especialmente considerando o grande número de sistemas instalados, a maioria rodando em PCs antigos nas salas dos fundos dos locais de lavagem. O desempenho é bom mesmo para os maiores bancos de dados. (Alguns clientes de redes têm bancos de dados na faixa de 40-50 gigabytes.) O desempenho é <em>excelente </em>quando o arquivo do banco de dados é armazenado em uma unidade de estado sólido. E o desempenho em relação ao <em>preço </em>é excepcional :-).<br /><br />Embora não paguemos por licenças individuais (e nem precisemos mantê-las sob controle), ajudamos a patrocinar a fundação do Firebird (e você também deveria, se está ganhando dinheiro usando este produto) — mas isso é uma pequena fração do que custariam as licenças para <em>qualquer </em>outro DBMS alternativo com desempenho e recursos semelhantes.</td><td width="10">&nbsp;</td><td><img width="400" height="300" alt="DRBSystemsClassic" src="/img/case_studies/DRBSystemsClassic300px.jpg" /></td></tr></tbody></table><br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Informações para contato</span></strong><br /><br />Steve Summers, arquiteto-chefe <br /> <a href="mailto:sesummers@drbsystems.com">sesummers@drbsystems.com</a><br /> DRB Systems, Inc.  <br /> <a href="http://www.drbsystems.com" target="_blank">www.drbsystems.com</a><br /><br />
+                    </div>
+                  	<div>
+                    	<div>
+  <iframe frameborder="0"
+    height="150" 
+    scrolling="no" 
+    src="https://firebirdfoundation.substack.com/embed" 
+    style="border:1px solid #EEE; background:white;" 
+    width="100%" 
+    allow="encrypted-media"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>  
+                  	</div>
+                    <div class="post-tags">
+                        <ul>
+                            <li><a><i class="fa fa-share"></i> Compartilhar:</a></li>
+                            <li style="cursor: pointer;"><a class="share-icon fb" data-url="/en/case-studies-catalog/point-of-sale-systems-for-the-carwash-industry-12664"><i class="fab fa-facebook-f"></i></a></li>
+                          
+                            <li style="cursor: pointer;"><a class="share-icon lin" data-url="/en/case-studies-catalog/point-of-sale-systems-for-the-carwash-industry-12664"><i class="fab fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="post-reader-text post-reader-text-2 post-reader-text-3 pt-50">
+                    <div class="row">
+                                                    <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>NOTÍCIA ANTERIOR <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/medical-analytical-system-for-moscow-city-hospital-31-12651">Sistema analítico médico do Hospital Municipal nº 31 de Moscou</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                                                            <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>PRÓXIMA NOTÍCIA <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/masa---statistical-analysis-and-plan-optimization-solution-for-industrial-plants-53264">MASA — análise estatística e otimização de planos para plantas industriais</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-20">
+                <div class="all-post-sidebar">
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

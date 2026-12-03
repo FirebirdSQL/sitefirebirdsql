@@ -1,0 +1,497 @@
+---
+title: "Firebird: Política de lançamento"
+html_title: "Firebird: Política de lançamento"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Política de lançamento"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/release-policy/"
+source_format: new
+url: "/pt-br/release-policy/"
+translation_of: "pages/en-release-policy.html"
+source_sha256: "29df4411e06e4f2e2b24aa2d8a566f91ef9d20a1013e776d83fb85f1261fd9ec"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-core/">Servidor Firebird</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Política de lançamento</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Versioning</span></strong><br /><br />A versão do Firebird consiste em quatro números, a saber: <em>versão principal (major)</em>, <em>versão secundária (minor)</em> and <em>versão de lançamento (release)</em>, seguido do <em>número do build</em>. Os números de versão principal e secundária do Firebird, juntos, identificam de forma única a <em>série da versão</em>, isto é, binários com o seu próprio conjunto de recursos. Cada uma dessas séries de versões é desenvolvida e mantida separadamente. Normalmente, o projeto incrementa o número da versão principal somente após uma quantidade notável de mudanças arquiteturais ou após uma grande mudança na ODS (estrutura do banco de dados em disco) incompatível com as anteriores. O número da versão secundária é incrementado a cada novo conjunto de recursos adicionado à mesma versão principal, e os binários resultantes formam uma nova série de versões do Firebird.<br /><br />O número de lançamento (também conhecido como <em>point release</em> or <em>release de manutenção</em> ) geralmente representa um service pack, e é incrementado a cada conjunto de correções de bugs adicionado à série de versões específica. Point releases nunca contêm recursos novos, embora possam incluir algumas melhorias menores (normalmente nas áreas de desempenho e segurança). <strong>Recomendamos fortemente atualizar para o point release mais recente da sua série de versões assim que ele for lançado!</strong><br /><br />A migração de uma série de versões para outra (por exemplo, 1.5 -> 2.0 ou 2.1 -> 2.5) exige recriar o banco de dados em uma versão mais nova (normalmente pelo ciclo de backup/restore) para usar todos os recursos novos. A migração para um point release mais novo (por exemplo, 2.1.3 -> v2.1.4) não exige recriar o banco de dados, embora em alguns casos isso possa ser recomendado (por exemplo, quando alguma correção afeta aspectos internos do banco de dados relacionados à ODS).<br /><br />O número do build é incrementado "automaticamente" a cada alteração commitada no repositório de código-fonte e, assim, é útil para distinguir entre diferentes encarnações da mesma versão do Firebird, normalmente entre o lançamento oficial e algum build snapshot.<br /><br />Firebird <em>string de versão</em> consiste no número de versão já mencionado, cercado por algumas informações adicionais. O prefixo consiste em duas partes: o identificador único da plataforma (Windows/Linux/etc.) e o tipo de build (estável/instável). O sufixo acrescenta a representação textual da série de versões e possivelmente algumas informações extras (tag de build personalizada, marcação de instável etc).<br /><br />Examples:<br /><ul><li><strong>WI-V2.1.4.18393 Firebird 2.1</strong></li><div>Windows, série de versões final oficial (V) 2.1, point release 4 (quarto service pack), build 18393</div><div>&nbsp;</div><li><strong>WI-T3.0.0.29316 Firebird 3.0 Unstable</strong></li><div>Windows, série de versões em desenvolvimento (T) 3.0, point release 0, build 29316</div></ul><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Ciclo de desenvolvimento</span></strong><br /><br />O projeto tenta equilibrar os cronogramas de lançamento baseados em recursos e em tempo. Cada versão a ser desenvolvida tem metas principais e secundárias atribuídas. Ela não pode ser lançada sem que as metas principais sejam alcançadas, mas algumas metas secundárias podem ser "cortadas", isto é, adiadas para a próxima série de versões, se o processo de desenvolvimento exceder o prazo razoável. O período médio do ciclo de desenvolvimento é de dois anos.<br /><br />As novas séries de versões começam com a coleta de requisitos e o acordo sobre os recursos desejados para aquele lançamento específico. A série de versões entra no estágio inicial de desenvolvimento e permanece nele até que os recursos principais estejam concluídos de forma preliminar. Nesse período, builds snapshot instáveis são publicados e os primeiros testes de campo são possíveis, registrando os problemas encontrados contra a <em>versão inicial</em>.<br /><br />Depois disso, a <em>Alpha</em> versão é publicada, o que significa que o projeto quer envolver um público mais amplo nos testes de campo. Também normalmente significa que a ODS está mais ou menos estabilizada e que os builds seguintes podem acessar o mesmo banco de dados sem problemas inesperados. Durante a <em>Alpha</em> fase, os recursos principais estão sendo finalizados e os secundários estão sendo desenvolvidos ou aprimorados. Pode haver duas ou mais <em>Alpha</em> versões lançadas.<br /><br />Assim que todos os recursos principais forem implementados, o desenvolvimento passa para a <em>Beta</em> fase. Isso vem acompanhado do modo "feature freeze": nenhum recurso novo é permitido e a equipe se concentra na correção de bugs. Pode haver duas ou mais <em>Beta</em> versões lançadas, dependendo dos resultados dos testes de campo.<br /><br />Uma vez que todos os problemas conhecidos são corrigidos, entra-se na fase<em> Release Candidate</em> (RC). A string de versão passa a ter o prefixo "V" em vez de "T", indicando que está estável e quase pronta para uso em produção. Se não houver regressões relatadas durante o período fixo de tempo (normalmente um mês), a <em>RC</em> versão é renomeada e se torna a <em>versão final</em>. Caso contrário, os bugs conhecidos são corrigidos e um novo <em>RC</em> build é publicado. Esse ciclo se repete até que nenhuma nova regressão seja encontrada.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Política de manutenção</span></strong><br /><br />Embora esteja principalmente focado no desenvolvimento novo, o projeto também faz o seu melhor para manter as séries de versões já lançadas. Novos point releases são produzidos regularmente e incorporam correções para todas as regressões e problemas de segurança conhecidos. Cada pacote lançado é testado pela equipe de QA do projeto, para garantir que os problemas já corrigidos nunca voltem.<br /><br />Os lançamentos mais recentes são mantidos duas vezes por ano. Séries de versões lançadas originalmente há mais de 5 anos são descontinuadas e não são mais mantidas. Mais detalhes de manutenção podem ser encontrados na <a href="/en/roadmap/">roadmap</a>.<br /><br />Além dos lançamentos oficiais, <a href="/en/snapshot-builds/">builds snapshot</a> para as plataformas Windows e Linux são publicados diariamente. Eles podem ser usados para se beneficiar imediatamente de alguma correção de bug, sem esperar o próximo point release. Porém, atenção: os builds snapshot não são testados adequadamente, portanto devem ser usados por sua conta e risco.<br /><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Development Lab</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

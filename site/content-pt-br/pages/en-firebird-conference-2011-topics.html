@@ -1,0 +1,528 @@
+---
+title: "Firebird: Conferência Firebird 2011: principais temas"
+html_title: "Firebird: Conferência Firebird 2011: principais temas"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Conferência Firebird 2011: principais temas"
+menu_active: "/pt-br/community/"
+source_url: "/pt-br/firebird-conference-2011-topics/"
+source_format: new
+url: "/pt-br/firebird-conference-2011-topics/"
+translation_of: "pages/en-firebird-conference-2011-topics.html"
+source_sha256: "d77f588e74d68d65d8ad7bb3e16eb5e8f62d752f2cd97aa37e96dd90a09badd2"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/community/">Comunidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/events/">Eventos</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-conference-2011/">Conferência Firebird 2011</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Conferência Firebird 2011: principais temas</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Programação da conferência (PDF)<a href="http://mindthebird.com/docs/firebird_conference_2011_schedule.pdf" target="_blank">está disponível aqui</a>.<br /> <br /> <table width="100%" border="0" class="Table">     <tbody>         <tr valign="top" class="Table_Row_White">             <td><img src="http://mindthebird.com/img/yemanov.jpg" alt="" />&nbsp;<br />             Dmitry Yemanov,<br />             arquiteto principal do Firebird</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 1: Revisão do desenvolvimento do Firebird para 2011/2012</strong></span><br />             <br />             Esta sessão descreverá as atividades de desenvolvimento realizadas pela equipe central. A maior parte da sessão será dedicada ao desenvolvimento do Firebird 3.0: o que foi alcançado até o momento e o que está nos planos.<br />             <br />             Atenção especial será dada às melhorias nos caminhos de acesso a dados e no otimizador, incluindo as novas informações estatísticas. Os aprimoramentos planejados na área de monitoramento também serão descritos. Outros detalhes serão revelados nas sessões seguintes, apresentadas por Vlad Khorsun e Alex Peshkoff. <br />             <br />             O lançamento pontual Firebird v2.5.1 também será apresentado, bem como o cronograma de versões de manutenção para outras versões mais antigas.<br />             <br />             <span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 2: Entendendo o funcionamento interno do gerenciador de bloqueios por meio do utilitário fb_lock_print</strong></span> 	<br />             <br />             Esta sessão trará uma breve introdução ao gerenciador de bloqueios do Firebird e aos seus padrões de uso. Descreverá como o gerenciador de bloqueios pode afetar o desempenho de sistemas altamente carregados e apontará os possíveis gargalos e outros problemas, como travamentos/bloqueios inesperados que podem exigir análise especial. A estrutura da tabela de bloqueios também será explicada.<br /><br />             Também incluirá uma descrição detalhada do utilitário fb_lock_print e de seu uso, que permitirá investigar problemas relacionados ao gerenciador de bloqueios. Serão fornecidos alguns exemplos práticos ilustrando como analisar a saída do utilitário. Esta sessão é de interesse principalmente para usuários do Classic Server e DBAs.</td>         </tr>         <tr valign="top" class="Table_Row_Grey">             <td><img src="http://mindthebird.com/img/peshkoff.jpg" alt="" /><br />             Alexander Peshkov,<br />             desenvolvedor principal do Firebird</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Firebird 3: arquitetura baseada em providers, plugins e abordagem OO para a API</strong></span>             <br />             <br />             Esta sessão será dedicada à arquitetura do Firebird 3:             <ul>                 <li>A API de plugins baseada em interfaces e sua configuração (que pode ser feita separadamente para cada banco de dados)</li>                 <li>implementação do OSRI (Open Systems Relational Interface) com plugins (<a href="http://www.ibphoenix.com/resources/documents/design/doc_33">mais detalhes</a> sobre o OSRI)</li>                 <li>Procedures e triggers não SQL com plugins</li>                 <li>Senhas seguras e criptografia de rede</li>                 <li>Plugin de trace e mais</li>             </ul>             <strong>Quem se interessaria por este tema?</strong> <br />             A API de plugins do Firebird 3 foi projetada para melhorar significativamente as capacidades de incorporação de código externo.<br />             <br />             Haverá áreas de extensão que permitirão o seguinte:             <ul>                 <li>triggers e procedures externas (escritas em quase qualquer linguagem de programação)</li>                 <li>plugins de trace personalizados</li>                 <li>plugins de segurança para implementar identificação personalizada de usuários (biometria etc.)</li>                 <li>criptografia de tráfego usando algoritmos diferentes de SHA1 e RC4</li>             </ul>             Atenção especial será dedicada aos providers não padrão, como pontes para bancos de dados externos (não Firebird) ou capacidades de conexão e cache ODBC.</td>         </tr>         <tr valign="top" class="Table_Row_White">             <td><img src="http://mindthebird.com/img/vlad_149.jpg" alt="" /><br />             Vlad Khorsun,<br />             desenvolvedor principal do Firebird</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Novos recursos do SQL no Firebird </strong></span><br />             <br />             Esta sessão se concentrará nas novas possibilidades da linguagem SQL implementadas no Firebird 2.5 e planejadas para o Firebird 3.0. A versão 2.5 introduziu uma série de coisas interessantes, como transações autônomas e consultas a bancos de dados externos, e a versão 3.0 terá recursos ainda mais interessantes para desenvolvedores de aplicações.  <br />             <br />             Na maior parte do tempo, os desenvolvedores Firebird se comunicam com o banco de dados usando SQL; portanto, os novos recursos e as extensões da linguagem devem ser interessantes para todos. A implementação de SQL no Firebird sempre foi conveniente, completa e rica, e na versão 3.0 continuaremos essa tradição.<br />             <br />             No Firebird 3.0 adicionaremos alguns recursos, como funções de janela (analíticas), funções PSQL, pacotes PSQL e a capacidade de escrever funções externas, procedures e triggers usando C/C++, Java, C# etc. Nesta sessão, tentarei cobrir todas as capacidades mais importantes e contar mais sobre as novidades do SQL.<br />             <br />             Como os snapshots do Firebird 3 já estão disponíveis, qualquer pessoa pode agora experimentar esses novos recursos do SQL e usar a conferência para fazer perguntas específicas aos desenvolvedores.</td>         </tr>         <tr valign="top" class="Table_Row_Grey">             <td><img src="http://mindthebird.com/img/steinmaurer_thomas_149.jpg" alt="" /><br />             Thomas Steinmauer,<br />             SCCH</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 1: Monitoramento contínuo de bancos de dados com a Trace API</strong>             </span>             <p>Além do suporte melhorado a SMP, um novo recurso empolgante do Firebird 2.5 é a nova API de serviços de Audit e Trace. Essa é uma maneira completamente nova de administradores e desenvolvedores Firebird monitorarem seus bancos de dados, porque fornece um fluxo contínuo, configurável e do lado do servidor de eventos de trace executados, sem adicionar código proprietário à sua aplicação cliente.</p>             Essa sessão discute em detalhes a API de serviços de Audit e Trace e mostra casos de uso reais, incluindo uma demonstração do produto FB TraceManager V2.<br />             <br />             <span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 2: Firebird encontra o NoSQL (Apache HBase) — um estudo de caso</strong></span><br />             <br />             Diferentes domínios de aplicação, incluindo redes de sensores, redes sociais, ciência, serviços financeiros e sistemas de monitoramento de condições, exigem o armazenamento de uma quantidade enorme de dados na casa dos petabytes. Candidatos proeminentes são Google, Facebook, Yahoo!, Amazon, só para citar alguns. <br />             <br />             Esse volume de dados não pode mais ser tratado com tecnologias relacionais convencionais de banco de dados, seja do ponto de vista técnico ou de licenciamento, ou ambos. É exigido um ambiente de scale-out, que permita processamento confiável, escalável e distribuído. Essa tendência no gerenciamento de Big Data é cada vez mais abordada com soluções NoSQL como Apache HBase sobre o Apache Hadoop. <br />             <br />             Essa sessão discute o gerenciamento de big data e seus desafios de escalabilidade em geral, com uma breve introdução ao Apache Hadoop/HBase e um estudo de caso sobre a coexistência de Apache Hadoop/HBase com Firebird em um sistema de aquisição de dados de sensores.</td>         </tr>         <tr valign="top" class="Table_Row_White">             <td><img src="http://mindthebird.com/img/makowski_149.jpg" alt="" /><br />             Philippe Makowski,<br />             IBPhoenix</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 1: Firebird e Linux             </strong>             </span>             <p>Esta palestra tratará das várias maneiras de configurar o Firebird no Linux. Veremos que você pode usar builds do projeto, pacotes integrados das distribuições ou compilar a partir do código-fonte. Veremos prós e contras de cada um e as diferenças. No Linux você pode alterar alguns parâmetros do seu sistema de arquivos e do seu kernel; veremos quais pontos podem ser úteis para verificar ou alterar para obter melhor desempenho.</p>             <span style="color: rgb(6, 134, 173); font-size: 16px;">             <strong>Sessão 2: Funções de janela do Firebird 3.0</strong>             </span>             <p>O Firebird 3.0 terá um novo recurso: funções de janela. Uma função de janela no SQL:2008 é uma função agregada aplicada a uma partição do conjunto de resultados. Esses recursos ampliarão significativamente o arsenal dos usuários de OLAP com Firebird.</p></td>         </tr>         <tr valign="top" class="Table_Row_Grey">             <td><img src="http://mindthebird.com/img/pcisar_149.jpg" alt="" /><br />             Pavel Cisar,<br />             IBPhoenix</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 1: Dicas para o sucesso: erros comuns no desenvolvimento de aplicações com Firebird e como evitá-los</strong></span>             <p>Há muitas maneiras pelas quais desenvolvedores de aplicações que usam Firebird podem se meter em apuros. Além dos erros conhecidos de design e desenvolvimento, há também erros sutis que podem ter consequências graves.</p>             <p>Esta palestra guiará você por um labirinto de decisões de design e desenvolvimento, apontando as armadilhas, os horrores ocultos e os becos sem saída, além de estratégias para evitá-los.</p>             <p><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Sessão 2: Drivers Python do Firebird: estado atual e futuro</strong></span></p>             <p>Esta palestra trará uma atualização sobre o estado atual da conectividade do Firebird com Python (com uma surpresa!) e os planos para o desenvolvimento futuro.</p></td>         </tr>         <tr valign="top" class="Table_Row_White">             <td><img src="http://mindthebird.com/img/cincura_149.jpg" alt="" /><br />             Jiri Cincura,<br />             Projeto Firebird (desenvolvimento .NET)</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>O que há de novo no provedor .NET (suporte a trace, cancelamento e mais)             </strong>             </span>             <p>O driver .NET para Firebird tenta acompanhar os novos recursos adicionados ao servidor Firebird. No último ano ou mais, criei alguns recursos visando especificamente o Firebird 2.5, além de algumas correções importantes de bugs e otimizações.</p>             <p>Esta palestra revelará essas novidades e mostrará como usá-las (com alguns cenários (talvez) interessantes).</p></td>         </tr>         <tr valign="top" class="Table_Row_Grey">             <td><img src="http://mindthebird.com/img/StefanHeymann_149.jpg" alt="" /><br />             Stefan Heymann</td>             <td><span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Conjuntos de caracteres e Unicode no Firebird             </strong>             </span>             <p>Após uma breve introdução ao mundo dos conjuntos de caracteres e do Unicode, esta sessão mostrará como fazer tudo isso funcionar no Firebird.</p>             <p>Você aprenderá o que são todos esses conjuntos de caracteres e collations e como usá-los adequadamente para colocar os caracteres corretos no banco de dados e na sua tela.</p></td>         </tr>     </tbody> </table> <br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Comunidade</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-foundation/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Foundation</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/articles-of-association/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Estatuto social</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sponsors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Patrocinadores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/how-to-become-a-sponsor/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Como se tornar um patrocinador</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/donors/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Doadores e patrocinadores anteriores</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/public-reports-documents/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios e documentos públicos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-foundation-retrospective/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird Foundation: uma retrospectiva</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-protection/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Protegendo a marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/branding-blacklist/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Lista negra da marca</a>          
+      
+   </div> 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/emberwings-magazine/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Revista EmberWings</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/news-portals/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Portais de notícias</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/blogs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Blogs</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/regional-sites/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Sites regionais</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/mailing-lists/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/events/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Eventos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2019</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-tour-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Desempenho Firebird 2018</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2017-optimization/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2017: Otimização de Desempenho</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2016/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2016</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-2016-tour-big-databases/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2015: Grandes bancos de dados</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2015/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Primavera Firebird 2015</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2014/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2014</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-tour-2013/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2013</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2012/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2012</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2011/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2011</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-webinar-26-nov-2024/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Webinar de Desempenho Firebird (26-NOV-2024)</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

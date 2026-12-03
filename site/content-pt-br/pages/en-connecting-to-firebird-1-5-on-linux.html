@@ -1,0 +1,408 @@
+---
+title: "Firebird: Conectando ao Firebird 1.5 no Linux"
+html_title: "Firebird: Conectando ao Firebird 1.5 no Linux"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Conectando ao Firebird 1.5 no Linux"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/connecting-to-firebird-1-5-on-linux"
+source_format: new
+url: "/pt-br/connecting-to-firebird-1-5-on-linux"
+translation_of: "pages/en-connecting-to-firebird-1-5-on-linux.html"
+source_sha256: "0eca502042f6ff34e5edfc0d1b5c09aa9d7bd9ab1277194e94b045d70be783a6"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/third-party-docs-and-articles/">Documentação e artigos de terceiros</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Conectando ao Firebird 1.5 no Linux</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Mark O'Donohue, 14 de fevereiro de 2005<br /> <br /> <em>    </em><strong>"O que faz um usuário não root ter a conexão recusada?" </strong><br /> <br /> Frequentemente, usuários em clientes remotos encontram problemas ao tentar se conectar ao Firebird no Linux usando um usuário não root, embora consigam se conectar como root. Aqui eu analiso algumas das perguntas que as pessoas fazem e tento explicar os detalhes de que você precisa.<br /> <br /> Assumindo que estamos falando de usuários que usam o isql para chegar ao banco de dados, e não de um aplicativo se conectando por meio de uma interface de linguagem como o provedor .NET, essa condição ocorre apenas no Classic e no acesso local.<br /> <br /> Há uma série de causas prováveis:<br /> <ol>     <li>usuário não está no grupo firebird</li>     <li>usuário não tem acesso físico de escrita ao arquivo do banco de dados</li>     <li>e um ponto extra: o acesso remoto precisará de nome de usuário e senha do Firebird.</li> </ol> A razão pela qual o usuário root funciona bem é que, como usuário *especial*, o root tem acesso físico de escrita tanto aos arquivos /opt/firebird/* quanto ao arquivo do banco de dados, ao contrário de um usuário normal.<br /> <br /> Vejamos agora os problemas dos usuários não root.<br /> <ol>     <li>Usuário não está no grupo firebird</li> </ol> <div style="margin-left: 40px;">Você verá este erro:<br /> <br /> <span style="font-family: Courier New;">$/opt/firebird/bin/isql<br /> SQL&gt; connect '/var/firebird/yourdb.fdb'; Statement failed, SQLCODE = -902<br /> operating system directive open failed</span><br /> <br /> Isso lhe diz que você não tem os privilégios de sistema de arquivos que lhe permitiriam ter acesso de *escrita* aos arquivos /opt/firebird/*.<br /> <br /> <strong>Solução</strong>: Esse usuário precisa ser adicionado ao grupo firebird.</div> <br /> <div align="right"><table width="94%" cellspacing="0" cellpadding="0" border="0" class="Table">     <tbody>         <tr class="Table_Row_White">             <td width="220"><span style="font-family: Courier New;">$groups</span></td>             <td>- lista os grupos de usuários</td>         </tr>         <tr class="Table_Row_Grey">             <td><span style="font-family: Courier New;">$usermod -G firebird &lt;username&gt;</span></td>             <td>- as adiciona. Tenha cuidado, pois você precisa formatar o comando incluindo também todos os grupos em que o usuário já estiver. Por exemplo,<br />             <br />             <span style="font-family: Courier New;">      $usermod -G firebird,cdwriter,.. &lt;username&gt;</span><br />             <br />             Para isso, minha sugestão é usar uma ferramenta administrativa gráfica (GUI) para adicionar o usuário ao grupo.<br />             <br />             O usuário também precisa fazer logoff e entrar novamente para que a adição ao novo grupo tenha efeito.</td>         </tr>     </tbody> </table></div>  <ol start="2">     <li><em> </em><strong>"Alguns usuários estavam tendo esse problema, mesmo depois de adicionar o usuário não root ao grupo de usuários firebird."</strong></li> </ol> <div style="margin-left: 40px;">O usuário não tem acesso de escrita ao arquivo do banco de dados. O erro que você verá é:<br /> <br /> <span style="font-family: Courier New;">$/opt/firebird/bin/isql<br /> SQL&gt; connect '/var/firebird/yourdb.fdb'; <br /> Statement failed, SQLCODE = -551<br /> No permission for read-write access to database /var/firebird/yourdb.fdb</span><br /> <br /> Você tem acesso de escrita aos arquivos /opt/firebird/*, mas não tem acesso de *escrita* ao arquivo do banco de dados em si, o que normalmente indica que falta a permissão de escrita para o grupo:<br /> <br /> <span style="font-family: Courier New;">      -rw-r--r--  1 firebird firebird 29M Feb 14 12:54 /var/firebird/yourdb.fdb</span><br /> <br /> Para adicionar a permissão de escrita de grupo que está faltando:<br /> <br /> <span style="font-family: Courier New;">      $chmod ug+rw &lt;dbfile.fdb&gt;</span></div> <ol start="3">     <li>O acesso remoto precisará de nome de usuário e senha.</li> </ol> <div style="margin-left: 40px;">Tenha em mente que qualquer acesso remoto, mesmo feito pelo usuário root, exigirá nome de usuário e senha. Se você esquecer, verá este erro:<br /> <br /> <span style="font-family: Courier New;">$ /opt/firebird/bin/isql<br /> Use CONNECT or CREATE DATABASE to specify a database <br /> SQL&gt; connect 'localhost:/var/firebird/yourdb.fdb';<br /> <br /> Statement failed, SQLCODE = -923<br /> Connection rejected by remote interface</span><br /> <br /> No Classic, o usuário local root pode se conectar diretamente:<br /> <br /> <span style="font-family: Courier New;">        /opt/firebird/bin/isql /var/firebird/yourdb.fdb </span><br /> <br /> enquanto que, para o Superserver, você sempre precisará fazer sua conexão local através do localhost e precisará do nome de usuário e da senha:<br /> <br /> <span style="font-family: Courier New;">        /opt/firebird/bin/isql localhost:/var/firebird/yourdb.fdb -u &lt;x&gt; -p &lt;y&gt;</span><br /> <br /> Se você estiver chamando o isql diretamente do diretório bin do Firebird, os usuários do Windows às vezes precisam ser lembrados de usar a convenção "ponto-barra":<br /> <br /> <span style="font-family: Courier New;">       ./isql localhost:/var/firebird/yourdb.fdb -u &lt;x&gt; -p &lt;y&gt;</span></div> <br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

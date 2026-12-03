@@ -1,0 +1,536 @@
+---
+title: "Firebird: Compilando o código no POSIX"
+html_title: "Firebird: Compilando o código no POSIX"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Compilando o código no POSIX"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/building-the-code-posix/"
+source_format: new
+url: "/pt-br/building-the-code-posix/"
+translation_of: "pages/en-building-the-code-posix.html"
+source_sha256: "4500ed23f1e5616a34b3dcb5851ec7831985fef719182faf46d5fa30b13d01cc"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-core/">Servidor Firebird</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/get-involved/">Participe</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/building-the-code/">Compilando o código</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Compilando o código no POSIX</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h1><a name="intro" id="intro"><span style="color: rgb(6, 134, 173); font-size: 16px;">1. Introdução</span></a></h1>         <p>O Firebird compila em muitas plataformas Unix e Linux compatíveis com POSIX. Este documento descreve o processo de compilação nesses sistemas e lista as configurações suportadas – incluindo a revisão do compilador e o nível do sistema operacional para obter os melhores resultados.</p>         <h1><a name="contents" id="contents"><span style="color: rgb(6, 134, 173); font-size: 16px;">2. Conteúdo</span></a></h1><a href="#intro">Introdução</a><br />         <a href="#contents">Conteúdo</a><br />         <a href="#preparing">Preparando-se para compilar o Firebird</a><br />         <ul>             <li><a href="#configure1">Gerando um arquivo configure com autogen.sh</a></li>             <li><a href="#configure2">Executando o configure</a></li>         </ul><a href="#supported">Plataformas suportadas</a>         <ul>             <li><a href="#aix1">AIX 6.1, Power</a></li>             <li><a href="#hp1">HP-UX 11i v3, Itanium</a></li>             <li><a href="#hp2">HP-UX 11i v3, PA-RISC</a></li>             <li><a href="#linux1">Linux de 64 bits</a></li>             <li><a href="#linux2">Linux de 32 bits</a></li>             <li><a href="#sol1">Solaris 10, Sparc</a></li>             <li><a href="#sol2">Solaris 10, Intel</a></li>         </ul>         <h1><a name="preparing" id="preparing"><span style="color: rgb(6, 134, 173); font-size: 16px;">3. Preparando-se para compilar o Firebird</span></a></h1>         <h2><a name="configure1" id="configure1"><span style="color: rgb(71, 71, 71); font-size: 15px;">3.1. Gerando um arquivo configure com autogen.sh</span></a></h2>         <p>Antes de compilar o Firebird, é necessário criar o script "configure", caso ele não esteja incluído na sua distribuição. O script configure é gerado ao executar o script "autogen.sh". O Autogen.sh é um script shell localizado no diretório raiz da compilação do Firebird.</p>         <p>O Autogen.sh depende das GNU autotools para criar o "configure". Distribuições LINUX modernas já terão as GNU autotools instaladas, mas se você estiver tentando compilar em AIX, HP-UX ou Solaris, talvez seja necessário instalar os utilitários GNU necessários.</p>         <p>A tabela abaixo mostra as versões das ferramentas GNU que usamos para compilar o Firebird 2.5 nos diferentes hosts POSIX. Tomamos medidas para que o configure possa ser gerado com a maior variedade possível de autotools, mas não podemos verificar todas as combinações possíveis.</p>         <table class="Fbtable">             <tbody><tr>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Ferramenta GNU</span></th>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Versão recomendada</span></th>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Observações</span></th>             </tr>             <tr>                 <td>m4</td>                 <td>1.4.12</td>                 <td>autoconf e libtool dependem do m4</td>             </tr>             <tr>                 <td>gmake</td>                 <td>3.81</td>                 <td>3.80 também testado com sucesso</td>             </tr>             <tr>                 <td>autoconf</td>                 <td>2.63</td>                 <td>2.56 é a versão mínima segundo o arquivo configure.in</td>             </tr>             <tr>                 <td>automake</td>                 <td>1.10.1</td>                 <td>1.10.2 também testado com sucesso</td>             </tr>             <tr>                 <td>libtool</td>                 <td>2.2.6a</td>                 <td>1.5.26 também testado com sucesso</td>             </tr>         </tbody></table>         <p class="caption">Versões recomendadas dos utilitários da cadeia de ferramentas GNU</p>         <pre>
+./autogen.sh --with-system-editline=yes --with-system-icu --enable-debug
+</pre>         <p class="caption">Exemplo de invocação do autogen com opções do configure</p>         <p>Dica! É possível passar as opções do configure diretamente para o autogen, como mostrado no exemplo acima.</p>         <h2><a name="configure2" id="configure2"><span style="color: rgb(71, 71, 71); font-size: 15px;">3.2. Executando o configure</span></a></h2>         <p>Depois que o script "configure" é gerado, ele pode ser executado repetidamente, sem executar novamente o script autogen.sh. Isso permite que o usuário repita os testes com diferentes opções de configuração.</p>         <table class="fbtable">             <tbody><tr>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Opção do configure</span></th>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Descrição</span></th>                 <th><span style="color: rgb(71, 71, 71); font-size: 15px;">Valor padrão</span></th>             </tr>             <tr>                 <td class="code">--enable-debug</td>                 <td>Compila a versão de depuração</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--enable-raw-devices</td>                 <td>Habilita bancos de dados em dispositivos raw</td>                 <td class="code">yes</td>             </tr>             <tr>                 <td class="code">--enable-superserver</td>                 <td>Compila a arquitetura SuperServer</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--prefix</td>                 <td>Local de instalação</td>                 <td class="code">/usr/local/firebird</td>             </tr>             <tr>                 <td class="code">--with-editline</td>                 <td>Edição avançada e recuperação de comandos para o ISQL</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-ipc-name</td>                 <td>Especifica o nome IPC local</td>                 <td class="code">FirebirdIPI</td>             </tr>             <tr>                 <td class="code">--with-system-editline</td>                 <td>Usa a versão do sistema do editline, em vez da versão empacotada do ICU</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-system-icu</td>                 <td>Usa a versão do sistema do ICU, em vez da versão empacotada do ICU</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-service-name</td>                 <td>Especifica o nome do serviço inet</td>                 <td class="code">gds_db</td>             </tr>             <tr>                 <td class="code">--with-service-port</td>                 <td>Especifica a porta do serviço inet</td>                 <td class="code">3050</td>             </tr>             <tr>                 <td class="code">--with-gpre-ada</td>                 <td>Suporte a ADA no gpre</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-gpre-cobol</td>                 <td>Suporte a COBOL no gpre</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-gpre-fortran</td>                 <td>Suporte a FORTRAN no gpre</td>                 <td class="code">no</td>             </tr>             <tr>                 <td class="code">--with-gpre-pascal</td>                 <td>Suporte a PASCAL no gpre</td>                 <td class="code">no</td>             </tr>         </tbody></table>         <p class="caption">Opções do configure do Firebird</p>         <h1><a name="supported" id="supported"><span style="color: rgb(6, 134, 173); font-size: 16px;">4. Plataformas suportadas</span></a></h1>         <p>Esta seção lista as plataformas, os compiladores e as opções de compilador em que o Firebird foi testado com sucesso. Sinalizadores opcionais para entusiastas são fornecidos.</p>         <p>Quando variáveis de ambiente do Autoconf são fornecidas, você deve exportá-las antes de executar o configure.</p>         <p>Salvo indicação em contrário, todas as compilações são de 64 bits.</p>         <table class="platform_table" summary="ICU can be built on many platforms.">             <caption>                 Plataformas POSIX do Firebird             </caption>             <tbody><tr class="works">                 <td>AIX 6.1, Power</td>                 <td>Compilador XL C++, 10.1</td>                 <td class="works">Testado com frequência</td>             </tr>             <tr class="rarely">                 <td>AIX 5.3, Power</td>                 <td>Compilador XL C++, 10.1</td>                 <td>Raramente testado</td>             </tr>             <tr class="works">                 <td>HP-UX 11.31 (11i v3), Itanium</td>                 <td>Compilador aCC C++ 6.23</td>                 <td class="works">Testado com frequência</td>             </tr>             <tr class="works">                 <td>HP-UX 11.31 (11i v3), PA-RISC</td>                 <td>Compilador aCC C++ 3.85</td>                 <td class="works">Testado com frequência</td>             </tr>             <tr class="rarely">                 <td>HP-UX 11.23 (11i v2), Itanium</td>                 <td>Compilador aCC C++ 6.23</td>                 <td>Raramente testado</td>             </tr>             <tr class="rarely">                 <td>HP-UX 11.23 (11i v2), PA-RISC</td>                 <td>Compilador aCC C++ 3.85</td>                 <td>Raramente testado</td>             </tr>             <tr class="works">                 <td>Linux, Red Hat Enterprise 5.3, AMD64</td>                 <td>g++ 4.3.3</td>                 <td>Testado com frequência</td>             </tr>             <tr class="works">                 <td>Linux, Open SUSE 11.0, AMD64</td>                 <td>g++ 4.3.3</td>                 <td>Testado com frequência</td>             </tr>             <tr class="works">                 <td>Linux, Open SUSE 10.2, AMD64</td>                 <td>g++ 4.3.3</td>                 <td>Testado com frequência</td>             </tr>             <tr class="works">                 <td>Solaris 10, SPARC</td>                 <td>Sun Studio 12, Update 1</td>                 <td>Testado com frequência</td>             </tr>             <tr class="rarely">                 <td>Solaris 9 SPARC</td>                 <td>Sun Studio 12</td>                 <td>Raramente testado</td>             </tr>             <tr class="works">                 <td>Solaris 10, AMD64</td>                 <td>Sun Studio 12, Update 1</td>                 <td class="works">Testado com frequência</td>             </tr>         </tbody></table>         <h2><a name="aix1" id="aix1"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.1. AIX 6.1 em Power, IBM XL C++</span></a></h2>         <pre>
+   export CC=cc_r
+   export CXX=xlC_r
+   export CFLAGS=-q64
+   export CXXFLAGS=-q64
+</pre>         <p class="caption">Variáveis de ambiente do Autoconf para AIX</p>         <p>Esta configuração também foi testada com sucesso no AIX 5.3.</p>         <p>A versão do compilador era o compilador XL C++, versão 10.1.</p>         <h2><a name="hp1" id="hp1"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.2. HP-UX 11i v3 em Itanium, compilador HP aCC C++</span></a></h2>         <pre>
+   export CC=cc
+   export CXX=aCC
+   export CFLAGS=+DD64
+   export CXXFLAGS=+DD64
+</pre>         <p class="caption">Variáveis de ambiente do Autoconf para HP-UX 11i v3, Itanium</p>         <p>O Firebird exige as HP-UX Atomic APIs (pacote "AtomicAPI"), lançadas como um Software Pack (SPK) opcional para HP-UX 11i v2 ou v3.</p>          <p>O processo de compilação do Firebird exige a opção "-concatrpath." do linker (ld) da HP. A opção -concatrpath é fornecida no pacote de patches de junho de 2007. Essa atualização está disponível para HP-UX 11i v2 e v3.</p>         <p>A versão do compilador era HP ANSI C++ A.06.23.</p>         <p>A arquitetura do conjunto de instruções padrão para HP-UX Itanium é blended (mista). Entusiastas podem adicionar +DSnative aos CFLAGS/CXXFLAGS, o que ajusta a compilação para o processador em que o compilador está sendo executado.</p>         <h2><a name="hp2" id="hp2"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.3. HP-UX 11i v3 em PA-RISC, compilador HP aCC C++</span></a></h2>         <pre>
+   export CC=cc
+   export CXX=aCC
+   export CFLAGS=+DD64
+   export CXXFLAGS=+DD64
+</pre>         <p class="caption">Variáveis de ambiente do Autoconf para HP-UX 11i v3, PA-RISC</p>         <p>O Firebird exige as HP-UX Atomic APIs (pacote "AtomicAPI"), lançadas como um Software Pack (SPK) opcional para HP-UX 11i v2 ou v3.</p>          <p>O processo de compilação do Firebird exige a opção "-concatrpath." do linker (ld) da HP. A opção -concatrpath é fornecida no pacote de patches de junho de 2007. Essa atualização está disponível para HP-UX 11i v2 e v3.</p>         <p>A versão do compilador era HP ANSI C++ A.03.85. <b><i>Observe que a A.03.85 é a versão mais recente e a última do compilador aCC em PA-RISC</i></b>.</p>         <p>Esta configuração também foi testada com sucesso usando HP-UX 11iv2.</p>         <h2><a name="linux1" id="linux1"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.4. Linux em AMD64 de 64 bits, compilador GNU C++ (g++)</span></a></h2>         <p>O g++ 4.3.3 é o compilador de referência para o Firebird 2.5.</p>         <p>O Firebird 2.5 foi testado nas seguintes distribuições:</p>         <ul>             <li>Open SUSE 11.0</li>             <li>Open SUSE 10.2</li>             <li>Red Hat Enterprise 5.3</li>             <li>Debian</li>         </ul>         <p>Nenhuma variável de ambiente do Autoconf é necessária para compilar em Linux de 64 bits usando o g++.</p>         <h2><a name="linux2" id="linux2"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.5. Linux em i386 de 32 bits, compilador GNU C++ (g++)</span></a></h2>         <p>O g++ 4.3.3 é o compilador de referência para o Firebird 2.5.</p>         <p>Nenhuma variável de ambiente do Autoconf é necessária para compilar em Linux de 32 bits usando o g++.</p>         <h2><a name="sol1" id="sol1"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.6. Solaris 10 em SPARC, Sun Studio 12 Update 1</span></a></h2>         <pre>
+   export CC=cc
+   export CXX=CC
+   export CFLAGS=&quot;-m64&quot;
+   export CXXFLAGS=&quot;-m64&quot;
+</pre>         <p class="caption">Variáveis de ambiente do Autoconf para Solaris 10, SPARC</p>         <p>Esta configuração também foi testada no Solaris 9, SPARC, usando o Sun Studio 12.</p>         <p>A arquitetura do conjunto de instruções padrão para Solaris SPARC é generic (-xarch=generic). Entusiastas podem adicionar -xarch=native aos CFLAGS/CXXFLAGS, o que ajusta a compilação para o processador em que o compilador está sendo executado.</p>         <p><b>Note!</b> O Sun Studio 12 é o último lançamento do Sun Studio a suportar o Solaris 9. O Sun Studio "Update 1" exige Solaris 10 ou superior.</p>         <h2><a name="sol2" id="sol2"><span style="color: rgb(71, 71, 71); font-size: 15px;">4.7. Solaris 10 em AMD64, Sun Studio 12 Update 1</span></a></h2>         <pre>
+   export CC=cc
+   export CXX=CC
+   export CFLAGS=&quot;-m64&quot;
+   export CXXFLAGS=&quot;-m64&quot;
+</pre>         <p class="caption">Variáveis de ambiente do Autoconf para Solaris 10, AMD64</p>         <p>O Firebird exige Solaris 10 ou posterior quando se usa Sun Studio no Solaris AMD64. O Solaris 9 não é suportado em AMD64.</p>         <p>A arquitetura do conjunto de instruções padrão para Solaris em AMD64 é generic (-xarch=generic). Entusiastas podem adicionar -xarch=native aos CFLAGS/CXXFLAGS, o que ajusta a compilação para o processador em que o compilador está sendo executado.</p>         <h1><a name="testing" id="testing"><span style="color: rgb(6, 134, 173); font-size: 16px;">5. Testando no local</span></a></h1>         <p>O Firebird usa o mecanismo atual (o que está sendo compilado) para concluir a compilação; portanto, uma compilação concluída com sucesso já é de certa forma testada, mas ele não oferece uma opção "make check". Isso pode ser adicionado em um lançamento futuro.</p>         <p>Depois que a compilação termina, você pode preparar sua compilação no próprio local (in-place) e executar testes de regressão implantando-a.</p>         <p>Para preparar sua compilação para o teste "in-place", você precisa executar os comandos a seguir. Isso pressupõe que o Firebird foi baixado e compilado no diretório /u/fbtest/firebird2h1:</p>         <pre>
+   cd /u/fbtest/firebird2h1/gen/firebird
+   export FIREBIRD=/u/fbtest/firebird2h1/gen/firebird
+   export PATH=$FIREBIRD/bin:$PATH
+   cp misc/firebird.conf .
+   cp misc/fbintl.conf intl
+   cp intl/libfbintl.so lib/fbintl.so
+   export LD_LIBRARY_PATH=$FIREBIRD/lib
+</pre>         <p class="caption">Comandos para o teste no local do Firebird</p>         <p><b>Note!</b> Você também pode precisar editar o arquivo firebird.conf e alterar <code>RemoteFileOpenAbility=1</code> se você estiver testando em uma unidade NFS. <b><i>POR FAVOR, NÃO use esta opção em produção, a menos que você realmente entenda o que está fazendo!!!</i></b></p>         <p>Neste ponto, você pode executar os testes de regressão usando o cliente ISQL.</p>         <h1><a name="deploying" id="deploying"><span style="color: rgb(6, 134, 173); font-size: 16px;">6. Implantação</span></a></h1>         <p>O trabalho difícil está pronto. Para instalar, basta digitar</p>         <pre>
+make install
+</pre>
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
