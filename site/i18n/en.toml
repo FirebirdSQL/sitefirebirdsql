@@ -1,0 +1,30 @@
+# User-visible strings of the layouts: English.
+# Portuguese (pt-br): pt-br.toml. Used in templates as {{ i18n "search.button" }}.
+
+[search]
+  placeholder = "What are you looking for?"
+  button = "Search"
+  aria = "Search"
+  title = "Search"
+  label = "Site search"
+  empty = "No results found."
+  error = "Could not load the search index."
+
+[breadcrumb]
+  home = "Home"
+
+[news]
+  events = "News & Events"
+  firebird_news = "Firebird News"
+  share_with = "Share With:"
+  about_firebird = "About Firebird"
+
+[sidebar]
+  popular = "Popular"
+  shop = "Shop"
+  manuals = "All Reference Manuals"
+  roadmap = "Firebird Roadmap"
+  support = "Support Firebird"
+
+[meta]
+  generic_description = "Firebird SQL: The true open-source relational database"

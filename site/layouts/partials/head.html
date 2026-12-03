@@ -13,6 +13,10 @@
 {{ with .Params.og_description }}<meta property="og:description" content="{{ . }}" />{{ end }}
 {{ with .Params.og_image }}<meta property="og:image" content="{{ . }}" />{{ end }}
 {{ with .Params.og_site_name }}<meta property="og:site_name" content="{{ . }}" />{{ end }}
+<meta property="og:locale" content="{{ site.Params.og_locale }}" />
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ .Site.Params.og_locale }}" />
+{{- end }}
 
 <!--====== Title ======-->
 <title>{{ .Params.html_title | default .Title }}</title>
@@ -85,4 +89,15 @@ window.fbAsyncInit = function() {
 <script type="text/javascript" src="/js/mailto-min.js"></script>
 
 {{ with .Params.source_url }}<link rel="canonical" href="https://firebirdsql.org{{ . }}" />{{ end }}
+{{- /* Languages of this page for search engines: the page and its translations; x-default is the English page. */ -}}
+{{- if gt (len .AllTranslations) 1 }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="https://firebirdsql.org{{ .Params.source_url | default .RelPermalink }}" />
+{{- end }}
+{{- range .AllTranslations }}
+{{- if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="https://firebirdsql.org{{ .Params.source_url | default .RelPermalink }}" />
+{{- end }}
+{{- end }}
+{{- end }}
 <link rel="stylesheet" href="/site-extra.css?v=8">

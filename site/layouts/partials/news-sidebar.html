@@ -1,18 +1,19 @@
-{{- /* Right column of a news page: the same "Popular" list and banners as the CMS news pages. */ -}}
+{{- /* Right column of a Markdown news page: the same "Popular" list and banners as the CMS news pages.
+       Labels: i18n "sidebar.*". Links: the English URL, changed to the translation when it exists (langurl.html). */ -}}
 <div class="all-post-sidebar">
 	<div class="most-share-post">
-		<div class="section-title"><h3 class="title">Popular</h3></div>
+		<div class="section-title"><h3 class="title">{{ i18n "sidebar.popular" }}</h3></div>
 	</div>
 	<div class="most-share-post-items">
 		{{- range $i, $p := slice
-			(dict "t" "Shop" "u" "/en/shop-products")
-			(dict "t" "All Reference Manuals" "u" "/en/reference-manuals")
+			(dict "t" (i18n "sidebar.shop") "u" "/en/shop-products")
+			(dict "t" (i18n "sidebar.manuals") "u" "/en/reference-manuals")
 			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4")
 			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine")
-			(dict "t" "Firebird Roadmap" "u" "/en/roadmap")
-			(dict "t" "Support Firebird" "u" "/en/donate") }}
+			(dict "t" (i18n "sidebar.roadmap") "u" "/en/roadmap")
+			(dict "t" (i18n "sidebar.support") "u" "/en/donate") }}
 		<div class="most-share-post-item">
-			<h3 class="title"><a href="{{ $p.u }}">{{ $p.t }}</a></h3>
+			<h3 class="title"><a href="{{ partial "langurl.html" $p.u }}">{{ $p.t }}</a></h3>
 			<div class="count"><span>{{ add $i 1 }}</span></div>
 		</div>
 		{{- end }}

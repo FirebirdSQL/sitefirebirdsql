@@ -1,0 +1,35 @@
+# Strings da interface em português do Brasil (ver docs/pt-br-translation.md).
+# Devem ser as mesmas palavras que os textos fixos das páginas em content-pt-br/.
+
+[search]
+  placeholder = "O que você está procurando?"
+  button = "Buscar"
+  aria = "Buscar"
+  title = "Busca"
+  label = "Busca no site"
+  empty = "Nenhum resultado encontrado."
+  error = "Não foi possível carregar o índice de busca."
+
+[breadcrumb]
+  home = "Início"
+
+[news]
+  events = "Notícias e eventos"
+  firebird_news = "Notícias do Firebird"
+  share_with = "Compartilhar:"
+  about_firebird = "Sobre o Firebird"
+
+[sidebar]
+  popular = "Populares"
+  shop = "Loja"
+  manuals = "Todos os manuais de referência"
+  roadmap = "Roadmap do Firebird"
+  support = "Apoie o Firebird"
+
+[meta]
+  generic_description = "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+
+# Months of dates made by the layouts (fmt-date.html): short and full names.
+[date]
+  short = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+  long = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
