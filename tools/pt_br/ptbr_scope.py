@@ -77,6 +77,8 @@ for _n in ("en-articles-of-association", "en-interbase-public-license",
            "en-procedure-for-issuing-and-review-of-grants", "en-ff-reports", "en-ff-reports-archives",
            "en-public-reports-documents", "en-doc-funding-2017", "en-website-adapt-funding-2019"):
     NOT_TRANSLATED[P + _n + ".html"] = "legal and internal documents of the Foundation"
+for _n in ("en-ff-reports", "en-ff-reports-archives"):
+    NOT_TRANSLATED[P + _n + ".html"] = "redirected to the Foundation page"
 for _n in ("en-developers-reports", "en-developers-reports-archive"):
     NOT_TRANSLATED[P + _n + ".html"] = "developer reports"
 NOT_TRANSLATED[P + "en-saturnin.html"] = "not translated (decision)"

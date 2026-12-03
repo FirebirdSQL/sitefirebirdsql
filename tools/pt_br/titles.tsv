@@ -93,7 +93,7 @@ pages/en-contributing-patches.html	Firebird: Contribuindo com patches	Contribuin
 pages/en-contributors.html	Firebird: Colaboradores	Colaboradores
 pages/en-convert-data-from-another-dbms-to-firebird.html	Firebird: Convertendo dados de outro SGBD para o Firebird	Convertendo dados de outro SGBD para o Firebird
 pages/en-denis-simonov-author.html	Firebird: Denis Simonov (autor)	Denis Simonov (autor)
-pages/en-devel-core.html	Firebird: Roadmap do Firebird	Roadmap do Firebird
+pages/en-devel-core.html	Firebird: Firebird Server	Servidor Firebird
 pages/en-devel-docs.html	Firebird: Documentação	Documentação
 pages/en-devel-jdbc-driver.html	Firebird: Driver JDBC	Driver JDBC
 pages/en-devel-lab.html	Firebird: Membros da equipe	Membros da equipe
@@ -200,3 +200,13 @@ pages/migration-framework-for-firebird.html	Firebird: Migration Framework para o
 pages/more-information-about-differences-between-firebird-and-postgresql.html	Firebird: Mais informações sobre as diferenças entre Firebird e PostgreSQL	Mais informações sobre as diferenças entre Firebird e PostgreSQL
 pages/secrets-of-firebird-query-performance.html	Firebird: Segredos do Otimizador SQL do Firebird	Segredos do Otimizador SQL do Firebird
 pages/writing-custom-providers-for-firebird.html	Firebird: Escrevendo provedores personalizados para o Firebird	Escrevendo provedores personalizados para o Firebird
+extra/emberwings-2024-01.html	Firebird: EmberWings 2024/01	EmberWings 2024/1
+extra/emberwings-2024-02.html	Firebird: EmberWings 2024/02	EmberWings 2024/2
+extra/emberwings-2024-03.html	Firebird: EmberWings 2024/03	EmberWings 2024/3
+extra/emberwings-2024-04.html	Firebird: EmberWings 2024/04	EmberWings 2024/4
+extra/emberwings-2025-01.html	Firebird: EmberWings 2025/01	EmberWings 2025/1
+extra/emberwings-2025-02.html	Firebird: EmberWings 2025/02	EmberWings 2025/2
+extra/emberwings-2025-03.html	Firebird: EmberWings 2025/03	EmberWings 2025/3
+extra/emberwings-2025-04.html	Firebird: EmberWings 2025/04	EmberWings 2025/4
+extra/emberwings-2026-01.html	Firebird: EmberWings 2026/01	EmberWings 2026/1
+extra/emberwings-2026-02.html	Firebird: EmberWings 2026/02	EmberWings 2026/2

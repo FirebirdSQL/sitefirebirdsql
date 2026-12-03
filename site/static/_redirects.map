@@ -1182,3 +1182,7 @@
 "/rss/pt/news.xml" "/rss/en/news.xml";
 "/shop" "/en/shop/";
 "/sponsors" "/en/sponsors/";
+"/en/ff-reports" "/en/firebird-foundation/";
+"/en/ff-reports/" "/en/firebird-foundation/";
+"/en/ff-reports-archives" "/en/firebird-foundation/";
+"/en/ff-reports-archives/" "/en/firebird-foundation/";

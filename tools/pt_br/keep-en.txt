@@ -1090,3 +1090,14 @@ INSERT/UPDATE/DELETE test
 Firebird for the Database Expert: Episode 4- OAT, OIT, & Sweep
 A Technical Discussion of Multi Version Read Consistency, By IBM Software Group, Toronto Laboratory August 2002,
 Technical Comparison of Oracle Database vs. IBM DB2 UDB: Focus on Performance, An Oracle White Paper, February 2002
+Mind the Bird!
+2010: Mind the Bird!
+Firebird SQL Client Library for Kotlin Multiplatform 1.0
+firebird-driver for Python 1.10.4
+virtual int getArray(Array* descriptor) = 0; // returns length of array in bytes
+int size; // number of elements
+int type; // data type of element
+const void* data; // used for generic references } array;
+tabs over spaces
+Achmed the Dead Terrorist
+legen ... wait for it .. dary
