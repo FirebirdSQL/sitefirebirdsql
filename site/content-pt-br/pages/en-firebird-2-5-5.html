@@ -1,0 +1,730 @@
+---
+title: "Firebird: Firebird 2.5.5"
+html_title: "Firebird: Firebird 2.5.5"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Firebird 2.5.5"
+menu_active: "/pt-br/server-packages/"
+source_url: "/pt-br/firebird-2-5-5/"
+source_format: new
+url: "/pt-br/firebird-2-5-5/"
+translation_of: "pages/en-firebird-2-5-5.html"
+source_sha256: "68fc01895f6b0cbfd1a0d3ef0d5742e617360b6352e51e2523b859f5342248fe"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/downloads/">Downloads</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/server-packages/">Pacotes do servidor</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/discontinued-versions/">Versões descontinuadas</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-2-5/">Firebird 2.5</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Firebird 2.5.5</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h3>Procurando o Firebird mais recente? Vá para a <a href="/en/firebird-5-0/">página de download do Firebird 5.0</a>.</h3>
+
+<p><strong>Comunicado de lançamento (Firebird 2.5.0)</strong>: <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release.pdf">English</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_German.pdf">Deutsch</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_Spanish.pdf">Espa&ntilde;ol</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_Polish.pdf">Polska</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_Vietnamese.pdf">Việt</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_Japanese.pdf">日本語</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_Romanian.pdf">Rom&acirc;nă</a> | <a href="/file/downloads/fb_2_5/Firebird_2_5_Press_Release_French.pdf">Fran&ccedil;ais</a><br />
+<br />
+Firebird 2.5.5&nbsp;<a href="/file/documentation/release_notes/html/rlsnotes255.html">Notas de versão</a> (<a href="/file/documentation/release_notes/Firebird-2_5_5-ReleaseNotes.pdf">PDF</a> available)<br />
+<br />
+<a href="/en/firebird-2-5-release-description/">Breve descrição dos novos recursos do Firebird 2.5</a><br />
+<br />
+Para mais detalhes sobre as arquiteturas do Firebird 2.5, consulte o <a href="/file/fb25_architecture_comparison.pdf">Firebird 2.5 Architecture Comparison</a> document.</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr>
+			<td align="center" width="20%"><a class="osicons" href="#Win32"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /><br />
+			<strong>Win32</strong></a></td>
+			<td align="center" width="20%"><a class="osicons" href="#Win64"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /><br />
+			<strong>Win64</strong></a></td>
+			<td align="center" width="20%"><a class="osicons" href="#Linux_x86"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /><br />
+			<strong>Linux x86</strong></a></td>
+			<td align="center" width="20%"><a class="osicons" href="#Linux_AMD64"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /><br />
+			<strong>Linux AMD64</strong></a></td>
+			<td align="center" width="20%"><a class="osicons" href="#MacOSX"><img alt="" height="30" src="/img/downloads/Finder_30_30.png" width="30" /><br />
+			<strong>Mac OS X</strong></a></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<p>&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="115">Data de lançamento</td>
+			<td width="230">Nome do arquivo</td>
+			<td width="50">Tamanho</td>
+			<td>Descrição</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird/2.5.5-Release/Firebird-2.5.5.26952-0.tar.bz2/download">Firebird-2.5.5.26952-0.tar.bz2</a></td>
+			<td>14 MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /> Win32<a name="Win32"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Classic, Superclassic e Superserver de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952_0_Win32.exe/download">Firebird-2.5.5.26952_0_Win32.exe</a></td>
+			<td>7 MB</td>
+			<td>Instalador executável do Windows para Superclassic/Classic ou Superserver completo, recomendado para usuários iniciantes</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952-0_Win32.zip/download">Firebird-2.5.5.26952-0_Win32.zip</a></td>
+			<td>11 MB</td>
+			<td>Kit zip para instalação manual/personalizada de Superclassic/Classic ou Superserver</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Embedded de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952-0_Win32_embed.zip/download">Firebird-2.5.5.26952-0_Win32_embed.zip</a></td>
+			<td>4 MB</td>
+			<td>Embedded, download separado, kit zip. Instalação personalizada necessária: leia o Guia!</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de debug de 32 bits (binário + componentes PDB)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952_0_Win32_pdb.exe/download">Firebird-2.5.5.26952_0_Win32_pdb.exe</a></td>
+			<td>12 MB</td>
+			<td>Superclassic/Classic ou Superserver completo, kit de instalação</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952-0_Win32_pdb.zip/download">Firebird-2.5.5.26952-0_Win32_pdb.zip</a></td>
+			<td>19 MB</td>
+			<td>Superclassic/Classic ou Superserver completo, kit zip</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win32/2.5.5-Release/Firebird-2.5.5.26952-0_Win32_embed_pdb.zip/download">Firebird-2.5.5.26952-0_Win32_embed_pdb.zip</a></td>
+			<td>8 MB</td>
+			<td>Embedded, download separado, kit zip</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /> Win64<a name="Win64"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Classic, Superclassic e Superserver de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952_0_x64.exe/download">Firebird-2.5.5.26952_0_x64.exe</a></td>
+			<td>10 MB</td>
+			<td>Instalador executável do Windows para Superclassic/Classic ou Superserver completo, recomendado para usuários iniciantes</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952-0_x64.zip/download">Firebird-2.5.5.26952-0_x64.zip</a></td>
+			<td>12 MB</td>
+			<td>Kit zip para instalação manual/personalizada de Superclassic/Classic ou Superserver</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Embedded de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952-0_x64_embed.zip/download">Firebird-2.5.5.26952-0_x64_embed.zip</a></td>
+			<td>5 MB</td>
+			<td>Embedded, download separado, kit zip. Instalação personalizada necessária: leia o Guia!</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de debug de 64 bits (binário + componentes PDB)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952_0_x64_pdb.exe/download">Firebird-2.5.5.26952_0_x64_pdb.exe</a></td>
+			<td>16 MB</td>
+			<td>Superclassic/Classic ou Superserver completo, kit de instalação</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952-0_x64_pdb.zip/download">Firebird-2.5.5.26952-0_x64_pdb.zip</a></td>
+			<td>21 MB</td>
+			<td>Superclassic/Classic ou Superserver completo, kit zip</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-win64/2.5.5-Release/Firebird-2.5.5.26952-0_x64_embed_pdb.zip/download">Firebird-2.5.5.26952-0_x64_embed_pdb.zip</a></td>
+			<td>9 MB</td>
+			<td>Embedded, download separado, kit zip</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /> Linux x86<a name="Linux_x86"></a></td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="4">IMPORTANTE: observação que afeta todos os builds para Linux<br />
+			A versão recomendada do kernel Linux é a 2.6.34, e o glibc deve ser versão 2.12 ou superior. Mínimo: kernel 2.6.27 e glibc 2.7.<br />
+			Se a sua versão do glibc for inferior à v.2.7, ela deve ser atualizada antes de usar o Firebird 2.5 Classic/Superclassic.</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Classic, Superclassic e Embedded de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdCS-2.5.5.26952-0.i686.rpm/download">FirebirdCS-2.5.5.26952-0.i686.rpm</a></td>
+			<td>8 MB</td>
+			<td>Servidor Superclassic/Classic, kit RPM</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdCS-2.5.5.26952-0.i686.tar.gz/download">FirebirdCS-2.5.5.26952-0.i686.tar.gz</a></td>
+			<td>7 MB</td>
+			<td>Servidor Superclassic/Classic, tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdCS-debuginfo-2.5.5.26952-0.i686.tar.gz/download">FirebirdCS-debuginfo-2.5.5.26952-0.i686.tar.gz</a></td>
+			<td>35 MB</td>
+			<td>Build de debug, servidor Superclassic/Classic, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Superserver de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdSS-2.5.5.26952-0.i686.rpm/download">FirebirdSS-2.5.5.26952-0.i686.rpm</a></td>
+			<td>7 MB</td>
+			<td>Superserver, kit RPM</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdSS-2.5.5.26952-0.i686.tar.gz/download">FirebirdSS-2.5.5.26952-0.i686.tar.gz</a></td>
+			<td>7 MB</td>
+			<td>Superserver, tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-i386/2.5.5-Release/FirebirdSS-debuginfo-2.5.5.26952-0.i686.tar.gz/download">FirebirdSS-debuginfo-2.5.5.26952-0.i686.tar.gz</a></td>
+			<td>35 MB</td>
+			<td>Build de debug, Superserver, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /> Linux AMD64<a name="Linux_AMD64"></a></td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="4">IMPORTANTE: observação que afeta todos os builds para Linux<br />
+			A versão recomendada do kernel Linux é a 2.6.34, e o glibc deve ser versão 2.12 ou superior. Mínimo: kernel 2.6.27 e glibc 2.7.<br />
+			Se a sua versão do glibc for inferior à v.2.7, ela deve ser atualizada antes de usar o Firebird 2.5 Classic/Superclassic.</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Classic, Superclassic e Embedded de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdCS-2.5.5.26952-0.amd64.rpm/download">FirebirdCS-2.5.5.26952-0.amd64.rpm</a></td>
+			<td>7 MB</td>
+			<td>Servidor Superclassic/Classic, kit RPM</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdCS-2.5.5.26952-0.amd64.tar.gz/download">FirebirdCS-2.5.5.26952-0.amd64.tar.gz</a></td>
+			<td>7 MB</td>
+			<td>Servidor Superclassic/Classic, tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdCS-debuginfo-2.5.5.26952-0.amd64.tar.gz/download">FirebirdCS-debuginfo-2.5.5.26952-0.amd64.tar.gz</a></td>
+			<td>35 MB</td>
+			<td>Build de debug, servidor Superclassic/Classic, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Superserver de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdSS-2.5.5.26952-0.amd64.rpm/download">FirebirdSS-2.5.5.26952-0.amd64.rpm</a></td>
+			<td>7 MB</td>
+			<td>Superserver, kit RPM</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdSS-2.5.5.26952-0.amd64.tar.gz/download">FirebirdSS-2.5.5.26952-0.amd64.tar.gz</a></td>
+			<td>7 MB</td>
+			<td>Superserver, tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>18 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-linux-amd64/2.5.5-Release/FirebirdSS-debuginfo-2.5.5.26952-0.amd64.tar.gz/download">FirebirdSS-debuginfo-2.5.5.26952-0.amd64.tar.gz</a></td>
+			<td>35 MB</td>
+			<td>Build de debug, Superserver, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="" height="30" src="/img/downloads/Finder_30_30.png" width="30" /> Mac OS X <a name="MacOSX"></a></td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="4">NOTE: Mac OS X users should be aware that Firebird 2.5 will run only on Mac OS X 10.7 or higher versions. If you want to use an earlier version of OS X you will need to use an earlier version of Firebird.<br />
+			<em>Os pacotes "lipo" são o Firebird Server de 64 bits com as bibliotecas cliente como fat lib (32 e 64 bits). Veja </em><a href="http://www.theconsultant.net/2005/09/macosx-operating-on-fat-files/"><em>here</em></a><em> para exemplos.</em></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Classic, Superclassic e Embedded de 64 bits do Mac OS X (Intel)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdCS-2.5.5-26952-x86_64.pkg/download">FirebirdCS-2.5.5-26952-x86_64.pkg</a></td>
+			<td>7 MB</td>
+			<td>Pacote de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdCS-2.5.5-26952-lipo-x86_64.pkg/download">FirebirdCS-2.5.5-26952-lipo-x86_64.pkg</a></td>
+			<td>11 MB</td>
+			<td>Pacote Lipo de 64 bits</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Superserver de 64 bits do Mac OS X (Intel)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdSS-2.5.5-26952-x86_64.pkg/download">FirebirdSS-2.5.5-26952-x86_64.pkg</a></td>
+			<td>7 MB</td>
+			<td>Pacote de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdSS-2.5.5-26952-lipo-x86_64.pkg/download">FirebirdSS-2.5.5-26952-lipo-x86_64.pkg</a></td>
+			<td>10 MB</td>
+			<td>Pacote Lipo de 64 bits</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Mac OS X de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdCS-2.5.5-26952-i386.pkg/download">FirebirdCS-2.5.5-26952-i386.pkg</a></td>
+			<td>7 MB</td>
+			<td>Mac OS X 10.6+ 32-bit Classic, Superclassic &amp; Embedded (Intel) package, compressed</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2015</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-MacOS-X_darwin/2.5.5-Release/FirebirdSS-2.5.5-26952-i386.pkg/download">FirebirdSS-2.5.5-26952-i386.pkg</a></td>
+			<td>7 MB</td>
+			<td>Pacote Superserver de 32 bits do Mac OS X (Intel), compactado</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Downloads</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/server-packages/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Pacotes do servidor</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-5-0-4/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 5.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-4-0-7/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 4.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-3-0-14/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 3.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/docker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Imagens Docker</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/snapshot-builds/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Builds snapshot</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/discontinued-versions/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Versões descontinuadas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/connectivity/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Conectividade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/additional-downloads/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Downloads adicionais</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dwn/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/sphinx-full-text-search/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Outros downloads</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/full-text-search-udr/" class="menulvl_3"><i class="fa fa-arrow-right"></i> UDR de busca de texto completo</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sphinx-full-text-search/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Busca de texto completo com Sphinx</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-tools/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Ferramentas e drivers de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

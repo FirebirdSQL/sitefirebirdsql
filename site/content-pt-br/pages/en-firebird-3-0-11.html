@@ -1,0 +1,620 @@
+---
+title: "Firebird: Firebird 3.0.11"
+html_title: "Firebird: Firebird 3.0.11"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Firebird 3.0.11"
+menu_active: "/pt-br/server-packages/"
+source_url: "/pt-br/firebird-3-0-11/"
+source_format: new
+url: "/pt-br/firebird-3-0-11/"
+translation_of: "pages/en-firebird-3-0-11.html"
+source_sha256: "e2e627751abdc6a7754affa5d085dba338af5ab81bbb99939db615823f88fb0d"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/downloads/">Downloads</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/server-packages/">Pacotes do servidor</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-3-0/">Firebird 3.0</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Firebird 3.0.11</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h3>Procurando o Firebird mais recente? Vá para a <a href="/en/firebird-5-0/">página de download do Firebird 5.0</a>.</h3>
+
+<p><strong>Comunicado de lançamento:</strong> <a href="/file/downloads/fb_3_0/firebird_3_0_press_release.pdf">English</a>&nbsp;| <a href="/file/downloads/fb_3_0/firebird_3_0_press_release_rus.pdf">Русский</a>&nbsp;| <a href="/file/downloads/fb_3_0/firebird_3_0_press_release_ptbr.pdf">Portugu&ecirc;s brasileiro</a></p>
+
+<p>As metas principais do Firebird 3.0 eram unificar as versões de servidor e embarcada, ambas baseadas na mesma base de código.</p>
+
+<p>As metas principais do Firebird 3.0 eram unificar a arquitetura do servidor e melhorar o suporte a plataformas de hardware SMP e multinúcleo. Objetivos paralelos eram melhorar o threading dos processos do motor e as opções de compartilhamento do cache de páginas entre threads e conexões.</p>
+
+<p><strong>Documentação:</strong> <a href="/file/documentation/release_notes/html/en/3_0/rlsnotes30.html">Notas de versão</a> (<a href="/file/documentation/release_notes/Firebird-3.0.11-ReleaseNotes.pdf">PDF</a> disponível), <a href="/file/documentation/reference_manuals/user_manuals/html/qsg3.html">Guia de iniciação rápida (Quick Start)</a> (<a href="/file/documentation/reference_manuals/user_manuals/Firebird-3-QuickStart.pdf">PDF</a> disponível) e <a href="/en/reference-manuals/">outros manuais</a>.<br />
+&nbsp;</p>
+
+<hr />
+<p>&nbsp;</p>
+
+<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+	<tbody>
+		<tr>
+			<td align="center" width="12%"><a class="osicons" href="#Win32"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /><br />
+			<strong>Win32</strong></a></td>
+			<td align="center" width="12%"><a class="osicons" href="#Win64"><img alt="Windows" height="30" src="/img/downloads/Windows_30_30.png" width="30" /><br />
+			<strong>Win64</strong></a></td>
+			<td align="center" width="12%"><a class="osicons" href="#Linux_x86"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /><br />
+			<strong>Linux x86</strong></a></td>
+			<td align="center" width="12%"><a class="osicons" href="#Linux_AMD64"><img alt="Linux" height="30" src="/img/downloads/Linux_30_30.png" width="30" /><br />
+			<strong>Linux AMD64</strong></a></td>
+			<td align="center" width="12%"><a class="osicons" href="#Android32"><img alt="Android ARM32" height="30" src="/img/downloads/Android_30_30.png" width="30" /><br />
+			<strong>Android ARM32</strong></a></td>
+			<td align="center" width="12%"><a class="osicons" href="#Android64"><img alt="Android ARM64" height="30" src="/img/downloads/Android_30_30.png" width="30" /><br />
+			<strong>Android ARM64</strong></a></td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="115">Data de lançamento</td>
+			<td width="230">Nome do arquivo</td>
+			<td width="50">Tamanho</td>
+			<td>Descrição</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0.tar.bz2">Firebird-3.0.11.33703-0.tar.bz2</a></td>
+			<td>13 MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Windows" src="/img/downloads/Windows_30_30.png" style="width: 30px; height: 30px;" /> Win32<a name="Win32"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703_0_Win32.exe">Firebird-3.0.11.33703_0_Win32.exe</a></td>
+			<td>7 MB</td>
+			<td>Instalador executável do Windows, recomendado para usuários iniciantes</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0_Win32.zip">Firebird-3.0.11.33703-0_Win32.zip</a></td>
+			<td>12 MB</td>
+			<td>Kit zip para instalação manual/personalizada</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de debug de 32 bits (binário + componentes PDB)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703_0_Win32_pdb.exe">Firebird-3.0.11.33703_0_Win32_pdb.exe</a></td>
+			<td>9 MB</td>
+			<td>Instalador executável do Windows (com informações de debug)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0_Win32_pdb.zip">Firebird-3.0.11.33703-0_Win32_pdb.zip</a></td>
+			<td>26 MB</td>
+			<td>Kit zip para instalação manual/personalizada (com informações de debug)</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Windows" src="/img/downloads/Windows_30_30.png" style="width: 30px; height: 30px;" /> Win64<a name="Win64"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703_0_x64.exe">Firebird-3.0.11.33703_0_x64.exe</a></td>
+			<td>9 MB</td>
+			<td>Instalador executável do Windows, recomendado para usuários iniciantes</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0_x64.zip">Firebird-3.0.11.33703-0_x64.zip</a></td>
+			<td>14 MB</td>
+			<td>Kit zip para instalação manual/personalizada</td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de debug de 64 bits (binário + componentes PDB)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703_0_x64_pdb.exe">Firebird-3.0.11.33703_0_x64_pdb.exe</a></td>
+			<td>13 MB</td>
+			<td>Instalador executável do Windows (com informações de debug)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0_x64_pdb.zip">Firebird-3.0.11.33703-0_x64_pdb.zip</a></td>
+			<td>28 MB</td>
+			<td>Kit zip para instalação manual/personalizada (com informações de debug)</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Linux" src="/img/downloads/Linux_30_30.png" style="width: 30px; height: 30px;" /> Linux x86<a name="Linux_x86"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0.i686.tar.gz">Firebird-3.0.11.33703-0.i686.tar.gz</a></td>
+			<td>8 MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-debuginfo-3.0.11.33703-0.i686.tar.gz">Firebird-debuginfo-3.0.11.33703-0.i686.tar.gz</a></td>
+			<td>79 MB</td>
+			<td>Build de debug, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Linux" src="/img/downloads/Linux_30_30.png" style="width: 30px; height: 30px;" /> Linux AMD64<a name="Linux_AMD64"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0.amd64.tar.gz">Firebird-3.0.11.33703-0.amd64.tar.gz</a></td>
+			<td>8&nbsp;MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-debuginfo-3.0.11.33703-0.amd64.tar.gz">Firebird-debuginfo-3.0.11.33703-0.amd64.tar.gz</a></td>
+			<td>81 MB</td>
+			<td>Build de debug, tarball compactado</td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="4"><strong>IMPORTANT!</strong><br />
+			Os builds para Android não foram exaustivamente testados, portanto devem ser tratados como experimentais.<br />
+			Informe quaisquer problemas que encontrar para o <a href="/en/devel-mailing-lists/">lista de discussão de desenvolvimento</a>.</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Android" src="/img/downloads/Android_30_30.png" style="width: 30px; height: 30px;" /> Android ARM32<a name="Android32"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0.arm.tar.gz">Firebird-3.0.11.33703-0.arm.tar.gz</a></td>
+			<td>11 MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-withDebugInfo-3.0.11.33703-0.arm.tar.gz">Firebird-withDebugInfo-3.0.11.33703-0.arm.tar.gz</a></td>
+			<td>43 MB</td>
+			<td>Build de debug, tarball compactado</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4"><img alt="Android" src="/img/downloads/Android_30_30.png" style="width: 30px; height: 30px;" /> Android ARM64<a name="Android64"></a></td>
+		</tr>
+		<tr class="Table_Subsubtitle">
+			<td colspan="4">Kits de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-3.0.11.33703-0.arm64.tar.gz">Firebird-3.0.11.33703-0.arm64.tar.gz</a></td>
+			<td>13 MB</td>
+			<td>Tarball compactado</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>4 de agosto de 2023</td>
+			<td><a href="https://github.com/FirebirdSQL/firebird/releases/download/v3.0.11/Firebird-withDebugInfo-3.0.11.33703-0.arm64.tar.gz">Firebird-withDebugInfo-3.0.11.33703-0.arm64.tar.gz</a></td>
+			<td>44 MB</td>
+			<td>Build de debug, tarball compactado</td>
+		</tr>
+	</tbody>
+</table>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Downloads</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/server-packages/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Pacotes do servidor</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-5-0-4/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 5.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-4-0-7/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 4.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-3-0-14/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 3.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/docker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Imagens Docker</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/snapshot-builds/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Builds snapshot</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/discontinued-versions/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Versões descontinuadas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/connectivity/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Conectividade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/additional-downloads/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Downloads adicionais</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dwn/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/sphinx-full-text-search/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Outros downloads</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/full-text-search-udr/" class="menulvl_3"><i class="fa fa-arrow-right"></i> UDR de busca de texto completo</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sphinx-full-text-search/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Busca de texto completo com Sphinx</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-tools/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Ferramentas e drivers de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

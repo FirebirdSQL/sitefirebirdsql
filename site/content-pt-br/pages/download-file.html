@@ -1,0 +1,187 @@
+---
+title: "Firebird: Download"
+html_title: "Firebird: Download"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+menu_active: ""
+source_url: "/pt-br/download-file/"
+source_format: download
+url: "/pt-br/download-file/"
+translation_of: "pages/download-file.html"
+source_sha256: "bb07771d1cd76c8523f879aa43869b47173261ae33c0a3e8f377be65c73b0974"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item active">Download</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <div class="thank-you-container">
+                        <h1>Obrigado por escolher o Firebird!</h1>
+                        
+                        <p>Obrigado por confiar no Firebird para as suas necessidades de banco de dados!</p>
+
+                        <div class="download-fallback">
+                            <p>Se o seu download não começou automaticamente, clique no link abaixo:</p>
+                            <a href="#" id="fb-download-link" class="direct-download-link" download>
+                                Baixar o Firebird diretamente
+                            </a>
+                        </div>
+                    </div>
+                  
+                  <br />
+                  <p>
+                    <span style="color: rgb(0, 0, 0); font-size: 18px;">
+                      <span style="font-weight: bold;">Assine agora as notícias do Firebird!</span>
+                    </span>
+                    <br />
+                    
+                    <div>
+  <iframe frameborder="0"
+    height="150" 
+    scrolling="no" 
+    src="https://firebirdfoundation.substack.com/embed" 
+    style="border:1px solid #EEE; background:white;" 
+    width="100%" 
+    allow="encrypted-media"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+                    
+                    <!-- <iframe frameborder="0" height="150" scrolling="no" src="https://firebirdfoundation.substack.com/embed" style="border:1px solid #EEE; background:white;" width="480"></iframe> -->
+                    <br />
+Você não quer perder uma notícia importante sobre o novo lançamento ou uma atualização indispensável, certo?<br />
+Observe que você terá que confirmar sua assinatura clicando em um link de confirmação no e-mail automático de registro.
+                  	</p>
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="text/javascript">
+
+(function() {
+
+    var fileUrl = (function () {
+        var u = new URLSearchParams(location.search).get('file') || '';
+        try { var h = new URL(u).hostname; } catch (e) { return ''; }
+        // Only known download hosts: no open redirect.
+        var ok = /(^|\.)(github\.com|githubusercontent\.com|sourceforge\.net|firebirdsql\.org)$/.test(h);
+        if (ok) { var a = document.getElementById('fb-download-link'); if (a) a.href = u; }
+        return ok ? u : '';
+    })();
+
+    
+    function initDownload() {
+        if (fileUrl) {
+            setTimeout(function() {
+                window.location.href = fileUrl;
+            }, 1000);
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDownload);
+    } else {
+        initDownload();
+    }
+    
+})();
+
+</script>
+
+
