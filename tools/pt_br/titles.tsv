@@ -45,3 +45,158 @@ pages/en-firebird-2-5-2-upd1.html	Firebird: Firebird 2.5.2 Atualização de segu
 pages/en-firebird-2-5-3-upd1.html	Firebird: Firebird 2.5.3 Atualização de segurança 1	Firebird 2.5.3 Atualização de segurança 1
 pages/en-firebird-2-5-3.html	Firebird: Firebird 2.5.3 Atualização de segurança 1	Firebird 2.5.3 Atualização de segurança 1
 pages/en-firebird-2-5-release-description.html	Firebird: Descrição do lançamento do Firebird 2.5	Descrição do lançamento do Firebird 2.5
+extra/case-study-wbchess.html	Firebird: Workbook Chess (wbchess.com)	Workbook Chess
+extra/firebird-qa-en.html	Firebird: Como funciona o QA do Firebird e por que ele precisa ficar mais forte	Como funciona o QA do Firebird e por que ele precisa ficar mais forte
+extra/foundation-features.html	Firebird Foundation: apoie os recursos do Firebird	Firebird Foundation
+pages/detailed-features-of-firebird-5-2nd-edition.html	Firebird: Recursos detalhados do Firebird 5, 2ª edição	Recursos detalhados do Firebird 5, 2ª edição
+pages/en-ann-harrison-s-reminiscences-on-interbase-s-beginnings.html	Firebird: Recordações de Ann Harrison sobre os primórdios do InterBase	Recordações de Ann Harrison sobre os primórdios do InterBase
+pages/en-archives.html	Firebird: Arquivos	Arquivos
+pages/en-autostarting-interbase-firebird-on-linux.html	Firebird: Início automático do InterBase/Firebird no Linux	Início automático do InterBase/Firebird no Linux
+pages/en-blogs.html	Firebird: Blogs	Blogs
+pages/en-books.html	Firebird: Livros	Livros
+pages/en-branding-blacklist.html	Firebird: Lista negra da marca	Lista negra da marca
+pages/en-branding-policy.html	Firebird: FAQ da marca Firebird	FAQ da marca Firebird
+pages/en-building-the-code-posix.html	Firebird: Compilando o código no POSIX	Compilando o código no POSIX
+pages/en-building-the-code-windows.html	Firebird: Compilando o código no Windows	Compilando o código no Windows
+pages/en-building-the-code.html	Firebird: Compilando o código	Compilando o código
+pages/en-case-studies-catalog-2ls-limited-delivers-grip-the-usable-recruitment-software-solution-9891.html	Firebird: 2LS Limited entrega o GRIP, a solução de software de recrutamento prática	2LS Limited entrega o GRIP, a solução de software de recrutamento prática
+pages/en-case-studies-catalog-delta-quadrant-horizons-all-you-need-to-conquer-the-galaxy-9976.html	Firebird: Delta Quadrant: Horizons. Tudo o que você precisa para conquistar a galáxia	Delta Quadrant: Horizons. Tudo o que você precisa para conquistar a galáxia
+pages/en-case-studies-catalog-document-management-solutions-for-businesses-9892.html	Firebird: Soluções de gerenciamento de documentos para empresas	Soluções de gerenciamento de documentos para empresas
+pages/en-case-studies-catalog-masa-statistical-analysis-and-plan-optimization-solution-for-industrial-plants-53264.html	Firebird: MASA — solução de análise estatística e otimização de planos para plantas industriais	MASA — análise estatística e otimização de planos para plantas industriais
+pages/en-case-studies-catalog-medical-analytical-system-for-moscow-city-hospital-31-12651.html	Firebird: Sistema analítico médico para o Hospital Municipal nº 31 de Moscou	Sistema analítico médico do Hospital Municipal nº 31 de Moscou
+pages/en-case-studies-catalog-point-of-sale-systems-for-the-carwash-industry-12664.html	Firebird: Sistemas de ponto de venda para o setor de lavagem de carros	Sistemas de ponto de venda para o setor de lavagem de carros
+pages/en-case-studies-catalog-production-safety-in-the-graphic-industry-15334.html	Firebird: Segurança de produção na indústria gráfica	Segurança de produção na indústria gráfica
+pages/en-case-studies-catalog-streamsoft-38114.html	Firebird: Streamsoft	Streamsoft
+pages/en-case-studies-catalog-xpertbilling-a-robust-and-fully-featured-customer-care-billing-system-for-the-telecoms-9988.html	Firebird: XPertBilling®: um sistema robusto e completo de faturamento e customer care para telecom	XPertBilling®: sistema de faturamento para telecom
+pages/en-case-studies-catalog.html	Firebird: Catálogo de estudos de caso	Catálogo de estudos de caso
+pages/en-case-studies.html	Firebird: Estudos de caso	Estudos de caso
+pages/en-certified-firebird-professionals.html	Firebird: Profissionais Certificados Firebird	Profissionais Certificados Firebird
+pages/en-certified0001.html	Firebird: certified1	certified1
+pages/en-certified0002.html	Firebird: certified2	certified2
+pages/en-certified0003.html	Firebird: certified3	certified3
+pages/en-certified0004.html	Firebird: certified4	certified4
+pages/en-certified0005.html	Firebird: certified5	certified5
+pages/en-certified0006.html	Firebird: certified6	certified6
+pages/en-certified0007.html	Firebird: certified7	certified7
+pages/en-certified0008.html	Firebird: certified8	certified8
+pages/en-certified0009.html	Firebird: certified9	certified9
+pages/en-certified0010.html	Firebird: certified10	certified10
+pages/en-certified0011.html	Firebird: certified11	certified11
+pages/en-certified0012.html	Firebird: certified12	certified12
+pages/en-code-repository.html	Firebird: Repositório de código	Repositório de código
+pages/en-coding-style.html	Firebird: Estilo de código	Estilo de código
+pages/en-community-mailing-lists.html	Firebird: Listas de discussão	Listas de discussão
+pages/en-community-support.html	Firebird: Listas de discussão	Listas de discussão
+pages/en-connecting-to-firebird-1-5-on-linux.html	Firebird: Conectando ao Firebird 1.5 no Linux	Conectando ao Firebird 1.5 no Linux
+pages/en-contact-us.html	Firebird: Contato	Contato
+pages/en-contributing-patches.html	Firebird: Contribuindo com patches	Contribuindo com patches
+pages/en-contributors.html	Firebird: Colaboradores	Colaboradores
+pages/en-convert-data-from-another-dbms-to-firebird.html	Firebird: Convertendo dados de outro SGBD para o Firebird	Convertendo dados de outro SGBD para o Firebird
+pages/en-denis-simonov-author.html	Firebird: Denis Simonov (autor)	Denis Simonov (autor)
+pages/en-devel-core.html	Firebird: Roadmap do Firebird	Roadmap do Firebird
+pages/en-devel-docs.html	Firebird: Documentação	Documentação
+pages/en-devel-jdbc-driver.html	Firebird: Driver JDBC	Driver JDBC
+pages/en-devel-lab.html	Firebird: Membros da equipe	Membros da equipe
+pages/en-devel-mailing-lists.html	Firebird: Listas de discussão	Listas de discussão
+pages/en-devel-net-provider.html	Firebird: Provedor .NET	Provedor .NET
+pages/en-devel-odbc-driver.html	Firebird: Driver ODBC	Driver ODBC
+pages/en-devel-php-driver.html	Firebird: Driver PHP	Driver PHP
+pages/en-devel-python-driver.html	Firebird: Drivers e bibliotecas Python	Drivers e bibliotecas Python
+pages/en-devel-qa.html	Firebird: Garantia de qualidade	Garantia de qualidade
+pages/en-donors.html	Firebird: Doadores e patrocinadores anteriores	Doadores e patrocinadores anteriores
+pages/en-drivers-documentation.html	Firebird: Documentação de drivers	Documentação de drivers
+pages/en-drivers.html	Firebird: Driver JDBC	Driver JDBC
+pages/en-enterprise-subscription-plans-for-firebird-ibsurgeon.html	Firebird: Planos de assinatura corporativa para o Firebird	Planos de assinatura corporativa para o Firebird
+pages/en-events.html	Firebird: Eventos	Eventos
+pages/en-external-documentation.html	Firebird: Documentação externa	Documentação externa
+pages/en-fast-reports.html	Firebird: Fast Reports	Fast Reports
+pages/en-featured-products-book-detailed-new-features-of-firebird-5-2nd-edition.html	Firebird: Recursos detalhados do Firebird 5, 2ª edição	Recursos detalhados do Firebird 5, 2ª edição
+pages/en-featured-products-book-secrets-of-firebird-sql-optimizer.html	Firebird: Segredos do Otimizador SQL do Firebird	Segredos do Otimizador SQL do Firebird
+pages/en-firebird-1-5-character-sets-collations.html	Firebird: Conjuntos de caracteres e collations do Firebird 1.5	Conjuntos de caracteres e collations do Firebird 1.5
+pages/en-firebird-2-0-enhancements.html	Firebird: Aprimoramentos do Firebird 2.0	Aprimoramentos do Firebird 2.0
+pages/en-firebird-2016-tour-big-databases.html	Firebird: Turnê Firebird 2015: Grandes bancos de dados	Turnê Firebird 2015: Grandes bancos de dados
+pages/en-firebird-2019-conference-workshop-all-about-transactions.html	Firebird: Conferência Firebird 2019: Workshop "Tudo sobre transações"	Conferência Firebird 2019: Workshop "Tudo sobre transações"
+pages/en-firebird-brand-faq.html	Firebird: FAQ da marca Firebird	FAQ da marca Firebird
+pages/en-firebird-brand-protection.html	Firebird: Protegendo a marca Firebird	Protegendo a marca Firebird
+pages/en-firebird-conference-2011-topics.html	Firebird: Conferência Firebird 2011: principais temas	Conferência Firebird 2011: principais temas
+pages/en-firebird-conference-2011.html	Firebird: Conferência Firebird 2011	Conferência Firebird 2011
+pages/en-firebird-conference-2012-main-topics.html	Firebird: Conferência Firebird 2012: principais temas	Conferência Firebird 2012: principais temas
+pages/en-firebird-conference-2012.html	Firebird: Conferência Firebird 2012	Conferência Firebird 2012
+pages/en-firebird-conference-2014.html	Firebird: Conferência Firebird 2014	Conferência Firebird 2014
+pages/en-firebird-conference-2016.html	Firebird: Conferência Firebird 2016	Conferência Firebird 2016
+pages/en-firebird-conference-2019-detailed-descriptions-of-all-talks-and-workshops.html	Firebird: Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops	Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops
+pages/en-firebird-conference-2019.html	Firebird: Conferência Firebird 2019	Conferência Firebird 2019
+pages/en-firebird-conference-tour-2013.html	Firebird: Turnê Firebird 2013	Turnê Firebird 2013
+pages/en-firebird-date-literals.html	Firebird: Literais de data no Firebird	Literais de data no Firebird
+pages/en-firebird-foundation-retrospective.html	Firebird: Firebird Foundation: uma retrospectiva	Firebird Foundation: uma retrospectiva
+pages/en-firebird-foundation.html	Firebird: Firebird Foundation	Firebird Foundation
+pages/en-firebird-gloat-logos.html	Firebird: Logos comemorativos do Firebird	Logos comemorativos do Firebird
+pages/en-firebird-international-conference-2014-main-topics.html	Firebird: Conferência Internacional Firebird 2014: principais temas	Conferência Internacional Firebird 2014: principais temas
+pages/en-firebird-performance-tour-2019.html	Firebird: Turnê de Desempenho Firebird 2018	Turnê de Desempenho Firebird 2018
+pages/en-firebird-performance-webinar-26-nov-2024.html	Firebird: Webinar de Desempenho Firebird (26-NOV-2024)	Webinar de Desempenho Firebird (26-NOV-2024)
+pages/en-firebird-rdbms.html	Firebird: Firebird RDBMS	Firebird RDBMS
+pages/en-firebird-seminar-feedback.html	Firebird: Depoimentos dos participantes do seminário Firebird 2017	Depoimentos dos participantes do seminário Firebird 2017
+pages/en-firebird-technical-specifications.html	Firebird: Especificações técnicas do Firebird	Especificações técnicas do Firebird
+pages/en-firebird-test-suite.html	Firebird: Suíte de testes do Firebird	Suíte de testes do Firebird
+pages/en-firebird-tour-2013-details.html	Firebird: Turnê Firebird 2013: programação detalhada	Turnê Firebird 2013: programação detalhada
+pages/en-firebird-tour-2015.html	Firebird: Turnê de Primavera Firebird 2015	Turnê de Primavera Firebird 2015
+pages/en-firebird-tour-2017-optimization.html	Firebird: Turnê Firebird 2017: Otimização de Desempenho	Turnê Firebird 2017: Otimização de Desempenho
+pages/en-firebird-tour-moscow.html	Firebird: Turnê Firebird: Moscou, 4 de junho de 2014	Turnê Firebird: Moscou, 4 de junho de 2014
+pages/en-further-recollections-from-ann-harrison.html	Firebird: Novas recordações de Ann Harrison	Novas recordações de Ann Harrison
+pages/en-get-help.html	Firebird: Obter ajuda	Obter ajuda
+pages/en-get-involved.html	Firebird: Participe	Participe
+pages/en-historical-reference.html	Firebird: Referência histórica	Referência histórica
+pages/en-how-jim-starkey-remembers-it.html	Firebird: Como Jim Starkey se lembra	Como Jim Starkey se lembra
+pages/en-how-to-become-a-sponsor.html	Firebird: Como se tornar um patrocinador	Como se tornar um patrocinador
+pages/en-how-to-report-bugs.html	Firebird: Como reportar bugs	Como reportar bugs
+pages/en-how-we-installed-interbase-6-on-red-hat-6-2-7.html	Firebird: Como instalamos o InterBase 6 no Red Hat 6.2 e 7	Como instalamos o InterBase 6 no Red Hat 6.2 e 7
+pages/en-ibphoenix.html	Firebird: IBPhoenix	IBPhoenix
+pages/en-ibsurgeon-firebirdsql.html	Firebird: IBSurgeon	IBSurgeon
+pages/en-ibsurgeon.html	Firebird: IBSurgeon	IBSurgeon
+pages/en-instant-gbak-restore-on-win2k.html	Firebird: GBAK e RESTORE instantâneos no Win2K	GBAK e RESTORE instantâneos no Win2K
+pages/en-is-firebird-4-slower-than-firebird-3-no-it-is-not.html	Firebird: O Firebird 4 é mais lento que o Firebird 3? Não, não é.	O Firebird 4 é mais lento que o Firebird 3? Não, não é.
+pages/en-iso-9075-sql-standard-keywords-reserved-words.html	Firebird: Palavras-chave/reservadas do padrão SQL ISO 9075	Palavras-chave/reservadas do padrão SQL ISO 9075
+pages/en-issue-tracker.html	Firebird: Rastreador de problemas	Rastreador de problemas
+pages/en-licensing.html	Firebird: Licenciamento	Licenciamento
+pages/en-logos.html	Firebird: Logos	Logos
+pages/en-mailing-lists.html	Firebird: Listas de discussão	Listas de discussão
+pages/en-map.html	Firebird: Mapa do site	Mapa do site
+pages/en-methodology-and-tools.html	Firebird: Metodologia e ferramentas	Metodologia e ferramentas
+pages/en-more-drivers.html	Firebird: Mais drivers	Mais drivers
+pages/en-multi-version-concurrency-control.html	Firebird: Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão	Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão
+pages/en-net-examples-of-use.html	Firebird: .NET — exemplos de uso	.NET — exemplos de uso
+pages/en-news-portals.html	Firebird: Portais de notícias	Portais de notícias
+pages/en-news.html	Firebird: Notícias e eventos	Notícias e eventos
+pages/en-professional-support.html	Firebird: Suporte profissional	Suporte profissional
+pages/en-project-structure.html	Firebird: Estrutura do projeto	Estrutura do projeto
+pages/en-redsoft-red-soft.html	Firebird: RED SOFT	RED SOFT
+pages/en-regional-sites.html	Firebird: Sites regionais	Sites regionais
+pages/en-release-notes.html	Firebird: Notas de versão	Notas de versão
+pages/en-release-policy.html	Firebird: Política de lançamento	Política de lançamento
+pages/en-roadmap-v6.html	Firebird: Roadmap v6	Roadmap v6
+pages/en-some-solutions-to-old-problems.html	Firebird: Algumas soluções para problemas antigos	Algumas soluções para problemas antigos
+pages/en-some-stored-procedures-to-massage-dates.html	Firebird: Algumas stored procedures para manipular datas	Algumas stored procedures para manipular datas
+pages/en-sponsors.html	Firebird: Patrocinadores	Patrocinadores
+pages/en-sql-conformance.html	Firebird: Conformidade com o padrão SQL	Conformidade com o padrão SQL
+pages/en-subscribe.html	Firebird: Assine	Assine
+pages/en-team-members.html	Firebird: Membros da equipe	Membros da equipe
+pages/en-testimonials.html	Firebird: Depoimentos	Depoimentos
+pages/en-third-party-docs-and-articles.html	Firebird: Documentação e artigos de terceiros	Documentação e artigos de terceiros
+pages/en-white-papers-presentations.html	Firebird: White papers e apresentações	White papers e apresentações
+pages/en-writing-udfs-for-interbase.html	Firebird: Escrevendo UDFs para InterBase	Escrevendo UDFs para InterBase
+pages/en-writing-udfs-in-delphi-for-interbase-firebird.html	Firebird: Escrevendo UDFs em Delphi para Interbase/Firebird	Escrevendo UDFs em Delphi para Interbase/Firebird
+pages/encryption-plugin-framework-for-firebird.html	Firebird: Framework de plugins de criptografia para o Firebird	Framework de plugins de criptografia
+pages/fast-reports-reporting-vcl.html	Firebird: FastReport Reporting VCL	FastReport Reporting VCL
+pages/fastreport-net-ultimate.html	Firebird: FastReport .NET Ultimate	FastReport .NET Ultimate
+pages/fastreport-vcl-reporting-lazarus.html	Firebird: FastReport VCL Reporting Lazarus	FastReport VCL Reporting Lazarus
+pages/firebird-associate.html	Firebird: Firebird Associate	Firebird Associate
+pages/firebird-partner.html	Firebird: Firebird Partner	Firebird Partner
+pages/firstaid.html	Firebird: FirstAID	FirstAID
+pages/hqbird.html	Firebird: HQbird	HQbird
+pages/ibsurgeon-firebird-configuration-optimization-audit-incident.html	Firebird: Incidente de configuração/otimização/auditoria da IBSurgeon para o Firebird	Incidente de configuração/otimização/auditoria da IBSurgeon
+pages/ibsurgeon-recovery-service-for-firebird.html	Firebird: Serviço de recuperação da IBSurgeon para o Firebird	Serviço de recuperação da IBSurgeon para o Firebird
+pages/joinfirebird.html	Firebird: Associe-se ao Firebird	Associe-se ao Firebird
+pages/migration-framework-for-firebird.html	Firebird: Migration Framework para o Firebird	Migration Framework para o Firebird
+pages/more-information-about-differences-between-firebird-and-postgresql.html	Firebird: Mais informações sobre as diferenças entre Firebird e PostgreSQL	Mais informações sobre as diferenças entre Firebird e PostgreSQL
+pages/secrets-of-firebird-query-performance.html	Firebird: Segredos do Otimizador SQL do Firebird	Segredos do Otimizador SQL do Firebird
+pages/writing-custom-providers-for-firebird.html	Firebird: Escrevendo provedores personalizados para o Firebird	Escrevendo provedores personalizados para o Firebird

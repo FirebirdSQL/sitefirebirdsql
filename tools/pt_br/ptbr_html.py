@@ -18,6 +18,7 @@ TRANSLATABLE_ATTRS = {"alt", "title", "aria-label"}
 
 WS = re.compile(r"\s+")
 TAG_RE = re.compile(r"(<[^>]+>)", re.S)   # the group keeps the tags in the result of split()
+PH_RE = re.compile(r"(\x00\d+\x00)")      # the placeholders of _Protected, kept in the split
 A_START = re.compile(r'<a\b[^>]*\bhref="([^"]*)"', re.I)
 ATTR_RE = re.compile(r'\b(alt|title)="([^"]*)"', re.I)
 
@@ -176,15 +177,9 @@ def translate_fixed(body, en_rel, en_pages, titles, chrome, extra=None):
     own = en_pages.labels_of_file(en_rel)
     own_pt = titles.get(en_rel, {}).get("short")
     parts = TAG_RE.split(p.text)
-    # parts: text, tag, text, tag, ... ; a text followed by <a href> ... no: the text follows the tag
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            parts[i] = ATTR_RE.sub(lambda m: '%s="%s"' % (m.group(1), table.get(norm(m.group(2)), m.group(2))), part)
-            continue
-        core = part.strip()
-        if not core or "\x00" in core:
-            continue
-        lead, trail = part[:len(part) - len(part.lstrip())], part[len(part.rstrip()):]
+    # parts: text, tag, text, tag, ...
+    def one_core(core, i):
+        """The Portuguese text for one text piece, or None when no rule matches it."""
         new = table.get(norm(core))
         if new is None:
             # the link text may equal the title of the page it links to; the <a> start tag is
@@ -205,9 +200,36 @@ def translate_fixed(body, en_rel, en_pages, titles, chrome, extra=None):
                     new = titles.get(info["file"], {}).get("short")
             if new is None and norm(core) in {norm(x) for x in own}:
                 new = own_pt
-        if new is None:
-            new = translate_dates(core)
-        parts[i] = lead + new + trail
+        return new
+
+    for i, part in enumerate(parts):
+        if i % 2 == 1:
+            parts[i] = ATTR_RE.sub(lambda m: '%s="%s"' % (m.group(1), table.get(norm(m.group(2)), m.group(2))), part)
+            continue
+        core = part.strip()
+        if not core:
+            continue
+        if "\x00" not in part:
+            lead, trail = part[:len(part) - len(part.lstrip())], part[len(part.rstrip()):]
+            new = one_core(core, i)
+            if new is None:
+                new = translate_dates(core)
+            parts[i] = lead + new + trail
+        else:
+            # a sentence with inline code: the placeholders stand for the <code> blocks;
+            # translate each text segment around them, keep the placeholders as they are
+            pieces = PH_RE.split(part)
+            for k, piece in enumerate(pieces):
+                if k % 2 == 1 or not piece.strip():
+                    continue
+                core = piece.strip()
+                lead = piece[:len(piece) - len(piece.lstrip())]
+                trail = piece[len(piece.rstrip()):]
+                new = one_core(core, i)
+                if new is None:
+                    new = translate_dates(core)
+                pieces[k] = lead + new + trail
+            parts[i] = "".join(pieces)
     result = p.restore("".join(parts))
     # only texts and the translatable attributes change: the tag skeleton must be the same
     if skeleton(tokenize(result)) != skeleton(tokenize(body)):

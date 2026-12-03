@@ -37,3 +37,1056 @@ Operations Guide
 Migration Guide
 Data Definition
 Developer's Guide
+Anti-Black Friday: this Friday, don't save. Give.
+Entity Framework Core 11 provider for Firebird is ready
+VIDEO: NGRAM indexes in Firebird: fast substring search without a full scan
+How Firebird QA works and why it needs to be stronger
+Crowdfunding to improve Firebird QA
+Digest of of Q3 2026 Firebird News
+EmberWings 2026/3 Is Now Available
+Video: Materialized Views in Firebird
+Video: Part 2 of Typical SQL Query Optimization Mistakes for Firebird
+Migration Guide to Firebird 4
+Migration Guide to Firebird 3
+The Firebird Book Second Edition
+The Firebird Book Second Edition in print format
+The Firebird Book: A Reference for Database Developers
+Vol. 2: Developing with Firebird Data ISBN-10:
+Vol. 3: Administering Firebird Servers and Databases ISBN-10:
+cd /etc/rc.d/rc3.d
+ln -s /etc/rc.d/init.d/ibserver S86ibserver
+ln -s /etc/rc.d/init.d/ibserver K40ibserver
+#!/bin/sh
+# file name ibserver
+# ibserver script - Start/stop the InterBase daemon
+# Set these environment variables if and only if they are not set.
+: ${INTERBASE:=/opt/interbase}
+: ${ISC_USER:=SYSDBA}
+: ${ISC_PASSWORD:=masterkey}
+# WARNING: in a real-world installation, you should not put the
+# SYSDBA password in a publicly-readable file. To protect it:
+# chmod 700 ibserver.sh; chown root ibserver.sh
+export INTERBASE
+export ISC_USER
+export ISC_PASSWORD
+ibserver_start()
+# This example assumes the InterBase server is
+# being started as UNIX user ¡¯interbase¡¯.
+echo '$INTERBASE/bin/ibmgr -start -forever' | su root
+ibserver_stop()
+# No need to su, since $ISC_USER and $ISC_PASSWORD validate us.
+$INTERBASE/bin/ibmgr -shut -password $ISC_PASSWORD
+case $1 in
+'start') ibserver_start ;;
+'start_msg') echo 'InterBase Server starting...\c' ;;
+'stop') ibserver_stop ;;
+'stop_msg') echo 'InterBase Server stopping...\c' ;;
+*) echo 'Usage: $0 { start | stop }' ; exit 1 ;;
+Articles of Association
+INTEGER and SMALLINT data types (including all spellings)
+REAL, DOUBLE PRECISON, and FLOAT data types
+DECIMAL and NUMERIC data types
+Implicit casting among the numeric data types
+CHARACTER data type (including all its spellings)
+CHARACTER VARYING data type (including all its spellings)
+Character literals
+Character concatenation
+UPPER and LOWER functions
+Implicit casting among the fixed-length and variable-length character string types
+Character comparison
+GROUP BY clause
+GROUP BY can contain columns not in
+Select list items can be renamed
+Qualified * in select list
+Correlation names in the FROM clause
+Rename columns in the FROM clause
+Basic predicates and search conditions
+BETWEEN predicate
+IN predicate with list of values
+Subqueries in comparison predicate
+Subqueries in IN predicate
+Subqueries in quantified comparison predicate
+Search condition
+UNION ALL table operator
+Columns combined via table operators need not have exactly the same data type
+Table operators in subqueries
+SELECT privilege at the table level
+INSERT privilege at the table level
+UPDATE privilege at the table level
+UPDATE privilege at the column level
+REFERENCES privilege at the table level
+REFERENCES privilege at the column level
+WITH GRANT OPTION
+ALL quantifier
+ORDER BY columns need not be in select list
+Value expressions in ORDER BY clause
+WITH HOLD cursors
+Null value support (nulls in lieu of values)
+NOT NULL constraints
+UNIQUE constraints of NOT NULL columns
+Basic FOREIGN KEY constraint with the NO ACTION default for both referential delete action and referential update action
+NOT NULL inferred on PRIMARY KEY
+Names in a foreign key can be specified in any order
+Transaction support
+SET TRANSACTION statement: READ ONLY and READ WRITE clauses
+Updatable queries with subqueries
+SQLSTATE support
+Module language
+CREATE TABLE statement to create persistent base tables
+Inner join (but not necessarily the INNER keyword)
+Outer joins can be nested
+The inner table in a left or right outer join can also be used in an inner join
+All comparison operators are supported (rather than just =)
+Basic date and time
+DATE data type (including support of DATE literal)
+TIME data type (including support of TIME literal) with fractional seconds precision of at least 0
+TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6
+Comparison predicate on DATE, TIME, and TIMESTAMP data types
+Explicit CAST between datetime types and character string types
+CURRENT_DATE
+UNION and EXCEPT in views
+WHERE, GROUP BY, and HAVING clauses supported in queries with grouped views
+Multiple tables supported in queries with grouped views
+Set functions supported in queries with grouped views
+Subqueries with GROUP BY and HAVING clauses and grouped views
+Single row SELECT with GROUP BY and HAVING clauses and grouped views
+CASE expression
+Simple CASE
+Searched CASE
+CREATE TABLE for persistent base tables
+CREATE VIEW: WITH CHECK OPTION
+User-defined functions with no overloading
+User-defined stored procedures with no overloading
+IN predicate with one list element
+Embedded Ada
+Embedded C
+Embedded COBOL
+Embedded Fortran
+Embedded MUMPS
+Embedded Pascal
+Dynamic specification of cursor attributes
+Extensions to embedded SQL exception declarations
+REVOKE statement performed by other than the owner of a schema object
+REVOKE statement: GRANT OPTION FOR clause
+REVOKE statement to revoke a privilege that the grantee has WITH GRANT OPTION
+Intervals and datetime arithmetic
+Isolation levels other than SERIALIZABLE
+Domain support
+Comma-separated predicates in simple CASE expression
+CORRESPONDING in query expressions
+INTERSECT ALL table operator
+EXCEPT ALL table operator
+Subprogram support
+Unicode escapes in identifiers
+Unicode escapes in literals
+Named column joins for LOBs, arrays, and multisets
+National character
+Read-only scrollable cursors
+FETCH with explicit NEXT
+FETCH FIRST
+FETCH LAST
+Mixed column references in set functions
+Row and table constructors
+Subqueries in CHECK
+Collation and translation
+SQL-session and client module collations
+Translation support
+Create method by specific method name
+Create table of type
+SQL paths in function and type name resolution
+Arrays of built-in data types
+Arrays of distinct types
+Arrays of user-defined types
+Arrays of reference types
+Array constructors by query
+ONLY in query expressions
+Subtype treatment for references
+SQL-invoked routines on arrays
+Array as result type of functions
+SQL-invoked routines on multisets
+Multisets of user-defined types
+Multisets of reference types
+Unique constraint on entire row
+Timestamp in Information Schema
+POSITION, LENGTH, LOWER, TRIM, UPPER, and SUBSTRING functions for LOB data types
+Concatenation of LOB data types
+MAX and MIN for row types
+Explicit aliases for all-fields reference
+UCS support
+Updatable joins, unions, and columns
+WITH (excluding RECURSIVE) in query expression
+WITH (excluding RECURSIVE) in subquery
+Recursive query in subquery
+DISTINCT predicate with negation
+LIKE clause in table definition
+AS subquery clause in table definition
+Extended LIKE clause in table definition
+Comparable data types for referential constraints
+Triggers activated on UPDATE, INSERT, or DELETE of one base table
+BEFORE triggers
+AFTER triggers
+FOR EACH ROW triggers
+Ability to specify a search condition that shall be True before the trigger is invoked
+Support for run-time rules for the interaction of triggers and constraints
+Multiple triggers for the same event are executed in the order in which they were created in the catalog
+SELECT privilege with column granularity
+Overloading of SQL-invoked functions and procedures
+Explicit security for external routines
+Explicit security for SQL routines
+Nested and concatenated GROUPING SETS
+GROUP BY DISTINCT
+ABS and MOD functions
+Symmetric BETWEEN predicate
+Optional keywords for default syntax
+UNIQUE constraints of possibly null columns
+SQL-schema statements in SQL routines
+SQL-dynamic statements in SQL routines
+SQL-schema statements in external routines
+SQL-dynamic statements in external routines
+make_all.bat
+BIT_LENGTH
+CHAR_LENGTH
+CHARACTER_LENGTH
+CURRENT_DEFAULT_TRANSFORM_GROUP
+CURRENT_PATH
+CURRENT_ROLE
+CURRENT_TIME
+CURRENT_TIMESTAMP
+CURRENT_TRANSFORM_GROUP_FOR_TYPE
+CURRENT_USER
+OCTET_LENGTH
+SESSION_USER
+SYSTEM_USER
+TIMEZONE_HOUR
+TIMEZONE_MINUTE
+https://github.com/FirebirdSQL/NETProvider/tree/master/docs
+read committed rec version | no rec version | read consistency
+Triggers ON CONNECT\ON DISCONNECT
+HQbird 2027 User Guide, PDF
+HQbird 2024 User Guide, PDF
+Recovery Guide PDF (en)
+FirstAID (Firebird) Recovery Guide
+FirstAID Recovery Guide
+Internal gds software consistency check ()
+Internal Firebird software consistency check ()
+Internal gds software consistency check (cannot find tip page (165))
+Database file appears corrupt (). bad checksum. checksum error on
+page. gds_$receive failed
+Internal gds software consistency check (decompression overran buffer (178)....)
+Internal gds software consistency check (wrong record length (183)...)
+Unknown database I/O error for file "*.gdb". Error while trying to read from the database file.
+Database file appears corrupt. Wrong page type. Page NNN is of wrong type (expected X, found Y).
+Page ... is of wrong type (expected ..., found purposely undefined)
+Fragmented record NNN is corrupt in table TABLE(NNN)
+Wrong record length. Cannot find backversion.
+internal gds software consistency check (pointer page vanished from mark_full (256), file: dpm.cpp line: 3240)
+Invalid request BLR at offset NNN
+PROBLEM ON "end backup".
+unsuccessful metadata update
+-ALTER DATABASE failed
+-Database is not in the physical backup mode
+# Firebird 5 book (Detailed Features of Firebird 5, 2nd edition): table of contents of the English book
+Preface to the 2nd Edition of Detailed New Features of Firebird 5
+Preface to the 1st Edition of Detailed New Features of Firebird 5
+SQL Query Optimization: Faster Than Ever
+Scalability: Growing with Your Data
+Parallel Execution: Harnessing the Power of Modern Hardware
+Prepared Statement Cache
+Improved Compression of Records
+SQL Query Profiling: Shining a Light on Performance Of Complex Stored Procedures
+Wrapping Up and More Materials
+Practical Migration Guide To Firebird 5
+1. New ODS and upgrade without backup-restore
+2. Improving the data compression algorithm
+3. Cache of prepared (compiled) statements
+3.1. A little theory
+4. Tracing the COMPILE event
+5. Per-table statistics in isql
+6. Parallel execution of maintenance tasks
+6.1. Parallel execution of tasks in the Firebird kernel
+6.1.1. Practical recommendations for parameters
+6.1.2. Multi-threaded index creation or rebuild
+6.2. Parallel execution of maintenance tasks by Firebird tools
+6.2.1. Parallelism when performing backups using the gbak
+6.2.2. Parallelism when performing restore using the gbak
+6.2.3. Parallel manual sweep using the gfix tool
+6.2.4. Parallel icu update using the gfix utility
+7. Improvements in Optimizer
+7.1. Cost estimation of HASH vs NESTED LOOP JOIN
+7.2. Cost estimation of HASH vs MERGE JOIN
+7.3. Transforming OUTER JOIN into INNER JOIN
+7.4. Converting subqueries to ANY/SOME/IN/EXISTS in semi-join
+7.5. Preliminary evaluation of invariant predicates
+7.6. Faster IN with list of constants
+7.7. Optimizer strategy ALL ROWS vs FIRST ROWS
+7.8. Improved plan output
+7.9. How to get stored procedure plans
+8. New features in SQL language
+8.1. Support for WHEN NOT MATCHED BY SOURCE clause in MERGE statement
+8.1.1. WHEN MATCHED
+8.1.2. WHEN NOT MATCHED [BY TARGET]
+8.1.3. WHEN NOT MATCHED BY SOURCE
+8.1.4. Example of using MERGE with clause WHEN NOT MATCHED BY SOURCE
+8.2. Clause SKIP LOCKED
+8.3. Support for returning multiple records by operators with clause RETURNING
+8.4. Partial indices
+8.5. Functions UNICODE_CHAR and UNICODE_VAL
+8.6. Query expressions in parentheses
+8.7. Improved Literals
+8.7.1. Full syntax of string literals
+8.7.2. Complete syntax for binary literals
+8.8. Improved predicate IN
+8.9. Package RDB$BLOB_UTIL
+8.9.1. Using the function RDB$BLOB_UTIL.NEW_BLOB
+8.9.2. Reading BLOBs in chunks
+9. Why SKIP LOCKED was developed?
+9.1. Preparing the Database
+9.2. Script simulating a job queue
+9.3. Clause SKIP LOCKED
+9.4. Job queue without conflicts
+9.5. Next steps
+10. Network Protocol Improvements
+10.1. Support for bidirectional cursors in the network protocol
+10.2. Improvements in BLOB transfer over the network
+10.2.1. How BLOB data is transferred over the network
+10.2.2. Using BLOB + VARCHAR together
+10.2.3. BLOB transfer improvements in Firebird 5.0.2
+10.2.4. BLOB transfer improvements in Firebird 5.0.3
+10.2.5. Comparison of BLOB transfer speed in different Firebird versions
+10.2.6. Article on transferring BLOB objects over the network
+11. SQL and PSQL Profiling
+11.1. Starting a Profiling Session
+11.2. Pausing a Profiling Session
+11.3. Resuming a Profiling Session
+11.4. Finishing a Profiling Session
+11.5. Canceling a Profiling Session
+11.9. Discarding Profiling Sessions
+11.10. Flushing Profiling Session Statistics to Snapshot Tables
+11.11. Setting the Statistics Flush Interval
+11.12. Snapshot Tables
+11.12.1. Table PLG$PROF_SESSIONS
+11.12.2. Table PLG$PROF_STATEMENTS
+11.12.3. Table PLG$PROF_REQUESTS
+11.12.4. Table PLG$PROF_CURSORS
+11.12.5. Table PLG$PROF_RECORD_SOURCES
+11.12.6. Table PLG$PROF_RECORD_SOURCE_STATS
+11.12.7. Table PLG$PROF_PSQL_STATS
+11.13. Auxiliary Views
+11.14. Profiler Launch Modes
+11.14.1. Option DETAILED_REQUESTS
+11.14.2. Running the profiler in a remote connection
+11.15. Examples of using the profiler to find "bottlenecks"
+11.6. Resuming a Profiling Session
+11.7. Finishing a Profiling Session
+11.8. Canceling a Profiling Session
+45 Ways to Speed Up Firebird Database
+firebird-Architect
+firebird-docs
+firebird-tools
+www.sqlru.net
+Diskuze o databázovém stroji Firebird a Firebird databázích obecne.
+A lista da FireBase-BR (antiga Interbase-BR) é a maior lista de discussão sobre os bancos de dados Firebird e Interbase em português.
+Você deve se cadastrar na lista através do
+site da FireBase
+caso contrário ele será rejeitado.
+O usuário deve
+registar-se no local de FireBase
+e marcar a opção para juntar a lista da discussão.
+../lista_firebase.com.br/
+Mensagens antigas da lista podem ser pesquisadas em
+Forum de support entre utilisateurs de Firebird en français.
+S'inscrire
+Delphi Türkiye Forum
+Delphi ve Firebird Hakkinda Türkçe Forum.
+Delphi ve Firebird hakkinda en genis Türkçe kaynak ve düzeyli paylasim ortamidir. Her türlü Delphi, Firebird ve diger Borland ürünleri ve Databaseler hakkinda genis bilgi kaynagi.
+Adresinde Kayit Ol Linkini
+tiklayarak üye olabilirisiniz.
+Comunitatea Firebird SQL România
+Abonaţi-vă direct
+Firebird Groups Archive
+firebird-Python
+firebird-Java
+firebird-php
+Firebird-checkins
+Firebird-test
+Firebird Developers' Lab
+firebird-architect
+Firebird-website
+FlameRobin Developers
+Firebird-general
+ALTER ... {SQL SECURITY {DEFINER | INVOKER} | DROP SQL SECURITY}
+ALTER FUNCTION ... {DETERMINISTIC | NOT DETERMINISTIC}
+n/a
+Artyom Abakumov
+Roman Simakov,
+Ilya Eremin
+Alex Peshkov
+Aleksey Mochalov
+Adriano dos Santos Fernandes
+Vasily Yashkov
+Aleksey Chudaykin
+Dimitry Sibiryakov
+Alexander Zhdanov
+Artyom Ivanov
+Dmitry Yemanov
+Artyom Abakumov,
+Vlad Khorsun
+Dmitry Starodubov,
+Mark Rotteveel
+Dmitry Starodubov
+Dmitry Yemanov,
+Workbook Chess
+wbchess.com
+DOO StudyChessBoard, Novi Sad, Serbia
+Visa, Mastercard
+# Secrets of Firebird SQL Optimizer book: table of contents of the English book
+Introduction: The Path to Understanding the Firebird Optimizer
+Why Performance Matters
+The Evolution of Optimization Approaches: From Hardware to Understanding
+The Trap of Endless Resource Scaling
+Typical Mistakes: When Good Code Becomes Slow
+Evolution of Firebird and the Optimizer: From Firebird 1 to 5
+What This Book Is About: A Roadmap by Chapters
+How to Read This Book: Practical Recommendations
+What You Will Get After Reading This Book
+Chapter 1. How to Measure Query Performance?
+1.1. Enabling Execution Statistics Output in isql
+1.2. What Do These Numbers Mean?
+1.3. How to Get the Time to Fetch All Records
+1.4. Query Transformation
+1.5. Measuring Query Performance Under Load
+1.6. Using Tracing to Measure Query Performance
+Chapter 2. What is a query execution plan?
+2.1. Legacy plan
+2.2. Explain plan
+2.3. How to get a query execution plan?
+2.3.1. Getting a query execution plan in Firebird API
+Getting a query execution plan in isql
+2.3.2. Getting a query execution plan in a trace
+2.4. Obtaining Query Execution Plans in MON$ Tables
+2.4.1. MON$STATEMENTS Table
+2.4.2. MON$COMPILED_STATEMENTS Table
+2.5. A Look into the Future
+2.5.1. Getting the Plan with RDB$SQL.EXPLAIN
+Chapter 3. Data Access Methods Used in Firebird
+3.2. Primary Data Access Methods
+3.2.1. Reading a Table
+Full Table Scan
+Access by Record Identifier
+Positioned Access
+3.2.2. Index Access
+Index Selectivity
+Partial Indexes
+Range Scan
+Bitmap intersection and union
+Index navigation
+3.2.3. Access via RDB$DB_KEY
+3.2.4. External table (External table scan)
+3.2.5. Virtual table (Virtual table scan)
+3.2.6. Local temporary table (Local table)
+3.2.7. Procedural access
+3.3.1. Predicate Checking
+Invariant Predicate Checking
+Filtering in the HAVING Clause
+3.3.5. Singularity Check
+3.3.6. Record Locking
+3.3.7. Conditional Stream Branching
+3.3.8. Record Buffering
+3.3.9. Sliding Window (Window)
+3.4. Merging Methods
+Nested Loop Join
+Hash Join
+Single-Pass Merge (Merge)
+Full Outer Join
+Join with a stored procedure
+Join with table expressions
+Joining with Views
+3.4.2. Unions (Union)
+Materialization of Non-Deterministic Expressions
+Materialization of Subqueries
+3.5. Optimization Strategies
+Chapter 4. Query Transformation
+4.1. Filtering Predicate Transformation
+4.1.1. LIKE Predicate Transformation
+4.1.2. SIMILAR TO Predicate Transformation
+4.1.3. Predicate Inversion
+4.1.4. Transformation of the IN Predicate with a Value List
+4.2. Subquery Transformation
+4.2.1. Transformation of IN to SOME/ANY
+4.2.2. Transformation of ANY/ALL Subqueries into a Correlated Form
+4.2.3. Transformation of NOT IN, NOT ANY, ALL <>
+4.2.4. Transformation to semi-join
+4.2.5. Transformation to anti-join
+4.3. Transformation of joins (JOINs)
+4.3.1. Transformation of RIGHT JOIN to LEFT JOIN
+4.3.2. Transformation of OUTER JOIN to INNER JOIN
+4.3.3. Transformation of OUTER JOIN to anti-join
+Chapter 5. Per-table Statistics
+5.1. Obtaining Per-table Statistics in isql
+5.2. Getting Per-Table Statistics Using Tracing
+5.3. Getting Per-Table Statistics Using Monitoring Tables
+5.3.1. MON$TABLE_STATS
+5.3.2. MON$RECORD_STATS
+5.3.3. Examples of Getting Per-Table Statistics Using MON$ Tables
+Chapter 6. Getting Statistics with gstat
+6.1. Description of the gstat utility
+6.2. Getting Statistics Using fbsvcmgr
+6.2.1. fbsvcmgr Parameter Syntax
+SPB Syntax
+6.2.2. Getting Help
+6.2.3. Service Connection Parameters
+6.2.4. Using Services with a Non-Default Security Database
+6.2.5. Parameters for Getting Statistics with fbsvcmgr
+6.2.6. Example of Statistics Analysis for Tables and Indexes from a Query
+6.3. Analysis of the Obtained Statistics
+6.3.1. Header Page Statistics
+6.3.2. Table Statistics
+Primary and Secondary Pages
+Record Versions and Fragments
+6.3.3. Table Index Statistics
+Index Depth
+Number of Leaf Pages
+Number of Nodes and Key Duplicates
+Key Size and Compression Ratio
+Clustering Factor
+Chapter 7. Indexes
+7.1. Types of Indexes
+7.2. When Can the Optimizer Use an Index?
+7.3. Using Indexes for Filtering
+7.3.1. BETWEEN Operator
+7.3.2. IN Predicate
+7.3.3. Index for Boolean Columns or Expressions
+7.3.4. Index on Expression
+7.3.5. Disabling Index Usage
+7.3.6. Index Statistics
+Selectivity of Composite Index Segments
+Selectivity of Indexed Predicates
+7.3.7. Composite Indexes
+7.3.8. Using Multiple Indexes
+7.3.9. Conditional Stream Branching
+7.3.10. Composite Index or Several Simple Indexes?
+Composite Index Selectivity is More Accurate
+Composite Indexes are More Expensive to Maintain
+Composite Indexes Cannot Be Used for Combining OR Predicates
+It is Impossible to Specify an Expression for One of the Columns Included in the Composite Index
+When Should You Create a Composite Index?
+7.3.11. Partial Indexes
+Unique Partial Indexes
+When Can Partial Indexes Be Used by the Optimizer?
+Selectivity of a Partial Index
+Reducing Index Size
+Using Partial Indexes with Non-Selective Predicates
+Partial Indexes with Conditions Not Including the Key Column
+Partial Indexes with Conditions Combined via OR
+Partial Indexes with the IN Predicate in the Filter Condition
+When Partial Indexes Cannot Be Used
+7.4. Using Indexes in Join Conditions
+7.4.1. How are indexes used in join conditions?
+7.4.2. Using indexes with the Nested loop join algorithm
+Using Composite Indexes
+7.4.3. Using Index Statistics by the Hash Join Algorithm
+7.5. Using Index for Sorting
+7.5.1. When can an index be used for sorting?
+7.5.2. Navigation (sorting) by a simple index
+7.5.3. Navigation (sorting) using an index on an expression
+7.5.4. Disabling Index Navigation
+7.5.5. Navigation (Sorting) by Composite Index
+7.5.6. Filtering During Navigation (Sorting) by Index
+Non-indexed Filter Predicate
+Filtering by a Different Index
+Filtering by the Same Index Used for Navigation
+Filtering by a Segment of the Same Composite Index Used for Navigation
+7.5.7. Limiting the Number of Rows
+Skipping N Records
+Counters and Filters
+7.5.8. Index Navigation (Sorting) in Multi-Table Queries
+Limiting the Number of Records
+7.5.9. Index Navigation (Sorting) Cost
+7.6. Using Index for Grouping
+7.6.1. Filtering in Grouping
+Filtering by the Same Index Used for Grouping
+Filtering a Segment of the Same Composite Index Used for Grouping
+7.6.2. Grouping and FIRST/ROWS/OFFSET Limiters
+7.6.3. Grouping and Sorting
+7.6.4. Grouping in Multi-Table Queries
+7.7. Using Indexes for MIN/MAX Aggregate Function Calculation
+7.7.1. MIN/MAX and NULL
+7.7.2. Disabling Index Usage in MIN/MAX Calculation
+7.7.3. MIN/MAX Calculation and Filtering
+7.7.4. Non-indexed Filter Predicate
+7.7.5. Indexed Filter Predicate Using Another Index
+7.7.6. Indexed Filter Predicate Using the Same Index
+7.7.7. Indexed Filter Predicate on a Segment of the Same Index
+7.7.8. Calculating MIN/MAX with Grouping
+7.7.9. Calculating MIN/MAX in queries with table joins
+Chapter 8. Optimizing Joins
+8.1. Joining Two Tables
+8.1.1. INNER JOIN of Two Tables
+Indexes for Fields and Expressions
+Recalculating Index Statistics
+Hints +0 or ||'' for the Optimizer
+Using LEFT JOIN as a Hint
+Using an Explicitly Specified Plan
+Additional Filter Conditions
+8.1.2. LEFT/RIGHT JOIN of Two Tables
+What if you need to avoid outer join transformations
+8.1.3. FULL JOIN of Two Tables
+8.2. Table Joins with Stored Procedures
+8.2.1. Inner Join of a Stored Procedure and a Table (No Dependencies via Input Parameters)
+8.2.2. One-Sided Outer Joins of Stored Procedure and Table
+8.2.3. Joins of a Procedure Dependent on the Data Stream via Input Parameters
+8.3. Joining a Table with a Table Expression
+8.3.1. Joins with Simple Table Expressions
+8.3.2. Inner Joins with Complex Table Expressions
+8.3.3. One-sided Outer Joins with Complex Table Expressions
+8.3.4. LATERAL Derived Table Joins
+Replacing Similar Subqueries
+Eliminating Query Part Duplication in UNION ALL
+$/opt/firebird/bin/isql
+$groups
+$usermod -G firebird <username>
+$usermod -G firebird,cdwriter,.. <username>
+$chmod ug+rw <dbfile.fdb>
+SQL> connect '/var/firebird/yourdb.fdb'; Statement failed, SQLCODE = -902
+SQL> connect '/var/firebird/yourdb.fdb';
+SQL> connect 'localhost:/var/firebird/yourdb.fdb';
+Statement failed, SQLCODE = -551
+Statement failed, SQLCODE = -923
+operating system directive open failed
+No permission for read-write access to database /var/firebird/yourdb.fdb
+Connection rejected by remote interface
+Use CONNECT or CREATE DATABASE to specify a database
+-rw-r--r-- 1 firebird firebird 29M Feb 14 12:54 /var/firebird/yourdb.fdb
+/opt/firebird/bin/isql /var/firebird/yourdb.fdb
+/opt/firebird/bin/isql localhost:/var/firebird/yourdb.fdb -u <x> -p <y>
+./isql localhost:/var/firebird/yourdb.fdb -u <x> -p <y>
+mrotteveel at users.sourceforge.net
+Firebird base package for Python (firebird-base)
+Extension library for firebird-driver (firebird-lib)
+IBPP C++ Wrappers for Firebird (Reference Doc)
+The InterBase and Firebird Developer Magazine #1
+The InterBase and Firebird Developer Magazine #2
+The InterBase and Firebird Developer Magazine #3
+The InterBase and Firebird Developer Magazine #4
+Audit und Trace Services in Firebird 2.5
+Eigentümermigration in InterBase und Firebird
+Firebird's gbak Backup and Restore Utility
+Firebird's gbak Backup and Restore Utility (German)
+Setting up Firebird on Ubuntu Linux
+Setting up Firebird on Ubuntu Linux (Italian)
+MS SQL to Firebird Migration Guide
+MS SQL to Firebird Migration Guide (Russian)
+Firebird File and Metadata Security
+Firebird File and Metadata Security (German)
+Firebird File and Metadata Security (Brazilian Portuguese)
+Firebird File and Metadata Security (Russian)
+Using ZeBeDee with Firebird
+Embedded SQL Guide for RM/Cobol
+Using Firebird (work in progress)
+Writing Firebird UDRs in Pascal
+Writing Firebird UDRs in Pascal (Russian)
+Firebird Internals (Work In Progress)
+Firebird 2.0 and 2.1 Quick Start Guide
+Firebird 2.0 and 2.1 Quick Start Guide (Italian)
+Firebird 2.0 and 2.1 Quick Start Guide (German)
+Migrating from InterBase 6.01 to Firebird 1.5 and 2.0 (third-party HOWTO)
+Coexistence of Firebird 1.5 and InterBase
+Coexistence of Firebird 1.5 and InterBase (Brazilian Portuguese)
+Coexistence of Firebird 1.5 and InterBase (Russian)
+Developers Guide
+IB 6.0 SQL Reference (not included in full set)
+Intro to Writing Firebird Docs (conference session)
+--enable-debug
+--enable-superserver
+--with-editline
+--with-ipc-name
+--with-system-editline
+--with-system-icu
+--with-service-name
+--with-service-port
+--with-gpre-ada
+--with-gpre-cobol
+--with-gpre-fortran
+--with-gpre-pascal
+You may also need to edit the firebird.conf file and change
+if you are testing on an NFS drive.
+ #!/bin/sh
+ # file name ibserver
+ # ibserver script - Start/stop the InterBase daemon
+ # Set these environment variables if and only if they are not set.
+ # WARNING: in a real-world installation, you should not put the
+ # SYSDBA password in a publicly-readable file. To protect it:
+ # chmod 700 ibserver.sh; chown root ibserver.sh
+ # This example assumes the InterBase server is
+ # being started as UNIX user ¡¯interbase¡¯.
+ # No need to su, since $ISC_USER and $ISC_PASSWORD validate us.
+WHERE FIELD IN (X1, X2, X3..
+LIKE, CONTAINING, STARTING WITH
+WHERE (X and Y) or (K and N)
+select * from mytable where changed='YES'
+VAL_VARCHAR
+VAL_NUMBER
+VAL_DATE
+VAL_BLOB
+UPDATE+SELECT
+Using LATERAL to Specify Join Order with Derived Tables
+8.4. Joins of Three or More Tables
+8.4.1. Specifying Order and/or Algorithm for Inner Joins of Three Tables
+8.4.2. Inner and Outer Joins in a Single Query
+Chapter 9. Optimization of Sorts
+9.1. Estimating the Cost of an External Sort
+9.2. Optimizing Wide External Sorts (Refetch)
+9.2.1. What configuration parameter values to choose?
+9.3. Query transformation to reduce sort width
+Chapter 10. Optimizing Grouping Operations
+10.1. Efficiency of Grouping Using External Sorting
+10.2. Using Additional Aggregate Functions to Reduce Sort Width in Aggregation
+10.3. Joining Other Tables After Grouping
+10.4. GROUP BY or DISTINCT
+Chapter 11. Conclusion
+Firebird Foundation: Crowdfunding to improve Firebird QA
+firebirdtest.com: all tests for 35 runs, branch 6.0, Linux
+GitHub Docs: Managing GitHub Actions settings for a repository
+DevClass: GitHub itself to blame for AI slop PRs, say devs
+May Teknoloji
+Ace of ESS AB
+How to Report Bugs Effeciently
+The Wine Cellar Book - shareware
+konwertuj at konwertuj.com
+dimitr at users.sourceforge.net
+alexpeshkoff at users.sourceforge.net
+hvlad at users.sourceforge.net
+asfernandes at users.sourceforge.net
+paulbeach at users.sourceforge.net
+paul_reeves at users.sourceforge.net
+cincura_net at users.sourceforge.net
+pcisar at users.sourceforge.net
+makowski at users.sourceforge.net
+tabloid at users.sourceforge.net
+helebor at users.sourceforge.net
+paulvink at users.sourceforge.net
+seanleyne at users.sourceforge.net
+make_icu.bat [DEBUG] [CLEAN]
+make_boot.bat [DEBUG] [CLEAN]
+BuildExecutableInstall.bat [DEBUG] [CS]
+Roadmap v6
+Jaybird 6 is — from a JDBC perspective — an incremental change from Jaybird 5. However, internally, Jaybird underwent some major changes, the biggest was splitting off the native and embedded protocols to a separate plugin artifact (
+depends on your target Java version:
+for Java 11 and higher,
+for Java 8.
+make_all.bat [DEBUG] [CLEAN]
+Jedi Code Library
+TIBRecord = class
+FLine: array[1..4096] of Char;
+FPos: Integer;
+function GetLine: String;
+procedure CheckOffset(ANextSize: Integer; AChar: Boolean = False);
+procedure AppendInteger(AValor: Integer);
+procedure AppendSmallInt(AValor: SmallInt);
+procedure AppendFloat(AValor: Int64); overload;
+procedure AppendFloat(AValor: Integer); overload;
+procedure AppendDate(AValor: TDate);
+procedure AppendTimeStamp(AValor: TDateTime);
+procedure AppendChar(AValor: String; ASize: Integer);
+procedure AppendVarChar(AValor: String; ASize: Integer);
+procedure Reset;
+constructor Create;
+property Line: String read GetLine;
+property Pos: Integer read FPos write FPos;
+IBRec: TIBRecord;
+strArquivo: TStringList;
+IBRec := TIBRecord.Create;
+strFile := TStringList.Create;
+while (not EOF) do
+IBRec.Reset;
+IBRec.AppendInteger(dbTabela.FieldByName('Code').AsInteger);
+IBRec.AppendVarchar(dbTabela.FieldByName('Name').AsString, 40);
+strFile.Add(IBRec.Line);
+strFile.SaveToFile('\ExternalFileTable.Ext');
+CREATE TABLE
+EXTERNAL FILE
+'\ExternalFileTable.Ext'
+Code INTEGER,
+Name VARCHAR(40),
+DELIMIT CHAR(2)
+read only\write
+procedure TIBRecord.AppendChar(AValor: String; ASize: Integer);
+Tam: Integer;
+CheckOffset(ASize, True);
+Tam := Min(Length(AValor), ASize);
+SetLength(AValor, ASize);
+FillChar(FLine[FPos], ASize, #32);
+CopyMemory(@FLine[FPos], PChar(AValor), Tam);
+Inc(FPos, ASize);
+procedure TIBRecord.AppendDate(AValor: TDate);
+dAux: Integer;
+BaseDate: TDate;
+buf: array[1..4] of Byte;
+dAux := Trunc(AValor - BaseDate);
+buf[1] := dAux and 255;
+buf[2] := ((dAux AND (255 SHL 8)) SHR 8);
+buf[3] := ((dAux AND (255 SHL 16)) SHR 16);
+buf[4] := ((dAux AND (255 SHL 24)) SHR 24);
+CopyMemory(@FLine[FPos], @buf, 4);
+Inc(FPos, 4);
+{ This function appends a NUMERIC field in the record. PAY ATTENTION: the value MUST be passed as an INTEGER. Consider, for example, a $1,99 price; you'll have to pass this value as “199”, and not 1,99. A easy way to get it would be using something like: Trunc(1,99 * 100) }
+procedure TIBRecord.AppendFloat(AValor: Int64);
+buf: array[1..8] of Byte;
+buf[1] := AValor and 255;
+buf[2] := ((AValor AND (Int64(255) SHL 8)) SHR 8);
+buf[3] := ((AValor AND (Int64(255) SHL 16)) SHR 16);
+buf[4] := ((AValor AND (Int64(255) SHL 24)) SHR 24);
+buf[5] := ((AValor AND (Int64(255) SHL 32)) SHR 32);
+buf[6] := ((AValor AND (Int64(255) SHL 40)) SHR 40);
+buf[7] := ((AValor AND (Int64(255) SHL 48)) SHR 48);
+buf[8] := ((AValor AND (Int64(255) SHL 56)) SHR 56);
+CopyMemory(@FLine[FPos], @buf, 8);
+Inc(FPos, 8);
+procedure TIBRecord.AppFloat(AValor: Integer);
+AppFloat(Int64(AValor));
+// Remember: Firebird's INTEGER is 32 bits, just as Delphi's
+procedure TIBRecord.AppendInteger(AValor: Integer);
+buf[1] := (AValor and 255);
+buf[2] := ((AValor and (255 shl 8)) shr 8);
+buf[3] := ((AValor and (255 shl 16)) shr 16);
+buf[4] := ((AValor and (255 shl 24)) shr 24);
+// Smallint, also like Delphi's; 16 bits.
+procedure TIBRecord.AppendSmallInt(AValor: SmallInt);
+CopyMemory(@FLine[FPos], @buf, 2);
+Inc(FPos, 2);
+// Timestamp fields; the HOUR part is NOT implemented
+procedure TIBRecord.AppTimeStamp(AValor: TDateTime);
+BaseDate: TDateTime;
+BaseDate := -15018;//EncodeDateTime(1858, 11, 17, 1, 24, 08, 456);
+ZeroMemory(@buf[5], 4);
+procedure TIBRecord.AppendVarChar(AValor: String; ASize: Integer);
+CheckOffset(ASize + 2);
+FLine[FPos] := Chr(Lo(Tam));
+FLine[FPos+1] := Chr(Hi(Tam));
+FillChar(FLine[FPos], ASize, #0);
+{ Not everytime the next field begins right in the end of the last; eventually, some bytes must be nulled between two fields. This function will be responsible for that... }
+procedure TIBRecord.CheckOffset(ANextSize: Integer; AChar: Boolean);
+if ((FPos and 3) <> 1) then
+if (((FPos + ANextSize) and 3) <> 1) then
+if (ANextSize >= 4) then
+if not AChar and ((ANextSize = 4) or ((ANextSize and 7) = 0)) then
+while ((FPos and 3) <> 1) do // (Múltiplos de 4) + 1
+Inc(FPos);
+while ((FPos and 1) <> 1) do // (Múltiplos de 2) + 1
+constructor TIBRecord.Create;
+function TIBRecord.GetLine: String;
+SetLength(Result, Pred(FPos));
+CopyMemory(@Result[1], @FLine, Pred(FPos));
+procedure TIBRecord.Reset;
+ZeroMemory(@FLine, Length(FLine));
+buf: array[1..2] of Byte;
+Тр-ция для триггеров ON CONNECT\ON DISCONNECT
+Способность GTT быть модифицируемыми в read-only тр-циях
+Блокирование SELECT WITH LOCK
+Developer's Report: Core Security and Design Enhancements
+WI-V2.1.4.18393 Firebird 2.1
+WI-T3.0.0.29316 Firebird 3.0 Unstable
+point release
+Release Candidate
+Developers Reports
+IBSurgeon Full Text Search
+firebird.src.patch
+firebird.linux.patch
+firebird.win.patch
+sphinx-2.2.11-release-win32-firebird.zip
+sphinx-2.2.11-release-win32_xp-firebird.zip
+sphinx-2.2.11-release-win64-firebird.zip
+sphinx-2.2.11-release-win64_xp-firebird.zip
+sphinx-2.0.3.Firebird.Win32.7z
+sphinx-0_9_8_1_Firebird_Win32.zip
+sphinx-0_9_8_1_Firebird_Win32_USE_64BIT.zip
+2.0.3.firebird.src.patch
+2.0.3.firebird.win.patch
+firebird_src.patch
+firebird_win.patch
+Locking with SELECT WITH LOCK
+[JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC]
+'CCYY-MM-DD' or 'YY-MM-DD'
+'MM/DD/CCYY' or 'MM/DD/YY'
+'DD.MM.CCYY' or 'DD.MM.YY'
+'DD-MMM-CCYY' or 'DD-MMM-YY'
+'DD,MMM,CCYY' or 'DD,MMM,YY'
+'DD MMM CCYY' or 'DD MMM YY'
+'DDMMMCCYY' or 'DDMMMYY'
+'CCYY-MM-DD HH:NN:SS.nnnn' or 'YY-MM-DD HH:NN:SS.nnnn' (".nnnn" element is optional)
+'MM/DD/CCYYHH:NN:SS.nnnn'or 'MM/DD/YY HH:NN:SS.nnnn'
+'DD.MM.CCYYHH:NN:SS.nnnn'or 'DD.MM.YY HH:NN:SS.nnnn'
+'DD-MMM-CCYY HH:NN:SS.nnnn' or 'DD-MMM-YY HH:NN:SS.nnnn'
+'25.jun.2004' '6,25,2004' '25,jun,2004'
+'25jun2004' '6-25-04' 'Jun 25 04'
+'25 jun 2004' '2004 June 25' '20040625'
+'25-jun-2004' '2004-jun-25' '20040625'
+read_committed
+IS_IS
+function Modulo(var i, j: Integer): Integer; cdecl; export;
+function Modulo(var i, j: Integer): Integer;
+if (j = 0) then
+result := -1 // just check the boundary condition, and
+// return a reasonably uninteresting answer.
+result := i mod j;
+declare external function f_Modulo
+integer, integer
+integer by value
+entry_point 'Modulo' module_name 'dll name minus ".dll"';
+select f_Modulo(3, 2) from rdb$database
+function malloc(Bytes: Integer): Pointer; cdecl; external 'msvcrt.dll';
+ib_util.pas
+ib_util.dll
+c:\Program Files\InterBase Corp\InterBase\include
+c:\Program Files\InterBase Corp\InterBase\lib\ib_util.dll
+c:\Windows\System
+ib_util;
+function Left(sz: PChar; Cnt: Integer): PChar; cdecl; export;
+(* Return the Cnt leftmost characters of sz *)
+function Left(sz: PChar; var Cnt: Integer): PChar;
+i: Integer;
+if (sz = nil) then
+result := nil
+else begin
+while ((sz[i] <> #0) and (i < cnt)) do Inc(i);
+result := ib_util_malloc(i+1);
+Move(sz[0], result[0], i);
+result[i] := #0;
+declare external function f_Left
+cstring(64), integer
+returns cstring(64) free_it
+entry_point 'Left' module_name 'dll name minus ".dll"';
+select f_Left('Hello', 3) from rdb$database
+TM = record
+tm_sec : integer; // Seconds
+tm_min : integer; // Minutes
+tm_hour : integer; // Hour (0--23)
+tm_mday : integer; // Day of month (1--31)
+tm_mon : integer; // Month (0--11)
+tm_year : integer; // Year (calendar year minus 1900)
+tm_wday : integer; // Weekday (0--6) Sunday = 0)
+tm_yday : integer; // Day of year (0--365)
+tm_isdst : integer; // 0 if daylight savings time is not in effect)
+PTM = ^TM;
+ISC_TIMESTAMP = record
+timestamp_date : Long;
+timestamp_time : ULong;
+PISC_TIMESTAMP = ^ISC_TIMESTAMP;
+procedure isc_encode_timestamp (tm_date : PTM;
+ib_date : PISC_TIMESTAMP);
+stdcall; external IBASE_DLL;
+procedure isc_decode_timestamp (ib_date: PISC_TIMESTAMP;
+tm_date: PTM);
+procedure isc_decode_sql_date (var ib_date: Long;
+procedure isc_encode_sql_date (tm_date: PTM;
+var ib_date: Long);
+procedure isc_decode_sql_time (var ib_date: ULong;
+procedure isc_encode_sql_time (tm_date: PTM;
+var ib_date: ULong);
+function Year(var ib_date: Long): Integer; cdecl; export;
+function Hour(var ib_time: ULong): Integer; cdecl; export;
+function Year(var ib_date: Long): Integer;
+tm_date: TM;
+isc_decode_sql_date(@ib_date, @tm_date);
+result := tm_date.tm_year + 1900;
+function Hour(var ib_time: ULong): Integer;
+isc_decode_sql_time(@ib_time, @tm_date);
+result := tm_date.tm_hour;
+declare external function f_Year
+returns integer by value
+entry_point 'Year' module_name 'dll name minus ".dll"';
+declare external function f_Hour
+entry_point 'Hour' module_name 'dll name minus ".dll"';
+select f_Year(cast('7/11/00' as date)) from rdb$database
+int modulo(int *, int *);
+int modulo(a, b)
+int *a;
+int *b;
+if (*b == 0)
+return -1; // return something suitably stupid.
+return *a % *b;
+gcc -c -O -fpic -fwritable-strings <your udf>.c
+ld -G <your udf>.o -lm -lc -o <your udflib>.so
+cp <your udflib>.so /usr/interbase/udf
+entry_point 'modulo' module_name 'name of shared library';
+select f_Modulo(3, 2) from rdb$database;
+c:\Program Files\Borland\IntrBase\UDF.
+flooder@global.co.za
+Interbase 6.0 Language Reference
+InterBase 6.0 Developer’s Guide
+Double Precision
+library Project1;
+Unit1 in 'Unit1.pas';
+unit Unit1;
+function AddFunction(var Width,Height:Integer):Integer;stdcall;
+function AddFunction(var Width,Height:Integer):Integer;
+Result:=Width+Height;
+PInteger = ^Integer;
+function AddFunction(Width,Height:PInteger):Integer;stdcall;
+function AddFunction(Width,Height:PInteger):Integer;
+Result:=Width^+Height^;
+function AddFunction(Width,Height:Integer):Integer;
+K,J:^Integer;
+K:=Pointer(Width);
+J:=Pointer(Height);
+Result:=K^+J^;
+declare external function f_AddFunction
+Integer, Integer
+Integer by value
+entry_point 'AddFunction' module_name 'Project1.dll';
+AddFunction(Width,Height:PInteger):PInteger;
+Result^:=Width^+Height^;
+function AddFunction(var Width,Height:Integer;Operation:PChar):Double;stdcall;
+function AddFunction(var Width,Height:Integer;Operation:PChar):Double;
+S:String;
+S:=Trim(UpperCase(String(Operation)));
+if S = 'DIVIDE' then
+Result:=Width/Height
+if S = 'MULTIPLY' then
+Result:=Width*Height;
+mystring:=String(ThePCharVariable)
+Integer, Integer, CString(15)
+Double Precision by value
+AssignFile(K,'C:\ProgramFiles\Borland\Interbase\UDF\Debug.txt');
+Rewrite(K);
+Writeln(K,'In Width:'+IntToStr(Width));
+Writeln(K,Width);
+Writeln(K,String(Operation));
+CloseFile(K);
+end;//try finally
+IBSurgeon FirstAID
+pcisar at
+Timestamp With Time Zone
+Time With Time Zone
+gbak.exe
+Jaybird JDBC Driver Java Programmer’s Manual
+Jaybird JDBC Driver Java Programmer's Manual
+IBSurgeon FTS UDR library
+rpm -ivh InterBaseSS_...
+chown -R interbase.interbase /opt/interbase
+/bin/su - interbase -c"/opt/interbase/bin/ibmgr -start > /dev/null"
+service gds_db
+socket_type = stream wait = no
+user = root
+server = /usr/local/sbin/gds_inet_server
+log_on_failure += USERID
+/opt/interbase/bin/ibguard &
+/opt/interbase/bin/isql 'calama://database/dbecweb.gdb' -u sysdba -p masterkey
+cincura_net at
+at users.sourceforge.net
+Firebird ODBC Driver Manual
+https://www.ib-aid.com
+https://www.firebirdsql.org/file/documentation/html/en/licenses/pdl/public-documentation-license.html
+https://firebirdsql.org/hqbird
+ODBCEngine, MySQLEngine (HQbird)
+jdbc_provider (Red Database)
+Magpie (ODBC Dmitry Sibiryakov)
+yproduct_id=cast((rand()*(max_product_id-min_product_id)+min_product_id) as integer);
+#FileSystemCacheThreshold = 64K # in firebird 3
+#UseFileSystemCache = true # in firebird 4
+INSERT/UPDATE/DELETE test
+ #FileSystemCacheThreshold = 64K # in firebird 3
+ #UseFileSystemCache = true # in firebird 4
+Firebird for the Database Expert: Episode 4- OAT, OIT, & Sweep
+A Technical Discussion of Multi Version Read Consistency, By IBM Software Group, Toronto Laboratory August 2002,
+Technical Comparison of Oracle Database vs. IBM DB2 UDB: Focus on Performance, An Oracle White Paper, February 2002
