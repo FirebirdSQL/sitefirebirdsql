@@ -143,3 +143,12 @@
 .about-post-items .trending-news-item .trending-news-thumb:not(:has(img)) { display: none; }
 .about-post-items .trending-news-item.technology-item .trending-news-content { padding: 18px 22px; }
 .about-post-items .trending-news-item .trending-news-content p:last-child { margin-bottom: 0; }
+
+/* Firebird Partner page (content/pages/firebird-partner.html); uses the .assoc styles above. */
+.assoc-grid-2 { grid-template-columns:repeat(2,1fr); }
+.assoc-card-hi { border-color:var(--teal); background:linear-gradient(180deg,#f1f6f8 0%,#fff 70%); }
+.assoc-card-hi i { background:var(--teal); color:#fff; }
+.assoc-gift { display:flex; gap:14px; align-items:center; margin-top:16px; padding:16px 20px; border:1px dashed var(--orange); border-radius:10px; background:#fff; }
+.assoc-gift i { flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; height:44px; border-radius:50%; background:#fde3d4; color:var(--orange); font-size:19px; }
+.assoc-gift p { font-size:15px; }
+@media (max-width: 575px) { .assoc-grid-2 { grid-template-columns:1fr; } }
