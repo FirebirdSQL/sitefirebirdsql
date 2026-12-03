@@ -1,0 +1,239 @@
+# chrome.tsv: fixed texts of the page bodies (see docs/pt-br-translation.md).
+# Fixed texts of the page bodies: English <TAB> Portuguese (Brazil).
+# prepare.py replaces a whole text node, or an alt / title value, equal to the English text.
+# check.py wants the Portuguese text as often in the Portuguese page as the English one in the
+# English page. The texts of the layouts (menus, search, "Popular") are in site/i18n/pt-br.toml
+# and must be the same words.
+#
+# Navigation that the CMS pages carry in their body
+Home	Início
+Documentation	Documentação
+Downloads	Downloads
+Community	Comunidade
+Support	Suporte
+Development	Desenvolvimento
+Certification	Certificação
+Shop	Loja
+About Firebird	Sobre o Firebird
+Case Studies	Estudos de caso
+Site Map	Mapa do site
+News & Events	Notícias e eventos
+Firebird News	Notícias do Firebird
+All News	Todas as notícias
+Popular	Populares
+All Reference Manuals	Todos os manuais de referência
+EmberWings Magazine	Revista EmberWings
+Firebird Roadmap	Roadmap do Firebird
+Support Firebird	Apoie o Firebird
+Share With:	Compartilhar:
+PREVIOUS NEWS	NOTÍCIA ANTERIOR
+NEXT NEWS	PRÓXIMA NOTÍCIA
+Category:	Categoria:
+Docker Images	Imagens Docker
+Snapshot Builds	Builds snapshot
+Discontinued Versions	Versões descontinuadas
+Connectivity	Conectividade
+JDBC Driver	Driver JDBC
+.NET Provider	Provedor .NET
+Python Driver	Driver Python
+ODBC Driver	Driver ODBC
+PHP Driver	Driver PHP
+Full Text Search UDR	UDR de busca de texto completo
+Sphinx Full Text Search	Busca de texto completo com Sphinx
+Third-party Tools & Drivers	Ferramentas e drivers de terceiros
+Third-party Tools &amp; Drivers	Ferramentas e drivers de terceiros
+Server Packages	Pacotes do servidor
+Additional Downloads	Downloads adicionais
+Other Downloads	Outros downloads
+#
+# Download tables of the release pages
+Release Date	Data de lançamento
+File Name	Nome do arquivo
+Size	Tamanho
+Description	Descrição
+Sources	Código-fonte
+Release Notes	Notas de versão
+Documentation:	Documentação:
+Language Reference	Referência da linguagem
+other manuals	outros manuais
+PDF available	PDF disponível
+available) and	disponível) e
+available),	disponível),
+Compressed tarball	Tarball compactado
+Debug build, compressed tarball	Build de debug, tarball compactado
+Debug Build, Superserver, compressed tarball	Build de debug, Superserver, tarball compactado
+Superserver, compressed tarball	Superserver, tarball compactado
+Superserver, RPM kit	Superserver, kit RPM
+Windows executable installer, recommended for first-time users	Instalador executável do Windows, recomendado para usuários iniciantes
+Zip kit for manual/custom installs	Kit zip para instalação manual/personalizada
+Windows executable installer (debug information included)	Instalador executável do Windows (com informações de debug)
+Zip kit for manual/custom installs (debug information included)	Kit zip para instalação manual/personalizada (com informações de debug)
+Windows executable installer for full Superclassic/Classic or Superserver, recommended for first-time users	Instalador executável do Windows para Superclassic/Classic ou Superserver completo, recomendado para usuários iniciantes
+Zip kit for manual/custom installs of Superclassic/Classic or Superserver	Kit zip para instalação manual/personalizada de Superclassic/Classic ou Superserver
+Full Superclassic/Classic or Superserver, installer kit	Superclassic/Classic ou Superserver completo, kit de instalação
+32-bit Kits	Kits de 32 bits
+64-bit Kits	Kits de 64 bits
+32-bit Debug Kits (Binary + PDB components)	Kits de debug de 32 bits (binário + componentes PDB)
+64-bit Debug Kits (Binary + PDB components)	Kits de debug de 64 bits (binário + componentes PDB)
+64-bit package	Pacote de 64 bits
+Embedded, separate download, zip kit	Embedded, download separado, kit zip
+Embedded, separate download, zip kit. Custom installation required, read the Guide!	Embedded, download separado, kit zip. Instalação personalizada necessária: leia o Guia!
+Do you use Firebird? Become the Firebird Supporter now!	Você usa o Firebird? Torne-se já um apoiador do Firebird!
+Looking for the latest Firebird? Go to the	Procurando o Firebird mais recente? Vá para a
+#
+# Documentation sidebar menu (bgMenuLeft, most pages)
+White Papers & Presentations	White papers e apresentações
+Drivers Documentation	Documentação de drivers
+Third-party Docs and Articles	Documentação e artigos de terceiros
+External Documentation	Documentação externa
+SQL Conformance	Conformidade com o padrão SQL
+Historical Reference	Referência histórica
+Branding Policy	Política de marca
+Firebird Brand FAQ	FAQ da marca Firebird
+#
+# The downloads block shared by the downloads pages
+Download Firebird SQL:	Baixe o Firebird SQL:
+Major Release	Versão principal
+Latest Version	Versão mais recente
+Get support	Obter suporte
+Release Notes 5.0	Notas de versão 5.0
+Release Notes 4.0	Notas de versão 4.0
+Release Notes 3.0	Notas de versão 3.0
+Discontinued versions	Versões descontinuadas
+Version Series	Série da versão
+Last Published Release	Última versão publicada
+Below are Firebird versions which reached their	Abaixo estão as versões do Firebird que chegaram ao
+end-of-life	fim da vida útil
+and not maintained by the Firebird Project anymore. Their last official releases continue to be available for download, see the links below.	e não são mais mantidas pelo Projeto Firebird. Suas últimas versões oficiais continuam disponíveis para download, veja os links abaixo.
+If you require support for discontinued versions (including migration support), get free (community-backed) or commercial support -	Se você precisar de suporte para versões descontinuadas (incluindo suporte à migração), obtenha suporte gratuito (da comunidade) ou comercial -
+This page lists Firebird versions reached their	Esta página lista as versões do Firebird que chegaram ao
+If you require support for discontinued versions, contact	Se você precisar de suporte para versões descontinuadas, contate
+recommended commercial providers	provedores comerciais recomendados
+of technical support service for Firebird.	do serviço de suporte técnico para o Firebird.
+see details here	veja os detalhes aqui
+For version 2.5, consider	Para a versão 2.5, considere o
+- commercial distribution which supports replication for version 2.5, and supports modern Linux versions as well.	- distribuição comercial que oferece suporte à replicação para a versão 2.5, além de suportar versões modernas do Linux.
+Find essential tools (encryption, recovery, reporting, etc) and services (optimization, recovery) in our	Encontre ferramentas essenciais (criptografia, recuperação, relatórios etc.) e serviços (otimização, recuperação) em nossa
+FirebirdSQL shop	loja FirebirdSQL
+. Your purchases directly fund FirebirdSQL’s growth while keeping it freely available.	. Suas compras financiam diretamente o crescimento do FirebirdSQL, mantendo-o livremente disponível.
+#
+# Download interstitial page
+Thank You for Choosing Firebird!	Obrigado por escolher o Firebird!
+Thanks for trusting Firebird for your database needs!	Obrigado por confiar no Firebird para as suas necessidades de banco de dados!
+If your download didn't start automatically, click the link below:	Se o seu download não começou automaticamente, clique no link abaixo:
+Download Firebird Directly	Baixar o Firebird diretamente
+Subscribe to Firebird news now!	Assine agora as notícias do Firebird!
+You don't want to miss an important news about the new release, must-have update, right?	Você não quer perder uma notícia importante sobre o novo lançamento ou uma atualização indispensável, certo?
+Please note that you'll have to confirm your subscription by clicking a confirmation link in the automatic registration email.	Observe que você terá que confirmar sua assinatura clicando em um link de confirmação no e-mail automático de registro.
+#
+# Snapshot builds
+Snapshot builds of versions under development are normally done daily. They represent the latest state of the sources for each respective version. You can find them at the following locations:	Builds snapshot das versões em desenvolvimento normalmente são feitos diariamente. Eles representam o estado mais recente do código-fonte de cada versão. Você pode encontrá-los nos seguintes locais:
+Alternative locations	Locais alternativos
+Alternatively, you may find recent snapshot builds at Appveyor:	Como alternativa, você pode encontrar builds snapshot recentes no Appveyor:
+Go to	Ir para
+#
+# Do you use Firebird? (release pages, split by a link)
+Do you use Firebird? Become the	Você usa o Firebird? Torne-se um
+Firebird Supporter now!	apoiador do Firebird agora!
+Become the	Torne-se um
+Firebird Supporter now and get free Migration Framework for	apoiador do Firebird agora e receba gratuitamente o Migration Framework para
+to migrate from 2.5 to 5.0.	para migrar da versão 2.5 para a 5.0.
+Press Release:	Comunicado de lançamento:
+#
+# Certification page
+Here is the list of Firebird Certified Professionals:	Aqui está a lista de Profissionais Certificados Firebird:
+Firebird Certification consists of two levels, each with two exams:	A Certificação Firebird consiste em dois níveis, cada um com duas provas:
+in English	em inglês
+in Portuguese	em português
+in German	em alemão
+in Russian	em russo
+#
+# Language names and common words of the tables
+Open Source	Código aberto
+Free / Commercial	Gratuito / Comercial
+Learn more	Saiba mais
+#
+#	Intro paragraphs that repeat on the release pages
+The primary goals for Firebird 3.0 were to unify the server architecture and to improve support for SMP and multiple-core hardware platforms. Parallel objectives were to improve threading of engine processes and the options for sharing page cache across thread and connection boundaries.	As metas principais do Firebird 3.0 eram unificar as versões de servidor e embarcada, ambas baseadas na mesma base de código.
+Alongside these aims came new strategies to improve performance, query optimization, monitoring and scalability and to address the demand for more security options. A number of popular features were introduced into the SQL language, including the long-awaited support for the Boolean data type and the associated logical predications.	As metas principais do Firebird 3.0 eram unificar a arquitetura do servidor e melhorar o suporte a plataformas de hardware SMP e multinúcleo. Objetivos paralelos eram melhorar o threading dos processos do motor e as opções de compartilhamento do cache de páginas entre threads e conexões.
+Android builds were not thoroughly tested, therefore they should be treated as experimental.	Os builds para Android não foram exaustivamente testados, portanto devem ser tratados como experimentais.
+Please report any problems you experience to the	Informe quaisquer problemas que encontrar para o
+Firebird 4.0 introduces new data types and many improvements without radical changes in architecture or operation, the most important are: logical replication, longer metadata identifiers, international time zone support, timeouts for connections and statements.	O Firebird 4.0 introduz novos tipos de dados e muitas melhorias sem mudanças radicais na arquitetura ou operação; as mais importantes são: replicação lógica, identificadores de metadados mais longos, suporte internacional a fusos horários e timeouts para conexões e statements.
+Firebird 5.0 introduces improvements in areas of performance, multithreaded processing (including backup, restore, sweep), SQL queries profiling, with better scalability and numerous enhancements in SQL language.	O Firebird 5.0 introduz melhorias nas áreas de desempenho, processamento multithread (incluindo backup, restore e sweep), análise de consultas SQL, com melhor escalabilidade e numerosos aprimoramentos na linguagem SQL.
+Looking for the latest Firebird 5.0? Go to the	Procurando o Firebird 5.0 mais recente? Vá para a
+Android Embedded	Android Embedded
+Android archive with Firebird libraries compiled to the four Android ABIs (armeabi-v7a, arm64-v8a, x86, x86_64)	Arquivo Android com as bibliotecas do Firebird compiladas para as quatro ABIs do Android (armeabi-v7a, arm64-v8a, x86, x64)
+Find and click the tag you are interested in	Encontre e clique na tag de seu interesse
+Click the Job Name	Clique no nome do job
+Select the Artifacts tab	Selecione a aba Artifacts
+Download the desired snapshot image file	Baixe o arquivo de imagem snapshot desejado
+#
+# Release pages: platforms, table subtitles and repeating texts
+Looking for the latest Firebird? Go to the	Procurando o Firebird mais recente? Vá para a
+Firebird 5.0 download page	página de download do Firebird 5.0
+Quick Start Guide	Guia de iniciação rápida (Quick Start)
+development mailing list	lista de discussão de desenvolvimento
+Windows x86	Windows x86
+Windows x64	Windows x64
+Linux x86	Linux x86
+Linux x64	Linux x64
+Linux AMD64	Linux AMD64
+Linux ARM32	Linux ARM32
+Linux ARM64	Linux ARM64
+macOS x64	macOS x64
+macOS ARM64	macOS ARM64
+Android x86	Android x86
+Android x64	Android x64
+Android ARM32	Android ARM32
+Android ARM64	Android ARM64
+Mac OS X	Mac OS X
+Android Embedded	Android Embedded
+32-bit Kits	Kits de 32 bits
+64-bit Kits	Kits de 64 bits
+32-bit Debug Kits (Binary + Debug components)	Kits de debug de 32 bits (binário + componentes de debug)
+64-bit Debug Kits (Binary + Debug components)	Kits de debug de 64 bits (binário + componentes de debug)
+32-bit Classic, Superclassic & Superserver	Classic, Superclassic e Superserver de 32 bits
+64-bit Classic, Superclassic & Superserver	Classic, Superclassic e Superserver de 64 bits
+32-bit Classic, Superclassic & Embedded	Classic, Superclassic e Embedded de 32 bits
+64-bit Classic, Superclassic & Embedded	Classic, Superclassic e Embedded de 64 bits
+32-bit Embedded	Embedded de 32 bits
+64-bit Embedded	Embedded de 64 bits
+32-bit Superserver	Superserver de 32 bits
+64-bit Superserver	Superserver de 64 bits
+Full Superclassic/Classic or Superserver, zip kit	Superclassic/Classic ou Superserver completo, kit zip
+Superclassic/Classic server, RPM kit	Servidor Superclassic/Classic, kit RPM
+Superclassic/Classic server, compressed tarball	Servidor Superclassic/Classic, tarball compactado
+Debug Build, Superclassic/Classic server, compressed tarball	Build de debug, servidor Superclassic/Classic, tarball compactado
+IMPORTANT: Note affecting all Linux builds	IMPORTANTE: observação que afeta todos os builds para Linux
+The recommended Linux kernel version is 2.6.34 and glibc should be version 2.12 or higher. Minimum - kernel 2.6.27 and glibc 2.7.	A versão recomendada do kernel Linux é a 2.6.34, e o glibc deve ser versão 2.12 ou superior. Mínimo: kernel 2.6.27 e glibc 2.7.
+Final release: v2.5.9 (End of Series)	Versão final: v2.5.9 (Fim da série)
+Press Release (Firebird 2.5.0)	Comunicado de lançamento (Firebird 2.5.0)
+Brief description of new features in Firebird 2.5	Breve descrição dos novos recursos do Firebird 2.5
+For more details about Firebird 2.5 architectures please look at the	Para mais detalhes sobre as arquiteturas do Firebird 2.5, consulte o
+Become the	Torne-se um
+Firebird Supporter now and get free Migration Framework for 10 databases!	apoiador do Firebird agora e receba gratuitamente o Migration Framework para 10 bancos de dados!
+Please note that 2.5 does not support modern Linux version (see	Observe que a versão 2.5 não suporta versões modernas do Linux (veja
+more details here	mais detalhes aqui
+). Migration to version 5 is the best choice!	). A migração para a versão 5 é a melhor escolha!
+Firebird 2.5 has reached end-of-life and not maintained by the Firebird Project anymore. The last official release is available for download, see the links below.	O Firebird 2.5 chegou ao fim da vida útil e não é mais mantido pelo Projeto Firebird. A última versão oficial está disponível para download, veja os links abaixo.
+If you require support for discontinued versions, contact recommended commercial providers of technical support service for Firebird.	Se você precisar de suporte para versões descontinuadas, contate provedores comerciais recomendados do serviço de suporte técnico para o Firebird.
+64-bit Lipo package	Pacote Lipo de 64 bits
+Recovery Tools	Ferramentas de recuperação
+ODBC driver	Driver ODBC
+JDBC driver	Driver JDBC
+.NET provider	Provedor .NET
+Python driver	Driver Python
+PHP driver	Driver PHP
+Free/Commercial	Gratuito / Comercial
+If your glibc version is lower than v.2.7, it must be upgraded before using Firebird 2.5 Classic/Superсlassic.	Se a sua versão do glibc for inferior à v.2.7, ela deve ser atualizada antes de usar o Firebird 2.5 Classic/Superclassic.
+NOTE: Because use of libstdc++ is now deprecated Mac OS X users should be aware that Firebird 2.5.8 will run only on Mac OS X 10.9 or higher versions. If you want to use an earlier version of OS X you will need to use an earlier version of Firebird.	OBSERVAÇÃO: como o uso do libstdc++ agora está obsoleto, os usuários de Mac OS X devem saber que o Firebird 2.5.8 roda apenas no Mac OS X 10.9 ou superior. Se quiser usar uma versão anterior do OS X, será necessário usar uma versão anterior do Firebird.
+"lipo" are the 64-bit Firebird Server with client libs as fat lib (32 and 64 bits). See	Os pacotes "lipo" são o Firebird Server de 64 bits com as bibliotecas cliente como fat lib (32 e 64 bits). Veja
+for examples.	para exemplos.
+Mac OS X 64-bit Classic, Superclassic & Embedded (Intel)	Classic, Superclassic e Embedded de 64 bits do Mac OS X (Intel)
+Mac OS X 64-bit Superserver (Intel)	Superserver de 64 bits do Mac OS X (Intel)
+Mac OS X 32-bit	Mac OS X de 32 bits
+Mac OS X 32-bit Classic, Superclassic & Embedded (Intel) package, compressed	Pacote Classic, Superclassic e Embedded de 32 bits do Mac OS X (Intel), compactado
+Mac OS X 32-bit Superserver (Intel) package, compressed	Pacote Superserver de 32 bits do Mac OS X (Intel), compactado
+Third-Party Docs and Articles	Documentação e artigos de terceiros
+Features	Recursos
+Recovery tools	Ferramentas de recuperação

@@ -1,0 +1,47 @@
+# titles.tsv: Portuguese titles of the pages. English file <TAB> title <TAB> short title.
+#   file:  relative to site/content
+#   title: "title" and "html_title" of the Portuguese page (the <title> tag starts with "Firebird: ")
+#   short: the name of the page in breadcrumbs, in the title of the side column and as a link
+#          text on other pages (og_site_name)
+# prepare.py puts them into a new translation; --refresh fills them in where the English text still is.
+_index.html	Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais	Início
+extra/search.md	Firebird: Busca	Busca
+pages/en-about-firebird.html	Firebird: Sobre o Firebird	Sobre o Firebird
+pages/en-features.html	Firebird: Recursos	Recursos
+pages/en-faq.html	Firebird: Perguntas frequentes (FAQ)	FAQ
+pages/en-downloads.html	Firebird: Pacotes do servidor	Pacotes do servidor
+pages/en-server-packages.html	Firebird: Pacotes do servidor	Pacotes do servidor
+pages/en-additional-downloads.html	Firebird: Downloads adicionais	Downloads adicionais
+pages/en-other-downloads.html	Firebird: Busca de texto completo com Sphinx	Busca de texto completo com Sphinx
+pages/en-snapshot-builds.html	Firebird: Builds snapshot	Builds snapshot
+pages/en-discontinued-versions.html	Firebird: Versões descontinuadas	Versões descontinuadas
+pages/download-file.html	Firebird: Download	Download
+pages/en-shop.html	Firebird: Loja	Loja
+pages/en-shop-products.html	Firebird: Loja	Loja
+pages/en-third-party-tools.html	Firebird: Ferramentas e drivers de terceiros	Ferramentas e drivers de terceiros
+pages/en-community.html	Firebird: Comunidade	Comunidade
+pages/en-support.html	Firebird: Suporte	Suporte
+pages/en-development.html	Firebird: Desenvolvimento	Desenvolvimento
+pages/en-certification.html	Firebird: Certificação	Certificação
+pages/en-donate.html	Firebird: Apoie o Firebird	Apoie o Firebird
+pages/en-documentation.html	Firebird: Firebird RDBMS	Firebird RDBMS
+# Pages linked from the navigation of the pilot pages (translated in a later stage)
+pages/en-docker.html	Firebird: Imagens Docker	Imagens Docker
+pages/en-connectivity.html	Firebird: Conectividade	Conectividade
+pages/en-jdbc-driver.html	Firebird: Driver JDBC	Driver JDBC
+pages/en-net-provider.html	Firebird: Provedor .NET	Provedor .NET
+pages/en-python-driver.html	Firebird: Driver Python	Driver Python
+pages/en-odbc-driver.html	Firebird: Driver ODBC	Driver ODBC
+pages/en-php-driver.html	Firebird: Driver PHP	Driver PHP
+pages/en-full-text-search-udr.html	Firebird: UDR de busca de texto completo	UDR de busca de texto completo
+pages/en-sphinx-full-text-search.html	Firebird: Busca de texto completo com Sphinx	Busca de texto completo com Sphinx
+pages/en-reference-manuals.html	Firebird: Todos os manuais de referência	Todos os manuais de referência
+pages/en-emberwings-magazine.html	Firebird: Revista EmberWings	Revista EmberWings
+pages/en-roadmap.html	Firebird: Roadmap do Firebird	Roadmap do Firebird
+# The Portuguese article that existed before (address /pt/... stays)
+pages/migrating-from-firebird-to-postgresql-what-can-go-wrong.html	Firebird: Migrando do Firebird para o PostgreSQL. O que pode dar errado?	Migrando do Firebird para o PostgreSQL. O que pode dar errado?
+pages/en-firebird-and-other-databases.html	Firebird: Firebird e outros bancos de dados	Firebird e outros bancos de dados
+pages/en-firebird-2-5-2-upd1.html	Firebird: Firebird 2.5.2 Atualização de segurança 1	Firebird 2.5.2 Atualização de segurança 1
+pages/en-firebird-2-5-3-upd1.html	Firebird: Firebird 2.5.3 Atualização de segurança 1	Firebird 2.5.3 Atualização de segurança 1
+pages/en-firebird-2-5-3.html	Firebird: Firebird 2.5.3 Atualização de segurança 1	Firebird 2.5.3 Atualização de segurança 1
+pages/en-firebird-2-5-release-description.html	Firebird: Descrição do lançamento do Firebird 2.5	Descrição do lançamento do Firebird 2.5

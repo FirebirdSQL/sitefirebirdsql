@@ -1,0 +1,39 @@
+# keep-en.txt: texts that stay in English in the Portuguese pages, one per line.
+# check.py does not report them as untranslated (a whole text node must be equal to a line).
+# Names, product names, file names and code are not reported anyway.
+# Example:
+# Firebird: The true open source database
+45 Ways To Speed Up Firebird Database
+23 More Ways To Speed Up Firebird Database
+Butler SDK for Free Pascal
+Embedded SQL
+RED SOFT
+Firebird Butler
+Saturnin SDK
+Firebird Butler Specifications
+Firebird 6.0 Language Reference
+Firebird 5.0 Language Reference
+Firebird 4.0 Language Reference
+Firebird 3.0 Language Reference
+Firebird Configuration Reference
+Firebird 5 Quick Start Guide
+Firebird 3 Quick Start Guide
+Firebird 3.0 Developer's Guide
+Firebird 5.0.4
+Android Embedded
+Encryption Plugin Framework for Firebird
+Fast Reports
+FastReport VCL for Lazarus
+FastReport VCL
+FastReport .NET Ultimate
+Migration Framework
+DB Explorer For Firebird Databases
+IBPhoenix Encryption Plugin for Firebird 3.0
+DeZign for Databases
+Firebird 2.5 Architecture Comparison
+Press Release (Firebird 2.5.0)
+API Guide
+Operations Guide
+Migration Guide
+Data Definition
+Developer's Guide
