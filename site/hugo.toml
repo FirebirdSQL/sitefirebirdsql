@@ -5,9 +5,6 @@ title = "Firebird"
 # Portuguese pages are in content-pt-br/, see docs/pt-br-translation.md.
 defaultContentLanguage = "en"
 disableKinds = ["taxonomy", "term", "RSS"]
-# No alias pages: old URLs are redirected by nginx (_redirects.map), and in multilingual mode
-# Hugo would otherwise write an extra en/index.html that redirects /en/ to /.
-disableAliases = true
 enableRobotsTXT = false
 disableHugoGeneratorInject = true
 timeout = "300s"
