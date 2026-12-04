@@ -1101,3 +1101,42 @@ const void* data; // used for generic references } array;
 tabs over spaces
 Achmed the Dead Terrorist
 legen ... wait for it .. dary
+firebird-driver for Python 1.10.9
+IBX for Lazarus
+Database Workbench Lite for Firebird
+The Firebird Book
+The Firebird Butler, An Introduction
+// Optimization hooks added. For testing only. Handle with care.
+// Experimental flightpaths – requires manual tuning.
+// The Firebird soars when its flames are balanced.
+// TRB logic added. Testing incomplete.
+turbo = True
+[INFO] TRB Mode Engaged: The Firebird takes flight.
+[WARNING] Flightpath integrity degraded. Risk of instability.
+[WARNING] Hardware limits exceeded – system overload imminent.
+with s1 as (select ORDER_STATUS, count(*) as sc from SALES group by 1), s2 as (select ITEM_TYPE, count(*) as sc, avg(QTY_ORDERED) as sa, sum(QTY_ORDERED) as ss, min(QTY_ORDERED) as si, max(QTY_ORDERED) as sx from SALES group by 1)
+select first 1 skip 2 sc from s1 union select first 1 sc from s1 union select first 1 skip 1 sx + sx + sx from s2 union select first 1 skip 1 sc + sa + ss + sx from s2 union select first 1 sa - sc - sc - si from s2 union select first 1 skip 1 sc + sc from s1
+"Proposal for SQL support for JavaScript Object Notation (JSON). Part 1"
+The Mythical Man Month
+Jaybird 6.0.4 & 5.0.11 and Jaybird 6.0.5 & 5.0.12
+Entity Framework Core 10 provider for Firebird
+Server/Azure,
+Secrets of Firebird Query Performance
+Local-first
+DBEncryption Plugin for Firebird 3-5
+DB Explorer for Firebird Databases
+DB Explorer For Firebird Databases Fork
+at firebirdsql.org
+isc_info_db_read_only
+isc_info_db_size_in_pages
+SET SEARCH_PATH TO
+RDB$DEPENDENCIES: RDB$DEPENDED_ON_SCHEMA_NAME,
+Planet Firebird
+Firebird Usage and Developer Experience Survey
+Awesome Firebird
+Frederick P. Brooks Jr.
+William Stanley Jevons (1865)
+firebird-driver 2.0.3
+firebird-lib 2.0.1
+firebird-base 2.0.3
+Firebird ODBC Driver v3.5.0-rc1

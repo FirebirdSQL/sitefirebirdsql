@@ -84,9 +84,9 @@ layouts; the page texts live in the content files.
 | emberwings | 10 magazines | a separate stage at the end |
 | — not translated — | ≈ 999 pages | the news archive, developer reports, Firebird Butler, the legal and internal documents of the Foundation, Saturnin, the German page, the documentation under `/file/documentation/` |
 
-As of 2026-12-04 everything above is translated except the 10 EmberWings magazines
-(the final stage): 236 of the 246 in-scope pages, `tools/pt_br/check.py` reports
-0 errors over the whole set.
+As of 2026-12-04 everything in scope is translated, including the 10 EmberWings
+magazines: 245 of the 245 in-scope pages, `tools/pt_br/check.py` reports 0 errors
+over the whole set.
 
 ## The tools (`tools/pt_br/`)
 
