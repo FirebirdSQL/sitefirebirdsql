@@ -152,3 +152,13 @@
 .assoc-gift i { flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; height:44px; border-radius:50%; background:#fde3d4; color:var(--orange); font-size:19px; }
 .assoc-gift p { font-size:15px; }
 @media (max-width: 575px) { .assoc-grid-2 { grid-template-columns:1fr; } }
+
+/* Embedded iframes (YouTube videos, Substack forms) in page content: never wider than the column.
+   Videos keep the 16:9 shape when the column is narrower than their width="560". */
+iframe { max-width:100%; }
+iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"], iframe[src*="player.vimeo.com"] { max-width:100%; height:auto; aspect-ratio:16/9; }
+/* Long URLs (links or plain text) in article text wrap instead of making the page wider than the phone screen. */
+.post-text { overflow-wrap:break-word; }
+.post-text a { overflow-wrap:anywhere; }
+/* Conference 2019 talks table (en-firebird-conference-2019-...html): on phones, speaker above the talk and its video. */
+@media (max-width: 575px) { .conf-talks td { display:block; width:100%; } }
