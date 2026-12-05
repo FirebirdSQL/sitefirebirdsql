@@ -84,5 +84,6 @@ window.fbAsyncInit = function() {
 
 <script type="text/javascript" src="/js/mailto-min.js"></script>
 
-{{ with .Params.source_url }}<link rel="canonical" href="https://firebirdsql.org{{ . }}" />{{ end }}
+{{/* One URL per page: canonical = the URL in sitemap.xml ("/x/"); nginx 301s "/x" to "/x/". */}}
+<link rel="canonical" href="{{ .Permalink }}" />
 <link rel="stylesheet" href="/site-extra.css?v=9">
