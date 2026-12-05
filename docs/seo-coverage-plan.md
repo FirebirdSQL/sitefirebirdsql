@@ -88,10 +88,18 @@ Live check 2026-12-05: the server already returned status 404, but with a bare p
 2. 404: add the old URL to the redirect map, or leave 404 if the page is gone on purpose.
 3. 5xx / 403: find these URLs in the nginx error log.
 
-### Step 5 — "Crawled – currently not indexed" (538)
-1. Wait 4–6 weeks after Step 1: part of this group are the duplicates from 2.2.
-2. Export the list again. For each group choose: merge into one page (301), improve the text,
-   or `noindex` and remove from the sitemap.
+### Step 5 — "Crawled – currently not indexed" (538) — partly done in branch `docs/step5-thin-pages`
+No URL list in the export, so the build was measured (sitemap pages, words of main text, same title, same text).
+
+| Group | Pages | Action |
+|---|---|---|
+| News list pages `/en/*/fx/N/` (title "News & Events") | 75 | `noindex, follow`, not in sitemap |
+| Developer's reports `/en/report-*-YYYYMM/`: one title per developer | 126 | month in the title: "... (January 2017)" |
+| Same text at 2–3 URLs | 12 | canonical to the main URL (`site/data/duplicates.yaml`), not in sitemap |
+| Short old news `/en/news/*` (60–149 words) | 463 | **open**: keep, merge, or noindex — decide with the URL list |
+
+Logic: `site/layouts/partials/seo.html` (used by `head.html` and `_default/sitemap.xml`).
+Next: in 4–6 weeks export the URL list of "Crawled – currently not indexed" and compare with the short news.
 
 ### Step 6 — validation
 1. After deploy of Step 1: press **Validate fix** for "Duplicate without user-selected canonical".
