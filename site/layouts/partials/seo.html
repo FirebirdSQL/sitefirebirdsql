@@ -1,0 +1,10 @@
+{{- /* SEO facts of a page: canonical URL and noindex. Used by head.html and sitemap.xml.
+  - duplicates: site/data/duplicates.yaml (canonical -> main URL, not in the sitemap)
+  - news list pages /en/news/fx/N/: noindex, follow (each news item has its own page)
+  - 404 page: noindex, no canonical */ -}}
+{{- $u := .RelPermalink -}}
+{{- $canon := .Permalink -}}
+{{- with index (site.Data.duplicates | default dict) $u }}{{ $canon = absURL . }}{{ end -}}
+{{- $noindex := or (eq .Kind "404") (findRE `^/en/[a-z-]+/fx/[0-9]+/$` $u 1) -}}
+{{- if eq .Kind "404" }}{{ $canon = "" }}{{ end -}}
+{{- return dict "canonical" $canon "noindex" (not (not $noindex)) "insitemap" (and (not $noindex) (eq $canon .Permalink)) -}}
