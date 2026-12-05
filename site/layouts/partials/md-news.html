@@ -10,7 +10,7 @@
 	<div class="news-thumb me-3"><a href="{{ .RelPermalink }}"><img src="{{ .Params.image | default "/img/main-logo-news.png" }}" alt="{{ .Title }}"></a></div>
 	<div class="news-content flex-grow-1">
 		<div class="d-flex justify-content-between align-items-center mb-1">
-			<div class="text-uppercase small custom-green"><a href="/en/news" class="text-decoration-none custom-green">Firebird News</a></div>
+			<div class="text-uppercase small custom-green"><a href="/en/news/" class="text-decoration-none custom-green">Firebird News</a></div>
 			<div class="news-date d-flex align-items-center">{{ .Date.Format "Jan 2, 2006" }}</div>
 		</div>
 		<h3 class="h5 mb-2"><a href="{{ .RelPermalink }}" class="text-dark text-decoration-none">{{ .Title }}</a></h3>
