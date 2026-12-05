@@ -1,0 +1,67 @@
+{{- /*
+  description and Open Graph tags.
+  The old CMS gave almost every page the same generic description and og:title,
+  and put the page title into og:site_name. Here:
+    - og:title       : og_title from front matter, unless it is the old generic one; then the page title
+    - description    : description from front matter, unless it is the old generic one (not on the home page);
+                       then the start of the page's main text (50+ characters), cut to about 160 characters
+    - og:description : og_description, unless generic; then the same text as description
+    - og:site_name   : always "Firebird"
+    - og:image       : always an absolute https URL (Facebook and LinkedIn need it)
+*/ -}}
+{{- $genericDesc := "Firebird SQL: The true open-source relational database" -}}
+{{- $genericTitle := "Firebird: The true open source database for Windows, Linux, Mac OS X and more" -}}
+
+{{- $title := .Params.og_title -}}
+{{- if or (not $title) (eq $title $genericTitle) -}}
+  {{- $title = strings.TrimPrefix "Firebird: " (.Params.html_title | default .Title) -}}
+{{- end -}}
+
+{{- $desc := .Params.description -}}
+{{- /* the home page keeps the site description: its content is a list of news */ -}}
+{{- if and (not .IsHome) (or (not $desc) (eq $desc $genericDesc)) -}}
+  {{- $auto := "" -}}
+  {{- $isMd := false -}}
+  {{- with .File }}{{ $isMd = eq .Ext "md" }}{{ end -}}
+  {{- if $isMd -}}
+    {{- $auto = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- else -}}
+    {{- /* main text: after .post-text (news), else after .post-layout-top-content (other pages) */ -}}
+    {{- $html := .RawContent -}}
+    {{- range slice `class="post-text[^"]*">` `class="post-layout-top-content[^"]*">` -}}
+      {{- if eq $html $.RawContent -}}
+        {{- with findRESubmatch (printf `%s([\s\S]*)` .) $.RawContent 1 }}{{ $html = index (index . 0) 1 }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $html = substr $html 0 8000 -}}
+    {{- /* drop what is not the page's own text: share block and right menu column (and all after them),
+           scripts, video, headings, and the banners the old CMS put on top of many pages */ -}}
+    {{- $html = $html | replaceRE `<div class="(post-tags|col-lg-3)[\s\S]*` "" -}}
+    {{- $html = $html | replaceRE `(?i)<(script|style|iframe|h[1-6]|big|nav)\b[\s\S]*?</(script|style|iframe|h[1-6]|big|nav)>` " " -}}
+    {{- $html = $html | replaceRE `(?i)<p[^>]*>\s*(<[^>]+>\s*)*(Press Release|Purchases through|Do you use Firebird)[\s\S]*?</p>` " " -}}
+    {{- /* text without tables first (download tables give poor text), then with them */ -}}
+    {{- range slice ($html | replaceRE `(?i)<table\b[\s\S]*?</table>` " ") $html -}}
+      {{- if not $auto -}}
+        {{- $t := . | replaceRE `<[^>]+>` " " | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+        {{- $t = $t | replaceRE `^Looking for the latest Firebird\? Go to the .*? download page \.?\s*` "" -}}
+        {{- if ge (strings.RuneCount $t) 50 }}{{ $auto = $t }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if gt (strings.RuneCount $auto) 160 -}}
+    {{- $auto = printf "%s…" (substr $auto 0 157 | replaceRE `[\s,;:.\-]+\S*$` "") -}}
+  {{- end -}}
+  {{- $desc = $auto | default $genericDesc -}}
+{{- end -}}
+
+{{- $ogDesc := .Params.og_description -}}
+{{- if or (not $ogDesc) (eq $ogDesc $genericDesc) }}{{ $ogDesc = $desc }}{{ end -}}
+
+{{- $image := .Params.og_image | default "/img/site/fb.jpg" -}}
+{{- if hasPrefix $image "//" }}{{ $image = printf "https:%s" $image }}{{ else if hasPrefix $image "/" }}{{ $image = absURL $image }}{{ end -}}
+
+<meta name="description" content="{{ $desc }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $ogDesc }}" />
+<meta property="og:image" content="{{ $image }}" />
+<meta property="og:site_name" content="Firebird" />
