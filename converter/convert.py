@@ -20,6 +20,9 @@ import re
 import shutil
 import sys
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import slash_links  # noqa: E402
+
 SITE_HOSTS = r"(?:https?:)?//(?:www\.|cms(?:-[a-z0-9]+)?\.|new\.|dfp\.)?firebirdsql\.org"
 
 
@@ -211,7 +214,7 @@ def main():
         for r in rs:
             target = "converted" if r is canon else "same-as " + url
             conv.append((r["url"], r["format"], target, fname))
-            # The other slash form is served by nginx try_files; different paths need a redirect.
+            # The other slash form gets a 301 from nginx (fb-site.conf); different paths need a redirect.
             if r is not canon and r["url"].rstrip("/") != url.rstrip("/"):
                 redirects[r["url"]] = url
 
@@ -261,6 +264,20 @@ def main():
             redirects[r["url"]] = tgt
             conv.append((r["url"], "pt", "redirect -> " + tgt, ""))
     redirects.setdefault("/rss/pt/news.xml", "/rss/en/news.xml")
+
+    # Links and redirect targets to Hugo pages: canonical form "/x/" (nginx 301s "/x" to "/x/").
+    dirs = slash_links.page_dirs(os.path.join(args.site, "content"))
+    for f in [os.path.join(out_dir, n) for n in os.listdir(out_dir)] + [os.path.join(args.site, "content", "_index.html")]:
+        if f.endswith(".html") and os.path.isfile(f):
+            text = read(f)
+            new, n = slash_links.fix(text, dirs)
+            if n:
+                with open(f, "w", encoding="utf-8", newline="\n") as fh:
+                    fh.write(new)
+    for k, v in redirects.items():
+        p, sep, rest = v.partition("?")
+        if p in dirs:
+            redirects[k] = p + "/" + sep + rest
     # Removed duplicate / old document files -> the linked copy.
     rm_list = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "deploy", "removed-assets.tsv")
     if os.path.exists(rm_list):
