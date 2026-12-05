@@ -169,6 +169,9 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
    grep -n "5\.0\.4" site/content/pages/en-downloads.html site/content/pages/en-server-packages.html
    ```
 
+   Also update the **Latest Releases** banner: `site/static/68854C93/releases/releases.html`
+   (see [6. Banners](#6-banners)).
+
 4. **"Popular" box on all pages.** It links to the latest release. Change this text in all pages:
 
    ```
@@ -186,8 +189,11 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
    - After the final conversion: replace the text in the files directly:
 
      ```
-     grep -rl 'href="/en/firebird-5-0-4">Firebird 5.0.4<' site/content | xargs sed -i 's|href="/en/firebird-5-0-4">Firebird 5.0.4<|href="/en/firebird-5-0-5">Firebird 5.0.5<|g'
+     grep -rl 'href="/en/firebird-5-0-4/">Firebird 5.0.4<' site/content | xargs sed -i 's|href="/en/firebird-5-0-4/">Firebird 5.0.4<|href="/en/firebird-5-0-5/">Firebird 5.0.5<|g'
      ```
+
+     In `site/content/pages/` the links already end with `/` (see [Links](#links-trailing-slash)).
+     The rule in `global-replace.tsv` uses the CMS form without `/`: the converter adds the slash after the replace.
 
 5. **News.** Create `site/content/news/firebird-5-0-5-released.md` as in example 1, with a link to `/en/firebird-5-0-5/`.
 
@@ -224,3 +230,43 @@ python tools/hqbird_page.py E:/Projects_2026/dochqbird/website/firebirdsql-hqbir
 It writes `converter/manual/hqbird.html` and `site/content/pages/hqbird.html` (both modes work), and copies the
 screenshots to `site/static/img/shop/hqbird/2027/`.
 The user guide PDF (`/img/shop/hqbird/hqbird-2027-userguide.pdf`) is not in git: put it on the origin server.
+
+## 6. Banners
+
+Some pages show banners (the home page, `/en/map/`). The script `GetBanners()` in `/js/functions-min.js`
+reads the list `/68854C93/68854C93.js`, then loads `/68854C93/<name>/<name>.html` for each banner.
+The files are in git: `site/static/68854C93/`. A banner change is a pull request.
+
+| File | What |
+|---|---|
+| `68854C93.js` | The banner list: `file` (folder name), `group`, `priority` |
+| `<name>/<name>.html` | Banner HTML (a fragment, not a full page) |
+| `<name>/<name>.png` | Banner image |
+
+A page shows banners with `GetBanners('<place>', <group>)`, for example `GetBanners('PLEFT', 1511)`.
+It takes the banners with this `group`. If there are several, it shows one at random; `priority` is the weight.
+
+- **Change a banner:** edit `<name>/<name>.html` or replace the image (same file name).
+- **Add a banner:** make the folder `<name>/` with `<name>.html` and the image,
+  then add an entry with the same `file`, `group` and `priority` to `68854C93.js`.
+  Use the `group` of the page place where the banner must show.
+- **Remove a banner:** remove its entry from `68854C93.js`, then remove the folder.
+
+Check: `cd site && hugo server --config hugo.toml,hugo.local.toml`, open http://localhost:1313/.
+`performance-tour-2019/` is not a banner: the page `/en/firebird-performance-tour-2019/` uses its image.
+
+## Links: trailing slash
+
+Every page has one URL: `/en/x/` (with `/`). The canonical tag and `sitemap.xml` use it,
+and nginx answers `/en/x` with a 301 to `/en/x/`. Write internal links to pages with the trailing slash.
+Files keep their name: `/file/emberwings/EmberWings-2026-02.html`, `/file/x.pdf`.
+
+Check and fix links in the files you edit by hand (`content/extra`, `content/news`, `layouts`, `converter/manual`):
+
+```
+python tools/slash_links.py --check
+python tools/slash_links.py
+```
+
+`converter/convert.py` fixes the pages it writes. `tools/verify_site.py` reports links without the slash
+(`no_slash_links.csv`) and pages whose canonical differs from `sitemap.xml` (`canonical_issues.csv`).

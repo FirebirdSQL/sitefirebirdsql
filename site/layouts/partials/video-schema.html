@@ -1,0 +1,46 @@
+{{- /*
+  VideoObject structured data (schema.org) for pages with embedded YouTube videos,
+  so Google can show them in video results.
+  Data comes from the page itself:
+    - video ID     : youtube.com/embed/<ID> or youtube-nocookie.com/embed/<ID> in the content
+    - name         : page title without the "Firebird: " prefix
+    - description  : first paragraph of .post-text (fallback: the name)
+    - uploadDate   : the news date shown next to the calendar icon ("Nov 18, 2026")
+  Google requires uploadDate, so pages without that date get no VideoObject.
+*/ -}}
+{{- $ids := slice -}}
+{{- range findRESubmatch `youtube(?:-nocookie)?\.com/embed/([A-Za-z0-9_-]{11})` .RawContent -}}
+  {{- $ids = $ids | append (index . 1) -}}
+{{- end -}}
+{{- $ids = $ids | uniq -}}
+{{- $date := "" -}}
+{{- with findRESubmatch `fa-calendar"></i>\s*([A-Z][a-z]{2}) (\d{1,2}), (\d{4})` .RawContent 1 -}}
+  {{- $m := index . 0 -}}
+  {{- $months := dict "Jan" "01" "Feb" "02" "Mar" "03" "Apr" "04" "May" "05" "Jun" "06" "Jul" "07" "Aug" "08" "Sep" "09" "Oct" "10" "Nov" "11" "Dec" "12" -}}
+  {{- with index $months (index $m 1) -}}
+    {{- $date = printf "%s-%s-%02d" (index $m 3) . (int (strings.TrimLeft "0" (index $m 2))) -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $ids $date -}}
+  {{- $name := strings.TrimPrefix "Firebird: " .Title -}}
+  {{- $desc := "" -}}
+  {{- with findRESubmatch `class="post-text[^"]*">\s*<p>([\s\S]*?)</p>` .RawContent 1 -}}
+    {{- $desc = index (index . 0) 1 | replaceRE `<[^>]+>` "" | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- end -}}
+  {{- if not $desc }}{{ $desc = $name }}{{ end -}}
+  {{- /* not "truncate": it HTML-escapes the text (&#39; would appear in the JSON) */ -}}
+  {{- if gt (strings.RuneCount $desc) 500 }}{{ $desc = printf "%s…" (substr $desc 0 499) }}{{ end -}}
+  {{- $items := slice -}}
+  {{- range $ids -}}
+    {{- $items = $items | append (dict
+        "@context" "https://schema.org"
+        "@type" "VideoObject"
+        "name" $name
+        "description" $desc
+        "thumbnailUrl" (slice (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" .))
+        "uploadDate" $date
+        "embedUrl" (printf "https://www.youtube.com/embed/%s" .)
+      ) -}}
+  {{- end }}
+<script type="application/ld+json">{{ cond (eq (len $items) 1) (index $items 0) $items | jsonify | safeJS }}</script>
+{{- end -}}

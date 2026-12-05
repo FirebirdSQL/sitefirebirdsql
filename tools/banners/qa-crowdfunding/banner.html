@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Source of the home page banner "Firebird QA crowdfunding" (CMS banner join-firebird-team).
+  base.png is the original banner. This page covers its goal box with a thermometer.
+  To update: change RAISED below, then run render.sh. It writes join-firebird-team.png
+  and copies it to site/static/68854C93/join-firebird-team/.
+  Then increase ?v= in site/static/68854C93/join-firebird-team/join-firebird-team.html:
+  Cloudflare and browsers keep the PNG for 7 days, the banner HTML is loaded fresh.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=block">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1908px; height: 852px; position: relative; overflow: hidden;
+         background: #fff url(base.png) no-repeat 0 0; font-family: Roboto, Arial, sans-serif; color: #222; }
+  /* White patch over the old "US$20,000 goal" box (x 1140..1747, y 488..611) */
+  .patch { position: absolute; left: 1130px; top: 478px; width: 640px; height: 150px; background: #fff; }
+  .thermo { position: absolute; left: 1140px; top: 480px; width: 608px; }
+  .head { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+  .raised { font-size: 42px; font-weight: 900; color: #2e6474; letter-spacing: -0.5px; }
+  .of { font-size: 24px; color: #333; }
+  .of b { font-weight: 700; color: #222; }
+  .meter { position: relative; height: 58px; margin-top: 8px; }
+  .bulb { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, #ff6a3d, #f41b0b 60%, #c81407);
+          border: 4px solid #2e6474; box-sizing: border-box; z-index: 2;
+          color: #fff; font: 700 17px Roboto, Arial, sans-serif; display: flex; align-items: center; justify-content: center; }
+  .tube { position: absolute; left: 44px; right: 0; top: 13px; height: 32px; border-radius: 0 16px 16px 0;
+          border: 4px solid #2e6474; border-left: 0; box-sizing: border-box; background: #eef1f3; overflow: hidden; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0;
+          background: linear-gradient(90deg, #f41b0b, #f4bf0f); }
+  .ticks { position: relative; height: 30px; margin-left: 58px; }
+  .tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 18px; color: #666; text-align: center; }
+  .tick::before { content: ""; display: block; width: 2px; height: 8px; background: #9aa5ad; margin: 0 auto 2px; }
+  .donate { margin-top: 12px; font-size: 22px; color: #333; }
+  .donate b { color: #2e6474; }
+</style>
+</head>
+<body>
+<div class="patch"></div>
+<div class="thermo">
+  <div class="head">
+    <span class="raised" id="raised"></span>
+    <span class="of">raised of <b id="goal"></b> goal for 6 months</span>
+  </div>
+  <div class="meter">
+    <div class="tube"><div class="fill" id="fill"></div></div>
+    <div class="bulb" id="pct"></div>
+  </div>
+  <div class="ticks" id="ticks"></div>
+  <div class="donate">Donate any amount at <b>store.firebirdsql.org</b></div>
+</div>
+<script>
+  var RAISED = 1058, GOAL = 20000;               // US dollars
+  var usd = function (n) { return "US$" + n.toLocaleString("en-US"); };
+  var share = Math.min(RAISED / GOAL, 1);
+  document.getElementById("raised").textContent = usd(RAISED);
+  document.getElementById("goal").textContent = usd(GOAL);
+  document.getElementById("pct").textContent = Math.round(share * 100) + "%";
+  // The fill starts under the bulb (14px), so a small amount is still visible past the bulb edge.
+  var tube = document.querySelector(".tube"), inner = tube.clientWidth - 14;
+  document.getElementById("fill").style.width = (14 + inner * share) + "px";
+  var ticks = document.getElementById("ticks");
+  for (var i = 0; i <= 4; i++) {
+    var t = document.createElement("div"); t.className = "tick";
+    t.style.left = (i * 25) + "%";
+    t.textContent = i === 0 ? "$0" : "$" + (GOAL * i / 4 / 1000) + "k";
+    ticks.appendChild(t);
+  }
+</script>
+</body>
+</html>

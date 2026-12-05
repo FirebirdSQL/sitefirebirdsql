@@ -5,12 +5,12 @@
 	</div>
 	<div class="most-share-post-items">
 		{{- range $i, $p := slice
-			(dict "t" "Shop" "u" "/en/shop-products")
-			(dict "t" "All Reference Manuals" "u" "/en/reference-manuals")
-			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4")
-			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine")
-			(dict "t" "Firebird Roadmap" "u" "/en/roadmap")
-			(dict "t" "Support Firebird" "u" "/en/donate") }}
+			(dict "t" "Shop" "u" "/en/shop-products/")
+			(dict "t" "All Reference Manuals" "u" "/en/reference-manuals/")
+			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4/")
+			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine/")
+			(dict "t" "Firebird Roadmap" "u" "/en/roadmap/")
+			(dict "t" "Support Firebird" "u" "/en/donate/") }}
 		<div class="most-share-post-item">
 			<h3 class="title"><a href="{{ $p.u }}">{{ $p.t }}</a></h3>
 			<div class="count"><span>{{ add $i 1 }}</span></div>
