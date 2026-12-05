@@ -71,7 +71,9 @@ Use the form **with slash** (`/en/x/`): sitemap, the 1185 redirects and Hugo out
    `curl -sI https://newtest.firebirdsql.org/en/emberwings-magazine` → 301 to `/en/emberwings-magazine/`;
    `curl -sI https://newtest.firebirdsql.org/en/emberwings-magazine/` → 200.
 
-### Step 2 — 404 page (small PR)
+### Step 2 — 404 page (small PR) — done in branch `fix/404-page`
+Live check 2026-12-05: the server already returned status 404, but with a bare page
+("Please try again later", no menu). Now: site layout, search box, popular pages, `noindex`, no canonical.
 1. Add `site/layouts/404.html` (site layout, link to search and home, `<meta name="robots" content="noindex">`).
 2. Check `curl -sI https://newtest.firebirdsql.org/no-such-page` → status 404, our page.
 

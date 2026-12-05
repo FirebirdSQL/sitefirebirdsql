@@ -4,6 +4,7 @@
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex" />{{ end }}
 {{ with false }}<meta name="generator" content="{{ . }}" />{{ end }}
 
 <meta property="fb:app_id" content="164106886965924" /> 
@@ -81,6 +82,6 @@ window.fbAsyncInit = function() {
 <script type="text/javascript" src="/js/mailto-min.js"></script>
 
 {{/* One URL per page: canonical = the URL in sitemap.xml ("/x/"); nginx 301s "/x" to "/x/". */}}
-<link rel="canonical" href="{{ .Permalink }}" />
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}" />{{ end }}
 <link rel="stylesheet" href="/site-extra.css?v=10">
 {{ partial "video-schema.html" . }}
