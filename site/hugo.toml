@@ -193,9 +193,9 @@ timeout = "300s"
     weight = 7
   [[languages.pt-br.menus.footer]]
     name = "Estudos de caso"
-    url = "/en/case-studies/"
+    url = "/pt-br/case-studies/"
     weight = 8
   [[languages.pt-br.menus.footer]]
     name = "Mapa do site"
-    url = "/en/map/"
+    url = "/pt-br/map/"
     weight = 9
