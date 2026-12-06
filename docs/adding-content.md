@@ -204,8 +204,11 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
    - After the final conversion: replace the text in the files directly:
 
      ```
-     grep -rl 'href="/en/firebird-5-0-4">Firebird 5.0.4<' site/content | xargs sed -i 's|href="/en/firebird-5-0-4">Firebird 5.0.4<|href="/en/firebird-5-0-5">Firebird 5.0.5<|g'
+     grep -rl 'href="/en/firebird-5-0-4/">Firebird 5.0.4<' site/content | xargs sed -i 's|href="/en/firebird-5-0-4/">Firebird 5.0.4<|href="/en/firebird-5-0-5/">Firebird 5.0.5<|g'
      ```
+
+     In `site/content/pages/` the links already end with `/` (see [Links](#links-trailing-slash)).
+     The rule in `global-replace.tsv` uses the CMS form without `/`: the converter adds the slash after the replace.
 
 5. **News.** Create `site/content/news/firebird-5-0-5-released.md` as in example 1, with a link to `/en/firebird-5-0-5/`.
 
@@ -266,3 +269,19 @@ It takes the banners with this `group`. If there are several, it shows one at ra
 
 Check: `cd site && hugo server --config hugo.toml,hugo.local.toml`, open http://localhost:1313/.
 `performance-tour-2019/` is not a banner: the page `/en/firebird-performance-tour-2019/` uses its image.
+
+## Links: trailing slash
+
+Every page has one URL: `/en/x/` (with `/`). The canonical tag and `sitemap.xml` use it,
+and nginx answers `/en/x` with a 301 to `/en/x/`. Write internal links to pages with the trailing slash.
+Files keep their name: `/file/emberwings/EmberWings-2026-02.html`, `/file/x.pdf`.
+
+Check and fix links in the files you edit by hand (`content/extra`, `content/news`, `layouts`, `converter/manual`):
+
+```
+python tools/slash_links.py --check
+python tools/slash_links.py
+```
+
+`converter/convert.py` fixes the pages it writes. `tools/verify_site.py` reports links without the slash
+(`no_slash_links.csv`) and pages whose canonical differs from `sitemap.xml` (`canonical_issues.csv`).

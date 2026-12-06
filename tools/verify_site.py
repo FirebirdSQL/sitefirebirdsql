@@ -6,6 +6,8 @@ It checks:
      in site pages resolves to a page, a file, or a redirect that ends on one.
   2. Every file in the assets manifest exists and has the listed size.
   3. Which asset files and pages no page links to (orphans).
+  4. Each page in sitemap.xml has a canonical tag equal to its sitemap URL.
+  5. Links to a Hugo page without the trailing slash (nginx answers them with a 301).
 
 Links are followed transitively: a page links to a docs HTML file, that file links
 to a PDF -> the PDF is reachable. The start set is all Hugo pages.
@@ -17,7 +19,7 @@ Usage (on the droplet):
   python3 verify_site.py --site /srv/firebirdsql/current --assets /srv/firebirdsql/assets \
       --docs-redirects /etc/nginx/snippets/fb-docs-redirects.conf \
       --manifest /srv/firebirdsql/assets-manifest.tsv --out /tmp/verify
-Exit code: 1 when a site page has a broken link, else 0.
+Exit code: 1 when a site page has a broken link or a canonical/sitemap problem, else 0.
 Broken links inside copied files (docs HTML) are reported, but they are broken on origin too.
 """
 import argparse
@@ -33,6 +35,7 @@ from urllib.parse import urlsplit, unquote, parse_qs
 OWN_HOSTS = re.compile(r"^(?:www\.|cms(?:-[a-z0-9]+)?\.|new\.|newtest\.|dfp\.)?firebirdsql\.org$", re.I)
 ATTR_RE = re.compile(r"""\b(href|src|action|data-src|poster|srcset)\s*=\s*(["'])(.*?)\2""", re.I | re.S)
 OG_IMAGE_RE = re.compile(r"""<meta\s+property=["']og:image["']\s+content=["']([^"']+)""", re.I)
+CANONICAL_RE = re.compile(r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)""", re.I)
 CSS_URL_RE = re.compile(r"""(?<![\w.])url\(\s*(["']?)([^"')]+)\1\s*\)""", re.I)
 PARSE_EXT = (".html", ".htm", ".css")
 SKIP_SCHEMES = ("mailto:", "javascript:", "tel:", "data:", "ftp:", "news:", "irc:", "skype:", "#")
@@ -203,6 +206,7 @@ def main():
     broken, inbound = [], collections.Counter()
     checked = {}
     n_links = n_external = 0
+    no_slash = []  # links to a Hugo page without the trailing slash: nginx answers with a 301
     while queue:
         f, url = queue.popleft()
         try:
@@ -224,6 +228,11 @@ def main():
                 continue
             if kind == "external-redirect":
                 continue
+            if kind == "page" and f.startswith(site_root + os.sep) and target.endswith(os.sep + "index.html"):
+                # The link as written (normalize() drops the slash of /download-file/?file=...).
+                last = (chain[-1] if chain else urlsplit(link.strip()).path)
+                if last.startswith("/") and not last.endswith("/"):
+                    no_slash.append((url, link, " -> ".join(chain)))
             if target != f:
                 inbound[target] += 1
             if target not in seen_files:
@@ -282,6 +291,26 @@ def main():
     orphan_pages = sorted(page_url(site_root, p) for p in pages
                           if inbound[p] == 0 and p != home and os.path.basename(p) not in INFRA_FILES)
 
+    # Canonical check: each page in sitemap.xml has <link rel="canonical"> = its sitemap URL,
+    # and each Hugo page (x/index.html) is in sitemap.xml. Compared by path: local builds use another host.
+    canon_issues = []
+    sm = os.path.join(site_root, "sitemap.xml")
+    sm_paths = set()
+    if os.path.isfile(sm):
+        sm_paths = {urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read())}
+    for p in pages:
+        u = page_url(site_root, p)
+        if u in sm_paths:
+            m = CANONICAL_RE.search(open(p, encoding="utf-8", errors="replace").read())
+            cu = urlsplit(html.unescape(m.group(1))).path if m else ""
+            if cu != u:
+                canon_issues.append((u, "canonical differs" if m else "no canonical", cu))
+        elif p.endswith(os.sep + "index.html") and os.path.basename(p) not in INFRA_FILES:
+            canon_issues.append((u, "not in sitemap.xml", ""))
+    sm_pages = {page_url(site_root, p) for p in pages}
+    canon_issues += [(u, "sitemap URL is not a page", "") for u in sorted(sm_paths - sm_pages)]
+    n_canon_bad = sum(1 for c in canon_issues if c[1] != "not in sitemap.xml")
+
     def write(name, header, rows):
         with open(os.path.join(a.out, name), "w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh)
@@ -293,6 +322,8 @@ def main():
     write("orphan_files.csv", ["path", "size", "ext", "top_dir"], orphans)
     write("orphan_documents.csv", ["path", "size", "ext", "top_dir"], [o for o in orphans if o[2] in DOC_EXT])
     write("orphan_pages.csv", ["url"], [(u,) for u in orphan_pages])
+    write("canonical_issues.csv", ["url", "problem", "canonical"], sorted(canon_issues))
+    write("no_slash_links.csv", ["source", "link", "redirect_chain"], sorted(set(no_slash)))
 
     by_dir = collections.Counter(o[3] for o in orphans)
     by_ext = collections.Counter(o[2] for o in orphans)
@@ -309,6 +340,9 @@ def main():
         "orphan files: %d, %.1f MB (documents: %d)" % (len(orphans), sum(o[1] for o in orphans) / 1e6,
                                                  sum(1 for o in orphans if o[2] in DOC_EXT)),
         "orphan pages (no inbound link): %d" % len(orphan_pages),
+        "canonical/sitemap problems: %d (pages not in sitemap.xml: %d)" % (
+            n_canon_bad, len(canon_issues) - n_canon_bad),
+        "links to a page without trailing slash (301 each): %d" % len(set(no_slash)),
         "", "orphan files by top dir:",
     ] + ["  %-20s %6d  %8.1f MB" % (k, v, size_dir[k] / 1e6) for k, v in by_dir.most_common()] + [
         "", "orphan files by extension:",
@@ -317,7 +351,7 @@ def main():
     ] + ["  %4d  %s" % (v, k) for k, v in broken_targets.most_common(20)]
     open(os.path.join(a.out, "summary.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    return 1 if n_page_broken else 0
+    return 1 if n_page_broken or n_canon_bad else 0
 
 
 if __name__ == "__main__":

@@ -4,22 +4,24 @@
 <meta http-equiv="x-ua-compatible" content="ie=edge">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{ with .Params.description }}<meta name="description" content="{{ . }}" />{{ end }}
+{{ $seo := partial "seo.html" . }}{{ if $seo.noindex }}<meta name="robots" content="noindex, follow" />{{ end }}
 {{ with false }}<meta name="generator" content="{{ . }}" />{{ end }}
 
 <meta property="fb:app_id" content="164106886965924" /> 
 <meta property="fb:admins" content="591628600"/>
-{{ with .Params.og_title }}<meta property="og:title" content="{{ . }}" />{{ end }}
-{{ with .Params.og_description }}<meta property="og:description" content="{{ . }}" />{{ end }}
-{{ with .Params.og_image }}<meta property="og:image" content="{{ . }}" />{{ end }}
-{{ with .Params.og_site_name }}<meta property="og:site_name" content="{{ . }}" />{{ end }}
+{{ partial "meta-tags.html" . }}
 <meta property="og:locale" content="{{ site.Params.og_locale }}" />
 {{- range .Translations }}
 <meta property="og:locale:alternate" content="{{ .Site.Params.og_locale }}" />
 {{- end }}
 
 <!--====== Title ======-->
-<title>{{ .Params.html_title | default .Title }}</title>
+{{- /* Developer reports share one title per developer: add the month from the URL (/en/report-odbc-201701/). */ -}}
+{{- $title := .Params.html_title | default .Title -}}
+{{- with findRESubmatch `^/en/report-[a-z0-9]+-([0-9]{4})([0-9]{2})/$` .RelPermalink 1 -}}
+{{- $title = printf "%s (%s)" $title (time.Format "January 2006" (printf "%s-%s-01" (index (index . 0) 1) (index (index . 0) 2))) -}}
+{{- end }}
+<title>{{ $title }}</title>
 
 <!--====== Favicon Icon ======-->
 
@@ -88,16 +90,18 @@ window.fbAsyncInit = function() {
 
 <script type="text/javascript" src="/js/mailto-min.js"></script>
 
-{{ with .Params.source_url }}<link rel="canonical" href="https://firebirdsql.org{{ . }}" />{{ end }}
+{{/* One URL per page: canonical = the URL in sitemap.xml ("/x/"); nginx 301s "/x" to "/x/". Duplicates: partials/seo.html. */}}
+{{ with $seo.canonical }}<link rel="canonical" href="{{ . }}" />{{ end }}
 {{- /* Languages of this page for search engines: the page and its translations; x-default is the English page. */ -}}
 {{- if gt (len .AllTranslations) 1 }}
 {{- range .AllTranslations }}
-<link rel="alternate" hreflang="{{ .Language.Locale }}" href="https://firebirdsql.org{{ .Params.source_url | default .RelPermalink }}" />
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
 {{- end }}
 {{- range .AllTranslations }}
 {{- if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
-<link rel="alternate" hreflang="x-default" href="https://firebirdsql.org{{ .Params.source_url | default .RelPermalink }}" />
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
 {{- end }}
 {{- end }}
 {{- end }}
-<link rel="stylesheet" href="/site-extra.css?v=8">
+<link rel="stylesheet" href="/site-extra.css?v=10">
+{{ partial "video-schema.html" . }}

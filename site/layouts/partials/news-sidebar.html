@@ -6,12 +6,12 @@
 	</div>
 	<div class="most-share-post-items">
 		{{- range $i, $p := slice
-			(dict "t" (i18n "sidebar.shop") "u" "/en/shop-products")
-			(dict "t" (i18n "sidebar.manuals") "u" "/en/reference-manuals")
-			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4")
-			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine")
-			(dict "t" (i18n "sidebar.roadmap") "u" "/en/roadmap")
-			(dict "t" (i18n "sidebar.support") "u" "/en/donate") }}
+			(dict "t" (i18n "sidebar.shop") "u" "/en/shop-products/")
+			(dict "t" (i18n "sidebar.manuals") "u" "/en/reference-manuals/")
+			(dict "t" "Firebird 5.0.4" "u" "/en/firebird-5-0-4/")
+			(dict "t" "EmberWings Magazine" "u" "/en/emberwings-magazine/")
+			(dict "t" (i18n "sidebar.roadmap") "u" "/en/roadmap/")
+			(dict "t" (i18n "sidebar.support") "u" "/en/donate/") }}
 		<div class="most-share-post-item">
 			<h3 class="title"><a href="{{ partial "langurl.html" $p.u }}">{{ $p.t }}</a></h3>
 			<div class="count"><span>{{ add $i 1 }}</span></div>
