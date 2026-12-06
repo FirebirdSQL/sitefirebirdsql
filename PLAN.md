@@ -312,7 +312,7 @@ firebirdsql/
 | 6 | Shop / payment | Later (R3), until then — as now |
 | 7 | `/file/` files and other static files | rsync over SSH; the crawler only checks links |
 | 8 | Content source | Transition period — CMS + sync; then — Markdown (R4) |
-| 9 | Languages | Only **en**. `/pt/...` and `/rss/pt/news.xml` → 301 to English pages. Exception (2026-12-01): the article `/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong/` stays in Portuguese (`site/content/extra/`), next to its EN and DE versions |
+| 9 | Languages | English and, since 2026-12, Brazilian Portuguese under `/pt-br/` (docs/pt-br-translation.md). The old `/pt/...` URLs and `/rss/pt/news.xml` stay 301 to the English pages. Exception: the article `/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong/` keeps its `/pt/` address and lives in `site/content-pt-br/pages/` |
 | 10 | Modules | Ask a question (A, R2); calculator (B), trace/statistics analysis (C), exam demo (C) — R3 |
 | 11 | Transition period | 1 month, sync with the CMS once a day |
 | 12 | Test site | **`newtest.firebirdsql.org`** on the DO droplet (DNS — after the droplet is created); locally — `hugo server` + `docker compose` |

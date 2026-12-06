@@ -7,9 +7,9 @@
 			<div class="about-author-content">
 				<nav aria-label="breadcrumb">
 					<ol class="breadcrumb">
-						<li class="breadcrumb-item"><a href="/en/start/">Home</a></li>
-						<li class="breadcrumb-item"><a href="/en/about-firebird/">About Firebird</a></li>
-						<li class="breadcrumb-item"><a href="/en/news/">News &amp; Events</a></li>
+						<li class="breadcrumb-item"><a href="{{ partial "langurl.html" "/en/start/" }}">{{ i18n "breadcrumb.home" }}</a></li>
+						<li class="breadcrumb-item"><a href="{{ partial "langurl.html" "/en/about-firebird/" }}">{{ i18n "news.about_firebird" }}</a></li>
+						<li class="breadcrumb-item"><a href="{{ partial "langurl.html" "/en/news/" }}">{{ i18n "news.events" }}</a></li>
 						<li class="breadcrumb-item active">{{ .Title }}</li>
 					</ol>
 				</nav>
@@ -18,15 +18,15 @@
 		<div class="col-lg-8">
 			<div class="post-layout-top-content post-layout-top-content-3">
 				<div class="post-categories d-flex justify-content-between align-content-center">
-					<div class="categories-share"><ul><li><i class="fas fa-calendar"></i> {{ .Date.Format "Jan 2, 2006" }}</li></ul></div>
+					<div class="categories-share"><ul><li><i class="fas fa-calendar"></i> {{ partial "fmt-date.html" (dict "d" .Date "layout" site.Params.date_short) }}</li></ul></div>
 				</div>
 				<div class="post-content"><h3 class="title">{{ .Title }}</h3></div>
 				<div class="post-text md-content mt-30">
-{{ .Content }}
+{{ partial "lang-links.html" (dict "html" .Content) | safeHTML }}
 				</div>
 				<div class="post-tags">
 					<ul>
-						<li><a><i class="fa fa-share"></i> Share With:</a></li>
+						<li><a><i class="fa fa-share"></i> {{ i18n "news.share_with" }}</a></li>
 						<li style="cursor: pointer;"><a class="share-icon fb" data-url="{{ .RelPermalink }}"><i class="fab fa-facebook-f"></i></a></li>
 						<li style="cursor: pointer;"><a class="share-icon lin" data-url="{{ .RelPermalink }}"><i class="fab fa-linkedin"></i></a></li>
 					</ul>

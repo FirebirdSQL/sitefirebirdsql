@@ -17,3 +17,4 @@ veryold/
 
 # Local theme/asset copy for hugo server (tools/fetch_assets.py)
 /assets/
+__pycache__/

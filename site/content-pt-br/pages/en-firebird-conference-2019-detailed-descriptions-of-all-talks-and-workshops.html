@@ -1,0 +1,960 @@
+---
+title: "Firebird: Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops"
+html_title: "Firebird: Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops"
+menu_active: "/pt-br/community/"
+source_url: "/pt-br/firebird-conference-2019-detailed-descriptions-of-all-talks-and-workshops"
+source_format: new
+url: "/pt-br/firebird-conference-2019-detailed-descriptions-of-all-talks-and-workshops"
+translation_of: "pages/en-firebird-conference-2019-detailed-descriptions-of-all-talks-and-workshops.html"
+source_sha256: "5ceec63f09ba29b3ac68f5ed94f2cba1e8a372d832e62c0f7eca12efeda0f3ec"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/community/">Comunidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/events/">Eventos</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-conference-2019/">Conferência Firebird 2019</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Conferência Firebird 2019: descrições detalhadas de todas as palestras e workshops</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p><a href="/file/community/conference-2019/firebird_conference_2019.zip">Baixe todas as apresentações da Conferência Firebird 2019 (ZIP)</a></p>
+<table border="0" cellpadding="0" cellspacing="0" class="Table conf-talks" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td>Speaker</td>
+			<td>Descrição detalhada</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="3"><img alt="" src="/img/firebird conference/Dmitry_Yemanov.jpg" style="width: 125px; height: 175px;" /><br />
+			Dmitry Yemanov, Firebird Project</td>
+			<td><strong><a id="p1" name="p1"></a>Firebird no caminho da v4 para a v5</strong><br />
+			<br />
+			Esta palestra descreve o estado atual do desenvolvimento da v4 e examina seus principais recursos (novos tipos de dados, Batch API, fusos horários). As melhorias não cobertas por outras sessões dedicadas desta conferência serão apresentadas em detalhes.<br />
+			Também falaremos sobre o desenvolvimento futuro do Firebird, incluindo o plano de lançamentos atualizado e os recursos esperados após a v4. Análise dos recursos futuros do Firebird 5<br />
+			<br />
+			<a href="/file/community/conference-2019/1_firebird_on_the_road_from4_to_5.pdf">Download do PDF</a><br />
+			<br />
+			<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/4NDGpwCTlEs" width="560"></iframe></td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><strong><a id="p2" name="p2"></a>Replicação no Firebird 4: configuração e exemplos práticos</strong><br />
+			<br />
+			A replicação é um recurso muito aguardado que permite criar réplicas confiáveis e de alto desempenho do banco de dados sem triggers definidos pelo usuário e com suporte completo a DDL. Esta palestra apresenta a arquitetura do subsistema de replicação, os possíveis modos de replicação, seu impacto no desempenho e as opções de ajuste disponíveis. Vamos demonstrar como configurar uma configuração standby simples e usá-la na prática.<br />
+			<br />
+			<a href="/file/community/conference-2019/9_basicreplication.pdf">Download do PDF</a><br />
+			&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="w1" name="w1"></a>Replicação avançada com Firebird 4</strong><br />
+			<br />
+			Esta sessão eleva o seu nível de compreensão da replicação do Firebird. Vamos percorrer a nova CDC API, as possibilidades de criar replicadores de terceiros e as possibilidades de integração externa.<br />
+			Os modos avançados de replicação (multi-destino, multi-origem, multi-master) serão explicados. E, por fim, a replicação não se limita a fins de standby ou balanceamento de carga: prepare-se para aprender sobre o uso da replicação para migração de versões, aceleração do desempenho etc.<br />
+			<br />
+			<a href="/file/community/conference-2019/10_advancedreplication.pdf">Download do PDF</a><br />
+			&nbsp;<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/2TE6zhfudNw" width="560"></iframe></td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td rowspan="2"><img alt="" src="/img/community/vlad_khorsun.png" style="width: 125px; height: 126px;" /><br />
+			Vlad Khorsun, Firebird Project</td>
+			<td><strong><a id="p3" name="p3"></a>Novos recursos de transações e mudanças na coleta de lixo no Firebird 4</strong><br />
+			<br />
+			O Firebird 4 introduz o novo modo de isolamento de transação - read committed read consistency, que tornará a coleta de lixo muito mais eficaz do que antes e reduzirá seu impacto no desempenho do banco de dados. Nesta palestra, mostraremos como o novo recurso de transação funciona e quais são as recomendações práticas para trabalhar com ele em suas aplicações, e discutiremos o novo parâmetro no firebird.conf.<br />
+			<br />
+			<a href="/file/community/conference-2019/2_newtransactionfeatures.pdf">Download do PDF</a><br />
+			&nbsp;<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/1M4u7-5edz4" width="560"></iframe></td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="p4" name="p4"></a>Sweep, backup e restore multithread: implementação e resultados de testes de desempenho</strong><br />
+			<br />
+			Nesta palestra, discutiremos os detalhes de implementação dos recursos multithread e mostraremos os resultados dos testes de desempenho alcançados: o sweep é 3-5 vezes mais rápido, o backup é 4-6 vezes mais rápido e o restore até 2 vezes mais rápido,<br />
+			<br />
+			<a href="/file/community/conference-2019/3_multithreadfeatures.pdf">Download do PDF</a><br />
+			&nbsp;<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/OZbAjwf19dI" width="560"></iframe></td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" ms="" src="/img/community/vlad_khorsun.png" style="cursor: default; color: rgb(51, 51, 51); height: 126px; width: 125px;" trebuchet="" /><br />
+			Vlad Khorsun, Firebird Project, e<br />
+			<img alt="" src="/img/community/dmitry_kuzmenko_ibsurgeon.png" style="width: 125px; height: 134px;" /><br />
+			Dmitry Kuzmenko, IBSurgeon</td>
+			<td style="vertical-align: top;"><strong>Workshop "Tudo sobre transações" (3 horas, em 2 partes)</strong><br />
+			<br />
+			Compreender transações é crucial para que todo desenvolvedor Firebird experiente possa criar aplicações multiusuário rápidas e escaláveis.<br />
+			Neste workshop, percorreremos os fundamentos das transações e os detalhes aprofundados de sua implementação, e também consideraremos o impacto que as transações têm no desempenho do banco de dados.<br />
+			A parte prática do workshop incluirá a demonstração de métodos de depuração, a investigação das causas de deadlocks e as melhores práticas.<br />
+			<br />
+			<a href="/en/firebird-2019-conference-workshop-all-about-transactions/">Veja a estrutura detalhada deste workshop aqui</a>.<br />
+			<a href="/file/community/conference-2019/30_01Transactionbasics.pdf">Parte 1: Fundamentos de transações (PDF)</a><br />
+			<a href="/file/community/conference-2019/31_02Tipversionsandhowtransactions.pdf">Parte 2: TIP, versões de registros e como as transações funcionam (PDF)</a><br />
+			<a href="/file/community/conference-2019/32_03Transactions-internals.pdf">Parte 3: Aspectos internos das transações (PDF)</a><br />
+			<a href="/file/community/conference-2019/33_04Garbagecollectionsweep.pdf">Parte 4: Coleta de lixo e sweep (PDF)</a><br />
+			<a href="/file/community/conference-2019/34_05Transactionsinteractionandbestpractices.pdf">Parte 5: Interação entre transações e melhores práticas (PDF)</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><img alt="" src="/img/firebird conference/Dmitry_Yemanov.jpg" style="width: 125px; height: 175px;" /> Dmitry Yemanov, Firebird Project, <img alt="" src="/img/firebird conference/conference-2019/alexey_kovyazin_125.png" style="width: 125px; height: 117px;" /> Alexey Kovyazin, IBSurgeon</td>
+			<td style="vertical-align: top;"><strong>Workshop "Otimização de consultas SQL" (3 horas, 2 partes)</strong><br />
+			<br />
+			Neste workshop, percorreremos uma série de exemplos reais de consultas SQL e bancos de dados, discutiremos desempenho e estatísticas de índices, a interpretação dos resultados das consultas; descobriremos o custo das várias operações (leituras naturais e por índice, ordenações, leituras de índices compostos etc.) e como estimá-lo; e realizaremos várias otimizações nas consultas - dos truques simples de +0 a mudanças nos tipos de JOIN e em sua ordem, descobrindo as opções mais recentes, como HASH JOIN e REFETCH.<br />
+			Para este workshop, desenvolvemos um conjunto de exemplos para demonstrar as situações mais frequentes nas otimizações de consultas.<br />
+			<a href="/file/community/conference-2019/24_Workshop_part1_UnderstandingFirebirdplans.pdf">Parte 1: Entendendo os planos do Firebird (PDF)</a><br />
+			<a href="/file/community/conference-2019/25_Workshop_part2_joins.pdf">Parte 2: Joins (PDF)</a><br />
+			<a href="/file/community/conference-2019/26_Workshop_part3_tips_tricks.pdf">Parte 3: Dicas e truques (PDF)</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td rowspan="2"><img alt="" src="/img/firebird conference/conference-2019/peshkoff.jpg" style="width: 125px; height: 164px;" /><br />
+			Alex Peshkoff, Firebird Project,<br />
+			<img alt="" src="/img/firebird conference/conference-2019/alexey_kovyazin_125.png" style="width: 125px; height: 117px;" /><br />
+			Alexey Kovyazin, IBSurgeon</td>
+			<td style="vertical-align: top;"><strong>Workshop "Criptografia de banco de dados"</strong><br />
+			<br />
+			Neste workshop, discutiremos como a criptografia funciona, como ela é configurada, como passar as chaves para o servidor, consultas entre servidores com bancos de dados criptografados, o tratamento de múltiplas chaves de criptografia e o impacto da criptografia no desempenho.<br />
+			Consideraremos vários cenários de implementação de criptografia em aplicações do mundo real (SaaS, aplicações embarcadas, aplicações tradicionais, aplicações que conectam vários bancos de dados). Também discutiremos como fazer backup de bancos de dados criptografados e o que fazer em caso de corrupção física do banco de dados.<br />
+			<a href="/file/community/conference-2019/16_DatabaseEncryption.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td style="vertical-align: top;"><strong><a id="p5" name="p5"></a>Melhores práticas de segurança de bancos de dados Firebird - de 2.5 a 4.0</strong><br />
+			<br />
+			Você ainda está usando o único usuário do Firebird em seu banco de dados (esperamos que não seja o SYSDBA)? Se sim, esta sessão é o que você precisa!<br />
+			Percorreremos exemplos práticos para encontrar a melhor forma de implementar a segurança de banco de dados no nível do Firebird. Abordaremos usuários, roles, a role RDB$ADMIN com suas dicas e truques; também consideraremos a cláusula GRANTED BY, como usar pseudo-tabelas com a lista de usuários e outras coisas que podem tornar a segurança do Firebird fácil e útil.<br />
+			&nbsp;<br />
+			<a href="/file/community/conference-2019/12_BestPracticesSecurity.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="3"><img alt="" ms="" src="/img/community/dmitry_kuzmenko_ibsurgeon.png" style="cursor: default; color: rgb(51, 51, 51); height: 134px; width: 125px;" trebuchet="" /><br />
+			Dmitry Kuzmenko, IBSurgeon</td>
+			<td><strong><a id="d1" name="d1"></a>Dicas para o desenvolvimento eficiente de aplicações de banco de dados Firebird em Delphi/Lazarus</strong>
+			<ul>
+				<li>Componentes e drivers, arquitetura da aplicação</li>
+				<li>Suporte a Unicode, trabalho com bancos de dados Unicode e não Unicode</li>
+				<li>Trabalho com componentes, diferentes recursos e particularidades</li>
+				<li>Gerenciamento de transações: melhores práticas e piores erros, com foco nas mudanças do Firebird 4</li>
+				<li>Consultas, datasets live, componentes com duas transações, cache de resultados.</li>
+			</ul>
+			Diretrizes e exemplos práticos sobre conexões, transações, consultas e recursos da aplicação.</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="w7" name="w7"></a>HQbird 2020: nova versão da distribuição Firebird avançada para bancos de dados grandes</strong><br />
+			<br />
+			Esta sessão será dedicada à breve descrição dos recursos mais interessantes do HQbird:
+			<ul>
+				<li>Sweep, backup e restore multithread: operações de manutenção até 6 vezes mais rápidas</li>
+				<li>Replicação nativa para 2.5, 3.0 e 4.0</li>
+				<li>Aceleração de relatórios pesados</li>
+				<li>Pool de Execute Statement On External</li>
+				<li>Relatórios de monitoramento de desempenho</li>
+				<li>Control Center para Firebird</li>
+				<li>UDR de segurança RSA, plugin de autenticação libCluster para ESOE e outros recursos</li>
+			</ul>
+			<iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/rkKeJJykn0A" width="560"></iframe><br />
+			<a href="/file/community/conference-2019/28_HQBird_2020.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="m1" name="m1"></a>Mitos populares do Firebird</strong><br />
+			<br />
+			<a href="/file/community/conference-2019/29_PopularFirebirdMyths.pdf">Download do PDF</a><br />
+			&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td rowspan="3"><img alt="" src="/img/firebird conference/Pavel_Cizar.jpg" style="width: 125px; height: 169px;" /><br />
+			Pavel Cisar, IBPhoenix</td>
+			<td><strong><a id="d4" name="d4"></a>O Firebird Butler: uma introdução</strong><br />
+			<br />
+			Em janeiro deste ano, o projeto Firebird foi ampliado com uma divisão totalmente nova chamada Firebird Butler. O objetivo principal dessa divisão é criar uma classe totalmente nova de serviços Firebird modernos. No entanto, o foco, o escopo e a usabilidade dos projetos dessa divisão vão bem além do escopo definido.<br />
+			Nesta sessão, os participantes aprenderão sobre:
+			<ul>
+				<li>definição dos problemas a serem resolvidos dentro da nova divisão</li>
+				<li>conceitos básicos das soluções propostas</li>
+				<li>estrutura organizacional, metodologia de trabalho, tecnologias utilizadas e projetos da nova divisão</li>
+				<li>estado atual dos projetos individuais e planos para seu desenvolvimento futuro</li>
+			</ul>
+
+			<p><a href="/file/community/conference-2019/6_butlerintro.pdf">Download do PDF</a></p>
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="n4" name="n4"></a>Firebird Butler em Python, parte I: introdução ao SDK Saturnin</strong><br />
+			<br />
+			O Saturnin faz parte da nova divisão Firebird Butler e visa criar uma classe totalmente nova de serviços Firebird modernos em Python.<br />
+			Esta sessão foca na implementação de referência da plataforma de desenvolvimento Firebird Butler em Python, chamada Saturnin SDK. Destina-se a qualquer pessoa interessada em criar serviços Butler em Python ou em participar da implementação da plataforma Firebird Butler em outras linguagens.<br />
+			Nesta sessão, os participantes aprenderão sobre:
+			<ul>
+				<li>estrutura organizacional, metodologia de trabalho e tecnologias utilizadas do projeto Saturnin</li>
+				<li>estrutura e partes individuais da biblioteca Saturnin SDK</li>
+				<li>uso da biblioteca para desenvolvimento de serviços, ferramentas e aplicações, incluindo exemplos práticos</li>
+				<li>o estado atual da biblioteca e o plano para seu desenvolvimento futuro</li>
+			</ul>
+
+			<p><a href="/file/community/conference-2019/21_saturnin-sdk.pdf">Download do PDF</a></p>
+
+			<p><strong><a id="n6" name="n6"></a>Firebird Butler em Python, parte II: introdução ao Saturnin</strong></p>
+
+			<p>O Saturnin faz parte da nova divisão Firebird Butler e visa criar uma classe totalmente nova de serviços Firebird modernos em Python.<br />
+			Esta sessão foca na implementação de referência dos serviços e ferramentas do Firebird Butler em Python, usando o Saturnin SDK. Destina-se a qualquer pessoa interessada em usar ou criar serviços Butler em Python ou em participar da implementação de serviços Butler em outras linguagens.<br />
+			Nesta sessão, os participantes aprenderão sobre:</p>
+
+			<ul>
+				<li>estrutura organizacional, metodologia de trabalho e tecnologias utilizadas</li>
+				<li>o conceito básico do projeto e as soluções desenvolvidas</li>
+				<li>estrutura e partes individuais do Saturnin, com foco nos serviços sendo criados</li>
+				<li>uso dos serviços do Saturnin para criar soluções, incluindo exemplos práticos</li>
+				<li>o estado atual do projeto e o plano para seu desenvolvimento futuro</li>
+			</ul>
+
+			<p><a href="/file/community/conference-2019/22_saturnin.pdf">Download do PDF</a></p>
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><strong><a id="d2" name="d2"></a>Python com Firebird: introdução ao driver FDB</strong>
+			<p>A biblioteca FDB não é apenas um driver Firebird para Python, mas também fornece uma série de módulos adicionais para construir ferramentas e aplicações, e como tal é uma parte importante do projeto Firebird. Nesta sessão, os participantes aprenderão sobre: - a história da biblioteca - seu uso no projeto Firebird e na IBPhoenix - o conceito, a estrutura e as capacidades da biblioteca (na versão 2) - formas de usar a biblioteca para criar ferramentas e aplicações, incluindo dicas e truques úteis - os planos de desenvolvimento futuro (para 2020 e em conexão com os projetos Firebird Butler e Saturnin)</p>
+
+			<p><a href="/file/community/conference-2019/4_pythonfdb101.pdf">Download do PDF</a></p>
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="4"><img alt="" src="/img/firebird conference/Jiri_Cincura.jpg" style="width: 125px; height: 166px;" /><br />
+			Jiri&nbsp;Cincura, Firebird Project</td>
+			<td><strong><a id="w9" name="w9"></a>FbNetExternalEngine - executando código .NET como procedure etc. no Firebird</strong><br />
+			<br />
+			O Firebird 3 introduziu plugins que permitem executar qualquer código e retornar alguns dados - triggers, stored procedures e funções, para ser mais preciso. Semelhante às antigas UDFs, mas como plugin. O FbNetExternalEngine usa isso e permite ter uma lógica escrita em qualquer linguagem .NET, como C#, e usá-la como uma função, por exemplo. Assim você tem todo o poder do ecossistema .NET dentro do Firebird.<br />
+			<a href="/file/community/conference-2019/15_fbneeNET.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>
+			<div><strong><a id="d3" name="d3"></a>Novidades do driver .NET para Firebird</strong></div>
+			<br />
+			Nos últimos anos e meses, o driver .NET para Firebird vinha progredindo rumo a um provider ADO.NET mais completo, com menos bugs e mais desempenho. Nesta sessão, analisarei todas as melhorias e todos os drivers (e possibilidades) disponíveis.<br />
+			<a href="/file/community/conference-2019/5_whatsnewNET.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="d6" name="d6"></a>Usando Firebird com .NET Core e Entity Framework Core</strong><br />
+			<br />
+			O .NET Core roda em Windows, Linux e MacOS, e o Firebird também. Por que não aproveitar a vantagem e criar novas aplicações em .NET Core, usando Entity Framework Core, e usar o Firebird como armazenamento?<br />
+			<a href="/file/community/conference-2019/8_coreNET.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><strong><a id="n8" name="n8"></a>Comparando bancos de dados Firebird com FirebirdDbComparer</strong><br />
+			<br />
+			Gerenciar mudanças em estruturas de banco de dados é difícil. Especialmente se você tem múltiplas versões em andamento. O FirebirdDbComparer é uma nova biblioteca que permite fazer as comparações, tentando criar o script como uma pessoa sensata faria. Você pode usá-la como biblioteca, de dentro da sua aplicação, ou como um executável standalone.<br />
+			<a href="/file/community/conference-2019/27_firebirddbcomparerNET.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="2"><img alt="" src="/img/firebird conference/conference-2019/alexey_kovyazin_125.png" style="width: 125px; height: 117px;" /><br />
+			Alexey Kovyazin, IBSurgeon</td>
+			<td><strong><a id="n3" name="n3"></a>Ajustando o Linux e o Firebird para um banco de dados de 660 Gb e 1500 conexões</strong><br />
+			<br />
+			A sessão será dedicada aos passos práticos que foram tomados para otimizar vários sistemas reais de alta carga, com bancos de dados de até 660 Gb e 1500 usuários no pico, rodando em Linux.<br />
+			Também discutiremos a escolha do hardware e os problemas relacionados a máquinas virtuais, os erros comuns na configuração de sistemas de alto desempenho, as razões de vários erros do Firebird e a lógica por trás das configurações do sistema operacional e do firebird.conf.<br />
+			Como etapa final, apresentaremos o checklist para construir um sistema de alto desempenho com Linux e Firebird.<br />
+			<a href="/file/community/conference-2019/20_tuninglinux.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><strong><a id="n2" name="n2"></a>Recuperação de bancos de dados Firebird</strong><br />
+			<br />
+			Apesar de o Firebird 3 ser muito mais estável do que as versões anteriores, corrupções de banco de dados ainda acontecem: na maioria das vezes causadas por falhas de hardware e por ransomware. Esta sessão será dedicada à experiência da IBSurgeon na recuperação de bancos de dados muito grandes, bancos de dados criptografados por ransomware, recuperação de bancos de dados criptografados pelo plugin de criptografia, arquivos delta de nbackup corrompidos e outros casos interessantes.<br />
+			Apresentaremos o algoritmo de recuperação de bancos de dados com as ferramentas padrão (gfix, gbak) e com ferramentas de recuperação de terceiros (IBSurgeon FirstAID).<br />
+			&nbsp;<br />
+			<a href="/file/community/conference-2019/19_recoveryfirebird.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" src="/img/firebird conference/conference-2019/fb_hkl125.png" style="width: 125px; height: 146px;" /><br />
+			Holger Klemt, IBExpert</td>
+			<td><strong><a id="n1" name="n1"></a>Nos bastidores de um projeto muito grande</strong>
+			<ul>
+				<li>180 nós de servidores de banco de dados replicados, 1,1 bilhão de registros, 2,5 milhões de novos registros diários, tamanho do banco de dados de 350 GB</li>
+				<li>Tecnologias que usamos: FB25, FB30, Windows, Linux, máquinas virtuais</li>
+				<li>Arquitetura de nuvem híbrida, o melhor dos dois mundos ...</li>
+				<li>Por que não executar tudo na nuvem?</li>
+				<li>Hardware e software que gostamos de usar</li>
+				<li>Sincronização de metadados e dados para todos esses bancos de dados</li>
+				<li>Como processar requisitos de replicação assíncrona multi-master</li>
+				<li>Fundamentos para o design de banco de dados</li>
+			</ul>
+			<br />
+			&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><img alt="" src="/img/firebird conference/conference-2019/fb_hkl125.png" style="width: 125px; height: 146px;" /><br />
+			Holger Klemt, IBExpert<br />
+			<img alt="" src="/img/firebird conference/conference-2019/fb_cdi125.png" style="width: 125px; height: 135px;" /><br />
+			Christian Diercks, IBExpert</td>
+			<td style="vertical-align: top;"><strong><a id="w3" name="w3"></a>IBExpert avançado</strong><br />
+			<br />
+			Veja as possibilidades do IBExpert para seu trabalho diário de administração
+			<ul>
+				<li>Recursos do IBExpert IDE que você talvez não conheça</li>
+				<li>Arrastar e soltar</li>
+				<li>Depuração e logging, monitoramento e trace API</li>
+				<li>Personalização do IDE, scripts on connect</li>
+				<li>O banco de dados de usuários e o que você pode fazer com ele</li>
+				<li>Comparador interativo de metadados e dados</li>
+				<li>Por dentro do banco de dados: reparo de bancos de dados corrompidos quando o gfix etc. falha</li>
+				<li>Execução de scripts a partir do IDE, da linha de comando ou de DLL</li>
+				<li>Novo produto: IBExpert Watchdog</li>
+			</ul>
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" src="/img/firebird conference/conference-2019/fb_hkl125.png" style="width: 125px; height: 146px;" /><br />
+			Holger Klemt, IBExpert<br />
+			<img alt="" src="/img/firebird conference/conference-2019/fb_fha125.png" style="width: 125px; height: 161px;" /><br />
+			Fikret Hasovic, IBExpert</td>
+			<td style="vertical-align: top;"><strong><a id="w5" name="w5"></a>Scripting avançado do IBExpert</strong><br />
+			<br />
+			Como automatizar suas tarefas diárias com as ferramentas do IBExpert e scripts IBEblock
+			<ul>
+				<li>Conexão de um script a ODBC e Firebird, alternância entre conexões</li>
+				<li>Tratamento avançado de exceções em scripts IBEblock</li>
+				<li>INSERTEX e EXPORT AS</li>
+				<li>Conversão do seu banco de dados de qualquer charset para UTF8 ou outro usando scripts IBEblock</li>
+				<li>Carregamento e salvamento de blobs e arquivos</li>
+				<li>Carregamento de dados de URLs da internet e processamento</li>
+				<li>Ibec_RecompileTrigger, ibec_RecompileProcedure, ibec_CompareMetadata, ibec_ExtractMetadata</li>
+				<li>Ibec_CompareTables</li>
+				<li>Licenciamento do OEM e do IBExpert Server Tools</li>
+			</ul>
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="2"><img alt="" src="/img/firebird conference/conference-2019/roman_simakov.png" style="width: 125px; height: 127px;" /><br />
+			Roman Simakov, RedSoft</td>
+			<td><strong><a id="n5" name="n5"></a>RedDatabase na empresa: banco de dados de 3 Tb com 2000 conexões e 99,9% de disponibilidade</strong><br />
+			<br />
+			O RedDatabase é um sistema de banco de dados pronto para uso empresarial. Está incluído na lista de softwares permitidos em sistemas do governo russo e possui certificado de segurança. Há muitas instalações em diferentes tipos de sistemas de informação. Esta sessão falará sobre várias delas.<br />
+			O projeto principal da Red Soft que usa o RedDatabase é o sistema de informação do Serviço Federal de Executores (FBS).<br />
+			Uma das tarefas importantes para o sistema do FBS é a troca de documentos com outros serviços, como bancos. A disponibilidade do banco de dados deve ser de pelo menos 99,9%. Nesta palestra, descreveremos o design das aplicações e dos bancos de dados.<br />
+			Você verá as soluções para problemas reais em exemplos reais:
+			<ul>
+				<li>o tamanho do banco de dados é de 3 TB</li>
+				<li>o banco de dados tem tabelas com 12 colunas e contém até 1,5 bilhão de registros.</li>
+				<li>todos os dias cerca de 3 milhões de novos registros são inseridos ou atualizados</li>
+				<li>cada tabela tem uma chave estrangeira com o tipo de dados BIGINT. Uma consulta com busca por essa chave leva menos de 100 ms.</li>
+				<li>cerca de 2000 clientes usam o banco de dados simultaneamente.</li>
+			</ul>
+			Também descreveremos várias outras soluções.<br />
+			<a href="/file/community/conference-2019/23_RedDatabaseEnterprise.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><strong><a id="w2" name="w2"></a>Visão geral do RedDatabase 4.0</strong><br />
+			<br />
+			O RedDatabase é baseado no Firebird e é ativamente desenvolvido pela equipe da Red Soft.<br />
+			Procuramos manter as versões em sincronia com o Firebird desenvolvendo cada branch em estreita colaboração com a equipe do Firebird Project. Muitos recursos do RedDatabase já foram portados para o Firebird 3.0 e 4.0. Esta sessão é dedicada à história do RedDatabase e ao seu processo de desenvolvimento. Apresentaremos os novos recursos que foram implementados no RedDatabase e que atualmente não estão disponíveis no Firebird. Também apresentaremos um rascunho do roadmap do RedDatabase 5.0.<br />
+			<a href="/file/community/conference-2019/11_RedDatabaseOverview.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><img alt="" src="/img/firebird conference/conference-2019/dmitry_starodubov_redsoft.png" style="width: 125px; height: 152px;" /><br />
+			Dmitry Starodubov, RedSoft</td>
+			<td><strong><a id="w6" name="w6"></a>RedExpert - ferramenta de desenvolvimento gratuita e multiplataforma (master class)</strong><br />
+			<br />
+			O Red Expert é uma ferramenta GUI multiplataforma para administração e desenvolvimento de bancos de dados RedDatabase e Firebird. É distribuído sob licença GPL 3.0 e é gratuito.<br />
+			Principais recursos que serão mostrados:
+			<ul>
+				<li>Suporte pronto para uso a todas as versões do RedDatabase e do Firebird</li>
+				<li>Possibilidade de usar diferentes tipos de autenticação: senha (Legacy, SRP), GSS-API/Kerberos v5, multifator (incluindo certificado X.509)</li>
+				<li>Desenvolvimento e execução de comandos SQL</li>
+				<li>Formatação e autocompletar de consultas SQL</li>
+				<li>Design visual de banco de dados com capacidade de engenharia reversa</li>
+				<li>Criação e modificação da estrutura do banco de dados usando ferramentas gráficas</li>
+				<li>Gerenciador de trace com a capacidade de formatar a saída do trace como uma tabela</li>
+				<li>Gerenciamento de usuários e grants</li>
+			</ul>
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" src="/img/firebird conference/conference-2019/zubov.jpg" style="width: 125px; height: 125px;" /><br />
+			Denis Zubov, Fast Report</td>
+			<td style="vertical-align: top;"><strong><a id="g3" name="g3"></a>Construção de uma aplicação de relatórios de e-commerce com Delphi + FastReport VCL 6 + Firebird</strong><br />
+			<br />
+			Aprenderemos como criar uma aplicação simples com FastReport VCL e como usar o designer de relatórios de forma mais eficiente.<br />
+			Destacaremos os problemas reais que você pode enfrentar ao desenvolver aplicações com muitos dados usando uma loja de<br />
+			e-commerce como exemplo.</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><img alt="" src="/img/firebird conference/conference-2019/syrukh.jpg" style="width: 125px; height: 125px;" /><br />
+			Alexander Syrykh, Fast Report</td>
+			<td style="vertical-align: top;"><strong><a id="n7" name="n7"></a>Razões para usar o FastReport 6 VCL em seu projeto ou como migrar de outros geradores de relatórios</strong><br />
+			<br />
+			Qual é a diferença entre o FastReport e outras soluções de relatórios para Delphi?<br />
+			Como migrar de outras ferramentas de relatórios? Responderemos a todas essas perguntas nesta sessão.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" src="/img/firebird conference/conference-2019/wiesek.png" style="width: 125px; height: 158px;" /><br />
+			Wiesław Poszewiecki, CloudaIDE</td>
+			<td><strong><a id="w8" name="w8"></a>Vá para a web com o CloudaIDE</strong><br />
+			<br />
+			Breve revisão da arquitetura e da ideologia<br />
+			• ferramenta de design de aplicações JEE de três camadas<br />
+			• tarefas de cada camada, formas de realização<br />
+			• fácil de compreender para especialistas em banco de dados<br />
+			Recursos novos desde 2016: licenciamento alterado para gratuito para todos os bancos de dados suportados, Javascript Gateway, forma de inclusão de bibliotecas Javascript externas, suporte a aplicações multi-idiomas, suporte a aplicações bidirecionais (rtl, ltr), o designer desenha ltr e o motor de execução seleciona a direção com base no locale do navegador, ordenação ad hoc dos resultados de consultas, download de resultados de consultas em CSV e HTML, suporte a Teradata<br />
+			Caminho para a migração de aplicações legadas<br />
+			Hoje, na maioria dos casos, a demanda é por migração ou extensão de aplicações legadas. O design de novas aplicações é muito raro.<br />
+			• Execução de linha de comando no host do lado do servidor (quase CGI), permitindo integrar com qualquer linguagem de programação disponível. Isso permite preservar o esforço de desenvolvimento investido no design.<br />
+			• Servidor de relatórios "barato" para quase qualquer ferramenta de relatórios.<br />
+			• chaves primárias de múltiplas colunas<br />
+			• redução dos requisitos nas colunas de chave primária.<br />
+			Caminho para o modelo SaaS<br />
+			As formas de migrar aplicações de uma única entidade de negócio para uma aplicação web com múltiplas entidades de negócio separadas com o CloudaIDE, permitindo oferecer soluções no modelo SaaS. Aqui falarei sobre um método simples de "multiplicação" de uma aplicação. Isso pode ser feito com mudanças simples no design de tabelas e índices do banco de dados e com a introdução de um único parâmetro de estado de sessão, com foco na implementação no Firebird.<br />
+			<a href="/file/community/conference-2019/14_CloudaIDE2019.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td rowspan="2"><img alt="" src="/img/community/wharton.png" style="width: 100px; height: 114px;" /><br />
+			Jason Wharton, IBObjects</td>
+			<td><strong><a id="g1" name="g1"></a>Uma introdução ao IB Objects</strong><br />
+			<br />
+			Aprenda com o autor do IBObjects como usar o Firebird SQL com componentes nativos do Delphi/C++ Builder para entregar aplicações altamente funcionais.<br />
+			<a href="/file/community/conference-2019/17_IBObjectsIntroFirebird.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><strong><a id="g2" name="g2"></a>Um mergulho profundo no IB Objects</strong><br />
+			<br />
+			Aprenda alguns dos recursos mais avançados do IBO para aproveitar ao máximo. Temas como multithreading, cached updates, transações, sincronização de buffers etc. Também haverá tempo disponível para perguntas de quem quiser entender mais profundamente como o IBO funciona por dentro.<br />
+			<a href="/file/community/conference-2019/18_IBObjectsDeepDiveFirebird.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><img alt="" src="/img/firebird conference/Paul_Reeves.jpg" style="width: 125px; height: 172px;" /><br />
+			Paul Reeves, IBPhoenix</td>
+			<td style="vertical-align: top;"><strong><a id="w4" name="w4"></a>FireSwarm/Avalerion</strong><br />
+			<br />
+			O FireSwarm é um sistema de replicação multi-master para clustering de bancos de dados rodando sob as builds Avalerion do Firebird 3 e superiores no Windows. A arquitetura do cluster é "share-nothing", um ambiente em que cópias de um banco de dados são distribuídas por várias máquinas host Avalerion, cada uma usando seus próprios recursos, para fornecer escalabilidade e alta disponibilidade.<br />
+			&nbsp;<br />
+			<a href="/file/community/conference-2019/13_fireswarmavalerion.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="" src="/img/firebird conference/MartinKoeditz.jpg" style="width: 125px; height: 180px;" /><br />
+			Martin Koeditz, Firebird Project</td>
+			<td style="vertical-align: top;"><strong><a id="d5" name="d5"></a>PHP + Firebird</strong><br />
+			<br />
+			O PHP é uma linguagem popular para desenvolvimento web e, nesta sessão, descobriremos como configurar o driver Firebird para PHP, como desenvolver uma aplicação PHP básica, quais frameworks são recomendados, e responderemos a perguntas frequentes sobre Firebird e PHP.<br />
+			&nbsp;<br />
+			<a href="/file/community/conference-2019/7_PHPandFirebird.pdf">Download do PDF</a><br />
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p>&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Comunidade</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-foundation/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Foundation</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/articles-of-association/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Articles of Association</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sponsors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Patrocinadores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/how-to-become-a-sponsor/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Como se tornar um patrocinador</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/donors/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Doadores e patrocinadores anteriores</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/public-reports-documents/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Public Reports &amp; Documents</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-foundation-retrospective/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird Foundation: uma retrospectiva</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-protection/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Protegendo a marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/branding-blacklist/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Lista negra da marca</a>          
+      
+   </div> 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/emberwings-magazine/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Revista EmberWings</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/news-portals/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Portais de notícias</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/blogs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Blogs</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/regional-sites/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Sites regionais</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/mailing-lists/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/events/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Eventos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2019</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-tour-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Desempenho Firebird 2018</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2017-optimization/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2017: Otimização de Desempenho</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2016/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2016</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-2016-tour-big-databases/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2015: Grandes bancos de dados</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2015/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Primavera Firebird 2015</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2014/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2014</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-tour-2013/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2013</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2012/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2012</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2011/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2011</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-webinar-26-nov-2024/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Webinar de Desempenho Firebird (26-NOV-2024)</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

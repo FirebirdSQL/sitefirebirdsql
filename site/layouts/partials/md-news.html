@@ -10,8 +10,8 @@
 	<div class="news-thumb me-3"><a href="{{ .RelPermalink }}"><img src="{{ .Params.image | default "/img/main-logo-news.png" }}" alt="{{ .Title }}"></a></div>
 	<div class="news-content flex-grow-1">
 		<div class="d-flex justify-content-between align-items-center mb-1">
-			<div class="text-uppercase small custom-green"><a href="/en/news/" class="text-decoration-none custom-green">Firebird News</a></div>
-			<div class="news-date d-flex align-items-center">{{ .Date.Format "Jan 2, 2006" }}</div>
+			<div class="text-uppercase small custom-green"><a href="{{ partial "langurl.html" "/en/news/" }}" class="text-decoration-none custom-green">{{ i18n "news.firebird_news" }}</a></div>
+			<div class="news-date d-flex align-items-center">{{ partial "fmt-date.html" (dict "d" .Date "layout" site.Params.date_short) }}</div>
 		</div>
 		<h3 class="h5 mb-2"><a href="{{ .RelPermalink }}" class="text-dark text-decoration-none">{{ .Title }}</a></h3>
 		<p class="text mb-2">{{ $summary }}</p>
@@ -22,8 +22,8 @@
 	<div class="trending-news-thumb"></div>
 	<div class="trending-news-content">
 		<div class="post-meta">
-			<div class="meta-categories"><a>News &amp; Events</a></div>
-			<div class="meta-date"><span>{{ .Date.Format "January 02, 2006" }}</span></div>
+			<div class="meta-categories"><a>{{ i18n "news.events" }}</a></div>
+			<div class="meta-date"><span>{{ partial "fmt-date.html" (dict "d" .Date "layout" site.Params.date_long) }}</span></div>
 		</div>
 		<h3 class="title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
 		<p class="text">{{ $summary }}</p>

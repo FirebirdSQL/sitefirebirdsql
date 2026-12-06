@@ -1,0 +1,673 @@
+---
+title: "Firebird: Conferência Firebird 2019: Workshop \"Tudo sobre transações\""
+html_title: "Firebird: Conferência Firebird 2019: Workshop \"Tudo sobre transações\""
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Conferência Firebird 2019: Workshop \"Tudo sobre transações\""
+menu_active: "/pt-br/community/"
+source_url: "/pt-br/firebird-2019-conference-workshop-all-about-transactions"
+source_format: new
+url: "/pt-br/firebird-2019-conference-workshop-all-about-transactions"
+translation_of: "pages/en-firebird-2019-conference-workshop-all-about-transactions.html"
+source_sha256: "9eb54e451b194dd6fc64524b5e6ca4096d097f8b929dc182263fd391b11e09b9"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/community/">Comunidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/events/">Eventos</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-conference-2019/">Conferência Firebird 2019</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Conferência Firebird 2019: Workshop "Tudo sobre transações"</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>O workshop "Tudo sobre transações do Firebird" ocorreu no 2º dia da <a href="/en/firebird-conference-2019/">Conferência Firebird 2019</a>, e a duração do workshop foi de 3 horas.</p>
+
+<table align="right" border="0" cellpadding="0" cellspacing="0" class="Table" width="40%">
+	<tbody>
+		<tr class="Table_Row_Grey">
+			<td colspan="2"><strong>Palestrantes do workshop</strong></td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="Vlad Khorsun" src="/img/community/vlad_khorsun.png" style="height: 100%;" /></td>
+			<td>Vlad Khorsun - desenvolvedor do núcleo do Firebird, responsável (entre outras coisas) pela implementação de transações no engine.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><img alt="Dmitry Kuzmenko" src="/img/community/dmitry_kuzmenko_ibsurgeon.png" style="height: 100%;" /></td>
+			<td>Dmitry Kuzmenko - desenvolvedor líder e instrutor na IBSurgeon. Dmitry tem mais de 25 anos de experiência com InterBase e Firebird, com foco em desempenho de bancos de dados e desenvolvimento de aplicações.</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><big>Compreender transações é crucial para que todo desenvolvedor Firebird experiente possa criar aplicações multiusuário rápidas e escaláveis. </big></p>
+
+<p><big>Neste workshop, percorreremos os fundamentos das transações e os detalhes aprofundados de sua implementação, e também consideraremos o impacto que as transações têm no desempenho do banco de dados. </big></p>
+
+<p><big>A parte prática do workshop incluirá a demonstração dos métodos de depuração, a investigação das causas de deadlocks e as melhores práticas para as várias tarefas.</big><br />
+&nbsp;</p>
+
+<p><strong>Atenção! Antes do workshop: é recomendável assistir à apresentação "Novos recursos de transações no Firebird 4" no Dia 1 e ler estes artigos introdutórios (<a href="https://ib-aid.com/en/transactions-in-firebird-acid-isolation-levels-deadlocks-and-update-conflicts-resolution/">1st</a>, <a href="https://ib-aid.com/en/how-to-track-deadlocks-in-firebird/">2nd</a>), bem como dar uma olhada em <a href="https://ib-aid.com/download/conferences/firebirdconf2014/03_ibsurgeon_how_transactions_work.pdf?n=1">esta apresentação</a>.</strong></p>
+
+<p>Abaixo você encontra os tópicos detalhados do workshop "Tudo sobre transações do Firebird":</p>
+
+<h3>1. Fundamentos de transações</h3>
+
+<ul>
+	<li>O que é ACID</li>
+	<li>Parâmetros de transação
+	<ul>
+		<li>somente leitura\escrita</li>
+		<li>wait e nowait</li>
+	</ul>
+	</li>
+	<li>O que é um deadlock</li>
+	<li>Níveis de isolamento das transações:
+	<ul>
+		<li>snapshot</li>
+		<li>read committed rec version | no rec version | read consistency</li>
+		<li>snapshot table stability</li>
+	</ul>
+	</li>
+</ul>
+
+<h3>2. Transaction inventory page, versões e como as transações funcionam no banco de dados multigeracional.</h3>
+
+<ul>
+	<li>Gerenciando a transação: SET TRANSACTION e parâmetros do TPB</li>
+	<li>Alguns parâmetros não documentados</li>
+	<li>Quem cria transações
+	<ul>
+		<li>Application</li>
+		<li>Transação de sistema (tx #0)</li>
+		<li>Coletor de lixo</li>
+		<li>Transações autônomas</li>
+		<li>Triggers ON CONNECT\ON DISCONNECT</li>
+	</ul>
+	</li>
+	<li>Fundamentos do versionamento
+	<ul>
+		<li>Como as versões são criadas</li>
+		<li>Estados da transação no Firebird (ativa, confirmada, revertida, limbo)</li>
+		<li>Visibilidade das versões de registros nas transações</li>
+		<li>Principais diferenças entre Read Committed e Snapshot</li>
+		<li>Triggers de início e fim da transação</li>
+		<li>Variáveis de contexto no nível da transação</li>
+	</ul>
+	</li>
+</ul>
+
+<h3>3. Por dentro das transações do Firebird: o que acontece dentro do engine no início, no commit e no rollback das transações.</h3>
+
+<ul>
+	<li>O que acontece no início da transação</li>
+	<li>Marcadores globais de transação (OAT, OST, OIT) e seu significado</li>
+	<li>Autosweep</li>
+	<li>O que acontece no commit da transação</li>
+	<li>Como o DWF funciona</li>
+	<li>Consultas DDL</li>
+	<li>Despacho de eventos</li>
+	<li>Flush de páginas sujas</li>
+	<li>Processamento do TIP</li>
+	<li>O que acontece no rollback</li>
+	<li>Rollback padrão com flush do cache</li>
+	<li>Rollback forçado sem flush do cache</li>
+	<li>Rollback de transações com undo-log</li>
+	<li>Rollback sem undo-log</li>
+	<li>O que é retaining</li>
+	<li>Auto-commit</li>
+	<li>Gerenciamento de memória para transações</li>
+	<li>BLOBs temporários</li>
+	<li>Undo-log</li>
+	<li>TIP local e questões relacionadas</li>
+</ul>
+
+<h3>4. Interação entre transações e melhores práticas para o desenvolvimento de aplicações. Conflitos entre transações.</h3>
+
+<ul>
+	<li>Tipos de interação entre transações</li>
+	<li>Modelos de uso de transações no desenvolvimento de aplicações</li>
+	<li>Análise de cenários: leitores e leitores, leitores e escritores, escritores e escritores</li>
+	<li>Melhores práticas
+	<ul>
+		<li>Dictionaries</li>
+		<li>Separação de transações de leitura e escrita</li>
+		<li>Bloqueio de registro com Update vazio</li>
+		<li>Bloqueio com SELECT WITH LOCK</li>
+		<li>Reports</li>
+		<li>Serialização: como construir filas eficazes</li>
+	</ul>
+	</li>
+</ul>
+
+<h3>5. Mecanismo de coleta de lixo e sweep em detalhes</h3>
+
+<ul>
+	<li>Tipos de coleta de lixo: cooperativa, em segundo plano, em segundo plano</li>
+	<li>Por que precisamos do sweep?</li>
+	<li>Como o sweep funciona</li>
+	<li>Diferenças entre sweep e coleta de lixo</li>
+	<li>Autosweep: prós e contras</li>
+	<li>Exemplos de erros de design de aplicações que levam a lixo excessivo</li>
+</ul>
+
+<h3>6. Gerenciamento prático de transações</h3>
+
+<ul>
+	<li>Como gerenciar o tempo de vida das transações em vários drivers</li>
+	<li>Como implementar diálogos de edição de forma eficaz e segura</li>
+	<li>Commit retaining</li>
+	<li>Quando a coleta de lixo não funciona?</li>
+	<li>Análise da dinâmica dos marcadores de transação - como identificar a necessidade de sweep</li>
+	<li>Como determinar o número de versões de lixo</li>
+	<li>Como encontrar transações longas com as tabelas MON$</li>
+	<li>Monitoramento de transações com MON$ e TraceAPI.</li>
+	<li>Como rastrear deadlocks</li>
+	<li>Aplicações legadas: soluções de contorno para erros no gerenciamento de transações</li>
+</ul>
+
+<h2><a href="/en/firebird-conference-2019/">Inscreva-se agora na Conferência Firebird 2019</a>!</h2>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Comunidade</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-foundation/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Foundation</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/articles-of-association/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Articles of Association</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sponsors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Patrocinadores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/how-to-become-a-sponsor/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Como se tornar um patrocinador</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/donors/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Doadores e patrocinadores anteriores</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/public-reports-documents/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Public Reports &amp; Documents</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-foundation-retrospective/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird Foundation: uma retrospectiva</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-protection/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Protegendo a marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/branding-blacklist/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Lista negra da marca</a>          
+      
+   </div> 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/emberwings-magazine/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Revista EmberWings</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/news-portals/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Portais de notícias</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/blogs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Blogs</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/regional-sites/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Sites regionais</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/mailing-lists/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/events/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Eventos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2019</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-tour-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Desempenho Firebird 2018</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2017-optimization/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2017: Otimização de Desempenho</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2016/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2016</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-2016-tour-big-databases/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2015: Grandes bancos de dados</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2015/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Primavera Firebird 2015</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2014/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2014</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-tour-2013/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2013</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2012/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2012</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2011/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2011</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-webinar-26-nov-2024/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Webinar de Desempenho Firebird (26-NOV-2024)</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

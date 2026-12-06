@@ -1,0 +1,561 @@
+---
+title: "Firebird: Documentação"
+html_title: "Firebird: Documentação"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Documentação"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/devel-docs/"
+source_format: new
+url: "/pt-br/devel-docs/"
+translation_of: "pages/en-devel-docs.html"
+source_sha256: "25dfd0b0382b299b4ca0a773840889057e36b0399ae5469aa365b78591da0c63"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Documentação</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Olá, e bem-vindo à página inicial do subprojeto de Documentação do Firebird. Se você é um usuário do Firebird e está procurando documentação, visite a<a href="/en/documentation/">Documentação</a>seção.<br />
+<br />
+Se você tem interesse em saber como escrevemos e produzimos os nossos manuais, continue lendo.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Atividades do subprojeto</span></strong><br />
+<br />
+O nosso objetivo é produzir um conjunto de documentação totalmente interligada para o Firebird. Nós escrevemos os docs em formato DocBook XML e depois os renderizamos em HTML e PDF com uma combinação de ferramentas. Para detalhes, você pode dar uma olhada nos manuais dos nossos escritores de docs — veja os links mais abaixo.<br />
+<br />
+Você quer nos ajudar regularmente, ou tem uma contribuição pontual a fazer? Podemos usar toda a ajuda possível, e estamos sempre felizes em publicar documentação útil ou criar um link para ela no nosso site. O Firebird é um ótimo produto, mas ainda carece de documentação suficiente!<br />
+<br />
+Se você quiser entrar em contato conosco, publique uma mensagem na<a href="mailto:firebird-docs-request@lists.sourceforge.net">Firebird-docs list</a>ou envie um e-mail para paul at vinkenoog dot nl.<br />
+<br />
+Desde 2005, toda a nossa documentação é lançada sob a<a href="/en/public-documentation-license/">Licença Pública de Documentação</a>.<br />
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Documentação para escritores de docs</strong></span><br />
+&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td>Documentação on-line</td>
+			<td>Versão para download</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Intro to Writing Firebird Docs (sessão de conferência)</td>
+			<td><a href="/file/documentation/reference_manuals/user_manuals/Writing-Firebird-Docs-Intro.pdf">PDF</a>disponível</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td><a href="/file/documentation/html/en/firebirddocs/docbuildhowto/firebird-docbuilding-howto.html">Firebird Docbuilding Howto&nbsp;</a><br />
+			<a href="/file/documentation/reference_manuals/user_manuals/html/es/docbuildhowto-es.html">Firebird Docbuilding Howto (espanhol)</a><br />
+			<a href="/file/documentation/reference_manuals/user_manuals/html/it/docbuildhowto-it.html">Firebird Docbuilding Howto (italiano)</a><br />
+			<a href="/file/documentation/reference_manuals/user_manuals/html/pt_br/docbuildhowto-pt_br.html">Firebird Docbuilding Howto (português brasileiro)</a></td>
+			<td><a href="/file/documentation/reference_manuals/user_manuals/Firebird-Docbuilding-Howto.pdf">PDF</a>disponível<br />
+			<a href="/file/documentation/reference_manuals/user_manuals/Construir-los-docs-Firebird.pdf">PDF</a>disponível<br />
+			<a href="/file/documentation/reference_manuals/user_manuals/Fare-i-Manuali-Firebird.pdf">PDF</a>disponível<br />
+			<a href="/file/documentation/reference_manuals/user_manuals/Gerando-Manuais-Firebird.pdf">PDF</a>disponível</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td><a href="/file/documentation/html/en/firebirddocs/docwritehowto/firebird-docwriting-guide.html">Firebird Docwriting Guide</a><br />
+			<a href="/file/documentation/reference_manuals/user_manuals/html/it/docwritehowto-it.html">Firebird Docwriting Guide (italiano)</a><br />
+			<a href="/file/documentation/reference_manuals/user_manuals/html/pt_br/docwritehowto-pt_br.html">Firebird Docwriting Guide (português brasileiro)</a></td>
+			<td><a href="/file/documentation/reference_manuals/user_manuals/Firebird-Docwriting-Guide.pdf">PDF</a>disponível<br />
+			<a href="/file/documentation/reference_manuals/user_manuals/Scrivere-Documenti-Firebird.pdf">PDF</a>disponível<br />
+			<a href="/file/documentation/reference_manuals/user_manuals/Guia-Escrita-Firebird.pdf">PDF</a>disponível</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Feedback</span></strong></p>
+
+<p>Se você tiver comentários ou ideias, compartilhe-os conosco por meio da<a href="mailto:firebird-docs-request@lists.sourceforge.net">Firebird-docs list</a>. Agradecemos o seu feedback!<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Contacts</span></strong><br />
+<br />
+Paul Vinkenoog:&nbsp;<a href="mailto:paulvink@users.sourceforge.net">paulvink at users.sourceforge.net</a><br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Resources</span></strong></p>
+
+<ul>
+	<li style="margin-top: 2px;"><a href="mailto:firebird-docs-request@lists.sourceforge.net">Firebird-docs list</a></li>
+	<li style="margin-top: 2px;"><a href="https://github.com/FirebirdSQL/firebird-documentation" target="_blank">Repositório GitHub da documentação do Firebird</a></li>
+</ul>
+
+<p><br />
+<em>A equipe de Documentação do Firebird</em></p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree bgLVL_2_sel bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2_sel"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

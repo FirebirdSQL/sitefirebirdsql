@@ -1,0 +1,20 @@
+{{- /* Links of a translated page: the content files keep their English links (/en/...),
+      here each link goes to the translation when the page has one (see langurl.html).
+      Input: dict "html" (the rendered content). Returns HTML. Only the href attribute is changed. */ -}}
+{{- $html := string .html -}}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang -}}
+  {{- $re := `(href)="(/[^"]*)"` -}}
+  {{- $done := dict -}}
+  {{- range findRESubmatch $re $html 1000000 -}}
+    {{- $old := index . 0 -}}
+    {{- if not (index $done $old) -}}
+      {{- $done = merge $done (dict $old true) -}}
+      {{- $url := index . 2 -}}
+      {{- $new := partial "langurl.html" $url -}}
+      {{- if ne $new $url -}}
+        {{- $html = replace $html $old (printf `href="%s"` $new) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $html -}}

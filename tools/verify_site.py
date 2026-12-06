@@ -123,6 +123,9 @@ def extract(text, is_css):
         for m in CSS_URL_RE.finditer(text):
             yield m.group(2).strip()
         return
+    # scripts are code, not markup: CSS url() inside them (for example the JS URL() constructor
+    # on the download page) is not a link
+    text = re.sub(r"(?is)<script\b.*?</script>", " ", text)
     for m in OG_IMAGE_RE.finditer(text):  # social preview image
         yield html.unescape(m.group(1).strip())
     for m in ATTR_RE.finditer(text):

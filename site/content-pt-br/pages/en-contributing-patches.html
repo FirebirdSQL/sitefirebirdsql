@@ -1,0 +1,528 @@
+---
+title: "Firebird: Contribuindo com patches"
+html_title: "Firebird: Contribuindo com patches"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Contribuindo com patches"
+menu_active: "/pt-br/development/"
+source_url: "/pt-br/contributing-patches"
+source_format: new
+url: "/pt-br/contributing-patches"
+translation_of: "pages/en-contributing-patches.html"
+source_sha256: "0a3e663978fbf02ada1f8b6343762a3cfd0b09b21b979d81feac2e3bc71195ad"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Desenvolvimento</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-core/">Servidor Firebird</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/get-involved/">Participe</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Contribuindo com patches</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Este documento lista uma série de regras destinadas a ajudar para que as suas possíveis contribuições sejam aceitas pelo projeto.<br />
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Preparation</strong></span><br />
+<br />
+Escolha a área na qual você gostaria de contribuir. Pode ser o problema que o atingiu em produção, ou algum bug antigo encontrado no tracker, ou alguma melhoria, ou até mesmo um novo recurso no qual a sua empresa tenha interesse. Você também pode perguntar à equipe quais direções estão carentes de pessoas trabalhando.<br />
+<br />
+Pesquise o <a href="/en/issue-tracker/">tracker de problemas do projeto</a> para o tema escolhido. Esse bug pode já ter sido corrigido nas versões mais recentes do Firebird, ou esse novo recurso pode já ter sido atribuído a outra pessoa. Também é possível que o tema já tenha sido discutido e rejeitado pelos membros da equipe. Se o tema ainda não foi registrado no tracker, faça isso e indique a sua disposição de resolver o problema.<br />
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Desenvolvimento</strong></span><br />
+<br />
+Investigue a melhor forma de implementar o tema. Se você não estiver confiante quanto à solução escolhida, não hesite em pedir ajuda nas <a href="/en/devel-mailing-lists/">listas de discussão apropriadas</a>. Para qualquer desenvolvimento de grande porte, é altamente recomendável compartilhar os seus conceitos de design antes de começar a implementação de fato.<br />
+<br />
+Ao desenvolver a solução, siga a arquitetura existente e o <a href="/en/coding-style/">estilo de código</a>. Além disso, tente ter em mente os possíveis efeitos colaterais, como questões multiplataforma, interação com outras funcionalidades, etc.<br />
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Testing</strong></span><br />
+<br />
+Certifique-se de que as suas alterações compilam em todas as plataformas às quais você tem acesso. É altamente recomendável fazer uma reconstrução completa, incluindo a fase de boot build, em vez de apenas recompilar os módulos modificados.<br />
+<br />
+Se as alterações afetarem a linguagem SQL, teste o comportamento esperado usando o utilitário <em>ISQL</em>do Firebird. Também vale a pena baixar a suíte oficial de QA e executar os testes de regressão existentes.<br />
+<br />
+<span style="color: rgb(6, 134, 173); font-size: 16px;"><strong>Submitting</strong></span><br />
+<br />
+Publique uma mensagem na lista de discussão de desenvolvimento com uma descrição detalhada das alterações que você fez e anexe o patch completo (de preferência no formato unified diff). Cada patch enviado deve corresponder a um único tema resolvido. Limpe o patch do código desnecessário ou muito complicado para facilitar a revisão. Antes de enviar o patch, atualize a sua cópia local do repositório para garantir que o patch corresponda ao código-fonte mais atualizado.<br />
+<br />
+Leia os comentários de outros membros da equipe e participe da discussão. Esteja preparado para críticas e responda adequadamente. Espera-se que a discussão destaque os pontos fracos da solução e, assim, pode fazer com que você volte à fase de desenvolvimento novamente. Isso pode se repetir algumas vezes até que a equipe fique satisfeita com a solução.<br />
+<br />
+Quando o acordo for alcançado, anexe a versão final do patch ao ticket apropriado do tracker. Ele será incluído pelos membros da equipe no próximo lançamento do Firebird.<br />
+<br />
+Como alternativa, você pode fazer um fork do repositório no <a href="https://github.com">GitHub</a> e contribuir com patches por meio de pull requests.<br />
+&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Desenvolvimento</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Servidor Firebird</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Roadmap do Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Política de lançamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Repositório de código</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Participe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Garantia de qualidade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentação</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Drivers e bibliotecas Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Laboratório de desenvolvimento</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Membros da equipe</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Colaboradores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Relatórios dos desenvolvedores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Rastreador de problemas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Estrutura do projeto</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

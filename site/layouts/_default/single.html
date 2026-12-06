@@ -1,10 +1,11 @@
 {{ define "main" }}
-{{- if eq .RelPermalink "/en/news/" -}}
+{{- $content := .Content -}}
+{{- if in (slice "/en/news/" "/pt-br/news/") .RelPermalink -}}
   {{- /* Markdown news go on top of the CMS news list. */ -}}
   {{- $mark := `<div class="trending-news-item technology-item">` -}}
   {{- $items := partial "md-news.html" (dict "fmt" "list" "cms" .Content) -}}
-  {{- replace .Content $mark (print $items $mark) 1 | safeHTML -}}
-{{- else -}}
-{{ .Content }}
+  {{- $content = replace .Content $mark (print $items $mark) 1 -}}
 {{- end -}}
+{{- /* On translated pages the links go to the translation when it exists (partials/lang-links.html). */ -}}
+{{- partial "lang-links.html" (dict "html" $content) | safeHTML -}}
 {{ end }}

@@ -1,0 +1,408 @@
+---
+title: "Firebird: Algumas soluções para problemas antigos"
+html_title: "Firebird: Algumas soluções para problemas antigos"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Algumas soluções para problemas antigos"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/some-solutions-to-old-problems"
+source_format: new
+url: "/pt-br/some-solutions-to-old-problems"
+translation_of: "pages/en-some-solutions-to-old-problems.html"
+source_sha256: "3db243476421f8a6f262e7ec4e923a0e144b71a488820f927b65ed12d833b880"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/third-party-docs-and-articles/">Documentação e artigos de terceiros</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Algumas soluções para problemas antigos</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <a href="mailto:dcalford@distributel.ca">Dalton Calford</a> compartilha suas soluções da vida real para alguns problemas de implementação<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Introdução</span></strong><br /><br />Não encare isto como a única abordagem para todos os problemas. Identifico algumas situações comuns que você pode enfrentar e mostro como nós encaramos as soluções.<br /><br />Se, depois de ler isto, alguns de vocês pensarem em maneiras melhores de realizar a mesma coisa, COMPARTILHEM AS IDEIAS. Todos nós nos beneficiamos e seu karma geral será melhorado...<br /><ol><li><a href="#1" name="top">Buscando um serviço 24 X 7</a></li><li><a href="#2">Configuração de hardware</a></li><li><a href="#3">Configuração do servidor</a></li><li><a href="#4">Métodos para fazer backup dos seus dados</a></li><li><a href="#5">Log de roll-forward em detalhes</a></li><li><a href="#6">Replicação</a></li><li><a href="#7">Revertendo ações do usuário</a></li><li><a href="#8">Técnicas avançadas</a></li></ol><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="1"></a>1. Buscando um serviço 24 X 7</span></strong><br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">1.1 Visão geral</span></strong><br /><br />Muita gente já viu o termo '24x7' — um rótulo abreviado para 'um requisito de manter o banco de dados disponível o tempo todo' — e pensa que a solução será encontrada ou no software do banco de dados ou na plataforma de hardware. A verdade é que nenhum fornecedor de software ou de hardware poderia criar um pacote que começasse a atender às necessidades específicas de uma instalação qualquer. Os fornecedores fazem concessões para atender ao maior mercado alvo. Isso significa que um desenvolvedor tem de realmente analisar os requisitos e projetar a melhor solução para a sua própria instalação.<br /><br />A primeira pergunta que um desenvolvedor precisa fazer é esta: as ferramentas à mão são versáteis o suficiente para criar uma solução que possa atender a todos os requisitos identificados?<br /><br />Por causa de uma abordagem de design que era radical na época, o InterBase é extremamente adequado a uma configuração 24x7, desde que o desenvolvedor entenda o servidor e as ferramentas disponíveis.<br /><br />Com um design de banco de dados adequado, qualquer pessoa pode criar um sistema 24x7, independentemente do hardware, do sistema operacional ou até mesmo do software do servidor.<br /><br />Quanto à questão do design de hardware, falhas ocorrerão mesmo com os sistemas mais caros que o dinheiro pode comprar.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">1.2 Nossas suposições</span></strong><br /><br />Nossas decisões sobre a abordagem básica de design e de codificação foram baseadas nestas suposições:<br /><ol><li><em>Hardware é barato</em> e fica mais barato o tempo todo.</li><li><em>Tempo é precioso e caro</em>. Você quer ser capaz de corrigir um problema no menor tempo possível.</li><li><em>Pague agora ou pague depois</em>. Minha filosofia é que tempo gasto no início é tempo economizado depois. Se você não acertar o design na primeira vez, acabará fazendo três vezes o trabalho quando se deparar com os problemas do seu design mal planejado.</li><li><em>Tudo falha</em>. Não importa quão bem você planeje, você terá problemas. Se isso não for autoexplicativo, faça uma consulta MAN ou INFO sobre 'Murphy' e 'entropy'.</li></ol><a href="#top">voltar ao topo</a><br /><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="2"></a>2. Configuração de hardware</span></strong><br /><br />Esta é uma visão de nível muito alto da configuração de hardware para dar a você ideias sobre como montar um sistema com o tipo de confiabilidade que estamos abordando aqui.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">2.1 CPU(s)</span></strong><br /><br />Se você estiver em uma configuração Superserver, o design atual do InterBase não o ajudará a se beneficiar do uso de múltiplas CPUs. Isso não se deve ao sistema operacional, como algumas pessoas supuseram. Ele decorre de decisões de design tomadas para otimizar a versão multi-threading do InterBase em servidores de CPU única. O design não escala bem para múltiplas CPUs. A nova API foi escrita principalmente para suportar o modelo de threading.<br /><br />Não desperdice seu dinheiro em um sistema SMP se quiser usar a versão Superserver. Se você precisa de muito poder de processamento, o classic é o caminho. Pessoalmente, não tive necessidade dos novos serviços fornecidos pelo modelo Superserver e definitivamente prefiro a versão classic. Uso extensivamente sistemas multiprocessados e não farei upgrade para nenhuma versão Superserver que não suporte totalmente múltiplas CPUs.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">2.2 MEMÓRIA</span></strong><br /><br />As configurações Classic e Superserver usam a memória de maneira diferente:<br />    <ul><li>O SuperServer tem um cache de memória compartilhado, muito bom para economizar memória. Ele carrega os metadados com a primeira conexão ao banco de dados.</li><li>Com o Classic, cada conexão inicia uma nova instância do programa no servidor. O programa é carregado, depois os metadados são carregados. Isso torna o Classic mais lento na conexão inicial do que o Superserver.</li></ul>Se você tiver memória suficiente e uma boa configuração, não notará a diferença de velocidade. Aqui estão os números que uso para obter o melhor desempenho:<br />    <ul><li>50 Mb são alocados para um disco RAM e o isc_config é configurado para usá-lo como a primeira área temporária. A unidade temporária física é alocada quando o disco RAM fica cheio.</li><li>150 Mb são alocados para o SO e outros itens diversos (menos para Linux, mais para NT)</li><li>15 Mb são alocados por processo para o Superserver, 30 Mb por processo para o Classic.</li></ul><br />Isso significa que eu usaria 500 Mb para um sistema otimizado para velocidade, para atender 20 conexões (150 para o SO, 50 para o RAMDISK, 300 para o Super Server) ou 800 Mb para o Classic.<br /><br />Você pode usar menos do que isso. Já vi conexões usar de 10 Mb a 50 Mb cada uma na configuração classic, mas, com 30 Mb reservados para cada conexão, o servidor pode lidar com cargas altas de curto prazo sem um efeito perceptível. Toda a razão desse design é permitir capacidade extra quando outro membro do sistema falha.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">2.3 UNIDADES</span></strong><br /><br /><strong>Todo o conceito aqui é que você pode perder um sistema inteiro ou seu equipamento de suporte sem que seus clientes percebam o que aconteceu.</strong><br /><br />As pessoas frequentemente não levam em consideração as propriedades físicas das unidades que usam. Elas compram uma unidade extremamente rápida e colocam tudo (SO, SWAP, TEMP e DATA) na mesma unidade. Só a sobrecarga da unidade já tornará quase tudo o que você faz mais lento.<br /><br /><strong>É melhor comprar várias unidades mais baratas e separá-las para usos específicos.</strong><br /><br />A próxima coisa a pensar é como essas unidades se conectam ao seu computador.<br /><br />Unidades IDE simples podem transferir muitos dados e podem ser extremamente rápidas. Elas também podem consumir até 20% do poder de processamento da sua CPU, porque a interface IDE é totalmente controlada pela CPU.<br /><br />Unidades SCSI são extremamente boas, mas lembre-se: o barramento SCSI opera na velocidade de seu membro mais lento. Se você gastar 80% do seu orçamento em controladores de ponta e unidades extremamente rápidas e depois colocar uma unidade de fita no mesmo canal SCSI, fará a unidade inteira operar como se tivesse sido projetada nos anos 1980.<br /><br /><strong>A melhor configuração que encontrei é um sistema misto.</strong><br /><br />Eu coloco<strong> duas unidades IDE</strong> no primeiro canal IDE. Eu as coloco em baias hot-swap (cerca de 16 dólares na lojinha de informática da esquina). Uso essas unidades como minhas unidades de boot/SO.<br /><br />O conceito é que, se eu configurar o SO de forma errada de qualquer maneira, posso desligar ou trocar as unidades rapidamente e reiniciar no menor tempo possível. Isso salva você quando um service pack defeituoso ou uma atualização de kernel dá errado.<br /><br />Com o NT é difícil copiar configurações para uma segunda unidade, mas há software (eu uso um pacote chamado Ghost) que permite copiar uma unidade de boot do NT para uma segunda unidade. Com o Linux você pode simplesmente copiar os arquivos de que precisa.<br /><br />Coloco o CDROM no segundo canal IDE e pronto.<br /><br />Em seguida, trato da<strong> da configuração SCSI</strong>.<br /><br />Você pode obter uma placa-mãe com controladores SCSI onboard, geralmente divididos em dois canais. Um canal cuidará dos conectores mais antigos de 50 pinos (como os que unidades de CDROM ou TAPE costumam ter), enquanto o outro canal cuida de um conector ultrawide rápido.<br /><br />Se a sua placa-mãe não tiver um controlador onboard, adquira um controlador, com ou sem memória cache onboard. A quantidade máxima de RAM que eu teria em um controlador assim é 32 Mb. Esse controlador hospedaria suas áreas SWAP e TEMP (preferencialmente em canais separados — desejável, mas não essencial).<br /><strong><br />Agora, os seus dados.</strong> Prefiro uma configuração RAID. Me recuso a usar RAID por software. Por quê? Frequentemente, situações de problema decorrem de bugs do SO. Não faz sentido fazer a rede de segurança dos seus dados depender do próprio item que pode estar travando ao seu redor.<br /><br />Gosto de usar um controlador SCSI inteligente com múltiplos canais. Limito minha configuração a<strong> três unidades por canal</strong>. Procuro usar um controlador que tenha pelo menos três canais e um cache de hardware expansível para pelo menos 256 Mb.<br /><br />Com isso, você pode criar três RAIDs, cada um composto por três unidades, e separar cada unidade em seu próprio canal. Você pode ir além e ter vários controladores, cada um com a mesma configuração.<br /><br />Se você tiver seu banco de dados em um controlador de unidade e sua shadow em outro, você efetivamente tem uma situação em que poderia perder 60% das suas unidades, incluindo um controlador de unidade, e ainda assim não ter nenhum downtime para os seus clientes.<br /><br />[Publicarei em outra postagem os gabinetes de CPU e as baias hot swap que usamos.]<br /><br />Um dispositivo de backup em fita, embora valioso, não equivale a ter um segundo sistema para o qual se possa replicar.<br /><br />Se você estiver fazendo replicação direta, sugiro ter<strong> duas placas de rede em cada máquina</strong>. Se a replicação for entre duas máquinas, você pode usar um cabo Ethernet nulo para conectar os servidores, enquanto se conecta à sua rede interna pelo outro cabo de rede.<br /><br />Se você estiver usando vários servidores, use um Etherswitch dedicado para os servidores e um segundo concentrador para a conexão dos clientes. Você precisa ser bom em configurar seu roteamento, mas isso aumentará sua velocidade operacional/de replicação. Se um concentrador ou switch morrer, os servidores ainda poderão se comunicar entre si e com o cliente.<br /><br /><a href="#top">voltar ao topo</a><br /><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="3"></a>3. Configuração do servidor</span></strong><br /><br />Caso você se pergunte quais mudanças fiz nos buffers de cache do servidor IB etc., a verdade é que, exceto por aumentar o tamanho de página padrão para 8096, não faço absolutamente nenhuma mudança na configuração básica do IB.<br /><br />Eis o que eu faço.<br /><ul><li>Coloco o sistema operacional em uma unidade.</li><li>Coloco o espaço de swap em outra unidade física (não apenas uma partição diferente na mesma unidade)</li><li>Coloco o espaço temporário em outra unidade</li><li>Coloco os dados em uma unidade ou série de unidades que não têm outro propósito.</li><li>Crio um disco RAM, configurando meu arquivo isc_config para usar o disco RAM primeiro como meu espaço temporário primário.</li><li>Se estou usando Linux, crio outro disco RAM, grande o suficiente para conter o programa InterBase completo.</li></ul><div style="margin-left: 40px;">Uso um script Bash para copiar o software InterBase para esse disco RAM. Crio um link desse disco RAM de volta para que <em>inetd </em>inicie a versão do disco RAM em vez da versão do disco rígido. Isso ainda está em teste, então não tenho números concretos sobre os ganhos reais de desempenho.</div><ul><li>Populo totalmente o banco de dados, mas eis o que faço para melhorar a velocidade:</li></ul><div style="margin-left: 40px;">Crio o banco de dados, do zero ou a partir de um backup<br />Crio uma tabela temporária e a encho com dados aleatórios até que todos os arquivos que compõem o gdb fiquem cheios.<br />Depois descarto a tabela temporária e faço um sweep no banco de dados. Isso elimina a fragmentação de arquivos e o servidor não precisa mais pedir espaço em disco ao SO quando está inserindo novos registros.<br /><br /><strong>      Isso dá uma melhoria de velocidade muito significativa.<br /><br /></strong></div><a href="#top">voltar ao topo</a><br /> <hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="4"></a>4. Métodos para fazer backup dos seus dados</span></strong><br /><br />Considere estes métodos de backup:<br />    <ul><li><strong>Backup padrão</strong> — tira um snapshot do banco de dados do momento em que o backup começou.</li><li><strong>Backup estilo shadow</strong> — tira um snapshot do banco de dados do momento em que o backup termina.</li><li><strong>Logs de roll-forward</strong> &mdash; <strong>Backup diferencial</strong> — permite pegar qualquer backup e aplicar todas as mudanças necessárias para torná-lo atual. Você pode estender essa técnica para replicação remota — a respeito disso mostrarei exemplos e problemas aos quais ficar atento.</li></ul><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">4.1 GBAK</span></strong><br /><br />Tenho um banco de dados extremamente grande, mas quero fazer backup apenas de certas tabelas, porque a maior parte do meu banco de dados é estática. <em>(Problema: não é possível fazer um 'GBAK parcial'.)</em><br /><br />OU<br /><br />Tenho um banco de dados que tem apenas pequenas quantidades de dados alterados e quero poder fazer backups incrementais com pontos de tempo fixos. <em>(Problema: o GBAK não consegue fazer backups incrementais.)</em><br /><br />OU<br /><br />Meu backup demora tanto que, do momento em que inicio o backup até o momento em que meu restore termina, algumas (horas/semanas/meses) se passaram. O backup é totalmente inútil por causa das diferenças entre ele e o banco de dados original...<br /><br />OU<br /><br /><em>[INSIRA AQUI A RECLAMAÇÃO AO GBAK DE SUA ESCOLHA]</em><br /><br />O Gbak é uma das maiores fontes de reclamações que já vi de usuários de bancos de dados grandes. Lembro que uma de minhas primeiras discussões com Markus Kemper (suporte do InterBase) foi sobre um banco de dados que levava dias para backup e restore.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">4.2 COMO O GBAK FUNCIONA</span></strong><br /><br />Vamos olhar o GBAK: o que é, por que existe, por que foi projetado dessa forma?<br /><br />O Gbak é um programa de usuário final. Não é diferente do programa que você está escrevendo em [insira a linguagem de sua escolha] para se conectar ao InterBase. É muito simples em conceito.<br /><br />O Gbak procura a versão on-disk do banco de dados. Ele lê as tabelas do sistema (tabelas RDB$XXX) de acordo com essa versão. Em seguida, grava essas informações em um fluxo de arquivo. Depois, envia os dados que estão no banco de dados para o mesmo fluxo de arquivo.<br /><br />Você tem todo tipo de escolhas (incluindo algumas que usam a API não documentada do IB, como não realizar garbage collection), mas, em geral, você pode pegar os IB Objects do Jason Wharton e escrever seu próprio gbak com as opções que quiser. Já fiz isso, para um cliente anterior. O maior truque é entender a ordem de extração/inserção de objetos e dados.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">4.3 ALTERNATIVAS AO GBAK</span></strong><br /><br /><strong>4.3.1 'Backup rápido'</strong><br /><br />O Gbak foi escrito de forma que possa executar enquanto outros usuários estão conectados ao banco de dados. Se você quiser um backup rápido, desligue o servidor IB e faça um backup no nível do sistema operacional.<br /><br /><strong>4.3.2 Use uma shadow</strong><br /><br />Você também pode criar um banco de dados shadow, desligar o servidor IB, renomear o primeiro arquivo da shadow, reiniciar o IB e se conectar ao servidor. O log vai reclamar que a shadow não está lá, mas o IB apenas assumirá que o disco da shadow falhou e prosseguirá com o login.<br /><br />Em seguida, descarte a definição da shadow ou crie uma nova. Você pode então se conectar ao arquivo shadow recém-renomeado com o gfix e transformá-lo em um arquivo GDB autônomo.<br /><br />Isso permite ter o menor downtime possível (menos de um minuto para desligar o IB, renomear o arquivo e reiniciar o IB, até mesmo fazendo isso em um arquivo em lote no NT). Permite contornar o gbak por completo e ter um snapshot do IB que pode ser copiado para fita ou para outro disco usando as boas e velhas ferramentas do sistema operacional.<br /><br /><strong>4.3.3 Use logs de roll-forward</strong><br /><br />Se até um minuto de downtime for demais, existe o método dos logs de roll-forward.<br /><br />Lembro de uma discussão nas listas mers cerca de seis meses atrás, com algumas pessoas reclamando da falta de logs de roll-forward e outras afirmando que logs de roll-forward não serviam para nada. Afirmo que os logs de roll-forward não são apenas extremamente úteis: eles me salvaram muitas vezes nos últimos anos.<br /><br /><em>O que é um log de roll-forward?</em><br /><br />É um log completo de todas as mudanças (insert/update/delete) feitas dentro do banco de dados. Ele pode funcionar de muitas maneiras diferentes. Descreverei o processo de raciocínio pelo qual passamos e os erros que cometemos, para que você entenda as decisões que tomamos e o porquê.<br /><br /><em>Nosso primeiro erro — tabelas externas</em><br /><br />Nossa primeira ação foi ter uma série de triggers em cada tabela do banco de dados (na posição 0, sem outros triggers na mesma posição) que inseriam os valores anteriores em uma tabela 'shadow' externa. (Aguarde, sei que todas as luzes de alerta se acenderam, mas, como disse, estou explicando o processo, não ainda o produto final).<br /><br />Tabelas externas seguram valores de texto muito bem, mas quando você está guardando valores de data e numéricos, às vezes a conversão não é boa. Nem comece a perguntar sobre blob ou arrays. Poderíamos contornar esse problema com um pouco de trabalho. O obstáculo mais importante dessa abordagem é que TABELAS EXTERNAS ESTÃO FORA DO CONTROLE DE TRANSAÇÃO.<br /><br />Para quem não sabe, a transação é o melhor amigo do programador de banco de dados no mundo inteiro. Qualquer ocorrência no IB é feita dentro de uma transação — essa é a natureza da fera. Se você estiver usando o BDE com Autocommit e inserir um registro por vez, cada insert é uma única transação InterBase.<br /><br />Isso tem múltiplos efeitos. Digamos que você insere em uma tabela que tem um trigger de insert que insere linhas em outra tabela. Se você fizer rollback do seu trabalho, o insert original é revertido e as novas linhas na outra tabela afetada também são revertidas.<br /><br />Se o seu log de roll-forward é uma tabela externa, ele está fora do contexto da transação. Você terá uma lista de mudanças em seu log, mesmo que essas mudanças tenham sido revertidas e, portanto, não existam no seu banco de dados principal.<br /><br />Este é o problema de usar UDFs para registrar seu log. Depois que a UDF gravou suas mudanças no arquivo externo, não há como notificar a UDF se ocorrer um rollback.<br /><br />Depois de criar uma série inteira dessas tabelas para espelhar cada tabela do nosso banco de dados, achamos-as complexas demais para manter.<br /><br /><em>Fazendo o log DENTRO do banco de dados</em><br /><br />A única maneira de manter um log com segurança era tê-lo dentro do banco de dados. Então, como criaríamos o log? Analisamos diferentes métodos.<br />    <ul><li>O primeiro método era ter uma tabela que contivesse um campo char muito grande que poderíamos preencher com uma instrução SQL para reproduzir a ação de insert, update ou delete que ocorreu. Isso teria funcionado para a maioria dos tipos de dados, mas dados blob e array continuavam fora de questão.</li><li>O segundo método era ter duas tabelas, uma master/detail que se parecia com isto:</li></ul><div style="margin-left: 40px;">Campos da tabela MASTER<br />SURROGATE_KEY = Valor de chave único, gerado.<br />TABLE_NAME = Nome da tabela em que a ação ocorreu<br />ACTION_TYPE = (I)nsert; (U)pdate; (D)elete<br />KEY_LINK = Este é um campo de texto que guardava o texto<br />da cláusula where, p. ex. 'WHERE PK_FIELD1= VAL1 AND PK_FIELD2=VAL2'<br />TIME_STAMP = Para obter a ordem das operações. Esse valor era gerado pelo trigger que inseria esses registros.<br />Essa abordagem significava que, se a tabela em questão tivesse vários campos compondo sua chave primária, o registro poderia ser encontrado adequadamente.<br />Campos da tabela CHILD<br />LINK_KEY = Registro de ligação com a tabela MASTER<br />usando SURROGATE_KEY<br />FIELD_NAME = Nome do campo em questão<br />VAL_VARCHAR<br />VAL_NUMBER<br />VAL_DATE<br />VAL_BLOB<br />etc.<br /><br />Assim, para cada mudança no banco de dados, teríamos um registro inserido na MASTER e um registro inserido na tabela filha para cada coluna alterada.<br />&nbsp;</div><div>Estávamos indo bastante bem com o segundo método, mas descobrimos que precisávamos usar alguns valores personalizados, domains etc. Isso exigia adicionar constantemente aos tipos de campo a serem salvos, então precisávamos estar mudando constantemente os metadados de uma tabela que podia estar em uso naquele momento.</div><br />Além disso, exigia mudar todos os tipos de procedimentos armazenados que liam essas tabelas.<br /><br /><em>O resultado final</em><br /><br />Acabamos com uma tabela separada para cada domínio/tipo de dados principal. Isso também facilitou muito executar o upgrade para a versão 6, na qual havia novos tipos de dados. Embora não estejamos executando a v.6 atualmente, o teste de upgrade foi realizado.<br /><br /><strong>4.3.4 Usando 'bots' para extrair as mudanças registradas</strong><br /><br />Agora que todas as mudanças estavam registradas, precisávamos de alguma forma de extraí-las do banco de dados. Recorri à minha ferramenta favorita, o IBOT.<br /><br />'Bot' é abreviação de 'robot' — um processo automatizado que tem respostas pré-programadas muito limitadas a entradas limitadas. Um bot InterBase é um bot totalmente controlado por eventos do banco de dados e por valores mantidos em tabelas dentro dos gdbs centrais.<br /><br />Ele funciona exatamente como um cliente comum e pode ser configurado em qualquer máquina com acesso de rede ou local aos gdbs que ele mantém ou que o mantêm.<br /><br />Meus BOTS (ou IBOTS, para bots InterBase) auxiliam na manutenção do sistema. Voltarei ao assunto do que são os bots e o que eles fazem por você mais adiante neste documento. Estou trabalhando atualmente com um amigo para produzir um modelo padrão de bot, facilmente modificável, para que todos por aí possam usar e/ou personalizar rapidamente seus próprios bots e colocá-los para funcionar rapidamente.<br /><br /><strong>4.3.5 Nosso banco de dados multi-servidor e multi-arquivo</strong><br /><br />Para explicar plenamente algumas coisas, preciso mostrar que meu conceito de banco de dados abrange muitos servidores e arquivos gdb.<br /><br />Tenho um tipo de arquivo que chamo de arquivo central (core). Ele tem todos os dados dos usuários. Pode haver muitos arquivos centrais e eles são replicados entre si. Podem ficar na mesma rede ou em redes diferentes, desde que algum tipo de método de atualização seja aplicado. Pode até ser aplicar logs de roll-forward que chegaram pelo correio.<br /><br />De todos os arquivos centrais, um é designado como o arquivo primário. Ele tem a tarefa de resolver conflitos entre os diferentes arquivos centrais. A única diferença entre o arquivo primário e os demais é uma configuração na tabela Variables.<br /><br />Se o arquivo primário falha, outro arquivo central pode ser promovido a arquivo central primário quando necessário.<br /><br />Tenho outro tipo de arquivo conhecido como arquivos históricos. Eles podem ficar em qualquer máquina da rede, em uma máquina adequada à quantidade de uso que recebem. Se eles são acessados por uma única pessoa uma vez por mês, não se dê ao trabalho de comprar um servidor Sun para hospedá-los...<br /><br />Esse tipo pode ou não ser aplicável às necessidades de cada desenvolvedor — se os dados se prestam a pontos de corte ou a tabelas estáticas que não se relacionam com as tabelas mais novas, a chave pode ser separar esses dados em um subconjunto de um arquivo central.<br /><br />Um terceiro tipo de arquivo são os logs de roll-forward. Configuro os logs para que representem uma semana de tempo e com tamanho para caber facilmente em um CD. Na próxima seção, detalharei o conceito do nosso log de roll-forward e como o implementamos.<br /><br /><a href="#top">voltar ao topo</a><br /> <hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="5"></a>5. Log de roll-forward</span></strong><br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">5.1 Conceitos e implementação do roll-forward</span></strong><br /><br /><em>Qual é a utilidade do roll-forward?</em><br /><br />Os bancos de dados são projetados para guardar grandes quantidades de dados compartilhados ao mesmo tempo por um grande grupo de pessoas. O menos frequente possível, o banco de dados tem de ser desligado para permitir que o administrador do sistema faça um backup externo adequado dos dados.<br /><br />Se o banco de dados não é desligado quando um backup é feito, na melhor das hipóteses o backup fica corrompido; na pior, você danificou seu banco de dados. Isso acontece quando o processo de backup (uma ferramenta de terceiros ou o comando COPY) não entende que apenas partes do arquivo estão bloqueadas e que podem estar em estado de transição durante o processo de cópia (o arquivo está mudando enquanto a cópia acontece).<br /><br />O InterBase fornece um utilitário de backup chamado GBAK. Em vez de copiar fisicamente o arquivo, ele se conecta ao banco de dados como um usuário e consulta todas as informações sobre o banco de dados. Ele grava essas informações em outro arquivo (ou diretamente na fita) de uma forma que possa ser fisicamente copiada ou movida. Tudo isso está sob controle de transação, então você obtém um snapshot perfeito do banco de dados no momento em que a transação começou.<br /><br />O problema é: o que fazer quando sua rotina de backup demora muito? Ou quando seu regime de backup é uma vez ao dia ou até uma vez por semana? Uma corrupção de arquivo pode fazer você perder horas ou até dias de trabalho.<br /><br />Depois de restaurar seu banco de dados, todas as mudanças feitas desde o snapshot têm de ser reinseridas. Só refazer essas mudanças já leva tempo. Seria ótimo se cada mudança no banco de dados desde o último backup de snapshot estivesse em um script SQL que você pudesse executar para atualizar o banco de dados.<br /><br />Roll-forward trata de reconstruir facilmente uma série de ações aplicando um único processo editável pelo usuário.<br /><br />O InterBase atualmente não tem um método inerente para fazer isso. Tinha essa funcionalidade nos dias anteriores ao Superserver, mas ela quebrou e foi considerada difícil demais para consertar. Isso não significa que não possa ser feito. Triggers podem ser usados em uma tabela para criar uma série de instruções SQL que ecoam ações que acabaram de ocorrer. Por exemplo, você pode ter um trigger After Insert em uma tabela para inserir valores em uma série de tabelas especiais que armazenam as mudanças. Você pode fazer o mesmo com um trigger After Update ou After Delete.<br /><br />Uma maneira segura de implementar um sistema de roll-forward com o InterBase é criar um IBOT que funcione com um temporizador. A cada intervalo de tempo [predefinido], o IBOT consulta a tabela para ver todas as mudanças recém-confirmadas e as grava em outro banco de dados (preferencialmente em outra máquina) que existe especificamente para guardar os logs. Quando essas gravações são confirmadas, o IBOT remove as entradas do banco de dados original.<br /><br />Isso é tratado de forma adequada usando os componentes de transação multi-banco de dados do Jason Wharton (ou indo direto à API). Dessa forma, os deletes ocorrem apenas se os dados forem devidamente transferidos para o banco de dados de destino.<br /><br />Com valores de timestamp adequados, você pode pegar um backup, consultar o(s) banco(s) de dados de roll-forward e aplicar as mudanças que ocorreram a partir do ponto em que a transação de backup ocorreu.<br /><br />O log facilita isolar onde um usuário cometeu um erro, avançar o log até esse ponto, remover as ações do usuário e continuar o log como se o usuário nunca tivesse executado a ação que danificou os dados.<br /><br />Essa é apenas uma maneira de reverter as ações de um usuário — mais sobre isso adiante.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">5.2 Implementando roll-forward usando daemons e bots</span></strong><br /><br />Devo começar a explicar as diferentes ferramentas que entram no sistema para fazê-lo funcionar bem. Desenvolvemos várias ferramentas para fazer o sistema funcionar bem. Você pode se safar com atalhos, mas cada ferramenta que descrevo aqui foi construída para resolver um problema que enfrentamos.<br /><br />Temos várias máquinas, cada uma com seu próprio endereço IP, cada uma com um caminho único para um banco de dados específico.<br /><br />A qualquer momento, um servidor pode ser desativado para manutenção, ou um novo arquivo pode se tornar ativo por uma rotina de backup/restore que agora ficou pronta. É muito difícil codificar fixo essa informação em um alias BDE ou em um componente estilo IB_Connection.<br /><br />Considere também que as máquinas cliente que se conectam aos vários gdbs podem estar em um site remoto, a horas de distância de alguém que possa fazer qualquer mudança em sua configuração.<br /><br /><strong>5.2.1 DAEMONS</strong><br /><br />A Net criou uma ferramenta para resolver um problema semelhante. Um servidor DNS recebe uma consulta de busca de nome e retorna seu endereço IP. Como precisamos de mais do que um simples endereço IP, apenas estendemos um pouco o modelo e o personalizamos para nossas necessidades.<br /><br />No servidor DNS da nossa rede, adicionamos algumas entradas que dão vários endereços IP a um único nome web. Vamos chamar o nome web de GDBCONTROL.MYDOMAIN.COM e dizer que ele tem uma série de endereços IP (192.168.10.2 .....192.168.10.6) correspondentes às máquinas da nossa rede que executarão nosso novo servidor DNS estendido — nosso daemon GDBCONTROL.<br /><br />Quando uma máquina cliente quer se conectar ao sistema, ela primeiro faz uma busca DNS por 'GDBCONTROL.MYDOMAIN.COM' e depois envia um pacote UDP especialmente formatado para o endereço retornado (e para uma porta predeterminada). Se não houver resposta dentro de um período de tempo especificado, ocorre outra busca DNS por 'GDBCONTROL.MYDOMAIN.COM'. Se você configurou seu DNS corretamente, o servidor DNS fará um rodízio entre todos os IPs que você forneceu para esse nome de domínio e a máquina cliente eventualmente terá contato com um dos daemons GDBCONTROL.<br /><br />Isso permite adicionar daemons GDBCONTROL ao sistema conforme necessário ou fazê-los sair do ciclo sem que seus usuários finais (ou bots automatizados) realmente se importem.<br /><br />O daemon GDBCONTROL, conectado a um dos bancos de dados centrais, solicita ao usuário nome de usuário e senha e executa uma consulta ao banco de dados para determinar a qual banco de dados o cliente solicitante deve ser direcionado. Essa informação é enviada ao daemon GDBCONTROL. Por sua vez, o daemon verifica se o usuário tem permissão para se conectar daquela máquina cliente específica naquele momento específico.<br /><br />Depois que todas as rotinas de verificação são executadas, o server:/path, junto com o login e a senha reais do usuário para o servidor ao qual está se conectando, são enviados de volta ao cliente para que ele possa fazer as conexões apropriadas.<br /><br />O daemon GDBCONTROL não está conectado apenas a um gdb central. Ele não tem interface própria, mas mantém contato com uma interface de usuário por meio de broadcasts UDP que também podem registrar toda a atividade de conexão.<br /><br />O daemon é análogo a um serviço do NT. Você o inicia. Você não tem interface de usuário. Ele executa em segundo plano e, se você quiser configurá-lo, muda suas configurações no Registro ou passa valores pela API de serviços.<br /><br />Com o GDBCONTROL, todos os comandos de controle e respostas são feitos com broadcasts UDP. Vou detalhar a interface nos meus docs.<br /><br /><em>Estou adicionando atualmente a capacidade de um broadcast UDP para endereços IP registrados </em>&mdash;<em> assim um usuário remoto pode sinalizar ao bot para transmitir tudo o que está fazendo. Eu realmente não tive necessidade de um log tão detalhado. Há redundância suficiente no sistema: passei uma semana inteira sem perceber que um dos arquivos centrais secundários e seus bots associados estavam fora do ar. Verifiquei o log de sessão do GDBCONTROL, vi o problema, reiniciei o NT e, pronto, tudo voltou a funcionar.<br /></em><br />O daemon também está em contato com um dos bots 'ISALIVE' e sabe quando um servidor está fora do ar.<br /><br />Neste ponto, as conexões dos clientes ou qualquer um dos bots automatizados podem iniciar e se conectar ao sistema, independentemente de quais máquinas estejam ativas ou inativas, desde que haja uma conexão física disponível entre a máquina cliente e um servidor central em operação.<br /><br /><strong>5.2.2 BOTS/IBOTS</strong><br /><br />Usamos bots para estender a funcionalidade básica do IB, permitindo que ele execute tarefas que normalmente só um app cliente pode fazer. Um bot é um app cliente. A única diferença real é que o banco de dados o controla, em vez da situação normal em que um app cliente controla o banco de dados.<br /><br /><em>A razão pela qual me refiro ao programa GDBCONTROL como um 'daemon' em vez de um 'bot' é que ele recebe suas solicitações e comandos de configuração por meio de uma interface UDP e, portanto, interage diretamente com o software cliente. Um bot não faz isso. Faço essa distinção para separar a abordagem estilo 'bot' das soluções de middleware baseadas em daemon.</em><br /><br />Quando um bot inicia, ele descobre de qual arquivo central (ou seja, servidor e gdb) deve ser escravo. Se esse servidor não estiver disponível, ele notifica o GDBCONTROL. O GDBCONTROL registra isso no arquivo central ao qual está conectado. O GDBCONTROL ou reatribui o bot a outro arquivo central ou responde com o comando de desligamento.<br /><br />Se o bot não receber nem a informação de um arquivo central em funcionamento nem o comando de desligamento, ele se desliga por conta própria.<br /><br />Um bot deve ser configurado de modo que inicie, saiba que tipo de bot é e entre em contato com o programa GDBCONTROL. Depois de receber do daemon GDBCONTROL o servidor, banco de dados, nome de login e senha atribuídos, ele faz login no servidor e registra interesse em dois eventos. Um evento tem o mesmo nome do bot; o outro se chama 'BOTSTYLE||SETUP'.<br /><br />Por exemplo, o bot ROLLFWD seria registrado no servidor para um evento correspondente ao seu nome único, bem como para o evento chamado ROLLFWD||SETUP.<br /><br />Adotamos a ideia de que apenas um bot de um determinado tipo ficaria em um endereço IP específico e cada login tem seu próprio nome de login único. Isso significava que, embora você pudesse ter qualquer número de bots em execução em uma máquina, todos eles tinham de ser de tipos diferentes de bots.<br /><br />Depois de se registrar para os eventos, o bot lê suas próprias configurações das tabelas apropriadas. Para mudar as configurações de um bot, você altera as configurações e publica o evento de setup do bot específico que deseja reconfigurar.<br /><br />Uma vez que o evento específico de um bot é disparado, ele segue suas configurações e regras básicas para executar a tarefa atribuída a ele.<br /><br /><em>ROLLFWD</em><br /><br />O bot ROLLFWD está conectado a um gdb central bem como a um gdb de log. As conexões não são constantes — ele se conecta conforme necessário. Quando um temporizador no bot ROLLFWD dispara, o bot executa um procedimento no servidor central, retornando uma série formatada de dados que é inserida no gdb de log. Tudo é feito por meio de uma única transação multi-gdb porque, uma vez que os dados são confirmados no destino, eles são removidos do banco de dados de origem. Se ocorrer um erro, todas as mudanças em ambos os bancos de dados são revertidas.<br /><br />Inicialmente usávamos um nome de SP fixo no código, mas depois descobrimos que mudar o código da SP em um banco de dados operacional era uma COISA MUITO RUIM (tm).<br /><br />Depois disso, passamos a colocar o nome da SP e os parâmetros retornados, junto com as configurações de destino, nas tabelas de configuração do bot. Isso significava que podíamos criar uma nova versão da SP com as mudanças que desejávamos incorporar, atualizar as tabelas de configuração do bot e depois publicar o evento de atualização. Isso garantia que as novas configurações entrariam em vigor quando todos os bots clientes estivessem prontos, em vez de mudar os metadados enquanto os estavam usando. Permitia mudanças de configuração muito rápidas em muitos bots remotos.<br /><br />Também começamos a implementar o armazenamento do programa real dentro do banco de dados como um campo blob — assim, quando o bot se conecta, ele verifica sua versão e baixa uma nova cópia de si mesmo quando necessário. Nunca entrei em muitos detalhes sobre o assunto, mas outros podem se interessar em olhar o código-fonte e criar um método para fazer isso.<br /><br /><strong>5.2.3 BOTS E DDL</strong><br /><br />Até agora discuti como salvar as ações das instruções DML com triggers em tabelas de log internas, e como essas tabelas de log são movidas para um gdb remoto. Até agora, não toquei em mudanças de metadados.<br /><br />A princípio eu criava triggers nas tabelas do sistema que disparavam quando a mudança era confirmada. Esses triggers tentavam construir a instrução DDL inteira que causou a mudança. Muitos momentos frustrantes depois, acabei colocando uma flag nas tabelas Variables que indicava o que havia mudado. Mandava o bot ROLLFWD ler as mudanças, criar o DDL adequado e armazená-lo no gdb de log para aplicação posterior.<br /><br /><strong>5.2.4 PROTEGENDO AS CONEXÕES DOS CLIENTES</strong><br /><br />Depois que um cliente se conecta a um arquivo central, ele opera normalmente, exceto que todos os inserts são feitos por meio de procedimentos armazenados. O cliente também mantém um log de sessão de todas as ações DML. Se um arquivo central cai, o cliente solicita ao GDBCONTROL um arquivo central diferente para se conectar e, em seguida, repete todas as ações DML anteriores do usuário.<br /><br />Quando o primeiro arquivo central volta a ficar online, os UIs de cada registro são usados para garantir que nenhum registro seja modificado duas vezes. Isso protege os usuários finais de perder trabalho quando um arquivo central falha de alguma forma.<br /><br /><strong>5.2.5 APLICANDO OS LOGS</strong><br /><br />Se o design básico que o desenvolvedor tem em mente não é para um sistema com balanceamento de carga e há apenas um arquivo central (ou seja, sem replicação fail-over), estamos quase terminando.<br /><br />Agora, você tem um banco de dados que ficou corrompido de alguma forma. Você tem um backup que está funcionando muito bem. Você também tem um log de todas as mudanças no banco de dados.<br /><br />Neste ponto, você pode aplicar o log ao banco de dados com outro programa cliente que solicita timestamp inicial/timestamp final — parar na primeira ocorrência do usuário X — percorrer as mudanças passo a passo... Eu poderia ficar dias falando sobre todas as opções possíveis que você poderia incluir nesse programa. Mantive o meu muito simples porque não tinha uma necessidade que não pudesse contornar usando WISQL ou IBO.<br /><br /><strong>5.2.6 ATENÇÃO!!!!!</strong><br /><br />Como você está criando o log por meio de triggers, você tem a escolha de capturar os dados no trigger Before ou no After. Considere isto: se você não muda os dados usando triggers, não importa onde seu trigger de captura de dados fica. Se você muda, modifica ou insere os valores em outra tabela, então precisa pensar em algumas coisas.<br />   <ol><li>se você captura os valores em um trigger de insert, precisa pensar que o servidor receptor terá de processar os valores durante o insert nos LOGS. Isso pode ser um problema se você tiver outro trigger de insert colocando valores em tabelas secundárias. Essas mudanças também estarão no log, então o valor é inserido duas vezes. Esta é uma Oportunidade de confusão se você não for extremamente cuidadoso.</li><li>se você captura os valores depois que o DML ocorreu, precisa garantir que nenhum trigger na tabela dispare novamente, ou você corromperá seus dados.</li></ol>Um bloco simples IF...THEN em volta do corpo dos seus triggers, que verifica se o trigger deve disparar para esse usuário, poupará muita dor de cabeça a longo prazo.<br /><br />Isso é verdade mesmo se você não estiver trabalhando com replicação. Você pode fazer um trigger não disparar para um usuário específico durante uma transação sem afetar outros usuários ou até mesmo transações futuras desse usuário.<br /><br /><span style="color: rgb(71, 71, 71); font-size: 16px;"><strong>5.3 Meus IBOTS</strong></span><br /><br />ISALIVE — este bot simplesmente testa se os diferentes servidores/gdbs estão disponíveis e mantém o arquivo central ao qual está conectado informado sobre os que estão fora do ar ou lentos para responder. Ele realmente se conecta e consulta os diferentes bancos de dados e registra se obteve sucesso. É mais informativo do que um ping, já que uma máquina pode estar no ar, mas o gdb pode estar indisponível.<br /><br />SECURIT — este bot responde a comandos para adicionar usuários, conceder direitos, verifica as dependências entre (minha tabela de grupos, minha tabela de usuários, minha tabela de direitos) e garante que um simples procedimento ADD_USER_TO_GROUP(username, groupname) daria ao usuário os direitos que o grupo tem. Ele evita que os apps cliente precisem conhecer a senha do sysdba para trabalhar com a API do IB 5. Também funciona com o InterBase 4.<br /><br />ROLLFWD — explicado exaustivamente até aqui.<br /><br />REPLICAT — este é o bot usado na replicação muitos-para-muitos entre servidores.<br /><br />METABUILD — este é o bot que realmente executa atualizações de metadados — tenho triggers em todas as tabelas do sistema impedindo que qualquer um além deste bot faça instruções DDL.<br /><br />DOCUMENT — esses bots criam os números sequenciais para faturas etc. Só pode haver um bot por faixa numérica.<br /><br />Tenho alguns outros, mas estes são os principais.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">5.4 Algumas conclusões</span></strong><br /><br />Ali temos um sistema simples de roll-forward. Minha grande preocupação é poder fornecer uma solução para quem precisa dela, mas está preso a um ambiente IB não mantido (4.x), ou para quem quer um sistema altamente modular e fácil de modificar e manter sem precisar entender C ou BLR ou até mesmo a API do InterBase. Se eles seguirem esse caminho, simplesmente imprimem a versão final da documentação como um guia de desenvolvimento ou manutenção e a dão aos novos desenvolvedores da equipe para ler. Estou tentando atingir o público mais amplo possível com minha escrita, porque, para muitos, este é um assunto muito novo e intimidador.<br /><br />Para muitos usuários, o tipo de solução que estou detalhando é exagero. Com o código-fonte dos diferentes bots liberado, junto com alguns assistentes (estive trabalhando em um construtor visual de bancos de dados — uma ferramenta RAD para o InterBase), todo o sistema pode ser configurado facilmente.<br /><br />Muitos dos extras poderiam ser cortados, mas deixei os detalhes adicionais apenas para que o leitor tivesse um entendimento firme das ferramentas necessárias, quando eu entrar nas etapas extras de replicação e balanceamento de carga.<br /><br /><a href="#top">voltar ao topo</a><br /> <hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="6"></a>6. Replicação</span></strong><br /><br />Replicar dados envolve copiar mudanças de um banco de dados operacional para outro banco de dados operacional. Há diferentes tipos de replicação.<br /><br />As pessoas que começam a trabalhar com replicação pensam que é um processo simples de aplicar ao banco de dados separado as mudanças que ocorreram em um banco de dados.<br /><br />A replicação é muito mais complexa do que simplesmente aplicar um log. Ela exige adicionar muito mais código de manutenção para garantir que não consuma toda a sua largura de banda de rede.<br /><br /><strong>Replicação unidirecional</strong> ocorre quando os dados são movidos de um servidor ativo que está servindo informações às aplicações cliente para um servidor não ativo que apenas recebe mudanças. Quando o servidor primário fica corrompido e inutilizável, o secundário é ativado.<br /><br />A <strong>shadow </strong>é um sistema de replicação unidirecional que funciona em um único servidor sob o controle do InterBase. É uma boa proteção contra falha de unidade manter seus dados de produção em uma unidade física e a shadow em outra.<br /><br />Isso é bom para manter uma operação pronta para funcionar. Não alivia situações em que um único servidor não consegue processar todas as solicitações que chegam a ele. Todos ficam lentos e o sistema se torna inviável.<br /><br />Para combater isso, pode-se implementar um ambiente de dois ou vários servidores. Os usuários fazem login em servidores diferentes, cada um com uma cópia dos dados, e nenhum servidor único funciona como gargalo. Métodos semelhantes podem ser usados para manter e sincronizar dados ativos em múltiplas localizações.<br /><br /><em>Replicação fail-over</em><br /><br />Este é o estilo mais fácil de replicação para configurar. Pense nele como uma shadow remota. Usuários e bots trabalham a partir de apenas um arquivo central por vez. Os arquivos centrais secundários são atualizados por bots dedicados, mas é somente em um sentido.<br /><br /><em>Replicação compartilhada</em><br /><br />Em algumas aplicações, você pode descobrir que, embora todos os usuários possam consultar todas as tabelas de um banco de dados, apenas um ou dois usuários realmente modificam dados em certas tabelas.<br /><br />Um exemplo disso seria uma tabela que guarda grandes lotes de informações (como as geradas por serviços ou máquinas externas; no nosso caso, são dados transacionais de clientes da Bell). Se você puder segregar seus usuários entre os que modificam um certo conjunto de tabelas e os que modificam outro certo conjunto de tabelas, você pode dividir seus usuários em dois ou mais servidores.<br /><br />Você pode até fazer suas aplicações entenderem a divisão e se conectarem aos servidores apropriados quando uma operação começa.<br /><br />Embora todos os servidores contenham os mesmos dados, você equilibrou a carga, especialmente se tem muitos triggers e verificações do lado do servidor em andamento.<br /><br />Esse método permite usar uma versão ligeiramente modificada do método Fail-over, com a ideia de que é replicação unidirecional dividida por tabelas.<br /><br /><em>Replicação completa</em><br /><br />Com Fail-over ou Replicação compartilhada, você pode normalizar suas atividades.<br /><br />Por exemplo, se um novo registro de log é criado, depois atualizado várias vezes e depois excluído, tudo dentro do alcance do log, o BOT não aplicaria nada relacionado a esse registro. Esta é uma maneira de reduzir o tráfego de rede, para que apenas os dados em seu estado final sejam aplicados ao banco de dados final.<br /><br />Com replicação completa, isso é um problema.<br /><br />Você pode ter um registro que estava em um banco de dados central e que conflita com um registro no banco de dados de destino (como um conflito de chave única durante um certo período de tempo). Esse tipo de problema é minimizado se as atualizações forem frequentes, mas não desaparece.<br /><br />O que está acontecendo é um processo tão complexo quanto o bloqueio de arquivos em um banco de dados multiusuário. O problema é que você não pode fazer nenhuma forma de bloqueio de arquivo, ou mesmo MGA, porque, no momento em que uma mudança está acontecendo em um servidor, não há como os outros servidores saberem que ela está acontecendo.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">6.1 Identificadores únicos (UIDs) no escopo da empresa</span></strong><br /><br />Muitos sistemas usam números simples fornecidos por generators como chaves primárias (surrogates). Um generator não tem como saber quais números foram dados a qual registro em outro servidor. Isso pode dar origem a números inválidos ou corrupções de índice — não é uma visão bonita.<br /><br />Para um data warehouse, muitos servidores podem estar atendendo múltiplos usuários e produzindo resultados calculados que abrangem o trabalho executado por outros servidores.<br /><br />Um cenário típico para tal sistema é a necessidade de criar um identificador único no âmbito da empresa para cada linha de uma tabela. Como esse identificador é gerado pelo servidor individual, é necessário garantir que ele seja calculado de forma a identificar o próprio servidor em que foi criado.<br /><br />Nesse caso, uma variável &lt;server name&gt; no escopo do servidor — vamos supor que seja uma string de 2 bytes — é usada como o início do identificador único (UID). Então, como um servidor pode ter uma segunda cópia ou mais do banco de dados nele, uma segunda variável, &lt;database name&gt;, é adicionada. Até agora, o UID tem 4 caracteres de comprimento e ainda precisa de processamento adicional.<br /><br />Como as tabelas podem ser combinadas por meio de cláusulas union ou estruturas de árvore recursivas, o identificador único também deve ser único em todas as tabelas possíveis, então cada tabela tem um nome abreviado único que tem 4 caracteres de comprimento.<br /><br />Agora chegamos ao ponto em que a maioria dos outros projetistas começa, com um número autoincrementável, geralmente criado por um generator, com valor inicial 1. A diferença é que devemos converter (cast) o valor inteiro para uma string grande o suficiente para conter o maior valor que o inteiro pode assumir — 11 dígitos, incluindo o sinal. Para facilitar a ordenação e outras operações no UID, após o cast preenchemos com zeros as posições anteriores aos dígitos, para que fique assim<br /><br /><div style="margin-left: 40px;">001<br />002<br />003<br />&nbsp;</div><div>em vez de<br />&nbsp;</div><div style="margin-left: 40px;">1<br />2<br />3</div><div><br />Isso corrige a ordem de classificação para que não tenhamos ordenações como esta<br />&nbsp;</div><div style="margin-left: 40px;">19<br />2<br />20<br />21<br />22<br />...<br />29<br />3<br />30<br />31<br />etc.</div><div><br />Com essa estrutura, qualquer número de usuários simultâneos pode inserir qualquer número de registros em múltiplos bancos de dados, em vários servidores, e não ter um UID duplicado atribuído. Funciona mesmo enquanto a comunicação entre servidores está fora do ar, ou em um sistema de atualização com atraso de tempo.</div><div><br />O que conseguimos é um UID que tem 19 caracteres de comprimento e se parece com isto</div><div style="margin-left: 40px;"><br />CARACTERES, 1-2 é um identificador de Servidor único<br />- ou seja, AA ou AB etc.<br />CARACTERES, 3-4 é um identificador de GDB único<br />- ou seja, AA ou AB etc.<br />CARACTERES, 5-8 é um identificador de TABLE único<br />- o mesmo em todos os bancos de dados<br />CARACTERES, 9-19 é o número real do registro, variando<br />de -2147483647 a 2147483648, com preenchimento de zeros à esquerda,<br />por exemplo<br />AAAAAAAA-2147483647 (mínimo)<br />AAAAAAAA00000000001 (faixa média)<br />AAAAAAAA02147483648 (máximo)<br />etc.</div><div><br />Publicarei o código da SP que faz isso.</div><br />Para que pudéssemos usar a replicação adequadamente, recorremos a um UID que sobreviveria ao backup/restore e fosse único em todo o esquema do banco de dados. Isso nos permite identificar registros mesmo quando os dados que compunham sua chave primária mudaram.<br /><br />Também nos permitiu identificar qual servidor criou um registro e determinar uma ordem de operações para uso na identificação de conflitos. O UID tem ainda mais utilidade para nós porque usamos relacionamentos muitos-para-muitos, e este UID funciona bem em estruturas recursivas.<br /><br />Esse tipo de planejamento também é necessário quando os dados devem ser replicados por muitos servidores. Em uma estratégia de replicação simples, uma única coluna pode ser usada para marcar se um registro precisa ser copiado de um servidor para o próximo,<br /><div style="margin-left: 40px;"><br />p. ex.<br />select * from mytable where changed='YES'</div><br />O que acontece quando você está atualizando vários servidores ou usando uma topologia em anel ou estrela? É extremamente importante designar quais informações devem ser replicadas, como devem ser marcadas e para quais servidores devem ser transferidas.<br /><br />Como regra, quase todos os aspectos do design de dados devem ser questionados quanto a como se sustentariam em um sistema multi-servidor.<br /><br />Outra situação a tratar é a entrada dos mesmos dados por usuários diferentes em servidores diferentes ao mesmo tempo.<br /><br />Por exemplo, um cliente liga e informa sua mudança de endereço. O funcionário A atende a chamada, anota as informações e se prepara para processá-las depois que o trabalho atual terminar.<br /><br />Enquanto isso, o cliente liga novamente com um esclarecimento; o funcionário B, trabalhando em um servidor diferente, recebe os novos dados, vê que ainda não foram inseridos e começa a inseri-los.<br /><br />Quando o funcionário A começa a inserir as mudanças, as informações do funcionário B ainda não foram postadas, então as informações não foram replicadas para o servidor do funcionário A. Ambos os funcionários estão trabalhando no mesmo registro, ao mesmo tempo. Nenhum servidor bloqueia isso porque não têm conhecimento um do outro.<br /><br />Considere também dois novos registros sendo inseridos ao mesmo tempo, ou um que é excluído de um servidor enquanto outro está atualizando o registro 'igual' em outro.<br /><br />O log do banco de dados remoto assume que os dados estão em um estado, mas eles já foram modificados, localmente.<br /><br />Tudo isso se resume a uma necessidade de saber não apenas o que aconteceu, mas também com o que aconteceu e, para atualizações, quais eram os valores antes da atualização.<br /><br />Para garantir que os dados estejam corretos e não duplicados, cada tabela tem uma série de campos 'KEY' que permitem a verificação de duplicatas. Além disso, um servidor do cluster é responsável por manter a integridade dos dados. Todos os servidores devem ter o código para fazer a manutenção, mas apenas um pode estar ativo por vez. Isso é gerenciado armazenando um valor na tabela Variables que o banco de dados verifica.<br /><br />Você pode ver que o design de dados para lidar com balanceamento de carga pode ser muito complicado e detalhado. Não se preocupe, na verdade é muito simples se você mantiver contato com o panorama geral e não se perder nos detalhes.<br /><br /><a href="#top">voltar ao topo</a><br /> <hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="7"></a>7. Revertendo ações do usuário</span></strong><br /><br />Anteriormente, mencionei os benefícios do log para rastrear e 'desfazer' as ações de um único usuário. Outra abordagem usa uma abordagem não transacional para o controle de processos.<br /><br />Quando um usuário faz login no InterBase e faz uma mudança, essa mudança não afeta os outros até ser confirmada no banco de dados. Depois de confirmada, é difícil isolar e reverter as ações do usuário em uma data posterior.<br /><br />Para cobrir isso, cada tabela pode ter uma tabela filha vinculada para armazenar todas as mudanças da tabela principal. Isso lhe daria os meios para executar um script e reverter todas as ações de um único usuário em todo o banco de dados.<br /><br />Para evitar que seu banco de dados fique enorme, é preciso prever uma limpeza periódica do histórico de dados.<br /><br /><a href="#top">voltar ao topo</a><br /> <hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="8"></a>8. Técnicas avançadas</span></strong><br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">8.1 Gerenciamento e relato de conflitos</span></strong><br /><br />Se você está mudando os dados de apenas uma tabela em um único servidor, seu design é muito mais simples e fácil de implementar. Se você quer fail-over/balanceamento de carga completo, sem considerar as tabelas ou servidores usados, você precisa projetar suas rotinas de gerenciamento de conflitos de registros.<br /><br />Se você se lembra da minha descrição dos arquivos centrais, notará que declarei um arquivo central como o arquivo primário. Isso porque ele é o primeiro a receber toda a replicação. Ele usa procedimentos armazenados e bots dedicados para executar todo o trabalho nos dados. Se um arquivo central secundário sai dos trilhos, o arquivo central primário produzirá as instruções para colocá-lo de volta na forma.<br /><br />Isso é muito específico da aplicação. Grande parte se resume ao entendimento que o desenvolvedor tem da aplicação e de como as ferramentas funcionam.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">8.2 Questões de velocidade e largura de banda</span></strong><br /><br />Uma questão importante com a replicação é o tamanho dos seus dados e o tempo que leva para inseri-los. Você pode descobrir que precisa comprimir seus dados antes da transmissão e depois descomprimi-los ao chegarem à máquina de destino. Não é muito difícil e bibliotecas para quase todo algoritmo de compressão imaginável são gratuitas para uso e download na web.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">8.3 Escolha da arquitetura do InterBase</span></strong><br /><br />A lentidão vem dos inserts propriamente ditos. É aqui que a arquitetura Classic brilha, porque, se os inserts são executados no próprio servidor, eles são muito rápidos. Contanto que seu app vá direto ao GDB, ele não passa pela camada de rede ou por qualquer uma das outras camadas envolvidas.<br /><br />Com o Classic, você pode compilar o equivalente ao gdb_server dentro do seu app. Se você observar o gbak em uma máquina classic, notará que o gbak faz todo o trabalho e nenhum processo gdb_server é criado. Com o Superserver, você não obtém esse benefício (pelo menos até onde vi).<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Nota</span></strong><br /><br />Estarei preparando alguns gráficos e diagramas e trabalhando com um amigo em algum código de modelo.<br /><br />Quando eu terminar minha visão geral de 10.000 pés, produzirei uma aplicação de exemplo.<br /><br />A replicação é uma área do design de bancos de dados em que a solução de uma pessoa é perfeita para ela e inútil para outra. Farei o meu melhor para mostrar todos os exemplos diferentes no meu projeto.<br /><br /><a href="#top">voltar ao topo</a><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,226 @@
+---
+title: "Firebird: Sistema analítico médico para o Hospital Municipal nº 31 de Moscou"
+html_title: "Firebird: Sistema analítico médico para o Hospital Municipal nº 31 de Moscou"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Sistema analítico médico do Hospital Municipal nº 31 de Moscou"
+menu_active: ""
+source_url: "/pt-br/case-studies-catalog/medical-analytical-system-for-moscow-city-hospital-31-12651"
+source_format: new
+url: "/pt-br/case-studies-catalog/medical-analytical-system-for-moscow-city-hospital-31-12651"
+translation_of: "pages/en-case-studies-catalog-medical-analytical-system-for-moscow-city-hospital-31-12651.html"
+source_sha256: "5e0f5e4d1aff5218f0f7fce5eb3f761e4eaeae716dbb017fa246543038f9d57e"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+ 
+    <section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/case-studies/">Estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/case-studies-catalog/">Catálogo de estudos de caso</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Sistema analítico médico do Hospital Municipal nº 31 de Moscou</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-8">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <div class="post-categories d-flex justify-content-between align-content-center">
+                        <div class="categories-share">
+                            <ul>
+                                <li><i class="fas fa-calendar"></i> 14 de set de 2011</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <h3 class="title">Sistema analítico médico do Hospital Municipal nº 31 de Moscou</h3>
+                                            </div>
+                    <div class="post-text mt-30">
+                        <a href="/file/case_studies/Medical%20Analytical%20System%20for%20Moscow%20City%20Hospital%2031.pdf" target="_blank">Veja este estudo de caso em formato PDF </a><br />
+&nbsp;
+<h3>Sobre nós</h3>
+<br />
+<img align="right" alt="Hospital Municipal nº 31 de Moscou" height="200" src="/img/case_studies/Moscow_City_Hospital_31.jpg" width="318" /> O Hospital Municipal nº 31 de Moscou é uma instituição médica moderna, com 620 leitos, que oferece serviços médicos de emergência e internação, com um quadro de mais de 400 funcionários. O hospital está equipado com instrumentos médicos e computadores modernos.<br />
+<br />
+Nosso sistema de informação hospitalar é um dos elementos-chave do cuidado bem-sucedido ao paciente. Ele ajuda a organizar e gerenciar os programas de tratamento dos pacientes, mantém todos os registros médicos e prepara os documentos necessários. Não é apenas um banco de dados multiusuário; ele mantém informações em estruturas de dados complexas e aplica processos analíticos sofisticados para maximizar o valor das informações para a equipe médica e a administração.<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Problem</span></strong><br />
+<br />
+Em 2008, o hospital usava um sistema de informação médica que lidava adequadamente com a entrada de dados e os relatórios básicos, mas carecia de capacidades analíticas. Havia relatórios importantes que exigiam análises e estruturas de dados mais complexas do que as usadas na época, e que não podiam ser facilmente implementados no sistema de banco de dados baseado em Oracle.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Em busca de uma solução</span></strong><br />
+<br />
+Nosso departamento de TI foi desafiado a encontrar uma maneira de resolver esses problemas que pudesse crescer junto com o hospital, mantendo custos razoáveis. Os custos de licença da Oracle eram de aproximadamente US$ 15.000 por servidor, além das taxas obrigatórias de suporte técnico. Pior, algumas das capacidades necessárias nem eram possíveis com o Oracle. Os algoritmos de processamento de dados exigem que os dados médicos sejam armazenados em tabelas desnormalizadas, com leitura e escrita dentro dos limites de transações únicas. O Oracle proíbe que tais operações sejam feitas dentro de triggers (o que eles chamam de “mutação de dados”) e força o uso de operações assíncronas.<br />
+<br />
+“O Oracle é bem conhecido por sua ampla funcionalidade”, diz Alexander Sedov, CIO do hospital, “mas descobrimos que muitas exigências impostas pelo Oracle [o tornam] inadequado para a nossa tarefa”.<br />
+<br />
+Em sua busca por alternativas menos caras e mais flexíveis, o departamento de TI encontrou o Firebird. Perceberam que a licença gratuita e de código aberto do Firebird pouparia ao hospital dezenas de milhares de dólares em custos de licenciamento e taxas recorrentes de suporte, se ele pudesse fazer o trabalho.<br />
+<br />
+No Firebird, eles encontraram:
+<ul>
+	<li>Uma implementação da linguagem SQL fácil de usar e poderosa;</li>
+	<li>A capacidade de retornar diretamente os resultados da execução de stored procedures como conjuntos de resultados, sem ter de criar objetos temporários adicionais no banco de dados;</li>
+	<li>Implementação transparente da lógica de negócio em triggers, por meio da capacidade do Firebird de ler e alterar registros inseridos/atualizados dentro do mesmo trigger;</li>
+	<li>Capacidade de lançar exceções em triggers e stored procedures para alterar o fluxo de execução e notificar os usuários sobre problemas de uma maneira amigável;</li>
+	<li>Um poderoso recurso de "eventos" que permite ao servidor notificar os clientes sobre situações específicas do lado do servidor. (Essa capacidade é especialmente essencial neste caso em particular para orquestrar tarefas de carregamento e processamento de dados.)</li>
+	<li>E, é claro, todo o conceito de “tabelas ativas” do Firebird, que permite que seus triggers "mutem dados" e forneçam o controle necessário das mudanças de dados em operações com dados desnormalizados.</li>
+</ul>
+Como bônus, descobriram que o Firebird tem uma variedade de ferramentas de terceiros poderosas e fáceis de usar para desenvolvimento de banco de dados, com preços realmente baixos (especialmente quando comparados às alternativas para o Oracle).<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Solução</span></strong><br />
+&nbsp;
+
+<img alt="Hospital Municipal nº 31 de Moscou" height="200" src="/img/case_studies/Moscow_City_Hospital_31_1.jpg" width="377" align="right"/>
+			O departamento de TI escolheu o Firebird 2.1 como base para o seu novo sistema analítico, que desenvolveu em menos de 7 meses. O banco de dados agora contém mais de 400 tabelas e mais de 600 stored procedures e triggers contendo a lógica de processamento de dados. Ele suporta aproximadamente 100 usuários simultâneos, que inserem e importam/exportam dados, geram relatórios e realizam processamento OLAP, sem necessitar de bancos de dados separados para transações e consultas. O tamanho do banco de dados é superior a 1,5 gigabytes, crescendo cerca de 50 megabytes por mês. A manutenção do banco de dados é implementada com a ferramenta FBDataGuard da IBSurgeon para garantir o mínimo de interrupções.<br />
+			<br />
+			Por meio deste novo sistema e de seus recursos avançados, o Firebird desempenha um papel importante no tratamento dos pacientes, além das atividades administrativas tradicionais.
+
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Future</span></strong><br />
+<br />
+O departamento de TI do Hospital Municipal nº 31 de Moscou agora planeja ampliar sua experiência bem-sucedida com o Firebird, implementando um módulo para gerenciar um almoxarifado central de farmácia e 10 farmácias locais nos departamentos distantes do hospital. Enquanto isso, continuarão a desenvolver o sistema de informação médica, migrando para a nova versão do Firebird 2.5 para proporcionar desempenho e estabilidade ainda melhores.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Contacts</span></strong><br />
+<br />
+Alexander Sedov, CIO, <a href="http://www.mosgorzdrav.ru/mgz/KOMZDRAVinstitutions.nsf/fa_MainForm?OpenForm&amp;type=ka_FotoList&amp;lpu=lpu_00022" target="_blank">Hospital Municipal nº 31 de Moscou</a><br />
+sedov@gkb-31.ru<br />
+<br />
+&nbsp;
+                    </div>
+                  	<div>
+                    	<div>
+  <iframe frameborder="0"
+    height="150" 
+    scrolling="no" 
+    src="https://firebirdfoundation.substack.com/embed" 
+    style="border:1px solid #EEE; background:white;" 
+    width="100%" 
+    allow="encrypted-media"
+    sandbox="allow-scripts allow-same-origin allow-forms"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>  
+                  	</div>
+                    <div class="post-tags">
+                        <ul>
+                            <li><a><i class="fa fa-share"></i> Compartilhar:</a></li>
+                            <li style="cursor: pointer;"><a class="share-icon fb" data-url="/en/case-studies-catalog/medical-analytical-system-for-moscow-city-hospital-31-12651"><i class="fab fa-facebook-f"></i></a></li>
+                          
+                            <li style="cursor: pointer;"><a class="share-icon lin" data-url="/en/case-studies-catalog/medical-analytical-system-for-moscow-city-hospital-31-12651"><i class="fab fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="post-reader-text post-reader-text-2 post-reader-text-3 pt-50">
+                    <div class="row">
+                                                    <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>NOTÍCIA ANTERIOR <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/xpertbilling-a-robust-and-fully-featured-customer-care-billing-system-for-the-telecoms-9988/">XPertBilling®: sistema de faturamento para telecom</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                                                            <div class="col-md-6">
+                                <div class="post-reader-prev">
+                                    <span>PRÓXIMA NOTÍCIA <i class="fal fa-angle-right"></i></span>
+                                    <h4 class="title">
+                                        <a href="/en/case-studies-catalog/masa---statistical-analysis-and-plan-optimization-solution-for-industrial-plants-53264/">MASA — análise estatística e otimização de planos para plantas industriais</a>
+                                    </h4>
+                                </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mt-20">
+                <div class="all-post-sidebar">
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

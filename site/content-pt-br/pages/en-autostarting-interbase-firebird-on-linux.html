@@ -1,0 +1,461 @@
+---
+title: "Firebird: Início automático do InterBase/Firebird no Linux"
+html_title: "Firebird: Início automático do InterBase/Firebird no Linux"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Início automático do InterBase/Firebird no Linux"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/autostarting-interbase-firebird-on-linux"
+source_format: new
+url: "/pt-br/autostarting-interbase-firebird-on-linux"
+translation_of: "pages/en-autostarting-interbase-firebird-on-linux.html"
+source_sha256: "013836bebbd2753be936f66c54de0ccf8316a39322b009ab0c6e53af634ba31b"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Inicialização automática do InterBase/Firebird no Linux</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Como você sabe, o Projeto Firebird dedica muito esforço ao controle de qualidade (QA) e a testes de desempenho: temos vários servidores de teste para executar testes funcionais e de desempenho todos os dias, com resultados disponíveis publicamente em www.firebirdtest.com. O teste oficial de carga e desempenho do Firebird de código aberto, o Firebird OLTP-EMUL, também é executado como parte do conjunto de testes, e seus resultados também estão disponíveis ao público. Eles confirmam que o lançamento do Firebird 4 não apresenta problemas de desempenho, e qualquer problema desse tipo surgido durante o snapshot é tratado e resolvido de maneira oportuna.</p>
+
+<p>&nbsp;</p>
+
+<p>Notas e script de shell de <a href="mailto:alvarezje@hotmail.com?subject=Re%20%3A%3A%20Autostart%20shell%20script%20for%20IB">Jorge Alvarez</a><br />
+<br />
+Eis o que eu faço no Linux Mandrake. Deve funcionar também no Red Hat.</p>
+
+<ol>
+	<li>copie o script abaixo como 'ibserver' para /etc/rc.d/init.d</li>
+	<li>entre nesse diretório com cd e execute chmod 700 ibserver</li>
+	<li>cd /etc/rc.d/rc3.d</li>
+	<li>ln -s /etc/rc.d/init.d/ibserver S86ibserver</li>
+	<li>ln -s /etc/rc.d/init.d/ibserver K40ibserver</li>
+</ol>
+
+<p>O InterBase deve iniciar na próxima vez que você reiniciar seu servidor Linux. Aqui está o script:<br />
+&nbsp;</p>
+
+<div style="margin-left: 40px;"><span style="font-family: Courier New;">#!/bin/sh<br />
+# file name ibserver<br />
+# ibserver script - Start/stop the InterBase daemon<br />
+# Set these environment variables if and only if they are not set.<br />
+: ${INTERBASE:=/opt/interbase}<br />
+: ${ISC_USER:=SYSDBA}<br />
+: ${ISC_PASSWORD:=masterkey}<br />
+# WARNING: in a real-world installation, you should not put the<br />
+# SYSDBA password in a publicly-readable file. To protect it:<br />
+# chmod 700 ibserver.sh; chown root ibserver.sh<br />
+export INTERBASE<br />
+export ISC_USER<br />
+export ISC_PASSWORD<br />
+ibserver_start()<br />
+{<br />
+# This example assumes the InterBase server is<br />
+# being started as UNIX user &iexcl;&macr;interbase&iexcl;&macr;.<br />
+echo &#39;$INTERBASE/bin/ibmgr -start -forever&#39; | su root<br />
+}<br />
+ibserver_stop()<br />
+{<br />
+# No need to su, since $ISC_USER and $ISC_PASSWORD validate us.<br />
+$INTERBASE/bin/ibmgr -shut -password $ISC_PASSWORD<br />
+}<br />
+case $1 in<br />
+&#39;start&#39;) ibserver_start ;;<br />
+&#39;start_msg&#39;) echo &#39;InterBase Server starting...\c&#39; ;;<br />
+&#39;stop&#39;) ibserver_stop ;;<br />
+&#39;stop_msg&#39;) echo &#39;InterBase Server stopping...\c&#39; ;;<br />
+*) echo &#39;Usage: $0 { start | stop }&#39; ; exit 1 ;;<br />
+esac<br />
+exit 0</span></div>
+
+<div>&nbsp;</div>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,6 +1,9 @@
 baseURL = "https://firebirdsql.org/"
 locale = "en"
 title = "Firebird"
+# Two languages: English (default, URLs unchanged) and Brazilian Portuguese under /pt-br/.
+# Portuguese pages are in content-pt-br/, see docs/pt-br-translation.md.
+defaultContentLanguage = "en"
 disableKinds = ["taxonomy", "term", "RSS"]
 enableRobotsTXT = false
 disableHugoGeneratorInject = true
@@ -23,3 +26,176 @@ timeout = "300s"
 # Markdown news (site/content/news/*.md) -> /en/news/<file name>/
 [permalinks]
   news = "/en/news/:contentbasename/"
+
+# Per language:
+#   params.search_url  the search page
+#   params.og_locale   Open Graph locale
+#   params.date_short / date_long  dates of Markdown news: a Go layout ("Jan 2, 2006"), or ":short"
+#                      or ":long" = "<day> de <month> de <year>" with the month names of i18n "date.*"
+#   menus.header / menus.footer    links of the main menu and of the footer
+
+[languages.en]
+  locale = "en"
+  label = "English"
+  weight = 1
+
+  [languages.en.params]
+    search_url = "/en/search/"
+    og_locale = "en_US"
+    date_short = "Jan 2, 2006"
+    date_long = "January 02, 2006"
+
+  [[languages.en.menus.header]]
+    name = "Home"
+    url = "/en/start/"
+    weight = 1
+  [[languages.en.menus.header]]
+    name = "Documentation"
+    url = "/en/firebird-rdbms/"
+    weight = 2
+  [[languages.en.menus.header]]
+    name = "Downloads"
+    url = "/en/server-packages/"
+    weight = 3
+  [[languages.en.menus.header]]
+    name = "Community"
+    url = "/en/community/"
+    weight = 4
+  [[languages.en.menus.header]]
+    name = "Support"
+    url = "/en/support/"
+    weight = 5
+  [[languages.en.menus.header]]
+    name = "Development"
+    url = "/en/development/"
+    weight = 6
+  [[languages.en.menus.header]]
+    name = "Certification"
+    url = "/en/certification/"
+    weight = 7
+  [[languages.en.menus.header]]
+    name = "Shop"
+    url = "/en/shop/"
+    weight = 8
+
+  [[languages.en.menus.footer]]
+    name = "Home"
+    url = "/en/start/"
+    weight = 1
+  [[languages.en.menus.footer]]
+    name = "About Firebird"
+    url = "/en/about-firebird/"
+    weight = 2
+  [[languages.en.menus.footer]]
+    name = "Documentation"
+    url = "/en/documentation/"
+    weight = 3
+  [[languages.en.menus.footer]]
+    name = "Downloads"
+    url = "/en/downloads/"
+    weight = 4
+  [[languages.en.menus.footer]]
+    name = "Community"
+    url = "/en/community/"
+    weight = 5
+  [[languages.en.menus.footer]]
+    name = "Support"
+    url = "/en/support/"
+    weight = 6
+  [[languages.en.menus.footer]]
+    name = "Development"
+    url = "/en/development/"
+    weight = 7
+  [[languages.en.menus.footer]]
+    name = "Case Studies"
+    url = "/en/case-studies/"
+    weight = 8
+  [[languages.en.menus.footer]]
+    name = "Site Map"
+    url = "/en/map/"
+    weight = 9
+
+[languages.pt-br]
+  locale = "pt-BR"
+  label = "Português (Brasil)"
+  weight = 2
+  contentDir = "content-pt-br"
+
+  [languages.pt-br.permalinks]
+    news = "/pt-br/news/:contentbasename/"
+
+  [languages.pt-br.params]
+    search_url = "/pt-br/search/"
+    og_locale = "pt_BR"
+    date_short = ":short"
+    date_long = ":long"
+
+  [[languages.pt-br.menus.header]]
+    name = "Início"
+    url = "/pt-br/"
+    weight = 1
+  [[languages.pt-br.menus.header]]
+    name = "Documentação"
+    url = "/pt-br/documentation/"
+    weight = 2
+  [[languages.pt-br.menus.header]]
+    name = "Downloads"
+    url = "/pt-br/server-packages/"
+    weight = 3
+  [[languages.pt-br.menus.header]]
+    name = "Comunidade"
+    url = "/pt-br/community/"
+    weight = 4
+  [[languages.pt-br.menus.header]]
+    name = "Suporte"
+    url = "/pt-br/support/"
+    weight = 5
+  [[languages.pt-br.menus.header]]
+    name = "Desenvolvimento"
+    url = "/pt-br/development/"
+    weight = 6
+  [[languages.pt-br.menus.header]]
+    name = "Certificação"
+    url = "/pt-br/certification/"
+    weight = 7
+  [[languages.pt-br.menus.header]]
+    name = "Loja"
+    url = "/pt-br/shop/"
+    weight = 8
+
+  [[languages.pt-br.menus.footer]]
+    name = "Início"
+    url = "/pt-br/"
+    weight = 1
+  [[languages.pt-br.menus.footer]]
+    name = "Sobre o Firebird"
+    url = "/pt-br/about-firebird/"
+    weight = 2
+  [[languages.pt-br.menus.footer]]
+    name = "Documentação"
+    url = "/pt-br/documentation/"
+    weight = 3
+  [[languages.pt-br.menus.footer]]
+    name = "Downloads"
+    url = "/pt-br/downloads/"
+    weight = 4
+  [[languages.pt-br.menus.footer]]
+    name = "Comunidade"
+    url = "/pt-br/community/"
+    weight = 5
+  [[languages.pt-br.menus.footer]]
+    name = "Suporte"
+    url = "/pt-br/support/"
+    weight = 6
+  [[languages.pt-br.menus.footer]]
+    name = "Desenvolvimento"
+    url = "/pt-br/development/"
+    weight = 7
+  [[languages.pt-br.menus.footer]]
+    name = "Estudos de caso"
+    url = "/pt-br/case-studies/"
+    weight = 8
+  [[languages.pt-br.menus.footer]]
+    name = "Mapa do site"
+    url = "/pt-br/map/"
+    weight = 9

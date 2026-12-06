@@ -1,0 +1,25 @@
+{{- /* An English site URL -> the same page in the current language.
+      Input: the English URL (string), for example "/en/downloads/".
+      Returns the input unchanged for the default language and for pages without a translation.
+      "/en/start/", "/en/" and "/" are the English home: they become the home of the current language. */ -}}
+{{- $u := . -}}
+{{- if ne site.Language.Lang hugo.Sites.Default.Language.Lang -}}
+{{- $path := index (findRE `^[^?#]*` $u 1) 0 -}}
+{{- /* strings.TrimPrefix PREFIX STRING: the part of the URL after the path (the query/fragment) */ -}}
+{{- $suffix := strings.TrimPrefix $path $u -}}
+{{- $key := lower (strings.TrimSuffix "/" $path) -}}
+{{- $target := "" -}}
+{{- if hasPrefix $key "/en/" -}}
+  {{- $target = print "/" site.Language.Lang (strings.TrimPrefix $key "/en") -}}
+{{- else if hasPrefix $path "/" -}}
+  {{- $target = print "/" site.Language.Lang $key -}}
+{{- end -}}
+{{- if in (slice "/en/start" "/en" "/") $key -}}{{- $target = strings.TrimSuffix "/" site.Home.RelPermalink -}}{{- end -}}
+{{- $new := index (partial "lang-map.html") $target -}}
+{{- if $new -}}
+  {{- /* keep the form of the original link: with or without the trailing slash */ -}}
+  {{- if and (hasSuffix $path "/") (not (hasSuffix $new "/")) -}}{{- $new = print $new "/" -}}{{- end -}}
+  {{- $u = print $new $suffix -}}
+{{- end -}}
+{{- end -}}
+{{- return $u -}}

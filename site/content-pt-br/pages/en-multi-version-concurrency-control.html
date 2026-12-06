@@ -1,0 +1,408 @@
+---
+title: "Firebird: Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão"
+html_title: "Firebird: Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/multi-version-concurrency-control"
+source_format: new
+url: "/pt-br/multi-version-concurrency-control"
+translation_of: "pages/en-multi-version-concurrency-control.html"
+source_sha256: "4d95421c5c0cccdb28400fe4be255f0f9afb95b006e167bd41834eddd81ac2c8"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Uma discussão não tão técnica sobre o Controle de Concorrência Multiversão</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Origens do conflito</span></strong><br /> <br /> Em fevereiro de 2002, a Oracle publicou o white paper “Technical Comparison of Oracle Database vs. IBM DB2 UDB: Focus on Performance”, no qual afirmava ter uma arquitetura melhor no Oracle 9i em comparação ao IBM DB2 UDB V7.2. Em agosto de 2002, a IBM publicou o white paper “A Technical Discussion of Multi Version Read Consistency”, afirmando que a concorrência multiversão da Oracle não é melhor do que a abordagem usada no IBM DB2, mas exige muitas soluções alternativas (workarounds) para alcançar os resultados necessários.<br /> <br /> Tradicionalmente, o problema da concorrência é resolvido usando bloqueios (locks). Se A precisa de acesso ao recurso N, ele o bloqueia; após o uso, o bloqueio é liberado. Se B quiser acessar o recurso N enquanto A o está usando, ele deve esperar. É claro que tal abordagem pode dar resultados muito ruins quando os bloqueios são aplicados em um nível muito alto — considere o exemplo de dois editores editando capítulos diferentes em um documento grande do MS Word. O MS Word bloqueia o acesso ao arquivo do documento no nível do sistema de arquivos. Enquanto o primeiro editor pode modificar o documento, o segundo deve esperar até que o primeiro termine a edição. E isso é correto, já que o segundo editor não sabe, em geral, quais alterações foram feitas pelo primeiro. No entanto, o MS Word dá a opção de abrir o documento em modo somente leitura, permitindo que o segundo editor leia o capítulo e planeje o que alterar na “memória secundária”, ou seja, “usando uma caneta e uma folha de papel”. Quando o primeiro editor termina a edição, o segundo editor reabre a versão mais recente do documento em modo de leitura e escrita e “aplica” as alterações anotadas no papel.<br /> <br /> Em seu white paper, a Oracle afirma que o IBM DB2 UDB V7.2 EEE, que usa bloqueios como no exemplo acima, tem concorrência ruim, citando o “Oracle to DB2 Porting Guide”: <em>“Como resultado dos diferentes controles de concorrência no Oracle e no DB2 UDB, um aplicativo portado diretamente do Oracle para o DB2 UDB pode enfrentar deadlocks que não tinha anteriormente. Como o DB2 UDB adquire um bloqueio de compartilhamento (share lock) para leitores, os atualizadores podem ser bloqueados onde isso não acontecia usando o Oracle. Um deadlock ocorre quando dois ou mais aplicativos estão esperando um pelo outro, mas nenhum pode prosseguir porque cada um tem bloqueios exigidos pelos outros. A única maneira de resolver um deadlock é fazer o rollback de um dos aplicativos.”</em><a href="#oracle"><sup>1</sup></a> Em resposta, a IBM afirma que a arquitetura multiversão da Oracle não resolve o problema, já que agora o engine do banco de dados tem que fazer muito mais I/O para acessar as versões de registro necessárias e o espaço em disco para as versões de registro é limitado e, quando é completamente preenchido, as transações são revertidas com a mensagem ORA-1555 "Snapshot too old". A IBM também afirma que a abordagem usada na Oracle dá resultados incorretos sob algumas condições e que é necessária programação adicional para resolver o problema.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">O caso do Firebird</span></strong><br /> <br /> O InterBase, o antecessor do Firebird, estava entre os primeiros bancos de dados comerciais a implementar o controle de concorrência multiversão (MVCC)<a href="#ann_harrison"><sup>2</sup></a>. Isso torna o comportamento do Firebird próximo ao do Oracle, porém com uma diferença notável – o Firebird é naturalmente multiversão, enquanto o Oracle adquiriu essa característica no Oracle 7.x. Até então, tinha uma arquitetura semelhante à do IBM DB2. O Firebird simplesmente não tem as questões negativas enfatizadas em ambos os white papers, ao mesmo tempo em que usa todas as vantagens do MVCC.<br /> <br /> <strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Conceito</span></strong><br /> <br /> Então, como isso funciona? A ideia principal já foi apresentada quando falamos sobre o MS Word abrindo um arquivo em modo somente leitura, mas há alguns detalhes importantes. Como o nome indica, cada registro no sistema pode ter várias versões visíveis para diferentes transações. Quando uma transação modifica um registro, uma nova versão é gravada no banco de dados, e uma versão anterior, representando apenas a diferença entre a versão do registro que foi lida pela transação e o novo valor do registro, é gravada como uma back version desse registro.<br /> <br /> Como o sistema sabe qual versão é visível para qual transação? Quando uma transação começa, ela recebe um número que aumenta unitariamente. Esse número identifica exclusivamente a transação dentro do sistema durante a vida útil do banco de dados desde o último restore. Cada alteração feita no banco de dados é “assinada” pelo número da transação. Quando um registro é lido em nome de alguma transação, o sistema do banco de dados compara a “assinatura” do registro com o número da transação. Se a “assinatura” pertence a uma transação que foi confirmada (commit) quando a transação atual começou, essa versão é retornada ao aplicativo. Caso contrário, o engine do banco de dados calcula a versão necessária usando o estado atual do registro e as back versions desse registro, sem levar em conta os bloqueios que a transação de escrita tem.<br /> <br /> Esta é uma descrição muito simplificada do que acontece no Firebird; para mais detalhes técnicos, leia o<a href="http://www.ibphoenix.com/resources/documents/search/doc_21" target="_blank"> Firebird for the Database Expert: Episode 4- OAT, OIT, &amp; Sweep</a> artigo<a href="#episode_4"><sup>3</sup></a>. Ann W. Harrison fornece uma excelente descrição, com exemplos que ilustram toda a complexidade dessa questão.<br /> <br /> <strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Semelhanças e diferenças<br /> </span></strong><br /> A descrição acima deve ser suficiente para ver que o Firebird funciona de modo semelhante ao Oracle 9i.<br /> <ul>     <li>A arquitetura multigeracional permite que diferentes transações evitem conflitos entre leitores e escritores. A transação de leitura sempre pode ver uma visão consistente do banco de dados, independentemente das operações de escrita que estão acontecendo simultaneamente. O IBM DB2 só pode fornecer esse nível de concorrência sacrificando a consistência do banco de dados e usando leituras sujas (dirty reads).</li>     <li>O mecanismo de back versions no Firebird é semelhante aos rollback segments usados no Oracle para os mesmos fins. Ambos os sistemas são otimistas; em outras palavras, eles assumem que, na maioria dos casos, um aplicativo não precisará das versões anteriores dos registros. A otimização é feita para dar o melhor desempenho ao caso mais provável.</li> </ul> Mas, ao contrário do Oracle, o Firebird não pode produzir nada semelhante ao ORA-1555 "Snapshot too old". Não há necessidade de estimar o tamanho dos rollback segments como descrito no white paper da IBM, já que todas as informações necessárias para as operações de rollback e para o cálculo das versões anteriores dos registros são armazenadas dentro do próprio banco de dados, e o arquivo do banco de dados cresce automaticamente se for necessário mais espaço.<br /> <br /> No entanto, a abordagem usada no Firebird tem seu preço. O que o Oracle resolve girando os rollback segments, e o que finalmente leva ao erro ORA-1555 "Snapshot too old", o Firebird deve tratar de maneira diferente.<br /> <br /> A primeira questão é o longo encadeamento de versões de registros. O Oracle descarta os rollback segments quando eles ficam grandes demais. O Firebird nunca descarta uma back version se ela puder ser vista por qualquer transação em execução. Como resultado, uma transação de longa duração bloqueia a remoção das back versions de todos os registros, fazendo o banco de dados crescer e o desempenho se deteriorar. O custo de desempenho se deve tanto à densidade reduzida de dados válidos quanto ao custo de verificar se alguma back version dos registros pode ser excluída.<br /> <br /> Uma segunda questão é o custo da remoção das back versions. As back versions do Oracle estão em um segmento separado. As back versions do Firebird estão no banco de dados, portanto devem ser removidas uma a uma, à medida que são encontradas pelas transações subsequentes.<br /> <br /> Uma terceira questão é o custo de um rollback. Quando uma transação insere, atualiza ou exclui um registro, o Firebird altera o banco de dados imediatamente, contando com as back versions como um log de desfazer (undo log). O trabalho de uma transação que falhou permanece no banco de dados e deve ser removido quando for encontrado.<br /> <br /> O Firebird trata com sucesso esses casos sem intervenção do usuário. Seu comportamento é controlado por alguns parâmetros, como o “sweep interval”. No entanto, uma discussão detalhada está fora do escopo deste artigo: consulte a documentação do Firebird para mais detalhes.<br /> <br /> Vale mencionar uma “consequência” muito boa do fato de não haver log de recuperação. O Firebird tem que tomar cuidado adicional para manter o arquivo do banco de dados em um estado consistente — se uma falha acontecer, não há outro lugar de onde a informação possa ser recuperada, exceto o próprio arquivo do banco de dados. Isso é alcançado usando a técnica de escrita cuidadosa (careful write) — o Firebird grava dados no disco de tal maneira que, a cada instante, o arquivo do banco de dados está consistente. O recurso de escritas cuidadosas é algo que realmente torna a vida do usuário final mais fácil. Além da manutenção automática do banco de dados, o Firebird também tem recuperação automática de falhas — um engine de banco de dados verdadeiramente sem DBA.<br /> <br /> A próxima crítica da IBM ao mecanismo de versionamento da Oracle é o que ela chama de capacidade de ver os dados atuais. O exemplo da Ilustração 1 é usado para demonstrar a fraqueza do Oracle 9i.<br /> <br /> <table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">     <tbody>         <tr class="Table_Header">             <td>Tempo</td>             <td>Transação 1</td>             <td>Transação 2</td>         </tr>         <tr class="Table_Row_White">             <td>1.</td>             <td>Iniciar transação</td>             <td>&nbsp;</td>         </tr>         <tr class="Table_Row_Grey">             <td>2.</td>             <td>&nbsp;</td>             <td>Iniciar transação</td>         </tr>         <tr class="Table_Row_White">             <td>3.</td>             <td>Seleciona os assentos disponíveis no voo ABC111. Vê que o assento 23F é o último assento disponível. Reserva esse assento.</td>             <td>&nbsp;</td>         </tr>         <tr class="Table_Row_Grey">             <td>4.</td>             <td>&nbsp;</td>             <td>Seleciona os assentos disponíveis no voo ABC111. Também vê o 23F, pois o Oracle irá ao rollback segment para obter a versão antiga desse bloco.</td>         </tr>         <tr class="Table_Row_White">             <td>5.</td>             <td>Commit da transação.</td>             <td>&nbsp;</td>         </tr>         <tr class="Table_Row_Grey">             <td>6.</td>             <td>&nbsp;</td>             <td>Reserva esse assento.</td>         </tr>         <tr class="Table_Row_White">             <td>7.</td>             <td>&nbsp;</td>             <td>Commit da transação. Bem-sucedido, mas agora o voo está superreservado.</td>         </tr>     </tbody> </table> <br /> <em>Ilustração 1: Exemplo que a IBM usou para mostrar a lógica incorreta no controle de versões do Oracle 9i.</em><br /> <br /> Então, como isso se aplica ao Firebird? Não funcionará. O Firebird reporta um erro na etapa 6. A lógica é bastante simples neste caso. No início da operação, ambas as transações viram uma versão do registro assinada por uma transação, digamos, 120. Quando a transação 1 foi confirmada na etapa 5, a nova versão do registro foi assinada com o número da transação 1, digamos, 125. Agora, se a transação 2 tentar atualizar o mesmo registro, ela descobrirá que a versão do registro não é mais 120, mas 125, e reportará um erro ao aplicativo. A operação de atualização não terá sucesso.<br /> <br /> Além disso, o mesmo erro será reportado se a etapa 6 acontecer antes da etapa 5, mas depois da etapa 3. Também é possível dizer à transação 2 para esperar até que a transação 1 termine e então decidir o resultado da operação. Se a transação 2 tiver sorte e a transação 1 for revertida (por exemplo, o cliente que reservava um assento na transação 1 mudou de ideia), ela reservará o assento com sucesso para o segundo cliente. No caso do IBM DB2, o conflito de bloqueio já teria acontecido na etapa 4, pois a transação 2 tentaria bloquear um registro que já havia sido modificado pela transação 1. A mudança de ideia do primeiro cliente não ajuda o segundo. O aplicativo tem que reler a tabela e verificar um novo assento para a reserva.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Conclusão<br /> </span></strong><br /> Pelo exposto, fica claro que o controle de concorrência multiversão, se implementado corretamente, fornece uma concorrência superior nos casos em que os conflitos de atualização são raros em comparação aos esquemas tradicionais de bloqueio pessimista. Também fica claro que há casos em que o bloqueio pessimista terá um desempenho melhor. No entanto, a afirmação feita pela IBM de que o controle de concorrência multiversão não é usado na maioria dos sistemas de banco de dados já não é mais verdadeira, já que a Microsoft decidiu mudar para o MVCC na próxima versão do SQL Server (codinome Yukon). Agora, dois dos três maiores fornecedores comerciais de bancos de dados usam MVCC. Na verdade, o mecanismo de versionamento usado no Yukon é quase uma cópia exata do mecanismo usado no Firebird. Levou quase 20 anos para que outros fornecedores de software descobrissem que o MVCC é uma ótima abordagem para lidar com o acesso concorrente ao banco de dados.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Agradecimentos</span></strong><br /> <br /> O autor agradece a Ann W. Harrison e Helen Borrie pelos seus comentários e ajuda durante a preparação deste artigo.<br /> <br /> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Referências<br /> </span></strong> <ol>     <li>A Technical Discussion of Multi Version Read Consistency, By IBM Software Group, Toronto Laboratory August 2002, <a href="ftp://ftp.software.ibm.com/software/data/pubs/papers/readconsistency.pdf">ftp://ftp.software.ibm.com/software/data/pubs/papers/readconsistency.pdf</a></li>     <li>Technical Comparison of Oracle Database vs. IBM DB2 UDB: Focus on Performance, An Oracle White Paper, February 2002</li> </ol> <strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Sobre o autor<br /> </span></strong><br /> Roman Rokytskyy é um dos membros do Projeto Firebird, líder do subprojeto JayBird, o driver JCA/JDBC para o Firebird.<br /> <br /><br /><br /> <a name="oracle"><sup>1</sup></a>Oracle to DB2 Porting Guide, página 47, <a href="http://www.db2udb.net/guide/program/text/oraclev3.pdf">http://www.db2udb.net/guide/program/text/oraclev3.pdf</a><br /> <br /> <a name="ann_harrison"><sup>2</sup></a> De acordo com Ann W. Harrison, o primeiro foi o Rdb/ELN, lançado em 1984 pela DEC, e o segundo foi o InterBase, ambos projetados por Jim Starkey. Mais tarde, a DEC decidiu promover o Rdb/VMS, que tinha a mesma API, mas era implementado de forma completamente diferente, de modo que o InterBase pode ser considerado o primeiro banco de dados usando MVCC que sobreviveu até os nossos dias.<br /> <br /> <a name="episode_4"><sup>3</sup></a><a href="http://www.ibphoenix.com/resources/documents/search/doc_21" target="_blank">http://www.ibphoenix.com/resources/documents/search/doc_21</a><br /> <br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

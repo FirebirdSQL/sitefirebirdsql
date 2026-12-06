@@ -1,0 +1,1076 @@
+---
+title: "Firebird: Driver ODBC"
+html_title: "Firebird: Driver ODBC"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Driver ODBC"
+menu_active: "/pt-br/server-packages/"
+source_url: "/pt-br/odbc-driver/"
+source_format: new
+url: "/pt-br/odbc-driver/"
+translation_of: "pages/en-odbc-driver.html"
+source_sha256: "6dfd45e018793184c2a0b8a727ebd40db56a0275adda6cd737fd1a78b3777d7d"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/downloads/">Downloads</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/connectivity/">Conectividade</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Driver ODBC</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h2>Driver ODBC</h2>
+
+<p><strong>Baixe os binários e o código-fonte do novo driver em <a href="https://github.com/FirebirdSQL/firebird-odbc-driver">Firebird ODBC no Github</a> (e não se esqueça de dar uma estrela ao projeto)!</strong></p>
+
+<p>Esta versão é uma reformulação da v2 para implementar a moderna API Orientada a Objetos do Firebird dentro de um driver ODBC. Além disso, contém um fixpack para muitos problemas conhecidos, veja <a href="https://github.com/FirebirdSQL/firebird-odbc-driver/blob/master/ChangeLog_v3.0">ChangeLog_v3.0</a> para os detalhes.</p>
+
+<p>Observe que o driver v3.0 funciona apenas com clientes Firebird da versão 3.0 em diante (ou seja, 3.0, 4.0, 5.0 no momento). Se você tiver o fbclient.dll da 2.5 ou de alguma versão mais antiga, ele é incompatível.</p>
+
+<p>O build para Windows é adaptado às versões modernas do Visual Studio; o projeto está localizado na pasta Builds/MsVc2022.win e pode ser aberto/compilado com o Visual Studio 2022 ou posterior.</p>
+
+<p>Os recursos principais do build para Windows são:</p>
+
+<ul>
+	<li>O nome da DLL foi alterado para FirebirdODBC.dll;</li>
+	<li>O nome do driver foi alterado para "Firebird ODBC Driver";</li>
+	<li>O novo driver será instalado em uma pasta separada ({Program Files}\Firebird\Firebird_ODBC_3, na verdade) e pode ser desinstalado com segurança, se necessário.</li>
+	<li>Se você quiser criar um DSN usando a nova edição do driver, deverá selecionar "Firebird ODBC Driver". Seus DSNs associados à versão atual do driver ("Firebird/Interbase(r) driver") continuarão funcionando e não serão afetados pela instalação do novo driver.</li>
+</ul>
+
+<p>Você pode ver mais detalhes aqui:<a href="https://github.com/FirebirdSQL/firebird-odbc-driver/wiki">https://github.com/FirebirdSQL/firebird-odbc-driver/wiki</a></p>
+
+<p>O build para Linux está localizado na pasta Builds/Gcc.lin, veja Builds/Gcc.lin/readme.linux para os detalhes.</p>
+
+<p>Reporte todos os problemas para <a href="https://github.com/FirebirdSQL/firebird-odbc-driver/issues">https://github.com/FirebirdSQL/firebird-odbc-driver/issues</a></p>
+
+<p>&nbsp;</p>
+
+<p><strong>Versão antiga (2.5) - para o Firebird 2.5 e anteriores</strong></p>
+
+<p>&nbsp;</p>
+
+<ul>
+</ul>
+
+<table border="0" cellpadding="1" cellspacing="1" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="110">Data de lançamento</td>
+			<td width="200">Nome do arquivo</td>
+			<td width="50">Tamanho</td>
+			<td>Descrição</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0.5</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a class="name" href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/changes-v20.log/download" target="_blank" title="Click to download changes-v20.log">changes-v20.log</a></td>
+			<td width="50">48 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/OdbcJdbc-src-2.0.5.156.tar.gz/download" target="_blank">OdbcJdbc-src-2.0.5.156.tar.gz</a></td>
+			<td width="50">1.4 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/Firebird_ODBC_2.0.5.156_Win32.exe/download" target="_blank">Firebird_ODBC_2.0.5.156_Win32.exe</a></td>
+			<td width="50">1.0 MB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/Firebird_ODBC_2.0.5.156_x64.exe/download" target="_blank">Firebird_ODBC_2.0.5.156_x64.exe</a></td>
+			<td width="50">1.6 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/OdbcFb_DLL_2.0.5.156_Win32.zip/download" target="_blank">OdbcFb_DLL_2.0.5.156_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/OdbcFb_DLL_2.0.5.156_x64.zip/download" target="_blank">OdbcFb_DLL_2.0.5.156_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/OdbcFb-LIB-2.0.5.156.i686.gz/download" target="_blank">OdbcFb-LIB-2.0.5.156.i686.gz</a></td>
+			<td width="50">309 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">18 de maio de 2017</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.5-Release/OdbcFb-LIB-2.0.5.156.amd64.gz/download" target="_blank">OdbcFb-LIB-2.0.5.156.amd64.gz</a></td>
+			<td width="50">348 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0.4</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a class="name" href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/changes-v20.log/download" target="_blank" title="Click to download changes-v20.log">changes-v20.log</a></td>
+			<td width="50">46 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/OdbcJdbc-src-2.0.4.155.tar.gz/download" target="_blank">OdbcJdbc-src-2.0.4.155.tar.gz</a></td>
+			<td width="50">1.4 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/Firebird_ODBC_2.0.4.155_Win32.exe/download" target="_blank">Firebird_ODBC_2.0.4.155_Win32.exe</a></td>
+			<td width="50">1.0 MB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/Firebird_ODBC_2.0.4.155_x64.exe/download" target="_blank">Firebird_ODBC_2.0.4.155_x64.exe</a></td>
+			<td width="50">1.6 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/OdbcFb_DLL_2.0.4.155_Win32.zip/download" target="_blank">OdbcFb_DLL_2.0.4.155_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/OdbcFb_DLL_2.0.4.155_x64.zip/download" target="_blank">OdbcFb_DLL_2.0.4.155_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/OdbcFb-LIB-2.0.4.155.i686.gz/download" target="_blank">OdbcFb-LIB-2.0.4.155.i686.gz</a></td>
+			<td width="50">309 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">9 de março de 2016</td>
+			<td width="200"><a href="https://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.4-Release/OdbcFb-LIB-2.0.4.155.amd64.gz/download" target="_blank">OdbcFb-LIB-2.0.4.155.amd64.gz</a></td>
+			<td width="50">347 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0.3</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/changes-v20.log/download" target="_blank" title="Click to download changes-v20.log">changes-v20.log</a></td>
+			<td width="50">45 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/OdbcJdbc-src-2.0.3.154.tar.gz/download" target="_blank">OdbcJdbc-src-2.0.3.154.tar.gz</a></td>
+			<td width="50">1.1 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/Firebird_ODBC_2.0.3.154_Win32.exe/download" target="_blank">Firebird_ODBC_2.0.3.154_Win32.exe</a></td>
+			<td width="50">1.0 MB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/Firebird_ODBC_2.0.3.154_x64.exe/download" target="_blank">Firebird_ODBC_2.0.3.154_x64.exe</a></td>
+			<td width="50">1.6 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/OdbcFb_DLL_2.0.3.154_Win32.zip/download" target="_blank">OdbcFb_DLL_2.0.3.154_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/OdbcFb_DLL_2.0.3.154_x64.zip/download" target="_blank">OdbcFb_DLL_2.0.3.154_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/OdbcFb-LIB-2.0.3.154.i686.gz/download" target="_blank">OdbcFb-LIB-2.0.3.154.i686.gz</a></td>
+			<td width="50">1.0 MB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">26 de novembro de 2014</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.3-Release/OdbcFb-LIB-2.0.3.154.amd64.gz/download" target="_blank">OdbcFb-LIB-2.0.3.154.amd64.gz</a></td>
+			<td width="50">1.4 MB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0.2</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/changes-v20.log/download" target="_blank" title="Click to download changes-v20.log">changes-v20.log</a></td>
+			<td width="50">44.3 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/OdbcFb-Source-2.0.2.153.gz/download" target="_blank" title="Click to download OdbcFb-Source-2.0.2.153.gz">OdbcFb-Source-2.0.2.153.gz</a></td>
+			<td width="50">1.5 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/Firebird_ODBC_2.0.2.153_Win32.exe/download" target="_blank" title="Click to download Firebird_ODBC_2.0.2.153_Win32.exe">Firebird_ODBC_2.0.2.153_Win32.exe</a></td>
+			<td width="50">10.0 MB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/Firebird_ODBC_2.0.2.153_x64.exe/download" target="_blank" title="Click to download Firebird_ODBC_2.0.2.153_x64.exe">Firebird_ODBC_2.0.2.153_x64.exe</a></td>
+			<td width="50">1.6 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/OdbcFb_DLL_2.0.2.153_Win32.zip/download" target="_blank" title="Click to download OdbcFb_DLL_2.0.2.153_Win32.zip">OdbcFb_DLL_2.0.2.153_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/OdbcFb_DLL_2.0.2.153_x64.zip/download" target="_blank" title="Click to download OdbcFb_DLL_2.0.2.153_x64.zip">OdbcFb_DLL_2.0.2.153_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/OdbcFb-LIB-2.0.2.153.i686.gz/download" target="_blank" title="Click to download OdbcFb-LIB-2.0.2.153.i686.gz">OdbcFb-LIB-2.0.2.153.i686.gz</a></td>
+			<td width="50">306.4 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">8 de julho de 2013</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.2-Release/OdbcFb-LIB-2.0.2.153.amd64.gz/download" target="_blank" title="Click to download OdbcFb-LIB-2.0.2.153.amd64.gz">OdbcFb-LIB-2.0.2.153.amd64.gz</a></td>
+			<td width="50">344.0 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0.1</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/changes-v20.log/download">changes-v20.log</a></td>
+			<td width="50">42.2 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/OdbcFb-Source-2.0.1.152.tar.gz/download" title="Click to download OdbcFb-Source-2.0.1.152.tar.gz">OdbcFb-Source-2.0.1.152.tar.gz</a></td>
+			<td width="50">4.5 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/Firebird_ODBC_2.0.1.152_Win32.exe/download" title="Click to download Firebird_ODBC_2.0.1.152_Win32.exe">Firebird_ODBC_2.0.1.152_Win32.exe</a></td>
+			<td width="50">989.7 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/Firebird_ODBC_2.0.1.152_x64.exe/download" title="Click to download Firebird_ODBC_2.0.1.152_x64.exe">Firebird_ODBC_2.0.1.152_x64.exe</a></td>
+			<td width="50">1.5 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/OdbcFb_DLL_2.0.1.152_Win32.zip/download" title="Click to download OdbcFb_DLL_2.0.1.152_Win32.zip">OdbcFb_DLL_2.0.1.152_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/OdbcFb_DLL_2.0.1.152_x64.zip/download" title="Click to download OdbcFb_DLL_2.0.1.152_x64.zip">OdbcFb_DLL_2.0.1.152_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/OdbcFb-LIB-2.0.1.152.i686.gz/download" title="Click to download OdbcFb-LIB-2.0.1.152.i686.gz">OdbcFb-LIB-2.0.1.152.i686.gz</a></td>
+			<td width="50">306.9 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">19 de março de 2012</td>
+			<td width="200"><a class="name" href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0.1-Release/OdbcFb-LIB-2.0.1.152.amd64.tar.gz/download" title="Click to download OdbcFb-LIB-2.0.1.152.amd64.tar.gz">OdbcFb-LIB-2.0.1.152.amd64.tar.gz</a></td>
+			<td width="50">344.3 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4" width="110">Lançamento da versão 2.0<br />
+			de Alexander Potapchenko</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/changes-v20.log">changes-v20.log</a></td>
+			<td width="50">38 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/OdbcFb-Source-2.0.0151.tar.gz">OdbcFb-Source-2.0.0151.tar.gz</a></td>
+			<td width="50">1.4 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/Firebird_ODBC_2.0.0.151_Win32.exe">Firebird_ODBC_2.0.0.151_Win32.exe</a></td>
+			<td width="50">966 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/Firebird_ODBC_2.0.0.151_x64.exe">Firebird_ODBC_2.0.0.151_x64.exe</a></td>
+			<td width="50">1.5 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/OdbcFb_DLL_2-0-0151_Win32.zip">OdbcFb_DLL_2-0-0151_Win32.zip</a></td>
+			<td width="50">1.3 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/OdbcFb_DLL_2-0-0151_x64.zip">OdbcFb_DLL_2-0-0151_x64.zip</a></td>
+			<td width="50">1.7 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/OdbcFb-LIB-2.0.0151.i686.gz">OdbcFb-LIB-2.0.0151.i686.gz</a></td>
+			<td width="50">307 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td width="110">4 de abril de 2011</td>
+			<td width="200"><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/2.0-Release/OdbcFb-LIB-2.0.0151.amd64.tar.gz">OdbcFb-LIB-2.0.0151.amd64.tar.gz</a></td>
+			<td width="50">344 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Versão 2.0 Release Candidate 2 (RC2)<br />
+			de Alexander Potapchenko</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/changes-v20.log">changes-v20.log</a></td>
+			<td>38 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-Source-RC2-2_0_0150_tar.gz">OdbcFb-Source-RC2-2.0.0150.tar.gz</a></td>
+			<td>2 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/Firebird_ODBC_2_0_0_150_Win32.exe">Firebird_ODBC_2.0.0.150_Win32.exe</a></td>
+			<td>966 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/Firebird_ODBC_2_0_0_150_x64.exe">Firebird_ODBC_2.0.0.150_x64.exe</a></td>
+			<td>2 MB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/OdbcFb_DLL_RC2_2-0-0150_Win32.zip">OdbcFb_DLL_RC2_2-0-0150_Win32.zip</a></td>
+			<td>2 MB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/OdbcFb_DLL_RC2_2-0-0150_x64.zip">OdbcFb_DLL_RC2_2-0-0150_x64.zip</a></td>
+			<td>2 MB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-LIB-RC2-2_0_0150_i686_tar.gz">OdbcFb-LIB-RC2-2.0.0150.i686.tar.gz</a></td>
+			<td>299 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>16 de novembro de 2010</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-LIB-RC2-2_0_0150_amd64_tar.gz">OdbcFb-LIB-RC2-2.0.0150.amd64.tar.gz</a></td>
+			<td>335 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Versão 2.0 Release Candidate 1 (RC1)<br />
+			Primeiro release candidate da V.2, de Alexander Potapchenko</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2008</td>
+			<td>changes-v20.log</td>
+			<td>36 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-Source-RC1-2_0_0148_tar.gz">OdbcFb-Source-RC1-2.0.0148.tar.gz</a></td>
+			<td>2 MB</td>
+			<td>Código-fonte</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/Firebird_ODBC_2_0_0_148_win32.exe">Firebird_ODBC_2.0.0.148_win32.exe</a></td>
+			<td>545 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/Firebird_ODBC_2_0_0_148_x64.exe">Firebird_ODBC_2.0.0.148_x64.exe</a></td>
+			<td>783 KB</td>
+			<td>Instalação completa do Windows de 64 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/OdbcFb_DLL_RC1_2-0-0148_Win32.zip">OdbcFb_DLL_RC1_2-0-0148_Win32.zip</a></td>
+			<td>297 KB</td>
+			<td>DLL de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/OdbcFb_DLL_RC1_2-0-0148_x64.zip">OdbcFb_DLL_RC1_2-0-0148_x64.zip</a></td>
+			<td>351 KB</td>
+			<td>DLL de 64 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-LIB-RC1-2_0_0148_i686_tar.gz">OdbcFb-LIB-RC1-2.0.0148.i686.tar.gz</a></td>
+			<td>248 KB</td>
+			<td>Biblioteca Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>19 de novembro de 2008</td>
+			<td><a href="/file/downloads/odbc/OdbcFb-LIB-RC1-2_0_0148_amd64_tar.gz">OdbcFb-LIB-RC1-2.0.0148.amd64.tar.gz</a></td>
+			<td>284 KB</td>
+			<td>Biblioteca Linux AMD64</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Versão 2.0 Beta</td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="4">Considere este conjunto como substituído. Ele será removido quando o ciclo de Release Candidates for concluído.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>5 de setembro de 2007</td>
+			<td>v2-0-beta.log</td>
+			<td>28 KB</td>
+			<td>Novidades, arquivo de log, texto</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>5 de setembro de 2007</td>
+			<td>Firebird_ODBC_2.0.0-Win32.exe</td>
+			<td>501 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>5 de setembro de 2007</td>
+			<td>OdbcFb32_DLL_Beta_2-0-0144.zip</td>
+			<td>248 KB</td>
+			<td>DLLs de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>5 de setembro de 2007</td>
+			<td>OdbcFb32_Source_Beta_2-0-0144.zip</td>
+			<td>1060 KB</td>
+			<td>Código-fonte de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>5 de setembro de 2007</td>
+			<td>OdbcFb32-beta-2.0.0144.tar.gz</td>
+			<td>433 KB</td>
+			<td>Bibliotecas compartilhadas Linux x86</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>5 de setembro de 2007</td>
+			<td>OdbcFb32-beta-2.0.0144-src.tar.gz</td>
+			<td>811 KB</td>
+			<td>Código-fonte Linux x86</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Versão 1.x Beta, mais recente</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>6 de junho de 2006</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc_DLL_Beta_1-3.zip">OdbcJdbc_DLL_Beta_1-3.zip</a></td>
+			<td>217 KB</td>
+			<td>DLLs de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>6 de junho de 2006</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc_Source_Beta_1-3.zip">OdbcJdbc_Source_Beta_1-3.zip</a></td>
+			<td>255 KB</td>
+			<td>Código-fonte de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>6 de junho de 2006</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc-beta-1.3.0096.tar.gz">OdbcJdbc-beta-1.3.0096.tar.gz</a></td>
+			<td>969 KB</td>
+			<td>Linux x86 Shared libraries</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>6 de junho de 2006</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc-beta-1.3.0096-src.tar.gz">OdbcJdbc-beta-1.3.0096-src.tar.gz</a></td>
+			<td>736 KB</td>
+			<td>Código-fonte Linux x86</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Version 1.2</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>5 de setembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc_dll-1-2-1.zip">OdbcJdbc_dll-1-2-1.zip</a></td>
+			<td>197 KB</td>
+			<td>DLLs de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>5 de setembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbc_Source-1-2-1.zip">OdbcJdbc_Source-1-2-1.zip</a></td>
+			<td>255 KB</td>
+			<td>Código-fonte de 32 bits para Windows</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>5 de setembro de 2004</td>
+			<td>v1-2-1-beta.log</td>
+			<td>21 KB</td>
+			<td>Log de mudanças, texto</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>26 de agosto de 2004</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/1.2-Release/Firebird_ODBC_1.2.0.69-Win32.exe/download">Firebird_ODBC_1.2.0.69-Win32.exe</a></td>
+			<td>596 KB</td>
+			<td>Instalação completa do Windows de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>26 de agosto de 2004</td>
+			<td>v1-2-1-beta.log</td>
+			<td>243 KB</td>
+			<td>Instalação completa do Linux x86</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>26 de agosto de 2004</td>
+			<td><a href="http://sourceforge.net/projects/firebird/files/firebird-ODBC-driver/1.2-Release/OdbcJdbc_1.2.0.69.src.tar.gz/download">OdbcJdbc_1.2.0.69.src.tar.gz</a></td>
+			<td>347 KB</td>
+			<td>Código-fonte Linux x86</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td colspan="4">Documentação de apoio</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>25 de novembro de 2017</td>
+			<td><a href="/en/drivers-documentation/#odbc">Manual do driver ODBC/JDBC do Firebird</a><br />
+			(na Biblioteca de Documentação)</td>
+			<td>&nbsp;</td>
+			<td>On-line, PDF (824 Kb) e CHM (em arquivo zip, 845 Kb) (inglês)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>23 de dezembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbcHtmlHelp.zip">OdbcJdbcHtmlHelp.zip</a></td>
+			<td>22 KB</td>
+			<td>Arquivos de ajuda HTML do Windows (inglês)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>23 de dezembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbcHtmlHelpEs.zip">OdbcJdbcHtmlHelpEs.zip</a></td>
+			<td>15 KB</td>
+			<td>Arquivos de ajuda HTML do Windows (espanhol)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>23 de dezembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbcHtmlHelpPt.zip">OdbcJdbcHtmlHelpPt.zip</a></td>
+			<td>16 KB</td>
+			<td>Arquivos de ajuda HTML do Windows (português)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>23 de dezembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbcHtmlHelpRu.zip">OdbcJdbcHtmlHelpRu.zip</a></td>
+			<td>168 KB</td>
+			<td>Arquivos de ajuda HTML do Windows (russo)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>23 de dezembro de 2004</td>
+			<td><a href="http://www.ibphoenix.com/downloads/odbc/OdbcJdbcHtmlHelpUk.zip">OdbcJdbcHtmlHelpUk.zip</a></td>
+			<td>170 KB</td>
+			<td>Arquivos de ajuda HTML do Windows (ucraniano)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>22 de fevereiro de 2003</td>
+			<td><a href="http://www.ibphoenix.com/downloads/OdbcJdbc_Examples.zip">OdbcJdbc_Examples.zip</a></td>
+			<td>27 KB</td>
+			<td>Uso de SQLPutData e SQLGetData, SQLBindCol, SQLBindParam (para blob TEXT e blob BLR), insert procedure, select de dados de uma procedure (suspend), select de dados de execute procedure (1 linha). Uso de múltiplas threads sobre uma única conexão. Two phase commit.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>17 de dezembro de 2003</td>
+			<td><a href="http://www.ibphoenix.com/downloads/OdbcJdbc_ExamplesAdo.zip">OdbcJdbc_ExamplesAdo.zip</a></td>
+			<td>7 KB</td>
+			<td>Este exemplo demonstra o uso de ADO a partir de VBScript e HTML, e mostra como VBScript e HTML no cliente podem ser usados para construir uma aplicação web de duas camadas para uma intranet.</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>17 de outubro de 2007</td>
+			<td><a href="http://firebirdnews.org/?p=1324">Instalando o driver ODBC do Firebird no Ubuntu Linux a partir do código-fonte</a></td>
+			<td>&nbsp;</td>
+			<td>How-to detalhado de Marius Popa</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Developers</span></strong><br />
+<br />
+Se você está considerando ajudar no desenvolvimento, pode obter os códigos-fonte mais recentes do <a href="https://github.com/FirebirdSQL" target="_blank">projeto Firebird no GitHub</a>, project <a href="https://github.com/FirebirdSQL/firebird-odbc-driver" target="_blank">firebird-odbc-driver</a>. Você não precisa ser membro do projeto Firebird para baixar o código com acesso anônimo.</p>
+
+<ul>
+	<li>O projeto firebird-odbc-driver pode ser visualizado em um navegador web <a href="https://github.com/FirebirdSQL/firebird-odbc-driver" target="_blank">aqui</a>.</li>
+	<li>Para baixar o código-fonte você precisa ter um cliente git. Use o seguinte comando:</li>
+</ul>
+
+<pre style="margin-left: 40px;">
+git clone git@github.com:FirebirdSQL/firebird-odbc-driver.git</pre>
+
+<p style="margin-left: 40px;">or</p>
+
+<pre style="margin-left: 40px;">
+git clone https://github.com/FirebirdSQL/firebird-odbc-driver.git
+</pre>
+
+<ul>
+	<li>Você também pode fazer um fork do projeto no GitHub</li>
+	<li>Há um workspace MSVC para compilar o driver para Win32. Torne o OdbcJdbcSetup o projeto ativo e faça um build all. Também há make files para outras plataformas (por exemplo, Linux e FreeBSD).</li>
+</ul>
+
+<p><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Lista de suporte e desenvolvimento</span></strong><br />
+<br />
+Assine a <a href="https://lists.sourceforge.net/lists/listinfo/firebird-odbc-devel">servidor de listas firebird-odbc-devel</a> dedicada à discussão sobre o desenvolvimento do driver e questões de uso.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Licenciamento de código aberto</span></strong><br />
+<br />
+O código-fonte do driver está disponível sob a Initial Developers Public Licence (IDPL), uma variante da InterBase Public Licence (IPL), que é uma variante da Mozilla Public License 1.1. Para ler as licenças, clique <a href="/en/licensing/">aqui</a>.<br />
+&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Downloads</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/server-packages/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Pacotes do servidor</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-5-0-4/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 5.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-4-0-7/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 4.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-3-0-14/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 3.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/docker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Imagens Docker</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/snapshot-builds/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Builds snapshot</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/discontinued-versions/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Versões descontinuadas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/connectivity/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Conectividade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/additional-downloads/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Downloads adicionais</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/odbc-driver/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dwn/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/sphinx-full-text-search/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Outros downloads</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/full-text-search-udr/" class="menulvl_3"><i class="fa fa-arrow-right"></i> UDR de busca de texto completo</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sphinx-full-text-search/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Busca de texto completo com Sphinx</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-tools/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Ferramentas e drivers de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
