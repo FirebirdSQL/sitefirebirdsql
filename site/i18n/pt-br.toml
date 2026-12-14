@@ -29,7 +29,8 @@
 [meta]
   generic_description = "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
 
-# Months of dates made by the layouts (fmt-date.html): short and full names.
+# Months of dates made by the layouts (fmt-date.html): short and full names, separated by spaces.
+# A string, not an array: i18n returns strings only (an array value gives nil).
 [date]
-  short = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
-  long = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+  short = "jan fev mar abr mai jun jul ago set out nov dez"
+  long = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro"
