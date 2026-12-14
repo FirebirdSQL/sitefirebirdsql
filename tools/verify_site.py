@@ -6,7 +6,8 @@ It checks:
      in site pages resolves to a page, a file, or a redirect that ends on one.
   2. Every file in the assets manifest exists and has the listed size.
   3. Which asset files and pages no page links to (orphans).
-  4. Each page in sitemap.xml has a canonical tag equal to its sitemap URL.
+  4. Each page in sitemap.xml (or in the language sitemaps of a sitemap index) has a
+     canonical tag equal to its sitemap URL.
   5. Links to a Hugo page without the trailing slash (nginx answers them with a 301).
 
 Links are followed transitively: a page links to a docs HTML file, that file links
@@ -123,6 +124,9 @@ def extract(text, is_css):
         for m in CSS_URL_RE.finditer(text):
             yield m.group(2).strip()
         return
+    # scripts are code, not markup: CSS url() inside them (for example the JS URL() constructor
+    # on the download page) is not a link
+    text = re.sub(r"(?is)<script\b.*?</script>", " ", text)
     for m in OG_IMAGE_RE.finditer(text):  # social preview image
         yield html.unescape(m.group(1).strip())
     for m in ATTR_RE.finditer(text):
@@ -290,11 +294,23 @@ def main():
 
     # Canonical check: each page in sitemap.xml has <link rel="canonical"> = its sitemap URL,
     # and each Hugo page (x/index.html) is in sitemap.xml. Compared by path: local builds use another host.
+    # A multilingual build has a sitemap index (<sitemapindex>): its <loc> values are the
+    # sitemaps of the languages (/en/sitemap.xml, /pt-br/sitemap.xml); read the pages from them.
     canon_issues = []
-    sm = os.path.join(site_root, "sitemap.xml")
     sm_paths = set()
-    if os.path.isfile(sm):
-        sm_paths = {urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read())}
+    todo, seen = ["/sitemap.xml"], set()
+    while todo:
+        sm_url = todo.pop()
+        sm = os.path.join(site_root, *sm_url.strip("/").split("/"))
+        if sm_url in seen or not os.path.isfile(sm):
+            continue
+        seen.add(sm_url)
+        text = open(sm, encoding="utf-8").read()
+        locs = {urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", text)}
+        if "<sitemapindex" in text:
+            todo += sorted(locs)
+        else:
+            sm_paths |= locs
     for p in pages:
         u = page_url(site_root, p)
         if u in sm_paths:

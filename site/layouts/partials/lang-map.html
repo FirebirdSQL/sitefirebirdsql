@@ -1,0 +1,12 @@
+{{- /* Pages of the current language: key = URL without the trailing slash, lower case;
+      value = the relative permalink. Calculated once per build (site.Store).
+      Used by langurl.html and lang-links.html. */ -}}
+{{- $m := site.Store.Get "langMap" -}}
+{{- if not $m -}}
+  {{- $m = dict -}}
+  {{- range site.Pages -}}
+    {{- with .RelPermalink -}}{{- $m = merge $m (dict (lower (strings.TrimSuffix "/" .)) .) -}}{{- end -}}
+  {{- end -}}
+  {{- site.Store.Set "langMap" $m -}}
+{{- end -}}
+{{- return $m -}}

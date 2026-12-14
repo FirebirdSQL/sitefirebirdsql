@@ -1,0 +1,747 @@
+---
+title: "Firebird: Literais de data no Firebird"
+html_title: "Firebird: Literais de data no Firebird"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Literais de data no Firebird"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/firebird-date-literals"
+source_format: new
+url: "/pt-br/firebird-date-literals"
+translation_of: "pages/en-firebird-date-literals.html"
+source_sha256: "1e015d8c613e87456066b3e67226aa37c53b8dcae736f1be75d9ef035d7003d6"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/reference-manuals/">Todos os manuais de referência</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Literais de data no Firebird</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Trecho do Capítulo 10 de The Firebird Book © Helen Borrie 2004<br />
+<br />
+Tabela 10-1. Elementos de literais de data<br />
+<br />
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">
+    <tbody>
+        <tr class="Table_Header">
+            <td>Elemento</td>
+            <td>Representa</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>CC</td>
+            <td>Século. Os dois primeiros dígitos de um segmento de ano (por exemplo, 20 para o século XXI).</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>YY</td>
+            <td>Ano no século. O Firebird sempre armazena o valor completo do ano se o ano for informado sem o segmento CC, usando um algoritmo de "janela deslizante" (veja abaixo) para determinar qual século armazenar.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>MM</td>
+            <td>Mês, avaliado como um inteiro na faixa de 1 a 12. Em alguns formatos, são exigidos dois dígitos.</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>MMM</td>
+            <td>Mês, um de <span style="font-family: Courier New;">[JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV,  DEC]</span>. Nomes de meses em inglês totalmente escritos por extenso (corretamente) também são válidos.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>DD</td>
+            <td>Dia do mês, avaliado como um inteiro na faixa de 1 a 31. Em alguns formatos, são exigidos dois dígitos. Um número inválido de dia do mês para o mês em questão causará um erro.</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>HH</td>
+            <td>Horas, avaliadas como um inteiro na faixa de 00 a 23. São exigidos dois dígitos ao armazenar uma parte de horário.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>NN</td>
+            <td>Minutos, avaliados como um inteiro na faixa de 00 a 59. São exigidos dois dígitos ao armazenar uma parte de horário.</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>SS</td>
+            <td>Segundos inteiros, avaliados como um inteiro na faixa de 00 a 59. São exigidos dois dígitos ao armazenar uma parte de horário.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>nnnn</td>
+            <td>Dez-milésimos de segundo na faixa de 0 a 9999. Opcional para partes de horário; o padrão é 0000. Se usado, são exigidos quatro dígitos.</td>
+        </tr>
+    </tbody>
+</table>
+<br />
+Os formatos reconhecidos são descritos na Tabela 10-2.<br />
+<br />
+Tabela 10-2. Formatos reconhecidos de literais de data e hora<br />
+<br />
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">
+    <tbody>
+        <tr class="Table_Header">
+            <td>Formato</td>
+            <td>DATE no dialeto 3</td>
+            <td>TIMESTAMP no dialeto 3</td>
+            <td>DATE no dialeto 1</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'CCYY-MM-DD' or 'YY-MM-DD'</td>
+            <td>Armazena apenas a data</td>
+            <td>Armazena a data e uma parte de horário de 00:00:00</td>
+            <td>Armazena a data e uma parte de horário de 00:00:00</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'MM/DD/CCYY' or 'MM/DD/YY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'DD.MM.CCYY' or 'DD.MM.YY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'DD-MMM-CCYY' or 'DD-MMM-YY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'DD,MMM,CCYY' or 'DD,MMM,YY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'DD MMM CCYY' or 'DD MMM YY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'DDMMMCCYY' or 'DDMMMYY'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Note">
+            <td colspan="4">Nomes de meses em inglês, sem distinção entre maiúsculas e minúsculas e totalmente escritos por extenso, também são válidos no elemento MMM. A grafia correta é mostrada na Tabela 10-3.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'CCYY-MM-DD HH:NN:SS.nnnn' or 'YY-MM-DD HH:NN:SS.nnnn' (&quot;.nnnn&quot; element is optional)</td>
+            <td>Armazena apenas a data; pode ser necessário aplicar CAST para date. A parte de horário não é armazenada.</td>
+            <td>Armazena data e horário</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'MM/DD/CCYYHH:NN:SS.nnnn'or 'MM/DD/YY HH:NN:SS.nnnn'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'DD.MM.CCYYHH:NN:SS.nnnn'or 'DD.MM.YY HH:NN:SS.nnnn'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'DD-MMM-CCYY HH:NN:SS.nnnn' or 'DD-MMM-YY HH:NN:SS.nnnn'</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+            <td>Como acima</td>
+        </tr>
+    </tbody>
+</table>
+<br />
+O tipo TIMESTAMP do dialeto 3 e o tipo DATE do dialeto 1 aceitam partes de data e de horário em um literal de data. Um literal de data enviado sem uma parte de horário será armazenado com uma parte de horário equivalente a '00:00:00'.<br />
+<br />
+O tipo DATE do dialeto 3 aceita apenas a parte de data. O tipo de dados TIME aceita apenas a parte de horário.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">A "janela de século deslizante" do Firebird</span></strong><br />
+<br />
+Se a parte do ano de um literal DATE ou TIMESTAMP for enviada em SQL como CCYY ou YY, o Firebird sempre armazena o valor completo do ano. Ele aplica um algoritmo para deduzir a parte CC (século) e sempre inclui a parte do século quando recupera tipos de data. Os aplicativos clientes são responsáveis por exibir o ano com dois ou quatro dígitos.<br />
+<br />
+Para deduzir o século, o Firebird usa um algoritmo de janela deslizante. Seu efeito é interpretar um valor de ano com dois dígitos como o ano mais próximo do ano corrente, em uma faixa que abrange os 50 anos anteriores e os 50 anos seguintes.<br />
+<br />
+Por exemplo, se o ano corrente fosse 2004, os valores de ano com dois dígitos seriam interpretados como mostrado na Tabela 10-3.<br />
+<br />
+Tabela 10-3. Dedução do ano a partir de um ano de dois dígitos se o ano corrente for 2004<br />
+<br />
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">
+    <tbody>
+        <tr class="Table_Header">
+            <td>Ano de dois dígitos</td>
+            <td>Torna-se o ano</td>
+            <td>Deduzido de</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>98</td>
+            <td>1998</td>
+            <td>(2004 &ndash; 1998 = 6) &lt; ( 2098 &ndash; 2004 = 94)</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>00</td>
+            <td>2000</td>
+            <td>(2004 &ndash; 2000 = 4) &lt; (2100 &ndash; 2004 = 96)</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>45</td>
+            <td>2045</td>
+            <td>(2004 &ndash; 1945 = 55) &gt; (2045 &ndash; 2004 = 41)</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>50</td>
+            <td>2050</td>
+            <td>(2004 &ndash; 1950 = 54) &gt; (2050 &ndash; 2004 = 46)</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>54</td>
+            <td>1954</td>
+            <td>(2004 &ndash; 1954 = 50) = (2054 &ndash; 2004 = 50) &Dagger;</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>55</td>
+            <td>1955</td>
+            <td>(2004 &ndash; 1955 = 49) &lt; (2055 &ndash; 2004 = 51)</td>
+        </tr>
+    </tbody>
+</table>
+<div style="color: rgb(86, 86, 86); font-size: 11px; padding: 10px 15px 10px 25px;">‡ A aparente equivalência desta comparação pode ser enganosa. No entanto, 1954 está mais próximo de 2004 do que 2054, porque todas as datas entre 1954 e 1955 estão mais próximas de 2004 do que todas as datas entre 2054 e 2055.</div>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Separadores em datas não americanas<br />
+</span></strong><br />
+Nada causa mais confusão para os usuários internacionais do que a restrição do Firebird ao uso do caractere de barra (/) apenas no formato americano 'MM/DD/CCYY'. Embora quase todos os outros países usem 'DD/MM/CCYY', o Firebird ou gravará a data errada ou lançará uma exceção com o literal de data que usar a convenção 'DD/MM/CCYY'.<br />
+<br />
+Por exemplo, o literal de data '12/01/2004' sempre será armazenado com o significado "1 de dezembro de 2004", e '14/01/2004' causará uma exceção de fora da faixa, porque não existe mês 14.<br />
+<br />
+Observe que o Firebird não respeita o formato de configuração regional de data do Windows ou do Linux ao interpretar literais de data. Sua interpretação dos formatos de data totalmente numéricos é decidida pelo caractere separador. Quando o ponto (.) é usado como separador, o Firebird o interpreta como a notação não americana DD.MM, enquanto que, com qualquer outro separador, ele assume a notação americana MM/DD. Fora da configuração regional de data americana, seus aplicativos devem impor ou converter a entrada de data DD/MM/CCYY específica da localidade para um literal que substitua a barra por um ponto (.) como separador. 'DD.MM.CCYY' é válido. Outros formatos de literal de data podem ser substituídos.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Espaços em branco em literais de data</span></strong><br />
+<br />
+Espaços ou tabulações podem aparecer entre os elementos. Uma parte de data deve ser separada de uma parte de horário por pelo menos um espaço.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Uso de aspas em literais de data</span></strong><br />
+<br />
+Literais de data devem ser delimitados por aspas simples (ASCII 39). Apenas aspas simples são válidas.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Literais de mês</span></strong><br />
+<br />
+Tabela 10-4. Literais de mês com as grafias corretas em inglês<br />
+<br />
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">
+    <tbody>
+        <tr class="Table_Header">
+            <td width="150">Número cardinal</td>
+            <td>Abbreviation</td>
+            <td>Nome completo do mês</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>--</td>
+            <td>Sem distinção entre maiúsculas e minúsculas</td>
+            <td>Sem distinção entre maiúsculas e minúsculas</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>01</td>
+            <td>JAN</td>
+            <td>January</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>02</td>
+            <td>FEB</td>
+            <td>February</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>03</td>
+            <td>MAR</td>
+            <td>March</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>04</td>
+            <td>APR</td>
+            <td>April</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>05</td>
+            <td>MAY</td>
+            <td>May</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>06</td>
+            <td>JUN</td>
+            <td>June</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>07</td>
+            <td>JUL</td>
+            <td>July</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>08</td>
+            <td>AUG</td>
+            <td>August</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>09</td>
+            <td>SEP</td>
+            <td>September</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>10</td>
+            <td>OCT</td>
+            <td>October</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>11</td>
+            <td>NOV</td>
+            <td>November</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>12</td>
+            <td>DEC</td>
+            <td>December</td>
+        </tr>
+    </tbody>
+</table>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Exemplos de literais de data<br />
+</span></strong><br />
+O vigésimo quinto (25) dia do sexto mês (junho) do ano de 2004 pode ser representado de todas as seguintes maneiras:<br />
+<br />
+<span style="font-family: Courier New;">'25.6.2004' '06/25/2004' '25 de junho de 2004'<br />
+<br />
+'25.jun.2004' '6,25,2004' '25,jun,2004'<br />
+<br />
+'25jun2004' '6-25-04' 'Jun 25 04'<br />
+<br />
+'25 jun 2004' '2004 June 25' '20040625'<br />
+<br />
+'25-jun-2004' '2004-jun-25' '20040625'<br />
+<br />
+'25 JUN 04' '2004-06-25' '2004,25,06'</span><br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Literais de data predefinidos</span></strong><br />
+<br />
+O Firebird suporta um grupo de literais de data "predefinidos" — palavras em inglês entre aspas simples que o Firebird captura ou calcula e interpreta no contexto de um tipo date/time apropriado. As palavras 'TODAY', 'NOW', 'YESTERDAY' e 'TOMORROW' são interpretadas como mostrado na Tabela 10-5.<br />
+<br />
+Tabela 10-5. Literais de data predefinidos<br />
+<br />
+<table width="100%" cellspacing="0" cellpadding="0" border="0" class="Table">
+    <tbody>
+        <tr class="Table_Header">
+            <td>Literal de data</td>
+            <td>Tipo no dialeto 3</td>
+            <td>Tipo no dialeto 1</td>
+            <td>Meaning</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'NOW'</td>
+            <td>TIMESTAMP</td>
+            <td>DATE</td>
+            <td>Data e hora do servidor que estavam em vigor no início da operação DML. 'NOW' será convertido (cast) e armazenado corretamente em campos DATE, TIME e TIMESTAMP do dialeto 3 e em campos DATE do dialeto 1. Como a variável de contexto equivalente CURRENT_TIMESTAMP, ele sempre armazena a parte de subsegundos como '.0000'. †</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'TODAY'</td>
+            <td>DATE</td>
+            <td>DATE armazenado com uma parte de horário equivalente a '00:00:00'</td>
+            <td>Data do servidor que estava em vigor no início da operação. Se a meia-noite for ultrapassada durante a operação, a data não muda. Equivalente à variável de contexto CURRENT_DATE do dialeto 3. Não é válido em campos do tipo TIME.</td>
+        </tr>
+        <tr class="Table_Row_White">
+            <td>'TOMORROW'</td>
+            <td>DATE</td>
+            <td>DATE armazenado com uma parte de horário equivalente a '00:00:00'</td>
+            <td>Data do servidor que estava em vigor no início da operação, mais 1 dia. Se a meia-noite for ultrapassada durante a operação, a data a partir da qual a data 'TOMORROW' é calculada não muda. Não é válido em campos do tipo TIME.</td>
+        </tr>
+        <tr class="Table_Row_Grey">
+            <td>'YESTERDAY'</td>
+            <td>DATE</td>
+            <td>DATE armazenado com uma parte de horário equivalente a '00:00:00'</td>
+            <td>Data do servidor que estava em vigor no início da operação, menos 1 dia. Se a meia-noite for ultrapassada durante a operação, a data a partir da qual a data 'YESTERDAY ' é calculada não muda. Não é válido em campos do tipo TIME.</td>
+        </tr>
+    </tbody>
+</table>
+<br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

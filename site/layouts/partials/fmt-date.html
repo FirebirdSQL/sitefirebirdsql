@@ -1,0 +1,11 @@
+{{- /* A date in the format of the current language.
+      Input: dict "d" (the date), "layout" (languages.<lang>.params.date_short or date_long).
+      A Go layout ("Jan 2, 2006") is used as is. ":short" and ":long" are
+      "<day> de <month> de <year>" with the month names of i18n "date.short" / "date.long" (12 names, separated by spaces). */ -}}
+{{- $out := .d.Format .layout -}}
+{{- if hasPrefix .layout ":" -}}
+  {{- /* strings.TrimPrefix PREFIX STRING */ -}}
+  {{- $months := split (i18n (printf "date.%s" (strings.TrimPrefix ":" .layout))) " " -}}
+  {{- $out = printf "%d de %s de %d" .d.Day (index $months (sub .d.Month 1)) .d.Year -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,408 @@
+---
+title: "Firebird: Recordações de Ann Harrison sobre os primórdios do InterBase"
+html_title: "Firebird: Recordações de Ann Harrison sobre os primórdios do InterBase"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Recordações de Ann Harrison sobre os primórdios do InterBase"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/ann-harrison-s-reminiscences-on-interbase-s-beginnings"
+source_format: new
+url: "/pt-br/ann-harrison-s-reminiscences-on-interbase-s-beginnings"
+translation_of: "pages/en-ann-harrison-s-reminiscences-on-interbase-s-beginnings.html"
+source_sha256: "522bafe3e496402a57cb01aeeea32d1041d2c1062a78c5b95f9c1a4671a733c2"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/historical-reference/">Referência histórica</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Recordações de Ann Harrison sobre os primórdios do InterBase</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    O InterBase começou no chuveiro. Mais precisamente, no chuveiro amplo azulejado de azul da 297 Reedy Meadow Road, Groton, Massachusetts, EUA. Foi ali, olhando pela janela do chuveiro para a mata, que Jim Starkey teve o “Eureka” que acabou se tornando o InterBase.<br /><br />A chance de escrever um banco de dados relacional levou Jim para a DEC em meados dos anos setenta, mas a sabedoria predominante dizia que só bancos de dados em rede podiam dar suporte a aplicações comerciais. Levou quatro anos para dissipar esse equívoco; nesse tempo, Jim projetou e escreveu o Datatrieve, uma linguagem de consulta relacional que rodava sobre arquivos planos e o DBMS-32. Os usuários do Datatrieve queriam mais flexibilidade, melhor controle de concorrência e transações atômicas.<br /><br />Quando a DEC finalmente aderiu à tecnologia relacional, Jim ainda estava à frente do Datatrieve, então outro grupo começou a projetar o que se tornou o Rdb. Eles debatiam o significado de “relacional” e o significado de “banco de dados”. Vasculharam a literatura e tiveram discussões maravilhosas sobre graus de consistência, predicate locking e técnicas de shadowing. Mas não começaram a escrever código.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Shadowing no chuveiro</span></strong><br /><br />Jim perdeu a paciência e começou a experimentar o shadowing, que ele via como um jeito de fornecer repeatable read sem bloquear atualizações. Então, uma manhã, no chuveiro, percebeu que as sombras também podiam evitar conflitos de atualização e desfazer transações que falhavam. O banco de dados multigeracional se revelou naquele chuveiro.<br /><br />Fascinado, Jim começou um trabalho sério no banco de dados chamado jrd. A gestão da DEC descobriu que tinha dois projetos de banco de dados relacional, o verdadeiro e o jrd. Estourou a guerra dos bancos de dados.<br /><br />Foram anos sombrios, cheios de política interna e e-mails inflamados. Jim, Don DePalma e eu decidimos que tinha de haver um caminho melhor. Ficamos sabendo que a Apollo Computer, uma empresa local de estações de trabalho, queria um banco de dados com marca própria (private label). A gestão da Apollo gostou do modelo do jrd, então Jim se mudou para o quarto de hóspedes no segundo andar e começou a programar. A capitalização inicial foi de US$ 243,50 para uma cadeira confortável e dois arquivos para sustentar a porta que servia de escrivaninha.<br /><br />Quando o contrato com a Apollo foi assinado, oito meses depois de começarmos as negociações, o dinheiro começou a entrar. Don e eu nos juntamos a Jim no quarto de hóspedes do segundo andar, muito, muito quente. Jim programava; Don escrevia os manuais; e eu fazia um pouco de tudo. Os gatos dormiam sobre os computadores, espalhando pelos e caspa de gato por dentro das máquinas. O serviço de campo da Apollo passava toda semana para aspirar tudo.<br /><br />Dave Root saiu da Apollo e se tornou o quarto fundador. Toda empresa deveria incluir um adulto são. Nós quatro transbordamos o quarto de hóspedes, e a empresa se espalhou pela varanda.<br /><br />Depois começamos a ter clientes e potenciais clientes, reuniões e correspondências. O quarto de hóspedes virou centro de cópias e sala de mala direta. A sala de estar era para conferências. Todos cozinhávamos na cozinha e comíamos na sala de jantar. A cafeteira ficava ao lado da pia do meu banheiro principal. Não trabalhávamos mais em casa: vivíamos no trabalho.<br /><br />Naquele inverno, a entrada era uma pista de luge para Saabs: gelada, cheia de curvas e ladeada por árvores. Nosso primeiro cliente fora da Apollo chegou de Santa Barbara, Califórnia, em fevereiro, e derrapou até o jardim da frente, quase de lado. Assinou o contrato mesmo assim.<br /><br />A Groton Database Systems mudou-se da casa para um escritório sobre uma lavanderia a seco. Recuperei meu banheiro.<br /><br />“Groton Database Systems” é um nome inspirado, inspirado pelo nosso fracasso em encontrar qualquer outro nome que passasse pela pesquisa de marcas. Éramos novos empreendedores ingênuos, então toda vez que pensávamos num nome, perguntávamos ao nosso advogado: “está tudo bem?”. Mais tarde descobrimos que a pergunta certa é “você conseguirá nos defender se usarmos este?”. Essa sofisticação nos permitiu mudar o nome para InterBase, mudança incentivada pela pessoa que atendia o telefone com um “Rrrrotten Database Systems”.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Conceito: simplicidade</span></strong><br /><br />O que estávamos tentando fazer? Construir um banco de dados relacional que não atrapalhasse. Um que fosse simples de instalar, exigisse pouca ou nenhuma administração e funcionasse dentro das aplicações.<br /><br />Todos nós tínhamos experiência com bancos de dados em rede: IDMS, Seed, DBMS-32. Para usar um banco de dados em rede, era preciso realmente amar ajustar, retocar, estudar e acariciar o seu banco de dados. O InterBase era para o resto de nós, que queremos seguir com nossos trabalhos de verdade.<br /><br />A arquitetura multigeracional — o “Eureka” do shadowing de Jim — eliminou problemas em que outros bancos de dados tropeçavam. Um leitor podia criar um relatório grande e consistente enquanto outros continuavam atualizando os mesmos dados. O rollback de transação era simples; até a recuperação de falhas era automática.<br /><br />A recuperação de falhas era essencial, porque rodávamos a empresa no InterBase: contabilidade, vendas, gestão de código, tudo. Falhas elétricas eram comuns: por circuitos sobrecarregados, por tempestades de agosto e por desligar acidentalmente uma máquina tropeçando no cabo de energia. A recuperação do banco de dados era tão importante para nós quanto para qualquer um de nossos clientes.<br /><br />O InterBase era um bom produto e a maioria dos nossos clientes ficava muito satisfeita. A empresa cresceu para sete pessoas e se expandiu por mais duas suítes sobre a antiga lavanderia a seco, agora uma loja de rosquinhas. Nossa seguradora não gostava nada da loja de rosquinhas, mas o cheiro era melhor que o da lavanderia.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Um encanto único</span></strong><br /><br />O espaço tinha um encanto todo seu. Em alguns pontos, o piso afundava de forma alarmante e rangeva se alguém pisasse nele. Nenhum dos cantos era reto. Tínhamos tantos computadores — e, claro, os computadores antigos eram muito maiores e mais quentes que as máquinas de hoje — que rodávamos os condicionadores de ar o ano inteiro. Na primavera e no outono eles gelavam, então mantínhamos alguns secadores de cabelo por perto para derreter o gelo e voltar a nos refrescar.<br /><br />Depois de alguns meses de inverno, a companhia de gás nos enviou uma conta estimada de US$ 350. Nossas contas tinham ficado entre um e dois dólares, porque aquecíamos o espaço com computadores em vez de gás. A Mass Gas tinha certeza de que estávamos roubando dela. Trocaram o medidor duas vezes e continuavam obtendo leituras absurdamente baixas. Por fim, o leitor de medidores subiu até nosso escritório e concordou que os computadores produziam muito calor.<br /><br />Brigávamos com departamentos de compras e contas a pagar porque nossos clientes em geral eram grandes empresas, sem hábito de lidar com empresas muito pequenas. Algumas só podiam pagar a renovação do suporte se enviássemos uma caixa com uma lista de materiais rotulada “renovação de suporte”. Não faço ideia de como essas empresas dobravam suas regras para pagar contas de telefone.<br /><br />Um dos nossos clientes era uma subseção obscura do serviço de alimentação do exército dos EUA. Seus programadores queriam um curso de treinamento. Alugamos uma sala de conferências num hotel local e nos arrumamos para parecer presentáveis. Os dois homens chegaram com o pagamento do curso em traveler's checks, traveler's checks estrangeiros. Não queriam falar do aplicativo deles, nem sequer do papel que desempenhavam em alimentar o exército. Provavelmente nenhum.<br /><br />Parecer presentável não era algo que fizéssemos com frequência ou com destreza. Don acabou convencendo Jim de que nossos utilitários deveriam estar “vestidos para o sucesso”: os nomes Dudley (o utilitário de DDL), Burp (programa de backup e restore) e Alice (todo o resto) tinham de sair. Quando esperávamos visitantes, fazíamos um esforço, mas ele não ia muito fundo. Um gerente de banco veio conversar sobre um empréstimo de equipamentos que eu tentava negociar. Alguma mente brilhante apontou todos aqueles computadores, nenhum com mais de dois anos, “e cada um deles obsoleto”. Enfim, havia outros bancos.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">“Suporte crítico”</span></strong><br /><br />O suporte era uma parte crítica do nosso negócio; quando uma empresa compra um banco de dados, investe muito mais do que o custo do software. O boca a boca era nossa melhor publicidade, e trabalhávamos para ajudar os clientes a ter sucesso. A maioria das perguntas era resolvida por telefone.<br /><br />Então uma grande empresa aeroespacial da Califórnia teve um problema que não conseguíamos diagnosticar à distância. Registros desapareciam do banco de dados, aleatoriamente, mas com muita frequência. O engenheiro tinha certeza de que não era o programa dele; disse que apostaria a própria vida nisso. Jim voou para lá com um kit de fontes, montou um sistema de debug e rastreou o problema até um delete statement. Aquela empresa se tornou uma grande cliente, apesar da opinião do departamento de compras de que éramos pequenos e pouco confiáveis.<br /><br />Uma empresa como a InterBase poderia surgir hoje? Provavelmente não; certamente não uma empresa que construísse um banco de dados relacional. As expectativas subiram enquanto os preços caíam. Em 1986, conseguíamos vender um banco de dados com algumas ferramentas de linha de comando por milhares de dólares por assento. Hoje, os clientes esperam uma suíte de ferramentas de design, ferramentas de análise, ferramentas RAD e ferramentas de gestão, tudo com GUIs bem projetadas. E esperam pagar menos de cem dólares por assento.<br /><br />O InterBase cresceu por cinco anos com as suas próprias receitas, o que nos deu alguma experiência de negócios antes de enfrentarmos investidores. Embora o mercado seja muito maior, chamar a atenção de clientes suficientes para evitar a fome exige um orçamento grande. Começar sem investimento — ou sem um grande fundo fiduciário — simplesmente não é viável hoje. Mesmo assim, empresas com recursos financeiros iam melhor que as empresas financiadas apenas com recursos próprios.<br /><br />A Sybase foi fundada poucos dias depois da Groton Database Systems, com dezenas de milhões em capital de risco. Elas ganharam mais espaço na imprensa e venderam mais software. Mas nós nos divertimos muito. Pura sorte, suponho.<br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

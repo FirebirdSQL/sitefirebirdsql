@@ -37,6 +37,21 @@ Only pages that came from the CMS (`site/content/pages/`) are different:
 
 In the examples below, "edit the CMS page `<file>.html`" means the file from this table.
 
+## Translations (Portuguese)
+
+A page that exists in `site/content-pt-br/` with the same file name is its Portuguese
+version. If you change an English page, refresh and re-check the translation:
+
+```
+python tools/pt_br/prepare.py --refresh site/content-pt-br/<same file name>
+python tools/pt_br/check.py <same file name>
+```
+
+`check.py` reports `source: the English page changed` until the running text of the
+translation is updated. The rules, the glossary and the full tool reference are in
+[docs/pt-br-translation.md](pt-br-translation.md). Most pages are not translated (by scope);
+nothing needs to be done for them.
+
 A standalone HTML article (own `<html>`, `<style>`, no site menu) gets the site header, menu and footer this way.
 The URL stays the same:
 

@@ -4,17 +4,17 @@
             <div class="row align-items-center">
                 <div class="col-lg-5 col-md-5">
                     <div class="logo">
-                        <a href="/">
+                        <a href="{{ site.Home.RelPermalink }}">
                             <img src="/img/site/logo-firebird-black.png" alt="">
                         </a>
                     </div>
                 </div>
                 <div class="col-lg-7 col-md-7">
                     <div class="header-search">
-                        <form action="/en/search/" method="get" role="search">
+                        <form action="{{ site.Params.search_url }}" method="get" role="search">
                             <div class="input-box">
-                                <input type="search" placeholder="What are you looking for?" name="q" aria-label="Search">
-                                <button type="submit">Search</button>
+                                <input type="search" placeholder="{{ i18n "search.placeholder" }}" name="q" aria-label="{{ i18n "search.aria" }}">
+                                <button type="submit">{{ i18n "search.button" }}</button>
                             </div>
                         </form>
                     </div>
@@ -29,32 +29,16 @@
                     <div class="col-lg-12 col-sm-3 col-3">
                         <div class="header-menu header-menu-style-2 d-flex justify-content-between align-items-center">
                             <div class="stellarnav">
-                                <ul>    
-                                                                            <li>
-                                                                                            <a href="/en/start/" class="{{ if eq $.Params.menu_active "/en/start/" }}active{{ end }}">Home</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/firebird-rdbms/" class="{{ if eq $.Params.menu_active "/en/firebird-rdbms/" }}active{{ end }}">Documentation</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/server-packages/" class="{{ if eq $.Params.menu_active "/en/server-packages/" }}active{{ end }}">Downloads</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/community/" class="{{ if eq $.Params.menu_active "/en/community/" }}active{{ end }}">Community</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/support/" class="{{ if eq $.Params.menu_active "/en/support/" }}active{{ end }}">Support</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/development/" class="{{ if eq $.Params.menu_active "/en/development/" }}active{{ end }}">Development</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/certification/" class="{{ if eq $.Params.menu_active "/en/certification/" }}active{{ end }}">Certification</a>
-                                                                                    </li>
-                                                                            <li>
-                                                                                            <a href="/en/shop/" class="{{ if eq $.Params.menu_active "/en/shop/" }}active{{ end }}">Shop</a>
-                                                                                    </li>
-                                    
+                                {{- /* Links and labels: languages.<lang>.menus.header in hugo.toml.
+                                      Active item: the one whose URL is in the page's menu_active. */ -}}
+                                {{- $active := "" -}}
+                                {{- with .Params.menu_active -}}{{- $active = strings.TrimSuffix "/" . -}}{{- end -}}
+                                <ul>
+{{- range site.Menus.header }}
+                                    <li>
+                                        <a href="{{ .URL }}" class="{{ if eq $active (strings.TrimSuffix "/" .URL) }}active{{ end }}">{{ .Name }}</a>
+                                    </li>
+{{- end }}
                                 </ul>
                             </div><!-- .stellarnav -->
                             <div class="header-right-section d-flex align-items-center">
@@ -63,10 +47,20 @@
                                     <a href="https://www.linkedin.com/company/firebird-foundation-firebirdsql" target="_blank"><i class="fab fa-linkedin"></i></a>
                                     <a href="https://www.youtube.com/SQLFirebird" target="_blank"><i class="fab fa-youtube"></i></a>
                                 </div>
+                                {{- /* Language selector (nice-select). Current language: shown, not selectable.
+                                      Other language: the translation of this page, or its home page when there is none.
+                                      The change handler is below; most CMS pages also have it inline in their body. */ -}}
                                 <div class="language-select-menu nice-select-item">
                                     <select id="languageSelect">
-                                                                                                                                    <option data-display="English" selected disabled>English</option>
-                                                                                    
+{{- range $s := hugo.Sites }}
+{{- if eq $s.Language.Lang site.Language.Lang }}
+                                        <option data-display="{{ $s.Language.Label }}" selected disabled>{{ $s.Language.Label }}</option>
+{{- else }}
+{{- $url := $s.Home.RelPermalink -}}
+{{- range $.Translations -}}{{- if eq .Language.Lang $s.Language.Lang -}}{{- $url = .RelPermalink -}}{{- end -}}{{- end }}
+                                        <option value="{{ $url }}" data-display="{{ $s.Language.Label }}">{{ $s.Language.Label }}</option>
+{{- end }}
+{{- end }}
                                     </select>
                                 </div>
                             </div>
@@ -77,3 +71,10 @@
         </div>
     </div>
 </header>
+<script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>

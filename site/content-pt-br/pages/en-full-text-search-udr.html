@@ -1,0 +1,464 @@
+---
+title: "Firebird: UDR de busca de texto completo"
+html_title: "Firebird: UDR de busca de texto completo"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "UDR de busca de texto completo"
+menu_active: "/pt-br/server-packages/"
+source_url: "/pt-br/full-text-search-udr/"
+source_format: new
+url: "/pt-br/full-text-search-udr/"
+translation_of: "pages/en-full-text-search-udr.html"
+source_sha256: "05bff455af5f013405ee002114a98f2449d0bb030ecff985d3f3731fb3668186"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/downloads/">Downloads</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/other-downloads/">Outros downloads</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">UDR de busca de texto completo</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Usuários do Firebird 3, 4 e 5 podem usar a biblioteca gratuita e de código aberto <a href="https://github.com/IBSurgeon/lucene_udr">IBSurgeon FTS UDR library</a> para implementar procedimentos e funções de busca de texto completo para o Firebird SQL, executando-as em consultas SQL, usando os recursos poderosos do motor de busca Lucene.</p>
+
+<p>A UDR é baseada no Lucene++, a implementação em C++ do motor de busca Lucene, para obter a busca mais rápida com recursos genuínos de busca de texto completo. Esta UDR é <strong>100% gratuita e de código aberto</strong>, com licença LGPL.</p>
+
+<p>Estão disponíveis versões para Windows e Linux: para o Windows temos binários prontos para uso e, para o Linux, é necessário compilar a UDR para que funcione na distribuição específica (temos instruções de compilação simples).</p>
+
+<p>A biblioteca é desenvolvida com o financiamento da IBSurgeon.</p>
+
+<h2>Baixar e instalar o Full Text Search UDR para Firebird</h2>
+
+<p dir="auto">Para instalar a Lucene UDR, você precisa:</p>
+
+<ol dir="auto">
+	<li>Descompacte o arquivo zip com as bibliotecas dinâmicas no <code>plugins/udr</code> diretório</li>
+	<li>Execute o script <a href="https://github.com/IBSurgeon/lucene_udr/blob/main/sql/fts%24install.sql">fts$install.sql</a><br />
+	para registrar procedimentos e funções em um banco de dados indexado. Para bancos de dados do 1º dialeto SQL, use o script <a href="https://github.com/IBSurgeon/lucene_udr/blob/main/sql/fts%24install_1.sql">fts$install_1.sql</a></li>
+</ol>
+
+<p dir="auto">Você pode baixar compilações prontas para o Windows OS usando os links:</p>
+
+<ul dir="auto">
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/LuceneUdr_Win_x64.zip">LuceneUdr_Win_x64.zip</a></li>
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/LuceneUdr_Win_x86.zip">LuceneUdr_Win_x86.zip</a></li>
+</ul>
+
+<p dir="auto">No Linux, você pode compilar a biblioteca você mesmo.</p>
+
+<p dir="auto">Baixe o banco de dados de demonstração, para o qual os exemplos foram preparados, usando os seguintes links:</p>
+
+<ul dir="auto">
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/fts_demo_3.0.zip">fts_demo_3.0.zip</a> - banco de dados para o Firebird 3.0;</li>
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/fts_demo_4.0.zip">fts_demo_4.0.zip</a> - banco de dados para o Firebird 4.0 e 5.0.</li>
+</ul>
+
+<p dir="auto">A documentação em inglês e russo está disponível nos links:</p>
+
+<ul dir="auto">
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/lucene-udr.pdf">lucene-udr.pdf</a>; (em inglês)</li>
+	<li><a href="https://github.com/IBSurgeon/lucene_udr/releases/download/1.2/lucene-udr-rus.pdf">lucene-udr-rus.pdf</a>. (em russo)</li>
+</ul>
+
+<p>Obtenha a versão mais recente no GitHub: <a href="https://github.com/IBSurgeon/lucene_udr">https://github.com/IBSurgeon/lucene_udr</a></p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Downloads</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/server-packages/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Pacotes do servidor</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-5-0-4/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 5.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-4-0-7/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 4.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-3-0-14/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird 3.0</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/docker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Imagens Docker</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/snapshot-builds/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Builds snapshot</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/discontinued-versions/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Versões descontinuadas</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/connectivity/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Conectividade</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver JDBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Provedor .NET</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/additional-downloads/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Downloads adicionais</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver Python</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver ODBC</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Driver PHP</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dwn/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/sphinx-full-text-search/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Outros downloads</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/full-text-search-udr/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> UDR de busca de texto completo</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sphinx-full-text-search/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Busca de texto completo com Sphinx</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-tools/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Ferramentas e drivers de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

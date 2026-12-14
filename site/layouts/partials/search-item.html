@@ -1,0 +1,19 @@
+{{- /* One page of the search index (index.json). Input: the page.
+      Returns a dict (title, url, summary, content), or nothing for pages with search_exclude. */ -}}
+{{- $out := "" -}}
+{{- if not (or .Params.search_exclude (not .RelPermalink)) -}}
+  {{- $html := .Content -}}
+  {{- $html = replaceRE `(?is)<(script|style)\b.*?</(script|style)>` " " $html -}}
+  {{- $html = replaceRE `(?is)<nav aria-label="breadcrumb">.*?</nav>` " " $html -}}
+  {{- /* Drop share links, prev/next news and the sidebar: they are the same on every page. */ -}}
+  {{- $html = replaceRE `(?s)<div class="(post-tags|all-post-sidebar)">.*$` " " $html -}}
+  {{- $text := $html | plainify | htmlUnescape -}}
+  {{- $text = replaceRE `\s+` " " $text | strings.TrimSpace -}}
+  {{- $title := strings.TrimPrefix "Firebird: " .Title -}}
+  {{- $summary := .Params.summary | default .Params.description -}}
+  {{- /* The generic description in the languages of the site: use an excerpt of the text instead. */ -}}
+  {{- $generic := slice (i18n "meta.generic_description") "Firebird SQL: The true open-source relational database" -}}
+  {{- if or (not $summary) (in $generic $summary) -}}{{- $summary = truncate 180 "" $text | htmlUnescape -}}{{- end -}}
+  {{- $out = dict "title" $title "url" .RelPermalink "summary" $summary "content" (truncate 1500 "" $text | htmlUnescape) -}}
+{{- end -}}
+{{- return $out -}}

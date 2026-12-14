@@ -1,0 +1,408 @@
+---
+title: "Firebird: Como instalamos o InterBase 6 no Red Hat 6.2 e 7"
+html_title: "Firebird: Como instalamos o InterBase 6 no Red Hat 6.2 e 7"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Como instalamos o InterBase 6 no Red Hat 6.2 e 7"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/how-we-installed-interbase-6-on-red-hat-6-2-7"
+source_format: new
+url: "/pt-br/how-we-installed-interbase-6-on-red-hat-6-2-7"
+translation_of: "pages/en-how-we-installed-interbase-6-on-red-hat-6-2-7.html"
+source_sha256: "30740eb3db261ba4340467c2f2dec94bf6efb04f1d2cd08ad4328dfb7c4b5029"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/third-party-docs-and-articles/">Documentação e artigos de terceiros</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Como instalamos o InterBase 6 no Red Hat 6.2 e 7</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <a href="mailto:zamana@zip.net">C. R. Zamana</a> e outros descrevem como fizeram suas instalações do IB 6<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Red Hat 6.2</span></strong><br /><br />Instalar o IB no Linux é muito fácil, ou, pelo menos, se comparado ao Oracle  <br /><br />Bem, esta é a Minha Instalação (TM):<br /><br />Faça login como "root".<br />   <ol><li>Crie o usuário/grupo "interbase"</li><li>Instale o pacote:</li></ol><div style="margin-left: 80px;">rpm -ivh InterBaseSS_...</div><ol start="3"><li>Adicione o "/opt/interbase/bin" ao seu PATH (no /etc/profile, por exemplo)</li><li>Adicione o "localhost" ao seu /etc/hosts.equiv (crie-o se necessário)</li><li>Altere a propriedade (ownership) da sua instalação do IB:</li></ol><div style="margin-left: 40px;">chown -R interbase.interbase /opt/interbase</div><ol start="6"><li>Adicione a seguinte linha ao seu /etc/rc.d/rc.local para que o IB seja executado quando você reiniciar sua máquina:</li></ol><div style="margin-left: 80px;">/bin/su - interbase -c&quot;/opt/interbase/bin/ibmgr -start &gt; /dev/null&quot;</div><ol start="7"><li>Aproveite.</li></ol><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Red Hat 7</span></strong><br /><br />Notas extras publicadas no grupo de notícias por <a href="mailto:jakel@ecweb.cl">Jos&eacute; Antonio Akel S</a>, encaminhadas por Frank Schlottmann-Gödde:<br /><br />Aqui estão todas as dicas para fazê-lo funcionar no Red Hat 7:<br /><br />   <ol><li>Primeiro, você tem que instalar uma versão mais antiga da libncurses: libncurses.so.3 Você pode obtê-la de uma máquina mais antiga com RedHat 6.x, ou do site de FTP do RedHat.</li><li>Instale a atualização do glibc. Você pode baixá-la também do site de FTP do RedHat.</li><li>Se você estiver instalando o Classic Server: como o RedHat 7 vem com xinetd em vez de inetd, você precisa adicionar o arquivo</li></ol><div style="margin-left: 80px;">/etc/xinetd.d/ibase<br />&nbsp;</div><div style="margin-left: 40px;">e colocar as seguintes linhas nele:</div><div style="margin-left: 80px;"><span style="font-family: Courier New;">----Start--------<br />service gds_db<br />{<br />socket_type     = stream             wait            = no<br />user            = root<br />server          = /usr/local/sbin/gds_inet_server<br />log_on_failure  += USERID<br />}<br />----End---------</span></div><ol start="4"><li>Se você estiver instalando o Super Server:</li></ol><div style="margin-left: 80px;">reinicie o xinetd (/etc/init.d/xinted restart)</div><ol start="5"><li>Adicione a linha "localhost" ao arquivo "/etc/hosts.equiv". Se o arquivo não existir, crie-o.</li><li>Inicie o servidor fazendo</li></ol><div style="margin-left: 80px;">/opt/interbase/bin/ibguard &amp;</div><ol start="7"><li>Para conectar, você deve verificar se está usando o usuário/senha corretos:</li></ol><div style="margin-left: 80px;">/opt/interbase/bin/isql 'calama://database/dbecweb.gdb' -u sysdba -p masterkey<br />&nbsp;</div><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">MAIS NOTAS SOBRE A INSTALAÇÃO COM xinetd</span></strong><br /><br />Mark O'Donohue, um dos administradores do Firebird, enviou um e-mail para <a href="http://www.interbase2000.org/Ivo.Panacek@regionet.cz">Ivo Panacek (Tchecoslováquia)</a> e Ivo enviou alguns scripts do xinetd para o Redhat 7.0, com permissão para usá-los no projeto Firebird. Você pode obtê-los acessando as notas em <a href="http://tracker.firebirdsql.org" target="_blank">lista de relatórios de bugs do Firebird, Bug #12433</a>.<br /><br />Em resumo, o xinetd e o inetd armazenam as entradas de configuração em LUGARES DIFERENTES... Ivo escrEve: Estou migrando para o 7.0 nas minhas estações de trabalho (casa+escritório) principalmente porque a minha placa de vídeo (Matrox G400 em ambas) funciona MUITO melhor no XFree4.0.1.<br /><br />A diferença entre o inetd e o xinetd é simples: as entradas não são apenas linhas no /etc/inetd.conf, mas arquivos no diretório /etc/xinet.d. Assim, a vida com o xinetd é mais simples. Você só precisa adicionar dois arquivos no lugar adequado e o rpm --erase os remove por si só. Sem patch nas seções %post e %postun. Talvez fosse melhor criar RPMs separados para o RedHat 6.x e para o RedHat 7.x.<br /><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

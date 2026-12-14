@@ -1,10 +1,11 @@
 {{ define "main" }}
+{{- $content := .Content -}}
 {{- if .IsHome -}}
   {{- /* Markdown news go on top of the home page news block. */ -}}
   {{- $mark := `<div class="news-item d-flex flex-column flex-md-row mb-4 pb-4 border-bottom">` -}}
   {{- $items := partial "md-news.html" (dict "fmt" "home" "cms" .Content) -}}
-  {{- replace .Content $mark (print $items $mark) 1 | safeHTML -}}
-{{- else -}}
-{{ .Content }}
+  {{- $content = replace .Content $mark (print $items $mark) 1 -}}
 {{- end -}}
+{{- /* On translated pages the links go to the translation when it exists (partials/lang-links.html). */ -}}
+{{- partial "lang-links.html" (dict "html" $content) | safeHTML -}}
 {{ end }}

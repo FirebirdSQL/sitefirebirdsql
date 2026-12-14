@@ -1,0 +1,408 @@
+---
+title: "Firebird: Escrevendo UDFs para InterBase"
+html_title: "Firebird: Escrevendo UDFs para InterBase"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Escrevendo UDFs para InterBase"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/writing-udfs-for-interbase"
+source_format: new
+url: "/pt-br/writing-udfs-for-interbase"
+translation_of: "pages/en-writing-udfs-for-interbase.html"
+source_sha256: "edb29bf71552164cdf513afc834e96b7996e4d8e635593fd9cde03d4c32b8696"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/third-party-docs-and-articles/">Documentação e artigos de terceiros</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Escrevendo UDFs para InterBase</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Gregory Deatz compartilha seu conhecimento especializado em escrever funções definidas pelo usuário (UDFs) para o InterBase<br />(Artigo apresentado na Borland Developers' Conference, San Diego, julho de 2000)<br /><ul><li><a href="#introduction" name="top">Introdução</a><ul><li>O que é uma UDF?</li><li>Por que escrevê-las?</li><li>Algumas coisas a fazer, outras a evitar</li></ul></li><li><a href="#writing_udfs_in_delphi_for_windows_platforms">Escrevendo UDFs em Delphi para plataformas Windows</a><ul><li>Inicie um projeto Delphi</li><li>Crie uma nova unit para suas funções</li><li>Crie uma rotina de módulo</li><li>Compile, use</li><li>E quanto a strings e datas?</li><li>Vamos construir uma rotina "Left"</li><li>Vamos construir algumas rotinas de data</li></ul></li><li><a href="#writing_udfs_for_linux_unix_platforms">Escrevendo UDFs para plataformas Linux/Unix</a><ul><li>Crie um arquivo C</li><li>Crie a rotina de módulo</li><li>Compile, use</li></ul></li><li><a href="#conclusions">Conclusões </a></li></ul><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="introduction"></a>Introdução</span></strong><br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">O que é uma UDF?</span></strong><br /><br />Uma função definida pelo usuário (UDF) no InterBase é simplesmente uma função escrita em qualquer linguagem de programação que é compilada em uma biblioteca compartilhada. Em plataformas Windows, bibliotecas compartilhadas são comumente chamadas de bibliotecas de vínculo dinâmico (DLLs).<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Por que escrevê-las?</span></strong><br /><br />Afinal, stored procedures podem realizar bastante coisa por si só.<br /><br />A verdade é que o InterBase não vem com um conjunto muito rico de funções internas. Algumas funções comuns que estão faltando são <em>modulo </em>rotinas de aritmética, formatação de ponto flutuante, manipulação de datas e manipulação de strings.<br /><br />Por acaso, linguagens de programação como Delphi e C podem produzir código incrivelmente rápido para fazer aritmética de módulo e outras rotinas variadas de processamento de datas, formatação de ponto flutuante e manipulação de strings.<br /><br />Também é um fato bem conhecido que escrever UDFs é uma tarefa insanavelmente fácil; no entanto, o criador de DLLs/bibliotecas compartilhadas inexperiente pode ficar inseguro e desconfortável com alguns dos requisitos...<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Algumas coisas a fazer, outras a evitar</span></strong><br /><br />Antes de começarmos a passar por alguns exemplos de escrita de UDFs, vamos falar sobre o que você deve fazer e o que <em>não deve</em> fazer.<br /><br />Depois que você pega o jeito de escrever UDFs, provavelmente pensará que um mundo inteiro de extensibilidade do InterBase se abriu para você por meio das UDFs.<br /><br />Por um lado, abriu... Os mecanismos para invocar UDFs são bastante simples e, como uma UDF é simplesmente uma rotina escrita em sua linguagem de programação favorita, você pode fazer praticamente qualquer coisa, certo?<br /><br />Bem, sim e não... Uma coisa que você não pode fazer com UDFs: você não pode passar <span style="font-family: Courier New;">NULLs</span> para elas. Da mesma forma, uma UDF não pode retornar um <span style="font-family: Courier New;">NULL </span>valor. Além disso, uma UDF não funciona dentro do contexto de uma transação. Ou seja, informações no nível de transação não podem ser passadas a uma UDF e, portanto, uma UDF não consegue "voltar" ao banco de dados.<br /><br />Mais ou menos. Uma UDF <em>pode </em>estabelecer uma nova conexão com o banco de dados e iniciar outra transação se assim desejar, mas é aqui que chegamos às "coisas a fazer e a evitar", não aos "impossíveis".<br /><br />Quando você escreve UDFs, deve seguir estas duas regras simples:<br />    <ul><li>Uma UDF deve ser uma função <em>simples e </em>rápida.</li><li>Uma UDF <em>não </em>deve tentar afetar diretamente o estado do banco de dados.</li></ul>O que isso significa?<br /><br />Bem, uma função que corta uma string, faz aritmética de módulo, faz aritmética de datas sofisticada ou avalia aspectos de datas — todas são funções <em>simples e </em>simples e rápidas. São bons exemplos de candidatas a UDF.<br /><br />Agora, uma função que se conecta a um banco de dados e insere, exclui ou atualiza dados é provavelmente uma <em>má ideia</em>. Uma função que lança um programa que executa uma série de tarefas complexas é provavelmente uma <em>má ideia</em>. Por quê? Simplesmente porque esses tipos de funções podem impedir um banco de dados de (a) fazer coisas transacionais ou (b) pior ainda, podem danificar significativamente o desempenho do seu servidor: assim que uma UDF é chamada, a thread que a chamou bloqueia até que a UDF retorne.<br /><br />Lembre-se, é claro, de que estas são <em>diretrizes gerais</em>. Seu caso de negócio específico pode ditar a necessidade de fazer algo que é <em>geralmente ruim</em> porque no seu caso isso é <em>especificamente </em>bom, meio que como um paciente de glaucoma fumando... Ok, vamos voltar ao assunto.<br /><br />Vamos ao cerne da discussão, agora!<br /><br /><a href="#top">voltar ao topo</a><br /><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="writing_udfs_in_delphi_for_windows_platforms"></a>Escrevendo UDFs em Delphi para plataformas Windows</span></strong><br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Inicie um projeto Delphi</span></strong><br /><br />Inicie um projeto DLL do Delphi (um tipo especial de projeto, quando você clica "F"ile "N"ew).<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Crie uma nova unit para suas funções</span></strong><br /><ul><li>Agora, faça "F"ile, "N"ew... UNIT.</li><li>Pode ser sábio fazer um Save All neste ponto... coloque seu projeto onde você achar um bom lugar...</li></ul><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Crie uma rotina de módulo</span></strong><br /><br />Na unit recém-criada:<br /><ul><li>Declare a rotina na seção interface:</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">function Modulo(var i, j: Integer): Integer; cdecl; export;</span></div><ul><li>Implemente a rotina na seção implementation</li></ul>            <div style="margin-left: 40px;"><span style="font-family: Courier New;">function Modulo(var i, j: Integer): Integer;<br />            begin<br />              </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">if (j = 0) then<br />                </span></div><div style="margin-left: 120px;"><span style="font-family: Courier New;">result := -1 // just check the boundary condition, and<br />                             // return a reasonably uninteresting answer.</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">              else<br />                </span></div><div style="margin-left: 120px;"><span style="font-family: Courier New;">result := i mod j;<br />            </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;<br /><br /></span></div><div style="margin-left: 40px;">&nbsp;</div>No código-fonte do projeto recém-criado:<br /><ul><li>Digite o seguinte imediatamente antes do "begin end.":</li></ul>          <div style="margin-left: 40px;"><span style="font-family: Courier New;">exports<br />                Modulo;<br /><br /></span></div><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Compile, use</span></strong><br />    <br />Então, compile o projeto, e você agora tem uma DLL funcional.<br /><br />Agora, só vou mencionar isso uma vez: a maneira mais simples de fazer o InterBase encontrar a DLL apropriadamente é copiá-la para o diretório UDF sob a instalação do InterBase, que pode ser:<br /><div style="margin-left: 40px;"><span style="font-family: Courier New;">      c:\Program Files\Borland\IntrBase\UDF.</span></div><div><br />Para usar a UDF.... faça o seguinte:</div><ul><li>Conecte-se a um banco de dados novo ou existente usando o ISQL.</li><li>Digite o seguinte:</li></ul>                      <div style="margin-left: 80px;"><span style="font-family: Courier New;">declare external function f_Modulo<br />              </span></div><div style="margin-left: 120px;"><span style="font-family: Courier New;">integer, integer<br />              returns<br />              integer by value<br />              entry_point 'Modulo' module_name 'dll name minus &quot;.dll&quot;';</span></div>          <ul><li>Confirme (commit) suas mudanças.</li><li>Agora teste...</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">            select f_Modulo(3, 2) from rdb$database<br /><br /></span></div>Ufa! Isso foi realmente fácil, não foi?<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">E quanto a strings e datas?</span></strong><br /><br />E quanto a elas, afinal? Uma string e uma data não são consideradas valores "escalares" no linguajar do InterBase, então deve-se ter cuidado especial ao retornar seus valores ao InterBase.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Vamos construir uma rotina "Left"</span></strong><br /><br /><strong>Questões de alocação de memória</strong><br /><ul><li>Se você tem o IB 5.1 ou anterior, então digite a seguinte declaração na seção interface da sua unit:</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">      function malloc(Bytes: Integer): Pointer; cdecl; external 'msvcrt.dll';</span></div>    <ul><li>Se você tem o InterBase 5.5 ou mais novo, então você realmente não precisa desse pedaço de mágica de codificação. Em vez disso, certifique-se de que o arquivo<span style="font-family: Courier New;"> ib_util.pas</span> está no caminho de busca do seu compilador, e que <span style="font-family: Courier New;">ib_util.dll</span> está no seu caminho de busca real.</li></ul><div style="margin-left: 40px;">A maneira mais simples de fazer isso é colocar<br />&nbsp;</div>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">c:\Program Files\InterBase Corp\InterBase\include</span><br />&nbsp;</div><div style="margin-left: 40px;">no caminho de busca de bibliotecas do Delphi. Depois, copie<br />&nbsp;</div><div style="margin-left: 40px;"><span style="font-family: Courier New;">      c:\Program Files\InterBase Corp\InterBase\lib\ib_util.dll</span></div>      <div style="margin-left: 40px;"><br />para o seu diretório de sistema do Windows (tipicamente <span style="font-family: Courier New;">c:\Windows\System</span>).</div><ul><li>Depois, coloque<span style="font-family: Courier New;"> ib_util.pas</span> na cláusula uses da sua seção interface.</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">uses<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">...,<br />        ib_util;</span></div><br />De onde vêm todos esses detalhes estranhos de alocação de memória? Por que não posso simplesmente alocar memória com AllocMem, ou algo assim? A resposta simples é: você não pode, então não pergunte! A resposta mais complicada é que todo compilador usa seus próprios algoritmos favoritos para gerenciar a memória que lhe foi dada pelo SO. Por exemplo, o MSVC gerencia memória de forma diferente do Delphi. Adivinhe? O IB é compilado com MSVC. Na versão anterior à 5.5, você tem de se vincular diretamente à DLL do MS VC Run-time e, depois da 5.5, o InterBase dá a você uma chamada IB para tornar isso possível. Então, vamos continuar construindo uma função de string!<br /><br /><strong>Construindo a função</strong><br /><ul><li>Na seção interface da unit recém-criada, digite a seguinte declaração:</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">      function Left(sz: PChar; Cnt: Integer): PChar; cdecl; export;</span></div><ul><li>Na seção implementation da unit, digite:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">(* Return the Cnt leftmost characters of sz *)<br />      function Left(sz: PChar; var Cnt: Integer): PChar;<br />      var<br /></span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">        i: Integer;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">begin</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">        if (sz = nil) then<br /></span></div><div style="margin-left: 120px;"><span style="font-family: Courier New;">          result := nil<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">else begin</span></div><div style="margin-left: 120px;"><span style="font-family: Courier New;">          i := 0;<br />          while ((sz[i] &lt;&gt; #0) and (i &lt; cnt)) do Inc(i);<br />          result := ib_util_malloc(i+1);<br />          Move(sz[0], result[0], i);<br />          result[i] := #0;<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">end;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;</span></div><ul><li>No código-fonte do seu projeto, na seção "exports", digite:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">exports<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">Modulo,<br />        Left;</span></div><ul><li>Agora, compile o projeto novamente...</li><li>Agora, para usar a rotina, vá ao ISQL, reconecte-se ao banco de dados que você usou acima e digite:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">declare external function f_Left<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">cstring(64), integer<br />        returns cstring(64) free_it<br />        entry_point 'Left' module_name 'dll name minus &quot;.dll&quot;';</span></div><ul><li>E teste...</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">      select f_Left('Hello', 3) from rdb$database</span></div><br />Ainda bem simples, hein?<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Vamos construir algumas rotinas de data</span></strong><br /><ul><li>No InterBase 6, três tipos "date" diferentes têm suporte, <span style="font-family: Courier New;">DATE</span>, <span style="font-family: Courier New;">TIME</span>, e <span style="font-family: Courier New;">TIMESTAMP</span>. Para aqueles familiarizados com o InterBase 5.5 e anteriores, o <span style="font-family: Courier New;">TIMESTAMP </span>tipo de dados é exatamente o equivalente ao <span style="font-family: Courier New;">DATE </span>da versão 5.5.</li><li>Para "decodificar" e "codificar" esses tipos em algo significativo para o seu programa Delphi, você precisa de uma "pequena" quantidade de informações sobre a API do InterBase. Na sua unit, coloque o seguinte código:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">interface<br />      ...<br />      type<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">TM = record<br />          tm_sec : integer;   // Seconds<br />          tm_min : integer;   // Minutes<br />          tm_hour : integer;  // Hour (0--23)<br />          tm_mday : integer;  // Day of month (1--31)<br />          tm_mon : integer;   // Month (0--11)<br />          tm_year : integer;  // Year (calendar year minus 1900)<br />          tm_wday : integer;  // Weekday (0--6) Sunday = 0)<br />          tm_yday : integer;  // Day of year (0--365)<br />          tm_isdst : integer; // 0 if daylight savings time is not in effect)<br />        </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">        PTM             = ^TM;<br /><br />        ISC_TIMESTAMP = record<br />          </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">timestamp_date : Long;<br />          timestamp_time : ULong;<br />        </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">        PISC_TIMESTAMP = ^ISC_TIMESTAMP;<br /><br />      implementation<br />      ...<br />      procedure isc_encode_timestamp  (tm_date                    : PTM;<br />                                       </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">ib_date                    : PISC_TIMESTAMP);<br />                                      stdcall; external IBASE_DLL;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">procedure isc_decode_timestamp  (ib_date: PISC_TIMESTAMP;</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">                                       tm_date: PTM);<br />                                      stdcall; external IBASE_DLL;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">      procedure isc_decode_sql_date   (var ib_date: Long;<br />                                       </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">tm_date: PTM);<br />                                      stdcall; external IBASE_DLL;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">procedure isc_encode_sql_date   (tm_date: PTM;</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">var ib_date: Long);<br />                                      stdcall; external IBASE_DLL;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">                                             procedure isc_decode_sql_time   (var ib_date: ULong;<br />                                       </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">tm_date: PTM);<br />                                      stdcall; external IBASE_DLL;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">procedure isc_encode_sql_time   (tm_date: PTM;</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">                                       var ib_date: ULong);<br />                                      stdcall; external IBASE_DLL;</span></div>    <ul><li>Agora, vamos escrever algumas UDFs de data!</li><li>Na seção interface da unit recém-criada, digite a seguinte declaração:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">function Year(var ib_date: Long): Integer; cdecl; export;<br />      function Hour(var ib_time: ULong): Integer; cdecl; export;</span></div><ul><li>Na seção implementation da unit, digite:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">function Year(var ib_date: Long): Integer;<br />      var<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">tm_date: TM;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">begin</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">isc_decode_sql_date(@ib_date, @tm_date);<br />        result := tm_date.tm_year + 1900;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">        <br />      function Hour(var ib_time: ULong): Integer;<br />      var<br /></span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">        tm_date: TM;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">begin</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">        isc_decode_sql_time(@ib_time, @tm_date);<br />        result := tm_date.tm_hour;<br />      </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">end;</span></div>    <ul><li>No código-fonte do seu projeto, na seção "exports", digite:</li></ul>      <div style="margin-left: 40px;"><span style="font-family: Courier New;">exports<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">Modulo,<br />        Left,<br />        Year,<br />        Hour;</span></div>    <ul><li>Agora, compile o projeto novamente...</li><li>Agora, para usar a rotina, vá ao ISQL, reconecte-se ao banco de dados que você usou acima e digite:</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">declare external function f_Year</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">date<br />        returns integer by value<br />        entry_point 'Year' module_name 'dll name minus &quot;.dll&quot;';</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">              <br />declare external function f_Hour<br />        </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">time<br />        returns integer by value<br />        entry_point 'Hour' module_name 'dll name minus &quot;.dll&quot;';</span></div><ul><li>E teste...</li></ul><div style="margin-left: 40px;"><span style="font-family: Courier New;">      select f_Year(cast('7/11/00' as date)) from rdb$database</span></div><br />Não tão fácil quanto manipulações de string ou número, mas ainda bem simples, hein?<br /><br /><a href="#top">voltar ao topo</a><br /><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="writing_udfs_for_linux_unix_platforms"></a>Escrevendo UDFs para plataformas Linux/Unix</span></strong><br /><br />A maioria dos novatos em Linux que foram iniciados na programação no mundo Windoze provavelmente se sentirá um pouco intimidada pela noção de "escrever uma UDF para plataformas Linux/Unix".<br /><br />O processo não poderia ser mais simples e, em alguns aspectos, considero mais fácil e "mais intuitivo" do que fazê-lo em plataformas Windows.<br /><br />Sempre que você compila um arquivo C, é criado um arquivo "object", que é algo que será estaticamente vinculado a algum outro código durante uma fase de "linking", que geralmente produz um arquivo executável de alguma forma.<br /><br />É durante essa fase de "linking" que vamos dizer ao compilador C para criar uma "biblioteca compartilhada", que é essencialmente um arquivo "shared object" que pode ser dinamicamente vinculado a um programa em tempo de execução, não em tempo de compilação.<br /><br />No linguajar Windoze, chamamos essas "coisas" de Dynamically Linked Libraries (bibliotecas de vínculo dinâmico), porque a biblioteca de funções é "vinculada" ao executável <em>dinamicamente</em>, em tempo de execução. Assim chegamos à extensão "DLL" para esses arquivos.<br /><br />No linguajar Unix/Linux, chamamos essas "coisas" de bibliotecas compartilhadas, que são essencialmente arquivos "shared object" — bibliotecas de código que podem ser dinamicamente vinculadas em tempo de execução. Assim chegamos à extensão convencional "so" para esses arquivos.<br /><br />Você precisa lembrar que não há nada intrinsicamente diferente entre uma "Shared Library" do Linux e uma "DLL" do Windows. Elas são a mesma coisa, pelo menos em conceito.<br /><br />Então.... como criamos uma biblioteca compartilhada no Linux?<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Crie um arquivo C</span></strong><br /><br />Isso é fácil, certo? Basta abrir um arquivo de texto com extensão .c.<br /><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Crie a rotina de módulo</span></strong><br /><br /><span style="font-family: Courier New;">int modulo(int *, int *);<br /><br />int modulo(a, b)<br />     </span><div style="margin-left: 40px;"><span style="font-family: Courier New;">int *a;<br />     int *b;</span></div><div><span style="font-family: Courier New;">{</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">if (*b == 0)<br /></span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">return -1; // return something suitably stupid.<br />  </span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;">else</span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">    return *a % *b;</span></div><div><span style="font-family: Courier New;">}</span></div><br /><strong><span style="color: rgb(71, 71, 71); font-size: 16px;">Compile, use</span></strong><br /><br />Na linha de comando<br /><div style="margin-left: 40px;"><span style="font-family: Courier New;">gcc -c -O -fpic -fwritable-strings &lt;your udf&gt;.c<br />ld -G &lt;your udf&gt;.o -lm -lc -o &lt;your udflib&gt;.so<br />cp &lt;your udflib&gt;.so /usr/interbase/udf</span></div><br />No ISQL<br /><div style="margin-left: 40px;"><span style="font-family: Courier New;">declare external function f_Modulo<br />  </span></div><div style="margin-left: 80px;"><span style="font-family: Courier New;">integer, integer<br />  returns<br />  integer by value<br />  entry_point 'modulo' module_name 'name of shared library';<br /></span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;"><br />commit;</span></div><div style="margin-left: 40px;"><span style="font-family: Courier New;"><br />select f_Modulo(3, 2) from rdb$database;<br /><br /></span></div>Caramba, Batman! Isso foi <em>realmente </em>fácil.<br /><br />Agora, em vez de passar por todos os movimentos de escrever as outras rotinas, deixo isso como um exercício para o leitor. CONTUDO, se sobrar tempo na palestra, passarei por mais exemplos.<br /><br /><a href="#top">voltar ao topo</a><br /><hr /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;"><a name="conclusions"></a>Conclusões</span></strong><br /><br />Uau! Escrever UDFs é realmente fácil — não tem muito mistério — e veja! O desenvolvimento Linux não é tão difícil afinal.<br /><br />E, é claro, podemos tirar as seguintes conclusões óbvias sobre o desenvolvimento de UDFs para o InterBase:<br /><br /><strong>Elas são fáceis.</strong> Não há desculpa para não construí-las se você precisa delas.<br /><br /><strong>Não se empolgue demais.</strong> Por mais poderosas que as UDFs possam ser, não se empolgue demais. Seja muito objetivo ao decidir onde deve colocar pequenos pedaços de funcionalidade: sou melhor atendido por uma UDF ou por uma stored procedure?<br /><br />E isso, meus amigos, é desenvolvimento de UDFs.<br /><br />Para ainda mais exemplos e programação divertida, baixe o FreeUDFLib, uma biblioteca de UDFs Delphi para o InterBase, e o FreeUDFLibC, uma biblioteca de UDFs baseada em C para o InterBase que roda em Solaris, Linux, Windows etc... em <a target="_blank" href="http://www.interbase.com/download">InterBase</a>.<br /><br /><a href="#top">voltar ao topo</a><br /><br /><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
