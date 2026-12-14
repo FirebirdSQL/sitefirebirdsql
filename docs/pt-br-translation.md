@@ -108,8 +108,8 @@ over the whole set.
 
 After changing an English page:
 
-    python tools/pt_br/prepare.py --refresh site/content-pt-br/<same file name>
-    python tools/pt_br/check.py <same file name>
+    python tools/pt_br/prepare.py --refresh <file>        # English file name relative to site/content/, e.g. extra/x.html
+    python tools/pt_br/check.py <file>
 
 `--refresh` updates the fixed texts, the dates and the front matter of the translation, and
 reports `source: the English page changed` until the running text is re-translated (the
