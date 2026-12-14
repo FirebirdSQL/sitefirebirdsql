@@ -95,7 +95,8 @@ NOT_TRANSLATED_RE = [
     (re.compile(r"(^|/)extra/pt-"), "already in Portuguese"),
 ]
 # Pages that match a pattern above but are translated.
-EXCEPTIONS = {P + "en-news-portals.html"}
+EXCEPTIONS = {P + "en-news-portals.html",
+              P + "en-news-entity-framework-core-11-provider-for-firebird-is-ready.html"}
 
 RELEASES = re.compile(r"^pages/en-firebird-\d")
 CERTIFIED = re.compile(r"^pages/en-certified")

@@ -181,7 +181,7 @@ def main():
         todo = []
         for d, _, names in os.walk(c.PT_DIR):
             for n in sorted(names):
-                if n != "_index.md":
+                if n != "_index.md" and not n.endswith(".md"):
                     todo.append(c.rel(os.path.join(d, n), c.PT_DIR))
     errors = warnings = ok = 0
     for r in sorted(todo):

@@ -122,7 +122,8 @@ timeout = "300s"
   contentDir = "content-pt-br"
 
   [languages.pt-br.permalinks]
-    news = "/pt-br/news/:contentbasename/"
+    # Hugo prepends the language prefix (/pt-br/) to this pattern itself
+    news = "/news/:contentbasename/"
 
   [languages.pt-br.params]
     search_url = "/pt-br/search/"
