@@ -1,0 +1,705 @@
+---
+title: "Firebird: AI Skill for Issues and Pull Requests"
+html_title: "Firebird: AI Skill for Issues and Pull Requests"
+description: "A skill for AI assistants: prepare Firebird issues and pull requests with exact versions, minimal tests and ASD-STE100 English."
+keywords: "Firebird, AI, skill, issue, pull request, bug report, Claude, ChatGPT"
+og_title: "Firebird: AI Skill for Issues and Pull Requests"
+og_description: "A skill for AI assistants: prepare Firebird issues and pull requests with exact versions, minimal tests and ASD-STE100 English."
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "AI Skill for Issues and Pull Requests"
+menu_active: "/en/development/"
+source_url: ""
+url: "/en/ai-skill-issues-prs/"
+---
+<!-- Made from the Issue Tracker page (left menu, breadcrumbs). The text in <pre id="skill-md">
+     is a copy of /file/development/firebird-issue-pr/SKILL.md: when you change the skill, change both. -->
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Home</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/development/">Development</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/devel-lab/">Development Lab</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">AI Skill for Issues and Pull Requests</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+<h2 style="color:#0686AD;font-size:24px;margin-bottom:15px;">AI Skill for Issues and Pull Requests</h2>
+<p>Do you use an AI assistant (Claude, ChatGPT, Gemini, Copilot or other) to write an issue or a pull request
+for <a href="https://github.com/FirebirdSQL/firebird" target="_blank">FirebirdSQL/firebird</a>?
+Then give this skill to the AI first. The skill tells the AI how to prepare a report that the Firebird developers can use.</p>
+<p>With the skill, the AI:</p>
+<ul class="ai-skill-list">
+<li>gives the exact server version and build;</li>
+<li>makes a minimal test script that creates its own empty database;</li>
+<li>shows the expected result and the actual result;</li>
+<li>checks the problem on Firebird 3.0, 4.0, 5.0 and 6.0;</li>
+<li>writes in Simplified Technical English (ASD-STE100);</li>
+<li>adds a small Mermaid diagram when it helps;</li>
+<li>marks hypotheses and data that you did not verify;</li>
+<li>keeps security problems out of public issues;</li>
+<li>adds a line that says the text was prepared with AI help.</li>
+</ul>
+<p>
+<a class="ai-skill-btn" href="/file/development/firebird-issue-pr/SKILL.md" download="SKILL.md"><i class="fa fa-download"></i> Download SKILL.md</a>
+<button type="button" class="ai-skill-btn" id="skill-copy"><i class="fa fa-copy"></i> Copy to clipboard</button>
+<span id="skill-copy-msg" style="margin-left:10px;color:#2e9b48;"></span>
+</p>
+<h3 style="font-size:18px;margin:20px 0 10px;">How to use the skill</h3>
+<ul class="ai-skill-list">
+<li><strong>Claude Code:</strong> save the file as <code>.claude/skills/firebird-issue-pr/SKILL.md</code> in your project,
+or as <code>~/.claude/skills/firebird-issue-pr/SKILL.md</code> for all projects.</li>
+<li><strong>Agents that read an instruction file</strong> (<code>AGENTS.md</code>, <code>.github/copilot-instructions.md</code> and similar):
+add the text to that file.</li>
+<li><strong>Chat assistants</strong> (ChatGPT, Gemini, Claude.ai and other): paste the text at the start of the chat,
+or add it to the project or custom instructions.</li>
+</ul>
+<p><strong>You are responsible for the report.</strong> Run the test yourself and check all results before you submit the issue or the pull request.
+The AI can make mistakes. Report security problems privately, not in a public issue.
+See also: <a href="/en/issue-tracker/">Issue Tracker</a>.</p>
+<h3 style="font-size:18px;margin:20px 0 10px;">Text of the skill</h3>
+<pre id="skill-md" class="ai-skill-text">---
+name: firebird-issue-pr
+description: "Draft GitHub issues and pull requests for FirebirdSQL/firebird: summary, exact build, minimal repro tests, Mermaid diagrams, ASD-STE100 English. Use when the user wants to report a Firebird bug or regression, request a feature, or prepare a pull request for the Firebird server."
+---
+
+# Firebird Issue &amp; PR Authoring
+
+Create/improve issues &amp; PRs for https://github.com/FirebirdSQL/firebird.
+Output: English, ASD-STE100 (Simplified Technical English). Talk to user in their language.
+
+## Core Requirements
+1. **Exact Version:** Full server string + build (e.g., `LI-V5.0.3.1683 Firebird 5.0`). Snapshots: date + commit.
+2. **Verified:** No invented output/plans/traces. Mark unverified as `NOT VERIFIED`.
+3. **Minimal:** Smallest script on a fresh, empty DB. No production data/GUIs.
+4. **Structure:** 1–3 sentence summary (what, where, since when). One problem per issue.
+5. **Security:** No public issues for vulnerabilities (crashes, bypasses, DoS). Use GitHub "Report a vulnerability".
+6. **Privacy:** No confidential data (names, IPs, passwords). Use synthetic data.
+7. **Analysis:** Mark as `Hypothesis:`. Use GitHub permalinks for code.
+
+## Workflow
+Classify $\to$ De-duplicate (symptom, GDSCODE, `CORE-nnnn`) $\to$ Environment $\to$ Minimize $\to$ Version Matrix (3.0, 4.0, 5.0, 6.0/master) $\to$ Diagram $\to$ Draft $\to$ Self-Check.
+
+## Version &amp; Environment
+### Retrieval
+```sql
+SHOW VERSION;
+SELECT MON$ODS_MAJOR, MON$ODS_MINOR, MON$PAGE_SIZE, MON$SQL_DIALECT FROM MON$DATABASE;
+SELECT RDB$CONFIG_NAME, RDB$CONFIG_VALUE FROM RDB$CONFIG WHERE RDB$CONFIG_IS_SET OR RDB$CONFIG_NAME = 'ServerMode';
+```
+`fbsvcmgr localhost:service_mgr user SYSDBA password *** info_server_version` | `isql -z -q`
+*Avoid `RDB$GET_CONTEXT('SYSTEM','ENGINE_VERSION')` as it lacks build numbers.*
+
+### Environment Table
+| Item | Value |
+|---|---|
+| Server version | `LI-V5.0.3.1683 Firebird 5.0` |
+| Package | release/snapshot(date,commit)/distro/own |
+| OS/CPU | |
+| ServerMode | Super/SuperClassic/Classic/Embedded |
+| Client lib version | |
+| Connection | local(xnet/embedded)/TCP/protocol |
+| Driver/Version | Jaybird, firebird-driver, .NET, Go... |
+| ODS/Page/Dialect/Charset | |
+| Non-default settings | `RDB$CONFIG` or config files |
+
+## Testing &amp; Diagrams
+- **Primary:** `isql` script creating its own DB. Use `SET LIST ON;` and `SET BAIL ON;`.
+- **Output:** Separate "Expected" and "Actual" blocks (Text, SQLSTATE, GDSCODE).
+- **Complex/Client:** Python + `firebird-driver` for locks/events; Go for client issues.
+- **isql Template:** `set bail on; set list on; create database '...'; recreate table t...; insert...; commit; &lt;failing statement&gt;; drop database;`
+- **Mermaid (&lt;15 nodes):** Concurrency $\to$ `sequenceDiagram` | GC/Versions $\to$ `sequence/flow` | Regressions $\to$ `gitGraph/flow LR` | Path $\to$ `flow TD` | States $\to$ `stateDiagram-v2`.
+
+## ASD-STE100 Summary
+Procedural $\le$ 20 words; Descriptive $\le$ 25. Active voice, imperative. One word per meaning. Simple tenses. No slang/emotions. Lists for $\ge$ 3 items.
+
+## Templates
+
+### Bug / Regression / Crash
+````markdown
+### Summary
+&lt;1–3 sentences: what fails, conditions, since which version.&gt;
+### Environment
+&lt;environment table&gt;
+### Steps to reproduce
+```sql
+&lt;minimal isql script&gt;
+```
+### Expected result
+```
+&lt;exact output&gt;
+```
+### Actual result
+```
+&lt;exact output, error text, SQLSTATE, GDSCODE&gt;
+```
+### Affected versions
+| Version (full) | Result |
+|---|---|
+| LI-V4.0.6.3221 | OK |
+| LI-V5.0.3.1683 | FAIL |
+### Diagram
+&lt;mermaid block, optional&gt;
+### Analysis
+Hypothesis: &lt;optional&gt;
+### Workaround
+&lt;if known&gt;
+### Additional data
+&lt;relevant firebird.log, PLAN/EXPLAIN, trace, or stack trace&gt;
+---
+This text was prepared with AI help. I ran the test and checked all results. I take responsibility for this report and welcome constructive feedback.
+````
+- **Crash:** Add `gdb -batch -ex "thread apply all bt full"`, `firebird.log`, and `gfix -v -full`.
+- **Regression:** Last good/first bad build + commit (`git bisect`).
+- **Performance:** Data gen script, `SET PLAN/STATS ON`, median results (cold/warm), hardware.
+
+### Feature Request
+````markdown
+### Summary
+### Problem
+&lt;use case &amp; limitation&gt;
+### Proposed syntax and semantics
+### SQL standard
+&lt;ISO/IEC 9075 section&gt;
+### Other DBMS
+&lt;PostgreSQL/MariaDB examples + links&gt;
+### Compatibility impact
+&lt;ODS, BLR, API, plugins, replication, backup/restore&gt;
+### Alternatives and current workaround
+### Example
+````
+
+### Pull Request
+````markdown
+### Summary
+Fixes #NNNN. &lt;1–3 sentences: what the change does.&gt;
+### Cause
+&lt;verified cause&gt;
+### Change
+&lt;what changed, why, and rejected alternatives&gt;
+### Diagram
+&lt;optional mermaid: before/after&gt;
+### Tests
+- Verified on: &lt;OS, ServerMode, full build&gt;
+- Result: Before (FAIL) $\to$ After (OK)
+### Compatibility
+&lt;ODS/BLR/API/config/plugin/replication, or "No change"&gt;
+### Documentation
+&lt;doc/ or release notes, or "Not necessary"&gt;
+### Backport
+&lt;target branches&gt;
+---
+This PR was prepared with AI help. I reviewed all changes and ran the tests. I take responsibility for this contribution and welcome constructive critique during the review process.
+````
+**PR Rules:** Target `master`. One change per PR. Follow style (tabs, braces). Message: short summary $\to$ empty line $\to$ details + issue #. CI must pass. New SQL features need `doc/sql.extensions/` and QA tests.
+
+## Final Checklist
+- [ ] Title: specific, symptom, no "bug/urgent/!!!".
+- [ ] Summary: 1–3 sentences.
+- [ ] Versions: Full string + build present.
+- [ ] Test: Minimal, empty DB, no external deps.
+- [ ] Results: Exact and verified.
+- [ ] Duplicates: None found or links included.
+- [ ] Privacy: No confidential data.
+- [ ] Mermaid: Valid, small.
+- [ ] Analysis: Hypotheses marked.
+- [ ] STE: Rules followed + AI attribution.
+- [ ] Security: Handled privately.
+</pre>
+<style>
+.ai-skill-list { list-style: disc; padding-left: 25px; margin-bottom: 15px; }
+.ai-skill-list li { margin-bottom: 4px; }
+.ai-skill-btn { display: inline-block; padding: 8px 18px; margin: 5px 8px 5px 0; background: #0686AD; color: #fff !important;
+  border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; text-decoration: none; }
+.ai-skill-btn:hover { background: #04698a; }
+.ai-skill-text { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; padding: 15px; font-size: 13px;
+  line-height: 1.45; max-height: 600px; overflow: auto; white-space: pre-wrap; word-wrap: break-word; }
+</style>
+<script>
+document.getElementById('skill-copy').addEventListener('click', function () {
+  var text = document.getElementById('skill-md').textContent;
+  var msg = document.getElementById('skill-copy-msg');
+  function done() { msg.textContent = 'Copied.'; setTimeout(function () { msg.textContent = ''; }, 3000); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Select the text below and copy it.'; }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+});
+</script>
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Development</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/roadmap/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Server</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/roadmap-v6/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird Roadmap</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-policy/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Release Policy</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/code-repository/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Code Repository</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/get-involved/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Get Involved</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-qa/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Quality Assurance</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-docs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Documentation</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/devel-jdbc-driver/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Drivers</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-jdbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> JDBC Driver</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-net-provider/" class="menulvl_3"><i class="fa fa-arrow-right"></i> .NET Provider</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-python-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Python Drivers and Libraries</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-odbc-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ODBC Driver</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-php-driver/" class="menulvl_3"><i class="fa fa-arrow-right"></i> PHP Driver</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-dev/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/saturnin/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Saturnin</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butlerjavasdk/" class="menulvl_3"><i class="fa fa-arrow-right"></i> ButlerJavaSDK</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/butler-sdk-for-free-pascal/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Butler SDK for Free Pascal</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/team-members/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Development Lab</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/team-members/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Team Members</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/contributors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Contributors</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/developers-reports/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Developers Reports</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/issue-tracker/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Issue Tracker</a></div>
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/ai-skill-issues-prs/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> AI Skill for Issues and PRs</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/devel-mailing-lists/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Mailing Lists</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/project-structure/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Project Structure</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Popular</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Shop</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">All Reference Manuals</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">EmberWings Magazine</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Firebird Roadmap</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Support Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
