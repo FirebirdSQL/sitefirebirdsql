@@ -53,7 +53,21 @@ or a file from `/srv/firebirdsql/assets`. Possible cause of "Soft 404".
 
 ## 3. Plan
 
-### Step 1 — one URL per page (high priority, 1 PR) — done in branch `fix/seo-canonical-slash`
+Status 2026-12-05: Steps 1–4 are done and deployed. Step 5 is partly done. Step 6 waits for Google.
+
+| Step | Status | PR |
+|---|---|---|
+| 1. One URL per page | deployed | #19, nginx fix #24 |
+| 2. 404 page | deployed | #23 |
+| 3. Domain property | done (DNS TXT + Search Console, sitemap submitted) | — |
+| 4. 404 / 5xx errors | deployed: 301 for 73 old URLs | #24 |
+| 5. Crawled – not indexed | partly deployed; 463 short news open | #25 |
+| 6. Validation | Validate fix pressed; check about 2026-01-16 | — |
+
+Incident 2026-12-05 13:16–13:30 UTC: the first nginx slash rule (#19) made all files from assets return 404.
+Cause: `set` inside `if` in `location /` skips `try_files`. Fixed in #24 (rule at server level).
+
+### Step 1 — one URL per page — deployed (#19, #24)
 Use the form **with slash** (`/en/x/`): sitemap, the 1185 redirects and Hugo output already use it.
 1. `head.html`: canonical = `.Permalink` for every page. Stop using `source_url` for canonical.
    This also fixes 2.3 (EmberWings issues, news).
@@ -71,24 +85,32 @@ Use the form **with slash** (`/en/x/`): sitemap, the 1185 redirects and Hugo out
    `curl -sI https://newtest.firebirdsql.org/en/emberwings-magazine` → 301 to `/en/emberwings-magazine/`;
    `curl -sI https://newtest.firebirdsql.org/en/emberwings-magazine/` → 200.
 
-### Step 2 — 404 page (small PR) — done in branch `fix/404-page`
+### Step 2 — 404 page — deployed (#23)
 Live check 2026-12-05: the server already returned status 404, but with a bare page
 ("Please try again later", no menu). Now: site layout, search box, popular pages, `noindex`, no canonical.
 1. Add `site/layouts/404.html` (site layout, link to search and home, `<meta name="robots" content="noindex">`).
 2. Check `curl -sI https://newtest.firebirdsql.org/no-such-page` → status 404, our page.
 
-### Step 3 — Search Console setup (no code)
+### Step 3 — Search Console setup — done 2026-12-05
+Domain property `firebirdsql.org` verified with a DNS TXT record (`google-site-verification=...`) in Cloudflare.
+Keep this TXT record: without it Google removes the verification. sitemap.xml is submitted.
+
 1. Add a **Domain property** `firebirdsql.org` (DNS TXT record in Cloudflare).
    It covers www, non-www, http and https in one report.
 2. Submit `https://firebirdsql.org/sitemap.xml` there.
 3. Use this property for future exports. Keep www only to watch the redirects.
 
-### Step 4 — errors (after Step 3, quick)
+### Step 4 — errors — deployed (#24)
+Search Console gave no URL lists, so the source was the nginx access log (Googlebot IPs `66.249.*`, 2026-11-23..12-05):
+0 × 5xx; 37 × 403 (`.git`, dotfiles, `.well-known`: correct); 180 unique error URLs, 135 still 404.
+New 301 rules at the top of `deploy/nginx/docs_redirects.conf` fix 73 of them (all targets return 200).
+About 60 stay 404: spam and scanner URLs, removed old files, old javadoc package paths.
+
 1. Export URL lists: 404, 5xx, 403, other 4xx, soft 404 (open the reason → Export).
 2. 404: add the old URL to the redirect map, or leave 404 if the page is gone on purpose.
 3. 5xx / 403: find these URLs in the nginx error log.
 
-### Step 5 — "Crawled – currently not indexed" (538) — partly done in branch `docs/step5-thin-pages`
+### Step 5 — "Crawled – currently not indexed" (538) — partly deployed (#25)
 No URL list in the export, so the build was measured (sitemap pages, words of main text, same title, same text).
 
 | Group | Pages | Action |
@@ -104,8 +126,9 @@ Next: in 4–6 weeks export the URL list of "Crawled – currently not indexed" 
 ### Step 6 — validation
 1. After deploy of Step 1: press **Validate fix** for "Duplicate without user-selected canonical".
    After Step 2 and 4: for "Not found (404)" and "Soft 404".
-2. Check in 4–6 weeks. Target: "Duplicate without user-selected canonical" < 100,
-   indexed pages ≈ number of URLs in sitemap.xml (1244 in the local build).
+2. Check in 4–6 weeks (about 2026-01-16), in the **Domain property**. Target: "Duplicate without user-selected canonical" < 100,
+   indexed pages ≈ number of URLs in sitemap.xml (1158 after #25).
+3. Then export "Crawled – currently not indexed" and decide on the 463 short news pages (Step 5).
 
 ## 4. Not in scope
 - `hreflang`: the site has 1210 English pages and 1 Portuguese page. Not needed now.
