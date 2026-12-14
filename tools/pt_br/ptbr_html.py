@@ -143,22 +143,33 @@ def skeleton(events):
 
 
 class _Protected:
-    """Replaces <script>, <style>, <code>, <pre> blocks by placeholders while texts are changed."""
+    """Replaces <script>, <style>, <code>, <pre> blocks by placeholders while texts are changed.
+    HTML comments are masked too: a comment may contain a literal "<pre ..." (the AI skill page
+    does), which the block regex would otherwise pair with the real closing tag."""
 
     RX = re.compile(r"(?is)(<(script|style|code|pre|samp|kbd)\b[^>]*>)(.*?)(</\2\s*>)")
+    COMMENT = re.compile(r"<!--.*?-->", re.S)
 
     def __init__(self, s):
         self.blocks = []
+        self.comments = []
+
+        def keep_c(m):
+            self.comments.append(m.group(0))
+            return "\x01%d\x01" % (len(self.comments) - 1)
 
         def keep(m):
             self.blocks.append(m.group(0))
             return "\x00%d\x00" % (len(self.blocks) - 1)
 
-        self.text = self.RX.sub(keep, s)
+        # comments first: a comment may contain a literal "<pre ..." that would
+        # otherwise pair with the real closing tag and swallow half the page
+        self.text = self.RX.sub(keep, self.COMMENT.sub(keep_c, s))
 
     def restore(self, s=None):
         s = self.text if s is None else s
-        return re.sub(r"\x00(\d+)\x00", lambda m: self.blocks[int(m.group(1))], s)
+        s = re.sub(r"\x00(\d+)\x00", lambda m: self.blocks[int(m.group(1))], s)
+        return re.sub(r"\x01(\d+)\x01", lambda m: self.comments[int(m.group(1))], s)
 
 
 def translate_fixed(body, en_rel, en_pages, titles, chrome, extra=None):
