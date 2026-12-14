@@ -208,7 +208,7 @@ def main():
         if url == "/":  # Hugo home page
             target_file = os.path.join(args.site, "content", "_index.html")
             fm = [l for l in fm if not l.startswith("url: ")]
-            fm.append('aliases: ["/en/start/", "/en"]')
+            fm.append('aliases: ["/en/start/"]')  # /en/ -> / is made by Hugo itself
         with open(target_file, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(fm) + body)
         served.add(url.rstrip("/") or "/")
