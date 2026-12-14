@@ -1,3 +1,8 @@
+---
+name: firebird-issue-pr
+description: "Draft GitHub issues and pull requests for FirebirdSQL/firebird: summary, exact build, minimal repro tests, Mermaid diagrams, ASD-STE100 English. Use when the user wants to report a Firebird bug or regression, request a feature, or prepare a pull request for the Firebird server."
+---
+
 # Firebird Issue & PR Authoring
 
 Create/improve issues & PRs for https://github.com/FirebirdSQL/firebird.
