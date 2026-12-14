@@ -92,8 +92,9 @@ window.fbAsyncInit = function() {
 
 {{/* One URL per page: canonical = the URL in sitemap.xml ("/x/"); nginx 301s "/x" to "/x/". Duplicates: partials/seo.html. */}}
 {{ with $seo.canonical }}<link rel="canonical" href="{{ . }}" />{{ end }}
-{{- /* Languages of this page for search engines: the page and its translations; x-default is the English page. */ -}}
-{{- if gt (len .AllTranslations) 1 }}
+{{- /* Languages of this page for search engines: the page and its translations; x-default is the English page.
+      Not on noindex pages (404, news list pages): search engines do not index them. */ -}}
+{{- if and (not $seo.noindex) (gt (len .AllTranslations) 1) }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
 {{- end }}
