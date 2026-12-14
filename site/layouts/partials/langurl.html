@@ -10,7 +10,7 @@
 {{- $key := lower (strings.TrimSuffix "/" $path) -}}
 {{- $target := "" -}}
 {{- if hasPrefix $key "/en/" -}}
-  {{- $target = print "/" site.Language.Lang (strings.TrimPrefix $key "/en") -}}
+  {{- $target = print "/" site.Language.Lang (strings.TrimPrefix "/en" $key) -}}
 {{- else if hasPrefix $path "/" -}}
   {{- $target = print "/" site.Language.Lang $key -}}
 {{- end -}}
