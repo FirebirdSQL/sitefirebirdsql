@@ -2,7 +2,6 @@
 title: "Atualizações de drivers: PHP Firebird 6.1.1 e o cliente nativo no node-firebird"
 date: 2026-12-16
 summary: "O PHP Firebird 6.1.1 suporta os tipos de dados do Firebird 4 e 5. O node-firebird para Node.js agora pode usar a biblioteca cliente do Firebird (fbclient)."
-draft: true
 ---
 Dois drivers do Firebird para aplicações web têm novas versões: a extensão para PHP e o driver para Node.js.
 
