@@ -63,12 +63,12 @@ Add `/articles/<name>.html` to `deploy/assets-exclude.txt`, so the sync does not
 Example: `/file/articles/firebird-qa-en.html`.
 
 An EmberWings PDF gets an HTML copy next to it (same name, `.html`), with a left menu of articles.
-Pictures go to `site/static/file/emberwings/<name>/`. Needs `pip install pymupdf`.
+Pictures go to `site/static/file/emberwings/<name>/`. uv installs PyMuPDF automatically.
 The contents page, the pages shown as one picture (cover, contents, adverts) and the title
 are found automatically; `--toc`, `--full` and `--title` change them.
 
 ```
-python tools/pdf_magazine.py EmberWings-2026-03.pdf
+uv run tools/pdf_magazine.py EmberWings-2026-03.pdf
 ```
 
 Large files (zip, pdf, images for `/file/...` and `/img/...`) are not in git.
