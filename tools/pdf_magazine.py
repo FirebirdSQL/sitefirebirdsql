@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.14"
+# dependencies = ["pymupdf>=1.24.3"]
+# ///
 """Convert an EmberWings magazine PDF into a Hugo page with a left menu.
 
 The page keeps the PDF font sizes (1 pt = 4/3 px, so text looks like the PDF at 100% zoom).
-Images are rendered from the PDF into IMG_DIR. Needs PyMuPDF (pip install pymupdf).
+Images are rendered from the PDF into IMG_DIR. uv installs PyMuPDF automatically.
 
 Usage:
-  python tools/pdf_magazine.py PDF [PDF ...]
+  uv run tools/pdf_magazine.py PDF [PDF ...]
 Example:
-  python tools/pdf_magazine.py EmberWings-2025-02.pdf
+  uv run tools/pdf_magazine.py EmberWings-2025-02.pdf
 writes site/content/extra/emberwings-2025-02.html (URL /file/emberwings/EmberWings-2025-02.html)
 and its pictures to site/static/file/emberwings/EmberWings-2025-02/.
 
