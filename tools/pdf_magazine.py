@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.14"
+# dependencies = ["pymupdf>=1.24.3"]
+# ///
 """Convert an EmberWings magazine PDF into a Hugo page with a left menu.
 
 The page keeps the PDF font sizes (1 pt = 4/3 px, so text looks like the PDF at 100% zoom).
-Images are rendered from the PDF into IMG_DIR. Needs PyMuPDF (pip install pymupdf).
+Images are rendered from the PDF into IMG_DIR. uv installs PyMuPDF automatically.
 
 Usage:
-  python tools/pdf_magazine.py PDF [PDF ...]
+  uv run tools/pdf_magazine.py PDF [PDF ...]
 Example:
-  python tools/pdf_magazine.py EmberWings-2025-02.pdf
+  uv run tools/pdf_magazine.py EmberWings-2025-02.pdf
 writes site/content/extra/emberwings-2025-02.html (URL /file/emberwings/EmberWings-2025-02.html)
 and its pictures to site/static/file/emberwings/EmberWings-2025-02/.
 
@@ -26,6 +30,7 @@ PX = 4 / 3            # pt -> px
 LEFT = 38             # left text margin of the PDF, pt
 RIGHT = 574           # right text margin, pt
 FOOTER_Y = 760        # page number area starts here
+BODY_BOTTOM = 762     # last visible text baseline at the top of the Beacon footer
 DARK = {0x130101, 0x000000, 0x060606, 0x1f1e1c}
 TITLE_FONT = "Bitter"
 TITLE_COLOR = "#7d3c98"
@@ -56,18 +61,78 @@ def hexcolor(c):
     return "#%06x" % c
 
 
+def rgb_color(rgb):
+    return "#%02x%02x%02x" % tuple(int(round(c * 255)) for c in rgb[:3])
+
+
 def light(rgb):
     return all(x > 0.985 for x in rgb)
+
+
+def straight_rule(drawing):
+    """Return the visible rectangle and color of a fill or a straight stroke."""
+    items = drawing["items"]
+    if len(items) != 1:
+        return None
+    r = drawing["rect"]
+    color = drawing.get("fill")
+    if items[0][0] == "l" and (r.height == 0 or r.width == 0):
+        color = drawing.get("color")
+        thickness = drawing.get("width") or 0
+        if r.height == 0:
+            r = fitz.Rect(r.x0, r.y0 - thickness / 2, r.x1, r.y1 + thickness / 2)
+        else:
+            r = fitz.Rect(r.x0 - thickness / 2, r.y0, r.x1 + thickness / 2, r.y1)
+    elif items[0][0] != "re":
+        return None
+    if color:
+        return r, color
+    return None
+
+
+def horizontal_separator(rule, area):
+    """Find a centered horizontal rule spanning part or all of the text column."""
+    r, color = rule
+    if (not light(color) and 15 <= r.width <= area.width - 2 * (LEFT - 1)
+            and 0 < r.height <= 3 and area.y0 <= r.y0 < FOOTER_Y
+            and abs((r.x0 + r.x1) / 2 - (area.x0 + area.x1) / 2) <= 3):
+        return r, color
+    return None
 
 
 class Page:
     def __init__(self, page):
         self.p = page
         self.links = [(fitz.Rect(l["from"]), l["uri"]) for l in page.get_links() if l.get("uri")]
-        self.boxes, self.bullets = [], []
+        self.boxes, self.bullets, self.separators = [], [], []
+        self.outlined_text = []
         area = page.rect
+        borders = []
+        invisible = None
         for dr in page.get_drawings():
             r, fill = dr["rect"], dr.get("fill")
+            # Beacon renders some text as filled glyph outlines and provides
+            # an invisible text span for extraction. The outline is not a box.
+            if fill and len(dr["items"]) > 20:
+                if invisible is None:
+                    invisible = [s for s in page.get_texttrace() if s["opacity"] == 0]
+                glyphs = next((s for s in invisible if r.width > s["size"]
+                               and all(abs(a - b) <= s["size"] / 2 for a, b in zip(r, s["bbox"]))), None)
+                if glyphs:
+                    self.outlined_text.append((fitz.Rect(glyphs["bbox"]), glyphs["font"],
+                                               int(rgb_color(fill)[1:], 16)))
+                    continue
+            rule = straight_rule(dr)
+            if rule:
+                separator = horizontal_separator(rule, area)
+                if separator:
+                    self.separators.append(separator)
+                    continue
+                r, color = rule
+                if (0 < r.width <= 12 and r.height > 14 and r.height >= 4 * r.width
+                        and area.y0 <= r.y0 < FOOTER_Y and r.y1 <= area.y1 + 1):
+                    borders.append((r, color))
+                    continue
             if not fill:
                 continue
             if r.width < 9 and r.height < 9:
@@ -75,7 +140,31 @@ class Page:
             elif (r.width > 50 and r.height > 14 and not light(fill) and r.y0 < FOOTER_Y
                   and r.x0 >= area.x0 - 1 and r.y1 <= area.y1 + 1
                   and not (r.width > area.width - 5 and r.height > area.height - 5)):
-                self.boxes.append((r, fill))
+                self.boxes.append((r, fill, None))
+        self.add_quote_borders(borders, area)
+
+    def add_quote_borders(self, borders, area):
+        """Combine Beacon quote borders with their fills, or identify border-only quotes."""
+        text_blocks = None
+        for r, color in borders:
+            border = (r.width, color)
+            matches = [i for i, (box, _, _) in enumerate(self.boxes)
+                       if abs(box.x0 - r.x0) <= 1 and abs(box.y0 - r.y0) <= 1
+                       and abs(box.y1 - r.y1) <= 1]
+            if matches:
+                i = matches[-1]
+                box, fill, _ = self.boxes[i]
+                self.boxes[i] = (box, fill, border)
+                continue
+            if light(color) or not LEFT - 2 <= r.x0 <= LEFT + 40:
+                continue
+            # A border-only quote has indented text beginning just to the right of the rule.
+            if text_blocks is None:
+                text_blocks = self.p.get_text("blocks")
+            if any(b[6] == 0 and r.y0 - 1 <= b[1] < FOOTER_Y and b[3] <= r.y1 + 1
+                   and 8 <= b[0] - r.x1 <= 42 for b in text_blocks):
+                box = fitz.Rect(r.x0, r.y0, area.x1 - (r.x0 - area.x0), r.y1)
+                self.boxes.append((box, None, border))
 
     def link_of(self, bbox):
         r = fitz.Rect(bbox)
@@ -85,13 +174,25 @@ class Page:
                 return uri
         return None
 
+    def outlined_color(self, span):
+        """Return the visible fill of a matching invisible text span."""
+        if span.get("alpha", 0) != 0:
+            return None
+        r = fitz.Rect(span["bbox"])
+        for glyphs, font, color in self.outlined_text:
+            if (span["font"] == font and abs(glyphs.x0 - r.x0) <= 1
+                    and abs(glyphs.x1 - r.x1) <= span["size"] / 4 and glyphs.intersects(r)):
+                return color
+        return None
+
     def box_chain(self, bbox):
         """Fill boxes that contain the element, outer first."""
         c = fitz.Rect(bbox)
         mid = fitz.Point((c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2)
-        found = [(r, f) for r, f in self.boxes if r.contains(mid)]
+        found = [(r, f, border) for r, f, border in self.boxes if r.contains(mid)]
         found.sort(key=lambda b: -b[0].get_area())
-        return tuple((round(r.x0), round(r.y0), round(r.x1), round(r.y1), f) for r, f in found)
+        return tuple((round(r.x0), round(r.y0), round(r.x1), round(r.y1), f, border)
+                     for r, f, border in found)
 
 
 def inline(spans, page, base_size):
@@ -111,18 +212,24 @@ def inline(spans, page, base_size):
         h = esc(t)
         if is_code(s["font"]) and t.strip():
             h = "<code>%s</code>" % h
-        if is_bold(s) and t.strip():
+        outline = page.outlined_color(s)
+        # Beacon's outlined italic text is synthetic bold italic; the hidden
+        # extraction span still reports the ordinary italic font.
+        if (is_bold(s) or (outline is not None and is_italic(s))) and t.strip():
             h = "<strong>%s</strong>" % h
         if is_italic(s) and t.strip():
             h = "<em>%s</em>" % h
         uri = page.link_of(s["bbox"])
         style = []
-        if s["color"] not in DARK and not uri:
-            style.append("color:%s" % hexcolor(s["color"]))
-        if abs(s["size"] - base_size) > 1.2 and t.strip():
+        color = outline if outline is not None else s["color"]
+        if color not in DARK and not uri:
+            style.append("color:%s" % hexcolor(color))
+        if abs(s["size"] - base_size) > 1.2 and t.strip() and not s.get("reference"):
             style.append("font-size:%.0fpx" % (s["size"] * PX))
         if style:
             h = '<span style="%s">%s</span>' % (";".join(style), h)
+        if s.get("reference"):
+            h = "<sup>%s</sup>" % h
         if uri != cur_uri:
             flush()
             cur_uri = uri
@@ -137,9 +244,74 @@ def join_lines(lines):
     """Spans of several lines, with a space where a line ends without one."""
     out = []
     for l in lines:
-        if out and not out[-1]["text"].endswith((" ", "-", "/")):
+        if out and (not out[-1]["text"].endswith((" ", "-", "/"))
+                    or out[-1]["text"].endswith((" -", " /"))):
             out.append(dict(out[-1], text=" ", font="x", flags=0, color=0x130101))
         out.extend(s for s in l["spans"] if clean(s["text"]).strip())
+    return out
+
+
+def join_line_fragments(lines):
+    """Reassemble horizontally fragmented lines within the same text block."""
+    out = []
+    for line in lines:
+        prev = out[-1] if out else None
+        baseline = next(s["origin"][1] for s in line["spans"] if not s.get("reference"))
+        if (prev and prev["dir"] == line["dir"] == (1.0, 0.0)
+                and abs(prev["baseline"] - baseline) < 0.5
+                and prev["bbox"][2] <= line["bbox"][0] + 0.5):
+            prev["bbox"] = tuple(fitz.Rect(prev["bbox"]) | fitz.Rect(line["bbox"]))
+            prev["spans"].extend(line["spans"])
+        else:
+            out.append(dict(line, spans=list(line["spans"]), baseline=baseline))
+    return out
+
+
+def attach_inline_references(blocks):
+    """Place separately extracted superscript references after their text."""
+    lines, refs = [], []
+    for block in blocks:
+        if block["type"] != 0:
+            continue
+        for line in block["lines"]:
+            spans = [s for s in line["spans"] if clean(s["text"]).strip()]
+            if len(spans) == 1 and re.fullmatch(r"\[\d+\]", clean(spans[0]["text"]).strip()):
+                refs.append((line, spans[0]))
+            else:
+                lines.append(line)
+    attached = set()
+    for ref_line, ref in refs:
+        preceding, following = [], []
+        for line in lines:
+            if line["dir"] != (1.0, 0.0):
+                continue
+            for j, span in enumerate(line["spans"]):
+                rise = span["origin"][1] - ref["origin"][1]
+                if not (0 < rise <= span["size"] / 2 and ref["size"] < span["size"]
+                        and clean(span["text"]).strip() and not span.get("reference")):
+                    continue
+                if abs(ref["bbox"][0] - span["bbox"][2]) <= 1.5:
+                    preceding.append((line, j + 1))
+                elif j == 0 and abs(ref["bbox"][2] - span["bbox"][0]) <= 1.5:
+                    # A marker may wrap to the start of the next line.
+                    following.append((line, j))
+        candidates = preceding or following
+        if len(candidates) == 1:
+            line, j = candidates[0]
+            line["spans"].insert(j, dict(ref, reference=True))
+            line["bbox"] = tuple(fitz.Rect(line["bbox"]) | fitz.Rect(ref["bbox"]))
+            attached.add(id(ref_line))
+    out = []
+    for block in blocks:
+        if block["type"] == 0 and any(id(line) in attached for line in block["lines"]):
+            remaining = [line for line in block["lines"] if id(line) not in attached]
+            if not remaining:
+                continue
+            bbox = fitz.Rect(remaining[0]["bbox"])
+            for line in remaining[1:]:
+                bbox |= fitz.Rect(line["bbox"])
+            block = dict(block, lines=remaining, bbox=tuple(bbox))
+        out.append(block)
     return out
 
 
@@ -164,60 +336,111 @@ def main_size(spans):
     return max(sizes, key=sizes.get) if sizes else 11.2
 
 
-def convert_block(b, page, pno):
+def centered_figure_caption(bbox, lines, spans, images, area):
+    """Recognize short centered captions close to a centered figure, in either order."""
+    if not images or len(lines) > 3:
+        return False
+    center = (area.x0 + area.x1) / 2
+    r = fitz.Rect(bbox)
+    if any(abs((line["bbox"][0] + line["bbox"][2]) / 2 - center) > 8 for line in lines):
+        return False
+    # Full-width justified prose has the same bounding-box center as a caption.
+    if r.width >= area.width - 2 * LEFT - 20 and not all(is_italic(s) or is_bold(s) for s in spans):
+        return False
+    return any(abs((image.x0 + image.x1) / 2 - center) <= 12
+               and 0 <= max(image.y0 - r.y1, r.y0 - image.y1) <= 45 for image in images)
+
+
+def convert_block(b, page, pno, images=()):
     """Return a list of elements (dicts) for one text block."""
-    lines = [l for l in b["lines"] if "".join(clean(s["text"]) for s in l["spans"]).strip()]
+    # Beacon can leave fragments of overflowing text below the visible page body.
+    body_lines = [l for l in b["lines"] if any(s["origin"][1] <= BODY_BOTTOM + 0.1 for s in l["spans"])]
+    if not body_lines:
+        return []
+    if len(body_lines) != len(b["lines"]):
+        bbox = fitz.Rect(body_lines[0]["bbox"])
+        for line in body_lines[1:]:
+            bbox |= fitz.Rect(line["bbox"])
+        b = dict(b, bbox=tuple(bbox))
+    lines = [l for l in body_lines if "".join(clean(s["text"]) for s in l["spans"]).strip()]
     lines = [dict(l, spans=[s for s in l["spans"] if s["size"] >= 3]) for l in lines]
     lines = [l for l in lines if l["spans"]]
     if not lines:
         return []
-    spans = [s for l in lines for s in l["spans"] if clean(s["text"]).strip()]
+    lines = join_line_fragments(lines)
+    spans = [s for l in lines for s in l["spans"] if clean(s["text"]).strip() and not s.get("reference")]
     x0, y0, x1, y1 = b["bbox"]
     size = main_size(spans)
     base = dict(bbox=b["bbox"], size=size, x0=x0, pno=pno, box=page.box_chain(b["bbox"]))
+    caption = centered_figure_caption(b["bbox"], lines, spans, images, page.p.rect)
+    width = x1 - x0
+    quote_box = next((box for box in reversed(base["box"]) if box[-1]), None)
+    # Wrapped quote prose occupies most of the text column. Narrow quoted blocks
+    # may contain code or other deliberate line breaks.
+    quote_prose = quote_box is not None and width >= 0.8 * (quote_box[2] - x0)
+    align = None
+    if caption:
+        align = "center"
+    elif x0 > 200 and x1 > RIGHT - 15 and width < 300:
+        # A narrow column of justified prose can also reach the page's right
+        # margin. Right-aligned lines share their right edge and vary on the left.
+        if (len(lines) == 1 or (all(abs(l["bbox"][2] - x1) <= 3 for l in lines)
+                                and any(l["bbox"][0] > x0 + 3 for l in lines))):
+            align = "right"
+    elif abs((x0 + x1) / 2 - 306) < 12 and width < 440 and x0 > 70:
+        align = "center"
 
     if all(is_code(s["font"]) for s in spans):
         cw = 0.6 * size
         bx = min(l["bbox"][0] for l in lines)
         text = [code_line(l, bx, cw) for l in lines]
-        return [dict(base, kind="code", lines=text, y1=y1, lh=size * 1.25)]
+        colors = {s["color"] for s in spans}
+        color = next(iter(colors)) if len(colors) == 1 and not colors & DARK else None
+        left, right = base["box"][-1][0:3:2] if base["box"] else (LEFT, RIGHT)
+        # A short standalone message may be centered; full-width terminal
+        # output and wrapped monospaced paragraphs must keep their alignment.
+        centered = (len(lines) == 1 and width < 0.8 * (right - left)
+                    and abs((x0 + x1 - left - right) / 2) <= 3)
+        return [dict(base, kind="code", lines=text, y1=y1, lh=size * 1.25,
+                     color=color, align="center" if centered else None)]
 
     full = " ".join(clean(s["text"]) for s in spans).strip()
     if spans[0]["font"].startswith(TITLE_FONT) and size > 20:
         return [dict(base, box=(), kind="h1", text=esc(full.split("In This Issue")[0] or full))]
     if all(is_bold(s) for s in spans) and len(full) < 120 and len(lines) <= 2 and spans[0]["color"] in DARK:
         lvl = "h2" if size >= 15.5 and size != 16.5 else "h3"
-        return [dict(base, kind=lvl, text=inline(join_lines(lines), page, size))]
+        return [dict(base, kind=lvl, text=inline(join_lines(lines), page, size),
+                     end=clean(spans[-1]["text"]).rstrip(), y1=y1, end_x=lines[-1]["bbox"][2],
+                     align="center" if align == "center" else None)]
 
     # Split the block into paragraphs and list items.
     items, cur = [], None
-    width = x1 - x0
     for i, l in enumerate(lines):
         ly = (l["bbox"][1] + l["bbox"][3]) / 2
         bullet = any(abs((r.y0 + r.y1) / 2 - ly) < 5 and r.x1 <= l["bbox"][0] + 1 for r in page.bullets)
-        numbered = re.match(r"\s*\d+[.)]\s", clean(l["spans"][0]["text"]) + " ") and len(lines) > 1
+        numbered = len(lines) > 1 and re.match(
+            r"\s*\d+[.)]\s+\S", " ".join(clean(s["text"]) for s in l["spans"]))
         if cur is None or bullet or numbered or cur.get("brk"):
             cur = dict(li=bool(bullet), spans=[])
             items.append(cur)
         elif cur["spans"]:
             last = cur["spans"][-1]
-            if not last["text"].endswith((" ", "-", "/")):
+            if not last["text"].endswith((" ", "-", "/")) and not l["spans"][0].get("reference"):
                 cur["spans"].append(dict(last, text=" ", font="x", flags=0, color=0x130101))
         cur["spans"].extend(l["spans"])
-        # A line that ends far from the right edge closes the paragraph.
+        # A short line can end a justified paragraph, but is normal in a quote.
         cur["brk"] = i < len(lines) - 1 and l["bbox"][2] < x1 - 45 and width > 250
+        if cur["brk"] and quote_prose:
+            following = lines[i + 1]["bbox"]
+            cur["brk"] = following[1] - l["bbox"][3] > size / 2 or abs(following[0] - x0) > 3
     out = []
-    align = None
-    if x0 > 200 and x1 > RIGHT - 15 and width < 300:
-        align = "right"
-    elif abs((x0 + x1) / 2 - 306) < 12 and width < 440 and x0 > 70:
-        align = "center"
     for it in items:
         h = inline(it["spans"], page, size)
         if not h.strip():
             continue
         out.append(dict(base, kind="li" if it["li"] else "p", html=h, align=align,
-                        end=clean(it["spans"][-1]["text"]).rstrip(), y1=y1))
+                        end=clean(it["spans"][-1]["text"]).rstrip(), y1=y1,
+                        end_x=it["spans"][-1]["bbox"][2]))
     return out
 
 
@@ -236,9 +459,295 @@ def render_image(page, bbox, img_dir, img_url, name, counter):
     return "%s/%s" % (img_url, fn), r
 
 
+def image_float_side(r, blocks):
+    """Float a narrow image only when text sits alongside it on the PDF page."""
+    if r.width >= 0.62 * (RIGHT - LEFT):
+        return None
+    side = "left" if (r.x0 + r.x1) / 2 < (LEFT + RIGHT) / 2 else "right"
+    for block in blocks:
+        if block["type"] != 0 or block["bbox"][1] >= FOOTER_Y:
+            continue
+        for line in block["lines"]:
+            text = fitz.Rect(line["bbox"])
+            overlap = min(r.y1, text.y1) - max(r.y0, text.y0)
+            gap = text.x0 - r.x1 if side == "left" else r.x0 - text.x1
+            if (text.width >= 15 and text.height >= 3 and -2 <= gap <= 60
+                    and overlap >= min(r.height, text.height) / 2):
+                return side
+    return None
+
+
+def arrange_image_text_rows(els, pno):
+    """Restore centered image cells beside one or more adjacent text blocks."""
+    rows = {}
+    for image in els:
+        side = image.get("float_side")
+        if not side or image["kind"] != "img":
+            continue
+        r = fitz.Rect(image["bbox"])
+        enclosing_box = image.get("source_box", ())
+        text_box = enclosing_box
+        adjacent_cell = None
+        # A filled rectangle enclosing only the picture is its own cell, not
+        # a shared background for the picture and neighboring text.
+        image_cell = None
+        if enclosing_box:
+            box = enclosing_box[-1]
+            cell = fitz.Rect(box[:4])
+            padding = (r.y0 - cell.y0, cell.x1 - r.x1, cell.y1 - r.y1, r.x0 - cell.x0)
+            if (box[4] and not box[-1] and all(v >= -1 for v in padding)
+                    and not any(box in e.get("source_box", e["box"]) for e in els if e is not image)):
+                # Beacon can draw neighboring cells as separate rectangles
+                # with the same fill. Their shared edge establishes the row.
+                parent = enclosing_box[:-1]
+                for e in els:
+                    chain = e["box"]
+                    if not chain or chain[:-1] != parent or e["kind"] not in ("p", "li", "h2", "h3"):
+                        continue
+                    sibling = chain[-1]
+                    edge_gap = sibling[0] - box[2] if side == "left" else box[0] - sibling[2]
+                    if (sibling[4:] == box[4:] and abs(edge_gap) <= 1
+                            and abs(sibling[1] - box[1]) <= 1 and abs(sibling[3] - box[3]) <= 1):
+                        adjacent_cell = sibling
+                        text_box = chain
+                        enclosing_box = parent
+                        break
+                if not adjacent_cell and all(v <= 24 for v in padding):
+                    image_cell = box
+                    enclosing_box = text_box = parent
+        groups = []
+        for e in els:
+            if (e["kind"] not in ("p", "li", "h2", "h3") or e["box"] != text_box
+                    or e.get("image_text_row")):
+                continue
+            x0, y0, x1, _ = e["bbox"]
+            gap = x0 - r.x1 if side == "left" else r.x0 - x1
+            if not 0 <= gap <= 60:
+                continue
+            previous = groups[-1][-1] if groups else None
+            if (previous and abs(x0 - previous["x0"]) <= 3
+                    and y0 - previous["bbox"][3] <= max(e["size"], previous["size"])):
+                groups[-1].append(e)
+            else:
+                groups.append([e])
+
+        for group in groups:
+            text = fitz.Rect(group[0]["bbox"])
+            for e in group[1:]:
+                text |= fitz.Rect(e["bbox"])
+            if image_cell:
+                # The text begins level with the colored cell, even when it
+                # uses fewer lines than the height of the picture cell.
+                if abs(text.y0 - cell.y0) > 3 or text.y1 > cell.y1 + 8:
+                    continue
+            elif abs((r.y0 + r.y1 - text.y0 - text.y1) / 2) > 8:
+                continue
+            if adjacent_cell and any(e["box"] == text_box and e not in group for e in els):
+                continue
+            # Recover the image column from its center and the outer page margin.
+            left, right = LEFT, RIGHT
+            if enclosing_box:
+                box = enclosing_box[-1]
+                left, right = box[0] + 18 / PX, box[2] - 18 / PX
+                if box[-1]:
+                    left, right = box[0] + box[-1][0], box[2]
+            picture = cell if image_cell else r
+            if side == "left":
+                available = text.x0 - left
+                cell_width = picture.x0 + picture.x1 - 2 * left
+            else:
+                available = right - text.x1
+                cell_width = 2 * right - picture.x0 - picture.x1
+            cell_width = max(picture.width, min(available, cell_width))
+            gap = max(0, available - cell_width)
+            shared_cell = None
+            if adjacent_cell:
+                cell_width = cell.width
+                gap = max(0, text.x0 - cell.x1 if side == "left" else cell.x0 - text.x1)
+                padding = (max(0, text.y0 - cell.y0), gap if side == "left" else 0,
+                           max(0, cell.y1 - text.y1), gap if side == "right" else 0)
+                shared_cell = (adjacent_cell[4], padding)
+            row = ("image-text", pno, image["bbox"], side, cell_width, gap, bool(image_cell), shared_cell)
+            image["float_side"] = None
+            image["box"] = enclosing_box
+            image["image_text_row"] = row
+            if image_cell:
+                image["image_cell"] = image_cell
+            for e in group:
+                e["box"] = enclosing_box
+                e["image_text_row"] = row
+                e["image_text_left"] = text.x0
+                e["image_text_right"] = text.x1
+            rows[row] = [image] + group if side == "left" else group + [image]
+            break
+
+    out = []
+    for e in els:
+        row = e.get("image_text_row")
+        if row is None:
+            out.append(e)
+        elif row in rows:
+            out.extend(rows.pop(row))
+    return out
+
+
+def arrange_box_columns(els, pno):
+    """Keep neighboring boxes in reading order and mark them as a shared row."""
+    boxes = sorted({e["box"][0] for e in els if e["box"]}, key=lambda b: (b[0], b[1]))
+    rows = {}
+    for left in boxes:
+        if left in rows:
+            continue
+        right = next((b for b in boxes if b not in rows
+                      and 0 <= b[0] - left[2] <= 40
+                      and abs(b[1] - left[1]) <= 3
+                      and min(b[3], left[3]) - max(b[1], left[1]) >= 20), None)
+        if right:
+            row = ("columns", pno, left, right)
+            rows[left] = rows[right] = row
+    if not rows:
+        return els
+
+    groups = {box: [] for box in rows}
+    for e in els:
+        if not e["box"] or e["box"][0] not in rows:
+            continue
+        box = e["box"][0]
+        e["column_row"] = rows[box]
+        groups[box].append(e)
+        if e["kind"] in ("p", "h2", "h3"):
+            x0, _, x1, _ = e["bbox"]
+            if abs((x0 + x1) / 2 - (box[0] + box[2]) / 2) <= 8 and x1 - x0 < box[2] - box[0] - 20:
+                e["align"] = "center"
+            elif e.get("align") in ("center", "right"):
+                e["align"] = None
+
+    out, emitted = [], set()
+    for e in els:
+        row = e.get("column_row")
+        if row is None:
+            out.append(e)
+        elif row not in emitted:
+            for box in row[2:]:
+                out.extend(groups[box])
+            emitted.add(row)
+    return out
+
+
+def borderless_tables(blocks, page, pno, images):
+    """Recover table rows from recurring column starts and separated baselines."""
+    lines = []
+    for b in blocks:
+        if b["type"] != 0:
+            continue
+        for line in b["lines"]:
+            spans = [s for s in line["spans"] if s["size"] >= 3 and clean(s["text"]).strip()]
+            if not spans or line["dir"] != (1.0, 0.0) or spans[0]["origin"][1] > BODY_BOTTOM:
+                continue
+            lines.append((spans[0]["origin"][1], line))
+    bands = []
+    for baseline, line in sorted(lines, key=lambda pair: pair[0]):
+        if not bands or baseline - bands[-1][0] > 1.5:
+            bands.append((baseline, []))
+        bands[-1][1].append(line)
+    for _, band in bands:
+        band.sort(key=lambda line: line["bbox"][0])
+
+    def cell_html(cell):
+        spans = join_lines(join_line_fragments(cell))
+        size = main_size(spans)
+        return (size, inline(spans, page, size))
+
+    def column_positions(band, starts, right):
+        positions = []
+        for line in band:
+            x0, _, x1, _ = line["bbox"]
+            col = next((k for k, start in enumerate(starts) if abs(x0 - start) <= 3), None)
+            if col is None or col in positions or page.box_chain(line["bbox"]):
+                return None
+            limit = starts[col + 1] - 4 if col + 1 < len(starts) else right + 1
+            if x1 > limit:
+                return None
+            positions.append(col)
+        return positions
+
+    tables, consumed = [], set()
+    for i, (baseline, band) in enumerate(bands):
+        if len(band) < 3 or any(id(line) in consumed for line in band):
+            continue
+        starts = [line["bbox"][0] for line in band]
+        if any(b - a < 40 for a, b in zip(starts, starts[1:])):
+            continue
+        # Beacon's table cells have left padding. Use the body column starts
+        # to infer column widths and recognize the centered header above them.
+        inset = min(7.5, max(0, starts[0] - LEFT))
+        edges = [x - inset for x in starts] + [RIGHT]
+        if edges[-1] <= edges[-2]:
+            continue
+        size = main_size([s for line in band for s in line["spans"]])
+        rows, used_lines = [], []
+        previous_y = baseline
+        for y, row_band in bands[i:]:
+            positions = column_positions(row_band, starts, edges[-1])
+            if positions is None or y - previous_y > 4 * size:
+                break
+            new_row = not rows or y - previous_y > 1.65 * size
+            if new_row:
+                if len(row_band) != len(starts):
+                    break
+                rows.append([[] for _ in starts])
+            for col, line in zip(positions, row_band):
+                rows[-1][col].append(line)
+            used_lines.extend(row_band)
+            previous_y = y
+        if len(rows) < 3:
+            continue
+
+        header = []
+        if i:
+            y, preceding = bands[i - 1]
+            if (len(preceding) == len(starts) and baseline - y <= 4 * size
+                    and all(not page.box_chain(line["bbox"])
+                            and abs((line["bbox"][0] + line["bbox"][2] - edges[k] - edges[k + 1]) / 2) <= 10
+                            for k, line in enumerate(preceding))):
+                header = [cell_html([line]) for line in preceding]
+                used_lines = preceding + used_lines
+        if not header:
+            continue
+        r = fitz.Rect(used_lines[0]["bbox"])
+        for line in used_lines[1:]:
+            r |= fitz.Rect(line["bbox"])
+        if (any(r.intersects(image) for image in images)
+                or any(r.intersects(rule) for rule, _ in page.separators)
+                or any(id(line) in consumed for line in used_lines)):
+            continue
+        columns = [100 * (b - a) / (edges[-1] - edges[0]) for a, b in zip(edges, edges[1:])]
+        tables.append(dict(kind="table", bbox=tuple(r), x0=r.x0, pno=pno, box=(), size=0,
+                           columns=columns, header=header, rows=[[cell_html(cell) for cell in row] for row in rows]))
+        consumed.update(id(line) for line in used_lines)
+    return tables, consumed
+
+
 def page_elements(page, pno, img_dir, img_url, counter):
     els = []
     d = page.p.get_text("dict")
+    d["blocks"] = attach_inline_references(d["blocks"])
+    images = [fitz.Rect(b["bbox"]) & page.p.rect for b in d["blocks"] if b["type"] == 1]
+    tables, consumed = borderless_tables(d["blocks"], page, pno, images)
+    els.extend(tables)
+    if consumed:
+        remaining = []
+        for b in d["blocks"]:
+            if b["type"] == 0 and any(id(line) in consumed for line in b["lines"]):
+                lines = [line for line in b["lines"] if id(line) not in consumed]
+                if not lines:
+                    continue
+                r = fitz.Rect(lines[0]["bbox"])
+                for line in lines[1:]:
+                    r |= fitz.Rect(line["bbox"])
+                b = dict(b, lines=lines, bbox=tuple(r))
+            remaining.append(b)
+        d["blocks"] = remaining
     # Terminal output with box-drawing tables cannot be shown as text: render its frame as a picture.
     regions = []
     for b in d["blocks"]:
@@ -248,7 +757,7 @@ def page_elements(page, pno, img_dir, img_url, counter):
         mono = sum(len(s["text"]) for l in b["lines"] for s in l["spans"] if is_code(s["font"]))
         if re.search("[─-╿]", text) and mono > 0.3 * len(text):
             r = fitz.Rect(b["bbox"])
-            for br, _ in page.boxes:
+            for br, _, _ in page.boxes:
                 if br.contains(fitz.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2)):
                     r = br
                     break
@@ -274,28 +783,82 @@ def page_elements(page, pno, img_dir, img_url, counter):
             if res:
                 src, r = res
                 els.append(dict(kind="img", src=src, bbox=tuple(r), x0=r.x0, pno=pno,
-                                box=(), size=0))
+                                box=(), source_box=page.box_chain(r), size=0,
+                                float_side=image_float_side(r, d["blocks"])))
         else:
-            els.extend(convert_block(b, page, pno))
-    # Images that sit beside text come before that text (so they can float).
-    els.sort(key=lambda e: (round(e["bbox"][1] - (24 if e["kind"] == "img" else 0)), e["bbox"][0]))
-    return els
+            els.extend(convert_block(b, page, pno, images))
+    for r, color in page.separators:
+        if any(r.intersects(fitz.Rect(b["bbox"])) for b in d["blocks"]) or any(r.intersects(q) for q in regions):
+            continue
+        els.append(dict(kind="separator", bbox=tuple(r), x0=r.x0, pno=pno,
+                        box=page.box_chain(r), size=0, color=color))
+    # Images that sit beside text come before that text (so they can float),
+    # but must remain below any heading or separator physically above them.
+    barriers = [e["bbox"] for e in els if e["kind"] in ("h1", "h2", "h3", "separator", "table")]
+
+    def reading_order(e):
+        top = e["bbox"][1]
+        y = round(top)
+        if e.get("float_side"):
+            y -= 24
+            y = max(y, max((round(b[1]) + 1 for b in barriers if b[3] <= top), default=y))
+        return y, e["bbox"][0]
+
+    els.sort(key=reading_order)
+    return arrange_box_columns(arrange_image_text_rows(els, pno), pno)
 
 
 def merge(els):
-    """Join paragraphs split by blocks or pages, and code blocks that follow each other."""
+    """Join split paragraphs, continued list items, and adjacent code blocks."""
     out = []
     for e in els:
         prev = out[-1] if out else None
-        if prev and prev["kind"] == "p" and e["kind"] == "p" and prev["box"] == e["box"] \
-                and abs(prev["size"] - e["size"]) < 0.3 and abs(prev["x0"] - e["x0"]) < 3 \
-                and not prev["end"].endswith(TERMINAL) and prev.get("align") == e.get("align") \
-                and (e["pno"] != prev["pno"] or e["bbox"][1] - prev["y1"] < prev["size"]) \
-                and e["html"][:1].islower():
-            prev["html"] += " " + e["html"]
-            prev["end"], prev["y1"] = e["end"], e["y1"]
+        if (prev and prev["kind"] == e["kind"] == "table" and prev["header"] == e["header"]
+                and len(prev["columns"]) == len(e["columns"])
+                and all(abs(a - b) < 1 for a, b in zip(prev["columns"], e["columns"]))
+                and e["pno"] == prev.get("end_page", prev["pno"]) + 1
+                and prev.get("end_y", prev["bbox"][3]) >= FOOTER_Y - 60 and e["bbox"][1] < 60):
+            prev["rows"].extend(e["rows"])
+            prev["end_page"], prev["end_y"] = e["pno"], e["bbox"][3]
             continue
+        if prev and ((prev["kind"] == "p" and e["kind"] in ("p", "h3"))
+                     or prev["kind"] == e["kind"] == "li") and prev["box"] == e["box"] \
+                and abs(prev["size"] - e["size"]) < 0.3 and abs(prev["x0"] - e["x0"]) < 3 \
+                and prev.get("image_text_row") == e.get("image_text_row") \
+                and prev.get("align") == e.get("align"):
+            last_page = prev.get("end_page", prev["pno"])
+            same_page = e["pno"] == last_page
+            gap = e["bbox"][1] - prev["y1"]
+            full_line = prev["end_x"] >= prev.get("image_text_right", RIGHT) - 4
+            tight_gap = same_page and 0 <= gap < prev["size"] / 2 and full_line
+            page_boundary = (e["pno"] == last_page + 1 and prev["y1"] >= FOOTER_Y - 60
+                             and e["bbox"][1] < 60)
+            page_break = page_boundary and full_line
+            content = e["text"] if e["kind"] == "h3" else e["html"]
+            first = html.unescape(re.sub(r"<[^>]+>", "", content)).lstrip()[:1]
+            if e["kind"] == "li":
+                # Beacon repeats a bullet when continuing its text on a new page.
+                continuation = page_boundary and bool(first) and not first.isupper()
+            elif prev["end"].endswith(TERMINAL):
+                continuation = False
+            elif e["kind"] == "p":
+                # At a page break, a full unfinished line can continue with a
+                # proper name, number, or punctuation as well as a lowercase word.
+                continuation = ((not same_page or gap < prev["size"]) and content[:1].islower()
+                                or tight_gap or page_break)
+            else:
+                # A short bold phrase at the start of a page may be the end of a question.
+                continuation = (page_break and prev["html"].startswith("<strong>")
+                                and prev["html"].endswith("</strong>"))
+            if continuation:
+                end = prev["end"]
+                space = "" if end.endswith(("-", "/")) and not end.endswith((" -", " /")) else " "
+                prev["html"] += space + content
+                prev["end"], prev["y1"], prev["end_x"] = e["end"], e["y1"], e["end_x"]
+                prev["end_page"] = e["pno"]
+                continue
         if prev and prev["kind"] == "code" and e["kind"] == "code" and prev["box"] == e["box"] \
+                and prev.get("color") == e.get("color") and prev.get("align") == e.get("align") \
                 and e["pno"] == prev["pno"] and e["bbox"][1] - prev["y1"] < 3 * prev["lh"]:
             gap = int((e["bbox"][1] - prev["y1"]) / prev["lh"])
             prev["lines"] += [""] * gap + e["lines"]
@@ -306,43 +869,103 @@ def merge(els):
 
 
 def box_style(box):
-    x0, y0, x1, y1, fill = box
-    rgb = "#%02x%02x%02x" % tuple(int(round(c * 255)) for c in fill[:3])
+    if box[0] == "columns":
+        return "ew-columns", ""
+    if box[0] == "image-text":
+        _, _, _, side, width, gap, top_aligned, shared_cell = box
+        image_width = "min(40%%, %.0fpx)" % (width * PX)
+        columns = "%s minmax(0, 1fr)" % image_width if side == "left" else "minmax(0, 1fr) %s" % image_width
+        cls = "ew-image-text ew-image-text-top" if top_aligned else "ew-image-text"
+        style = "grid-template-columns:%s;column-gap:%.0fpx;" % (columns, gap * PX)
+        if shared_cell:
+            fill, padding = shared_cell
+            style += "background:%s;padding:%s;" % (rgb_color(fill), " ".join("%.0fpx" % (v * PX) for v in padding))
+        return cls, style
+    if box[0] == "image-text-content":
+        return "ew-image-text-content", ""
+    x0, y0, x1, y1, fill, border = box
+    rgb = rgb_color(fill) if fill else "transparent"
     small = (x1 - x0) < 260 and (y1 - y0) < 50
-    dark = sum(fill[:3]) < 1.5
+    dark = fill and sum(fill[:3]) < 1.5
     cls = "ew-btn" if small else "ew-box"
-    return cls, "background:%s;%s" % (rgb, "color:#fff;" if dark else "")
+    style = "background:%s;%s" % (rgb, "color:#fff;" if dark else "")
+    if border:
+        width, color = border
+        cls = "ew-box ew-quote"
+        style += "border-left:%.2fpx solid %s;" % (width * PX, rgb_color(color))
+        offset = (x0 - LEFT) * PX
+        if offset > 1:
+            style += "margin-left:%.0fpx;margin-right:%.0fpx;" % (offset, offset)
+    return cls, style
 
 
 def indent(e):
-    m = (e["x0"] - LEFT) * PX
+    left = LEFT
+    if e.get("column_row"):
+        left = e["box"][0][0] + 7.5
+    if e["box"] and e["box"][-1][-1]:
+        box = e["box"][-1]
+        left = box[0] + box[-1][0]
+    left = e.get("image_text_left", left)
+    m = (e["x0"] - left) * PX
     return m if m > 8 else 0
 
 
 def element_html(e, anchors):
     k = e["kind"]
     fs = "font-size:%.0fpx;" % (e["size"] * PX) if e.get("size") else ""
+    if k == "separator":
+        x0, y0, x1, y1 = e["bbox"]
+        return '<hr class="ew-separator" style="width:%.0fpx;height:%.2fpx;background-color:%s">' % (
+            (x1 - x0) * PX, (y1 - y0) * PX, rgb_color(e["color"]))
     if k == "img":
         x0, y0, x1, y1 = e["bbox"]
         w = (x1 - x0) * PX
         cls = "ew-img"
-        if x1 - x0 < 0.62 * (RIGHT - LEFT) and not e.get("term"):
-            cls += " ew-left" if (x0 + x1) / 2 < 306 else " ew-right"
-        return '<img class="%s" src="%s" alt="" loading="lazy" style="width:%.0fpx">' % (cls, e["src"], w)
+        if e.get("float_side"):
+            cls += " ew-" + e["float_side"]
+        style = "width:%.0fpx" % w
+        if e.get("image_cell"):
+            bx0, by0, bx1, by1, fill, _ = e["image_cell"]
+            padding = (y0 - by0, bx1 - x1, by1 - y1, x0 - bx0)
+            style = "width:%.0fpx;box-sizing:border-box;background:%s;padding:%s" % (
+                (bx1 - bx0) * PX, rgb_color(fill), " ".join("%.0fpx" % (max(0, v) * PX) for v in padding))
+        return '<img class="%s" src="%s" alt="" loading="lazy" style="%s">' % (cls, e["src"], style)
     if k == "code":
         lines = e["lines"]
         while lines and not lines[-1].strip():
             lines.pop()
-        return '<pre style="%s">%s</pre>' % (fs, esc("\n".join(lines)))
+        style = fs
+        if e.get("color") is not None:
+            style += "color:%s;" % hexcolor(e["color"])
+        if e.get("align"):
+            style += "text-align:%s;" % e["align"]
+        return '<pre style="%s">%s</pre>' % (style, esc("\n".join(lines)))
+    if k == "table":
+        columns = "".join('<col style="width:%.2f%%">' % width for width in e["columns"])
+        header = "".join('<th scope="col" style="font-size:%.0fpx">%s</th>' % (size * PX, content)
+                         for size, content in e["header"])
+        rows = ["<tr>" + "".join('<td style="font-size:%.0fpx">%s</td>' % (size * PX, content)
+                                 for size, content in row) + "</tr>" for row in e["rows"]]
+        return ('<div class="ew-table-wrap"><table class="ew-table"><colgroup>%s</colgroup>'
+                '<thead><tr>%s</tr></thead><tbody>\n%s\n</tbody></table></div>') % (columns, header, "\n".join(rows))
     if k in ("h1", "h2", "h3"):
         aid = anchors(e)
         text = e.get("text", "")
+        if e.get("navigation_only"):
+            return '<%s id="%s" style="height:0;overflow:hidden;margin:0;padding:0;border:0;">%s</%s>' % (k, aid, text, k)
         style = fs + ("color:%s;" % TITLE_COLOR if k == "h1" else "")
+        if e.get("align") == "center":
+            style += "text-align:center;"
+        if e.get("leading_images"):
+            images = "\n".join(element_html(image, anchors) for image in e["leading_images"])
+            return ('<div class="ew-article-start" id="%s">\n%s\n'
+                    '<%s style="%s">%s</%s>\n</div>') % (aid, images, k, style, text, k)
         return '<%s id="%s" style="%s">%s</%s>' % (k, aid, style, text, k)
     style = fs
     if e.get("align"):
         style += "text-align:%s;" % e["align"]
-    if indent(e) and k == "p":
+    if k == "p" and e.get("align") != "center" and indent(e):
         style += "margin-left:%.0fpx;" % indent(e)
     tag = "li" if k == "li" else "p"
     return '<%s style="%s">%s</%s>' % (tag, style, e["html"], tag)
@@ -429,10 +1052,15 @@ def build(args):
                     first = False
         if i in toc and not any(e["kind"] == "h1" for e in pe):
             pe.insert(0, dict(kind="h1", text=esc(toc[i]), bbox=(LEFT, 0, RIGHT, 0), x0=LEFT,
-                              pno=pno, box=(), size=24))
-        # A title page has the picture above the title: put the title first (menu links land on it).
-        if len(pe) > 1 and pe[0]["kind"] == "img" and pe[1]["kind"] == "h1":
-            pe[0], pe[1] = pe[1], pe[0]
+                              pno=pno, box=(), size=24,
+                              navigation_only=" ".join(toc[i].split()).casefold() == "wisdom of the elders"))
+        # Keep the opening pictures above the title, with one TOC target for the group.
+        k = 0
+        while k < len(pe) and pe[k]["kind"] == "img" and not pe[k].get("float_side"):
+            k += 1
+        if 0 < k < len(pe) and pe[k]["kind"] == "h1":
+            pe[k]["leading_images"] = pe[:k]
+            del pe[:k]
         for e in pe:
             if e["kind"] == "h1" and i in toc:
                 e["menu"] = toc[i]
@@ -451,6 +1079,13 @@ def build(args):
     body, stack, in_list = [], [], False
     for e in els:
         chain = e.get("box", ())
+        if e.get("image_text_row"):
+            prefix = (e["image_text_row"],)
+            if e["kind"] != "img":
+                prefix += (("image-text-content",),)
+            chain = chain + prefix
+        if e.get("column_row"):
+            chain = (e["column_row"],) + chain
         if e["kind"] != "li" and in_list:
             body.append("</ul>")
             in_list = False
@@ -545,8 +1180,13 @@ CSS = """
 .ew-nav a.active { background: #93223a; color: #fff; }
 .ew-main { flex: 1 1 auto; min-width: 0; max-width: 730px; line-height: 1.45; }
 .ew-main p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
-.ew-main h1 { font-family: "Bitter", Georgia, serif; font-weight: 300; margin: 48px 0 18px;
-  clear: both; padding-top: 24px; border-top: 3px solid #93223a; line-height: 1.2; }
+.ew-main hr.ew-separator { clear: both; margin: 22px auto; border: 0; max-width: 100%; opacity: 1; }
+.ew-main h1 { font-family: "Bitter", Georgia, serif; font-weight: 700; line-height: 1.2; }
+.ew-main h1, .ew-article-start { margin: 48px 0 18px; clear: both;
+  padding-top: 24px; border-top: 3px solid #93223a; }
+.ew-article-start { scroll-margin-top: 16px; }
+.ew-article-start > .ew-img:first-child { margin-top: 0; }
+.ew-article-start > h1 { margin: 14px 0 0; padding: 0; border: 0; }
 .ew-main h2 { font-weight: 700; margin: 26px 0 10px; clear: both; line-height: 1.25; }
 .ew-main h3 { font-weight: 700; margin: 16px 0 6px; line-height: 1.3; }
 .ew-main h1, .ew-main h2, .ew-main h3 { scroll-margin-top: 16px; color: #130101; }
@@ -555,7 +1195,7 @@ CSS = """
 .ew-main strong, .ew-main b { font-weight: 700; }
 .ew-main a { color: #2b6cc4; }
 .ew-main ul { margin: 0 0 10px 22px; padding: 0; }
-.ew-main li { margin: 0 0 4px; }
+.ew-main li { margin: 0 0 4px; text-align: justify; hyphens: auto; }
 .ew-main pre { background: #f8f8f8; border: 1px solid #e6e3db; padding: 10px 12px; overflow-x: auto;
   font-family: "Courier New", Consolas, monospace; line-height: 1.3; clear: both; white-space: pre; }
 .ew-main code { font-family: "Courier New", Consolas, monospace; }
@@ -563,11 +1203,27 @@ CSS = """
 .ew-img { max-width: 100%; height: auto; display: block; margin: 8px auto 14px; }
 .ew-left { float: left; margin: 4px 18px 10px 0; max-width: 55%; }
 .ew-right { float: right; margin: 4px 0 10px 18px; max-width: 55%; }
+.ew-image-text { display: grid; align-items: center; clear: both; margin: 10px 0 14px; }
+.ew-image-text-top { align-items: start; }
+.ew-image-text > .ew-img { justify-self: center; margin: 0; }
+.ew-image-text-content { min-width: 0; }
+.ew-image-text-top .ew-image-text-content > :first-child { margin-top: 0; }
+.ew-image-text-content > :last-child { margin-bottom: 0; }
 .ew-page { position: relative; max-width: 730px; margin: 0 0 24px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
 .ew-page img { display: block; width: 100%; height: auto; }
 .ew-page a { position: absolute; display: block; }
 .ew-page a:hover { outline: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
 .ew-box { padding: 14px 18px; margin: 10px 0 14px; border-radius: 4px; overflow: hidden; }
+.ew-columns { display: flex; flex-wrap: wrap; gap: 22px; margin: 10px 0 14px; clear: both; }
+.ew-columns > .ew-box { flex: 1 1 300px; min-width: 0; margin: 0; padding: 10px; }
+.ew-table-wrap { overflow-x: auto; margin: 8px 0 18px; clear: both; }
+.ew-main .ew-table { width: 100%; min-width: 440px; table-layout: fixed; border-collapse: collapse;
+  border: 0; background: transparent; margin: 0; }
+.ew-main .ew-table th, .ew-main .ew-table td { background: transparent; border: 0; padding: 9px 10px;
+  text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+.ew-main .ew-table th { text-align: center; }
+.ew-quote { padding: 10px 0 14px; border-radius: 0; }
+.ew-main .ew-quote p, .ew-main .ew-quote li { text-align: left; }
 .ew-box pre { background: transparent; border: 0; padding: 0; margin: 0; }
 .ew-box p:last-child { margin-bottom: 0; }
 .ew-btn { display: block; width: fit-content; margin: 10px auto; padding: 6px 18px; border-radius: 18px; }
@@ -580,7 +1236,7 @@ CSS = """
     border-bottom: 1px solid #e6e3db; padding: 0 0 10px; }
   .ew-nav .ew-art ul { display: none !important; }
   .ew-left, .ew-right { float: none; max-width: 100%; margin: 8px auto; }
-  .ew-main p { text-align: left; }
+  .ew-main p, .ew-main li { text-align: left; }
 }
 """
 
@@ -612,7 +1268,7 @@ JS = """
 
 TEMPLATE = """%(fm)s
 <!-- Generated by tools/pdf_magazine.py from %(pdf)s. Do not edit; run the tool again. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <style>%(css)s</style>
 <section class="ew ew-nojs">
 <nav class="ew-nav" aria-label="Contents">
