@@ -2781,15 +2781,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 		<tr class="Table_Row_White">
 			<td>F111-01</td>
 			<td>READ UNCOMMITTED isolation level</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Accepted; runs as READ COMMITTED</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F111-02</td>
@@ -3302,13 +3302,13 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Named column joins for LOBs, arrays, and multisets</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>BLOB columns only</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F411</td>
@@ -4627,13 +4627,13 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Extended LOB data type support</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>+</td>
+			<td>Since v2.1 for text BLOBs (BLOB SUB_TYPE TEXT)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T051</td>
@@ -5999,15 +5999,15 @@ This table lists the features of ISO/IEC 9075-2:2023 that the SQL:2003 tables ab
 		<tr class="Table_Subtitle">
 			<td>F112</td>
 			<td>Isolation level READ UNCOMMITTED</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Accepted; runs as READ COMMITTED</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F113</td>
@@ -7878,8 +7878,8 @@ This table lists the features of ISO/IEC 9075-2:2023 that the SQL:2003 tables ab
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>*</td>
-			<td>Only hexadecimal literals (0x) are supported</td>
+			<td>+</td>
+			<td>Only hexadecimal literals (0x) before v6.0</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T662</td>
@@ -7891,7 +7891,7 @@ This table lists the features of ISO/IEC 9075-2:2023 that the SQL:2003 tables ab
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">

@@ -12,7 +12,7 @@ source_url: "/pt-br/sql-conformance/"
 source_format: new
 url: "/pt-br/sql-conformance/"
 translation_of: "pages/en-sql-conformance.html"
-source_sha256: "92664df3206625d01ef7f49a26eb766700bd1f21065ee595d1a56d26e2214ac8"
+source_sha256: "fd4458badfbe84a783658298bb47174d0153f43ac098effecd0017484094a8ce"
 ---
 
 
@@ -2783,15 +2783,15 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 		<tr class="Table_Row_White">
 			<td>F111-01</td>
 			<td>READ UNCOMMITTED isolation level</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Aceito; executado como READ COMMITTED</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F111-02</td>
@@ -3304,13 +3304,13 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>Named column joins for LOBs, arrays, and multisets</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Apenas colunas BLOB</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F411</td>
@@ -4629,13 +4629,13 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>Extended LOB data type support</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>+</td>
+			<td>Desde a v2.1 para BLOBs de texto (BLOB SUB_TYPE TEXT)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T051</td>
@@ -6001,15 +6001,15 @@ Esta tabela lista os recursos do ISO/IEC 9075-2:2023 que não estão nas tabelas
 		<tr class="Table_Subtitle">
 			<td>F112</td>
 			<td>Isolation level READ UNCOMMITTED</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Aceito; executado como READ COMMITTED</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F113</td>
@@ -7880,8 +7880,8 @@ Esta tabela lista os recursos do ISO/IEC 9075-2:2023 que não estão nas tabelas
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>*</td>
-			<td>Apenas literais hexadecimais (0x) são suportados</td>
+			<td>+</td>
+			<td>Apenas literais hexadecimais (0x) antes da v6.0</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T662</td>
@@ -7893,7 +7893,7 @@ Esta tabela lista os recursos do ISO/IEC 9075-2:2023 que não estão nas tabelas
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
