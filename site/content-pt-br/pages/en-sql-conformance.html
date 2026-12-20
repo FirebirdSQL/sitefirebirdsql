@@ -12,7 +12,7 @@ source_url: "/pt-br/sql-conformance/"
 source_format: new
 url: "/pt-br/sql-conformance/"
 translation_of: "pages/en-sql-conformance.html"
-source_sha256: "58c8af6f92628fe101c82b55eafa737946adc2e56a2e64e4c131dba032cfd424"
+source_sha256: "903908ba3de6ef1e7334aca0556138b1b606a808432ee43d9fd8f46336591696"
 ---
 
 
@@ -1702,9 +1702,9 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -1736,15 +1736,15 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 		<tr class="Table_Row_White">
 			<td>F051-03</td>
 			<td>TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>A precisão máxima dos segundos fracionários é de 4 dígitos; a precisão na declaração do tipo não tem suporte</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F051-04</td>
@@ -4874,6 +4874,7 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 		<tr class="Table_Subtitle">
 			<td>T176</td>
 			<td>Sequence generator support</td>
+			<td>*</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4881,21 +4882,20 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>No Firebird 1.5, disponível como geradores (CREATE GENERATOR, GEN_ID)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T191</td>
 			<td>Referential action RESTRICT</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>A palavra-chave RESTRICT não tem suporte; use NO ACTION</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T201</td>
@@ -5135,14 +5135,14 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 		<tr class="Table_Subtitle">
 			<td>T301</td>
 			<td>Functional dependencies</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">

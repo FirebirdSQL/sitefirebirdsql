@@ -1700,9 +1700,9 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -1734,15 +1734,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 		<tr class="Table_Row_White">
 			<td>F051-03</td>
 			<td>TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Fractional seconds precision is 4 digits at most; precision in the type declaration is not supported</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F051-04</td>
@@ -4872,6 +4872,7 @@ The document is subject to periodic updates, so please feed back if you disagree
 		<tr class="Table_Subtitle">
 			<td>T176</td>
 			<td>Sequence generator support</td>
+			<td>*</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4879,21 +4880,20 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>In Firebird 1.5, available as generators (CREATE GENERATOR, GEN_ID)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T191</td>
 			<td>Referential action RESTRICT</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>RESTRICT keyword is not supported; use NO ACTION</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T201</td>
@@ -5133,14 +5133,14 @@ The document is subject to periodic updates, so please feed back if you disagree
 		<tr class="Table_Subtitle">
 			<td>T301</td>
 			<td>Functional dependencies</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
