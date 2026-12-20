@@ -12,7 +12,7 @@ source_url: "/pt-br/sql-conformance/"
 source_format: new
 url: "/pt-br/sql-conformance/"
 translation_of: "pages/en-sql-conformance.html"
-source_sha256: "1965226b75f917f7aeba2e72d484f42d1f3cb4b7cd8630fd8485cdf14d071aa0"
+source_sha256: "58c8af6f92628fe101c82b55eafa737946adc2e56a2e64e4c131dba032cfd424"
 ---
 
 
@@ -1702,9 +1702,9 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -2170,7 +2170,7 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>+</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -2770,14 +2770,14 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 		<tr class="Table_Subtitle">
 			<td>F111</td>
 			<td>Isolation levels other than SERIALIZABLE</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -3336,7 +3336,7 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Nem literais de string nacional nem o tipo de dados NCHAR VARYING têm suporte</td>
+			<td>Literais de string nacional (N'...') não têm suporte</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F431</td>
@@ -4863,13 +4863,13 @@ O documento está sujeito a atualizações periódicas, portanto envie seus come
 			<td>Generated columns</td>
 			<td>*</td>
 			<td>*</td>
-			<td>*</td>
-			<td>*</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
-			<td>Suportado como colunas calculadas</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Antes da v2.1, disponível como COMPUTED BY</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T176</td>
@@ -7751,7 +7751,7 @@ Esta tabela lista os recursos do ISO/IEC 9075-2:2023 que não estão nas tabelas
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>FROM LAST e IGNORE NULLS não são suportados</td>
+			<td>IGNORE NULLS não é suportado</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T619</td>
