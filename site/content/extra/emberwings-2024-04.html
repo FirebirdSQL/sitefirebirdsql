@@ -293,8 +293,8 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:18px;margin-left:19px;"><code>ResultSetMetaData</code> and <code>ParameterMetaData</code>.</p>
 <p style="font-size:20px;">However, some of those options are not (or only high-level) documented in the Jaybird Manual, so that is something that needs some work.</p>
 <p style="font-size:20px;">If you really want to, you can dive into the GDS-ng API, and use the internal/low-level API:</p>
-<pre style="font-size:18px;">FbDatabase.getDatabaseInfo</pre>
 <ul style="">
+<li style="font-size:18px;"><code>FbDatabase.getDatabaseInfo</code></li>
 <li style="font-size:18px;"><code>FbStatement.getSqlInfo</code></li>
 <li style="font-size:18px;"><code>FbStatement.getCursorInfo</code>, not supported for native, nor for Firebird 4.0 or lower for pure Java (wire protocol)</li>
 <li style="font-size:18px;"><code>FbTransaction.getTransactionInfo</code></li>

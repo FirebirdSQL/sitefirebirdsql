@@ -448,7 +448,7 @@ url: "/file/emberwings/EmberWings-2025-02.html"
 </div>
 <h2 id="whats-happening-to-interbase-summary-of-the-year-2" style="font-size:21px;"><strong>Whats Happening to InterBase? - Summary of the year 2000</strong></h2>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
-<p style="font-size:15px;"><em>As featured in the <strong>UK Borland Users Group Magazine (Nov/Dec 2000)</strong> By Paul Reeves (BUG InterBase Group Leader)</em></p>
+<p style="font-size:15px;"><em>As featured in the UK Borland Users Group Magazine (Nov/Dec 2000) By Paul Reeves (BUG InterBase Group Leader)</em></p>
 <h3 id="a-recap" style="font-size:18px;"><strong>A Recap</strong></h3>
 <p style="font-size:15px;">Just before Christmas 1999 Dale Fuller’s management team had a meeting with the senior executives of the InterBase division and told them of their new business plan. It has been stated by informed personnel that they had decided that the revenue stream was insufficient for the size of the division. They also said they wanted to lay off at least 50% of the current InterBase staff of 39 (including part-timers and contractors ). In addition, there would be no budget to restore the struggling US marketing and sales staff, which had already been reduced to one 3/4 time person and an intern. This was not a workable scenario to grow a product business. It has never been clear to me just what Dale and his team had in mind, but I believe it was intended to cancel the release of 6.0 and sit on the diminishing revenue stream from 5.n for a couple of years.</p>
 <p style="font-size:15px;">Possibly unbeknown to the Inprise management team, the InterBase team had been quietly building a sound and profitable (i.e., not loss making) business. One of the original developers of InterBase (Ann Harrison) had continued to provide excellent technical support for the product via the mers list server/news group. The product manager, Bill Karwin had equally spent many hours there helping developers. On the business side Paul Beach, responsible for worldwide sales (non-US) was basically generating about 90% of the total turnover. With little resources he had concentrated on building a formidable network of VARS that typically integrated InterBase with other Borland tools.</p>
@@ -542,8 +542,7 @@ url: "/file/emberwings/EmberWings-2025-02.html"
 <h2 id="support-for-spatial-data-type" style="font-size:26px;"><strong>Support for Spatial Data Type</strong></h2>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">On April 4, a new proposal was presented to the Firebird developers.</p>
-<p style="font-size:20px;">This proposal introduces spatial data type support in Firebird, enabling the database to handle geometric and geographic data. It aligns with standards from OGC and SQL/MM, implementing types like POINT, LINESTRING, and POLYGON, with optional dimensions (Z, M, ZM). These can be specified using GEOMETRY or GEOGRAPHY based on the spatial reference system (SRS) used— ......</p>
-<p style="font-size:20px;">Cartesian or geodetic, respectively. Syntax for creating fields, tables, and spatial reference systems (SRID-based) is clearly defined.</p>
+<p style="font-size:20px;">This proposal introduces spatial data type support in Firebird, enabling the database to handle geometric and geographic data. It aligns with standards from OGC and SQL/MM, implementing types like POINT, LINESTRING, and POLYGON, with optional dimensions (Z, M, ZM). These can be specified using GEOMETRY or GEOGRAPHY based on the spatial reference system (SRS) used— Cartesian or geodetic, respectively. Syntax for creating fields, tables, and spatial reference systems (SRID-based) is clearly defined.</p>
 <p style="font-size:20px;">Spatial objects can be represented using standard text (WKT/EWKT) or binary (WKB/EWKB) formats, with functions provided to convert between formats and manipulate spatial data. The system supports constructors and analytical operations such as ST_Intersects, ST_Buffer, and ST_Length. While most OGC and SQL/MM functions are implemented, support for advanced types like curves and surfaces is still pending.</p>
 <p style="font-size:20px;">Internally, spatial data is stored in BLOBs using an EWKB format. Metadata is tracked in system tables like RDB$SPATIAL_FIELDS and RDB$SPATIAL_REF_SYS, with provisions for user-defined systems. The implementation leverages third-party libraries like Boost.Geometry for geometric operations and PROJ for coordinate transformations, with performance optimized via caching of computed SRS characteristics.</p>
 <p style="font-size:20px;">Indexing strategies are still under evaluation, and integration of system views to comply with OGC is experimental. The proposal is robust, laying the groundwork for high-performance spatial data processing in Firebird, while remaining open to community input on design decisions like indexing and SRS permissions.</p>
@@ -760,7 +759,7 @@ Next transaction     3823</pre>
 <img class="ew-img" src="/file/emberwings/EmberWings-2025-02/img-023.jpg" alt="" loading="lazy" style="width:816px">
 <h1 style="font-size:34px;color:#7d3c98;">Introduction to Saturnin</h1>
 </div>
-<p style="font-size:16px;"><em><strong>By Pavel Císař (IBPhoenix)</strong></em></p>
+<p style="font-size:16px;"><em>By Pavel Císař (IBPhoenix)</em></p>
 <p style="font-size:20px;">In early 2019, the Firebird Project took a decisive step toward modernizing its ecosystem with the launch of the Firebird Butler initiative. If you’ve read the article about Firebird Butler published in last issue, you’re already familiar with the pain points that motivated Butler’s creation—fragmented tooling, limited automation, and the constant need for custom workarounds in real-world infrastructure. Butler introduced a clear blueprint: define protocols, standardize service behavior, and create an open ecosystem where tooling can evolve modularly.</p>
 <p style="font-size:20px;">Saturnin is the first full implementation of the Firebird Butler architecture, offering a framework for building, deploying, and orchestrating services and microservices tailored to Firebird environments.</p>
 <p style="font-size:20px;">This article will walk you through what Saturnin is, how it realizes the Butler design principles, and why it’s a foundational piece for anyone looking to automate and scale Firebird operations going forward.</p>
@@ -768,7 +767,9 @@ Next transaction     3823</pre>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">The best way to explain a complex system like Saturnin is through real-world use cases. Instead of starting with architecture or terminology, it’s more effective to show how Saturnin supports actual workflows—beginning with what it offers administrators and operators who deploy and manage services, then shifting to the developers who build on the platform.</p>
 <p style="font-size:20px;">Saturnin is delivered through three separate packages, each with a clear role:</p>
-<pre style="font-size:20px;">saturnin</pre>
+<ul style="">
+<li style="font-size:20px;"><code>saturnin</code></li>
+</ul>
 <p style="font-size:20px;margin-left:19px;">This is the core runtime. It provides various service containers and the Saturnin Console, a command-line interface for managing services, applications, and recipes. Installing this package sets up a standard Saturnin deployment.</p>
 <ul style="">
 <li style="font-size:20px;"><code>saturnin-core</code></li>
@@ -859,7 +860,7 @@ parameter2 = ${parameter1}
 ; interpolation for value in different section
 parameter3 = ${section:parameter1}</pre>
 </div>
-<p style="font-size:20px;">Since an example is worth a thousand words, let’s create a simple recipe that displays the contents of a log retrieved from a Firebird server. The <code>saturnin-</code><code>core</code> package provides two microservices that together handle the entire process:</p>
+<p style="font-size:20px;">Since an example is worth a thousand words, let’s create a simple recipe that displays the contents of a log retrieved from a Firebird server. The <code>saturnin-core</code> package provides two microservices that together handle the entire process:</p>
 <ul style="">
 <li style="font-size:20px;"><strong>saturnin.firebird.log.fromsrv</strong> that fetches the log content from Firebird server and sends it to data pipe for further processing.</li>
 <li style="font-size:20px;"><strong>saturnin.text.writer</strong> that receives text data from the data pipe and writes them to a file - including standard output.</li>
@@ -886,8 +887,7 @@ filename = stdout</pre>
 </div>
 <p style="font-size:20px;">Once saved, we can inspect the recipe with <code>show recipe</code> command:</p>
 <img class="ew-img" src="/file/emberwings/EmberWings-2025-02/img-031.jpg" alt="" loading="lazy" style="width:724px">
-<p style="font-size:20px;">Created or installed recipes can be run with the <code>run recipe-name</code> command.</p>
-<p style="font-size:20px;">You can also get a list of recipes that can be started with the <code>list recipes</code> command.</p>
+<p style="font-size:20px;">Created or installed recipes can be run with the <code>run recipe-name</code> command. You can also get a list of recipes that can be started with the <code>list recipes</code> command.</p>
 <p style="font-size:20px;">So, we can test our newly created recipe with:</p>
 <div class="ew-box" style="background:#f8f8f8;">
 <pre style="font-size:20px;">run test</pre>
@@ -930,8 +930,7 @@ filename = stdout</pre>
 <div class="ew-image-text" style="grid-template-columns:min(40%, 67px) minmax(0, 1fr);column-gap:32px;">
 <img class="ew-img" src="/file/emberwings/EmberWings-2025-02/img-032.png" alt="" loading="lazy" style="width:48px">
 <div class="ew-image-text-content" style="">
-<p style="font-size:20px;">Saturnin uses threads instead of async coroutines to keep things isolated, simple, and scalable. Each service runs in its own thread, which keeps service logic separate from the controller and avoids the mess of managing a shared async event loop. It also makes debugging easier — especially in single-thread mode with the <code>saturnin-</code><code>service</code> executor, where services run plainly in the main thread.</p>
-<p style="font-size:20px;">Looking ahead, Python’s upcoming support for per-interpreter GIL (<a href="https://peps.python.org/pep-0684/">PEP 684</a> and <a href="https://peps.python.org/pep-0734/">PEP 734</a>, starting in Python 3.12) will let threaded systems like Saturnin take advantage of real parallelism through isolated subinterpreters — making this a clean, future-ready design.</p>
+<p style="font-size:20px;">Saturnin uses threads instead of async coroutines to keep things isolated, simple, and scalable. Each service runs in its own thread, which keeps service logic separate from the controller and avoids the mess of managing a shared async event loop. It also makes debugging easier — especially in single-thread mode with the <code>saturnin-service</code> executor, where services run plainly in the main thread. Looking ahead, Python’s upcoming support for per-interpreter GIL (<a href="https://peps.python.org/pep-0684/">PEP 684</a> and <a href="https://peps.python.org/pep-0734/">PEP 734</a>, starting in Python 3.12) will let threaded systems like Saturnin take advantage of real parallelism through isolated subinterpreters — making this a clean, future-ready design.</p>
 </div>
 </div>
 <p style="font-size:20px;">Executors can also operate as background daemons using the <code>saturnin-daemon</code> utility included in the distribution.</p>
@@ -1032,7 +1031,7 @@ could work, if only for a moment. A gift—and a lesson.”</pre>
 <p style="font-size:20px;">Why did the code work only at the solstice? Was it truly tied to natural forces, or was it just another of Ignis’s brilliant puzzles?</p>
 <p style="font-size:20px;">Phoenix42 speculated in his final message to Renata:</p>
 <div class="ew-box" style="background:#f3f3f3;">
-<pre style="font-size:19px;">“Ignis had a way of encoding meaning into his work. Maybe the
+<pre style="font-size:18px;">“Ignis had a way of encoding meaning into his work. Maybe the
 Solstice Code was his way of saying that even brilliance must
 have its limits. A flame burns brightest when it knows when
 to fade.”</pre>
