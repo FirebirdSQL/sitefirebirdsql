@@ -352,10 +352,28 @@ def centered_figure_caption(bbox, lines, spans, images, area):
                and 0 <= max(image.y0 - r.y1, r.y0 - image.y1) <= 45 for image in images)
 
 
+def body_text_lines(lines):
+    """Keep normal baselines and allow a slight footer overlap for wrapped prose."""
+    kept = [l for l in lines if any(s["origin"][1] <= BODY_BOTTOM + 0.1 for s in l["spans"])]
+    # Beacon can leave clipped glyphs below the body. Only extend a retained
+    # paragraph by one full, justified line, never a detached footer block.
+    if len(lines) < 2 or not kept or kept[-1] is not lines[-2]:
+        return kept
+    prev, last = lines[-2:]
+    size = main_size(prev["spans"])
+    gap = last["bbox"][1] - prev["bbox"][3]
+    if (all(l["dir"] == (1, 0) and abs(l["bbox"][0] - LEFT) <= 4
+            and abs(l["bbox"][2] - RIGHT) <= 4 for l in (prev, last))
+            and 0 <= gap < size / 2 and abs(main_size(last["spans"]) - size) < 0.3
+            and all(s["origin"][1] <= BODY_BOTTOM + 2 for s in last["spans"])
+            and any(c.isalnum() for s in last["spans"] for c in s["text"])):
+        kept.append(last)
+    return kept
+
+
 def convert_block(b, page, pno, images=()):
     """Return a list of elements (dicts) for one text block."""
-    # Beacon can leave fragments of overflowing text below the visible page body.
-    body_lines = [l for l in b["lines"] if any(s["origin"][1] <= BODY_BOTTOM + 0.1 for s in l["spans"])]
+    body_lines = body_text_lines(b["lines"])
     if not body_lines:
         return []
     if len(body_lines) != len(b["lines"]):

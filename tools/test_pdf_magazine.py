@@ -1,12 +1,50 @@
 """Run with the converter's Python environment: python tools/test_pdf_magazine.py."""
 import unittest
 
-from pdf_magazine import RIGHT, merge
+from pdf_magazine import RIGHT, body_text_lines, merge
 
 OUTER = (30, 20, 550, 690, None, None)
 INNER = (40, 30, 280, 680, "#ffffff", None)
 COLUMNS = ("columns", 1, INNER, (300, 30, 540, 680, "#ffffff", None))
 GRID = ("image-text", 1, (380, 40, 500, 140), "right", 120, 10, False, False)
+
+
+class FooterLineTest(unittest.TestCase):
+    @staticmethod
+    def line(y, text="continued prose", left=37.5, right=574.5, size=11.25):
+        return dict(dir=(1, 0), bbox=(left, y - 0.987 * size, right, y + 0.213 * size),
+                    spans=[dict(origin=(left, y), size=size, text=text)])
+
+    def test_wrapped_line_overlapping_footer(self):
+        first = self.line(747)
+        last = self.line(762.75)
+        self.assertEqual(body_text_lines([first, last]), [first, last])
+
+    def test_baseline_limits(self):
+        for y in (700, 762.1, 762.11, 764, 764.01):
+            with self.subTest(y=y):
+                last = self.line(y)
+                first = self.line(y - 15.75)
+                self.assertEqual(body_text_lines([last]), [last] if y <= 762.1 else [])
+                self.assertEqual(body_text_lines([first, last]), [first, last] if y <= 764 else [first])
+
+    def test_footer_and_detached_fragments(self):
+        for line in (self.line(782.25, "27", 301, 311), self.line(773.25, "(", 118, 123),
+                     self.line(771, "i", 69, 73), self.line(771, "b l", 64, 85),
+                     self.line(774, "$", 68, 77), self.line(762.75)):
+            with self.subTest(line=line):
+                self.assertEqual(body_text_lines([line]), [])
+
+    def test_only_justified_continuations_get_extra_room(self):
+        first = self.line(747)
+        for last in (self.line(763.5, "." * 81, right=295, size=15),
+                     self.line(762.75, "." * 150), self.line(762.75, "b l", right=58),
+                     self.line(762.75, left=60), self.line(762.75, size=12),
+                     dict(self.line(762.75), dir=(0, 1))):
+            with self.subTest(last=last):
+                self.assertEqual(body_text_lines([first, last]), [first])
+        for prev in (self.line(730), self.line(747, right=300)):
+            self.assertEqual(body_text_lines([prev, self.line(762.75)]), [prev])
 
 
 class ListContinuationTest(unittest.TestCase):
