@@ -12,13 +12,13 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/emberwings/magazine-v1.css">
 <section class="ew ew-nojs">
-<nav class="ew-nav" aria-label="Contents">
+<nav class="ew-nav" aria-label="Sumário">
 <p class="ew-issue">EmberWings 2024/4</p>
-<a class="ew-pdf" href="/file/emberwings/EmberWings-2024-04.pdf">Baixar PDF</a>
+<a class="ew-pdf" href="/file/emberwings/EmberWings-2024-04.pdf">Baixar o PDF</a>
 <ul>
 <li class="ew-art"><a href="#a-new-chapter-for-emberwings">Um Novo Capítulo para a EmberWings</a><ul>
 </ul></li>
-<li class="ew-art"><a href="#wisdom-of-the-elders">Sabedoria dos anciãos</a><ul>
+<li class="ew-art"><a href="#wisdom-of-the-elders">A sabedoria dos anciãos</a><ul>
 <li><a href="#christmas-eve-disaster">Desastre na véspera de Natal</a></li>
 </ul></li>
 <li class="ew-art"><a href="#firebird-info-calls">Chamadas Info do Firebird</a><ul>
@@ -27,7 +27,7 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <li class="ew-art"><a href="#interview-with-adriano-dos-santos-fernandes">Entrevista com Adriano dos Santos Fernandes</a><ul>
 <li><a href="#the-elf-who-loved-joins">O Elfo que Amava Joins</a></li>
 </ul></li>
-<li class="ew-art"><a href="#development-update-2024-q4">Atualização de desenvolvimento: 4º tri de 2024</a><ul>
+<li class="ew-art"><a href="#development-update-2024-q4">Atualização de desenvolvimento: 2024/Q4</a><ul>
 <li><a href="#the-snowflake-database-feud">A Disputa do Banco de Dados Floco de Neve</a></li>
 </ul></li>
 <li class="ew-art"><a href="#toolbox-ibquery">Caixa de ferramentas: IBQuery</a><ul>
@@ -37,12 +37,12 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <li><a href="#the-power-of-ctes">O Poder das CTEs</a></li>
 <li><a href="#the-window-to-santa-s-metrics">A Janela para as Métricas do Papai Noel</a></li>
 </ul></li>
-<li class="ew-art"><a href="#planet-firebird">Planeta Firebird</a><ul>
+<li class="ew-art"><a href="#planet-firebird">Planet Firebird</a><ul>
 <li><a href="#the-elves-secret-santa">O Amigo Secreto dos Elfos</a></li>
 </ul></li>
 <li class="ew-art"><a href="#notes-on-the-effect-of-using-alter-index">Notas sobre o efeito do uso de ALTER INDEX</a><ul>
 </ul></li>
-<li class="ew-art"><a href="#and-now-for-something-completely-different">..E agora, algo completamente diferente</a><ul>
+<li class="ew-art"><a href="#and-now-for-something-completely-different">...E agora, uma coisa completamente diferente</a><ul>
 </ul></li>
 </ul>
 </nav>
@@ -77,7 +77,7 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <p style="font-size:20px;">Por fim, cada edição da <em>EmberWings</em> terá agora um tema único. Para dezembro, adotamos a <strong>temporada natalina</strong>, enquanto a <strong>edição de março</strong> terá um <strong>tema de Páscoa</strong>. Esses temas orientarão o tom e o foco do nosso conteúdo, proporcionando variedade e relevância sazonal.</p>
 <p style="font-size:20px;">Obrigado pela leitura e pelo apoio contínuo à comunidade Firebird. Esperamos trazer conteúdo ainda mais útil, equilibrado e envolvente nos próximos meses.</p>
 <p style="font-size:20px;text-align:right;"><em>Um abraço, Equipe EmberWings</em></p>
-<h1 id="wisdom-of-the-elders" style="height:0;overflow:hidden;margin:0;padding:0;border:0;">Sabedoria dos anciãos</h1>
+<h1 id="wisdom-of-the-elders" style="height:0;overflow:hidden;margin:0;padding:0;border:0;">A sabedoria dos anciãos</h1>
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-04/img-004.jpg" alt="" loading="lazy" style="width:816px">
 <p style="font-size:20px;">Um jovem aprendiz, ansioso por aperfeiçoar seu ofício, aproximou-se do Desenvolvedor Mestre.</p>
 <p style="font-size:20px;">“Mestre”, disse o aprendiz, “construí uma aplicação que usa o Firebird, mas me sinto cego. Como posso ver o coração do Firebird? Como posso conhecer sua força e sabedoria?”</p>
@@ -132,22 +132,22 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
            sizeof(buffer), buffer);</pre>
 <p style="font-size:30px;">A linguagem secreta das chamadas info</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
-<p style="font-size:20px;">O maior obstáculo para o uso das chamadas info sempre foi a falta de documentação abrangente. O Firebird herdou essas chamadas do InterBase 6, e a única documentação disponível naquela época era o "InterBase API Guide". Contudo, logo se descobriu que o código-fonte oferece muito mais códigos info do que os descritos na documentação da API. Alguns códigos foram identificados como não mais válidos, alguns nunca cumpriram uma função real, outros destinam-se apenas ao uso interno na implementação de APIs ou drivers, mas alguns códigos se mostraram úteis. A documentação deles não é nada abrangente e, em forma escrita, existe principalmente em mensagens encontradas nos arquivos de <code>firebird-devel</code> ou <code>firebird-support</code> . E, claro, no código-fonte do Firebird.</p>
+<p style="font-size:20px;">O maior obstáculo para o uso das chamadas info sempre foi a falta de documentação abrangente. O Firebird herdou essas chamadas do InterBase 6, e a única documentação disponível naquela época era o "InterBase API Guide". Contudo, logo se descobriu que o código-fonte oferece muito mais códigos info do que os descritos na documentação da API. Alguns códigos foram identificados como não mais válidos, alguns nunca cumpriram uma função real, outros destinam-se apenas ao uso interno na implementação de APIs ou drivers, mas alguns códigos se mostraram úteis. A documentação deles não é nada abrangente e, em forma escrita, existe principalmente em mensagens encontradas nos arquivos de <code>firebird-devel</code> ou <code>firebird-support</code>. E, claro, no código-fonte do Firebird.</p>
 <p style="font-size:20px;">Ao longo dos anos de desenvolvimento do Firebird, novos códigos info foram e continuam sendo adicionados. Eles são documentados nas Notas de versão da versão que os introduziu e em vários arquivos de texto no subdiretório <code>/doc</code> da instalação do Firebird.</p>
 <p style="font-size:20px;">Devido à falta de documentação abrangente, o suporte às chamadas info nas bibliotecas e drivers do Firebird é bastante desigual. Discutiremos essa questão mais adiante, mas primeiro vamos ver o que está disponível.</p>
 <p style="font-size:30px;">Códigos info do Firebird</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">Por conveniência, listamos os nomes dos códigos info exatamente como aparecem no arquivo de cabeçalho <code>inf_pub.h</code> fornecido com o Firebird 5.0.</p>
 <p style="font-size:28px;">Conexão ao banco de dados (Database attachment)</p>
-<p style="font-size:20px;">Os códigos info são definidos por meio da enumeração <code>db_info_types</code> , e são listados em ordem de valor. Observe que a sequência de valores não é contínua. Isso ocorre porque alguns valores comprovadamente não mais funcionais não são listados. No entanto, alguns valores sem utilidade ainda estão disponíveis.</p>
-<p style="font-size:20px;"><strong>isc_info_db_id</strong> (4): Retorna duas ou mais strings de caracteres. A primeira string sempre contém o identificador do banco de dados, dependendo do valor de <code>DatabaseAccess</code> em <code>firebird.conf</code>. Quando definido como "None", é sempre o alias do banco de dados; com outros valores, é sempre o caminho completo do banco de dados conectado, independentemente de ter sido usado um alias ou uma especificação de arquivo para conectar. A string ou strings seguintes (normalmente três) contêm o nome do host do servidor, dependendo do método de conexão. Para protocolo local, apenas uma string é retornada; para protocolos de rede, três strings são retornadas (como no comando do isql <code>SHOW VERSION</code> ).</p>
+<p style="font-size:20px;">Os códigos info são definidos por meio da enumeração <code>db_info_types</code>, e são listados em ordem de valor. Observe que a sequência de valores não é contínua. Isso ocorre porque alguns valores comprovadamente não mais funcionais não são listados. No entanto, alguns valores sem utilidade ainda estão disponíveis.</p>
+<p style="font-size:20px;"><strong>isc_info_db_id</strong> (4): Retorna duas ou mais strings de caracteres. A primeira string sempre contém o identificador do banco de dados, dependendo do valor de <code>DatabaseAccess</code> em <code>firebird.conf</code>. Quando definido como "None", é sempre o alias do banco de dados; com outros valores, é sempre o caminho completo do banco de dados conectado, independentemente de ter sido usado um alias ou uma especificação de arquivo para conectar. A string ou strings seguintes (normalmente três) contêm o nome do host do servidor, dependendo do método de conexão. Para protocolo local, apenas uma string é retornada; para protocolos de rede, três strings são retornadas (como no comando do isql <code>SHOW VERSION</code>).</p>
 <p style="font-size:20px;">O bloco de dados consiste em seu comprimento em dois bytes, seguido pelo número de strings em um byte. As strings são armazenadas em formato Pascal (um byte de comprimento seguido pelos caracteres).</p>
 <p style="font-size:20px;"><strong>isc_info_reads</strong> (5): Número de leituras do disco para o cache de páginas. Valor cumulativo para a conexão ao banco de dados desde sua criação. O mesmo se aplica aos demais contadores de E/S.</p>
 <p style="font-size:20px;"><strong>isc_info_writes</strong> (6): Número de gravações do cache de páginas para o disco, como inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_fetches</strong> (7): Número de buscas (fetches) no cache de páginas, como inteiro com tamanho prefixado. A fórmula para calcular a taxa de acerto do cache é: 1 - (reads / fetches).</p>
 <p style="font-size:20px;"><strong>isc_info_marks</strong> (8): Número de gravações em página no cache, como inteiro com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>isc_info_implementation</strong> (11): Informações sobre a implementação do Firebird que atende a esta conexão. Esta é a versão original herdada do InterBase, que foi descontinuada no Firebird 3 em favor do código muito mais informativo <code>fb_info_implementation</code> . Contudo, ele continua e continuará disponível.</p>
-<p style="font-size:20px;">A resposta consiste em 2 bytes de comprimento total dos dados, seguidos por um byte com o número de sequências de dois bytes, em que o primeiro byte é o código de implementação (da enumeração <code>info_db_implementations</code> ) e o segundo byte é o código de classe de implementação (da enumeração <code>info_db_class</code> ). Assim como em <code>isc_info_db_id</code>, você pode receber uma ou mais sequências desse tipo conforme o tipo de conexão.</p>
+<p style="font-size:20px;"><strong>isc_info_implementation</strong> (11): Informações sobre a implementação do Firebird que atende a esta conexão. Esta é a versão original herdada do InterBase, que foi descontinuada no Firebird 3 em favor do código muito mais informativo <code>fb_info_implementation</code>. Contudo, ele continua e continuará disponível.</p>
+<p style="font-size:20px;">A resposta consiste em 2 bytes de comprimento total dos dados, seguidos por um byte com o número de sequências de dois bytes, em que o primeiro byte é o código de implementação (da enumeração <code>info_db_implementations</code>) e o segundo byte é o código de classe de implementação (da enumeração <code>info_db_class</code>). Assim como em <code>isc_info_db_id</code>, você pode receber uma ou mais sequências desse tipo conforme o tipo de conexão.</p>
 <p style="font-size:20px;"><strong>isc_info_isc_version</strong> (12): Versão do Firebird em formato de texto, compatível com o InterBase. A numeração de versões do Firebird começou em um, mas a funcionalidade era baseada no InterBase v6. Alguns softwares verificavam a versão e recusavam-se a trabalhar com o Firebird. Por isso, a resposta a esse código foi modificada para seguir o versionamento do InterBase v6. Por exemplo, o Firebird 5.0.1.1469 para Linux retorna a string "LI-V6.3.1.1469 Firebird 5.0". A letra "L" aqui significa Linux; para Windows retorna "W". Assim como no isql <code>SHOW VERSION</code>, pode retornar uma ou mais strings.</p>
 <p style="font-size:20px;">A resposta consiste em 2 bytes de comprimento total dos dados, seguidos por um byte com o número de strings. Estas são então armazenadas em formato Pascal.</p>
 <p style="font-size:20px;"><strong>isc_info_base_level</strong> (13): Outro código info histórico, cujo significado exato se perdeu nas correntes do tempo. Segundo resquícios de notas no código-fonte, deveria representar a versão das capacidades do próprio mecanismo (ao contrário da ODS, que está ligada à estrutura do banco de dados). Historicamente, correspondia à versão do InterBase (com uma pequena anomalia na versão 4.1) e, como o Firebird é baseado no InterBase 6, todas as versões do Firebird retornam esse valor. O bloco de dados consiste em seu comprimento em 2 bytes, um byte com o número de códigos de byte, seguido pelos códigos de nível. Mais uma vez, você pode receber um ou mais códigos conforme o tipo de conexão.</p>
@@ -160,7 +160,7 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <p style="font-size:20px;"><strong>isc_info_license</strong> (20): Descontinuado. Por alguma razão desconhecida, ainda está nos arquivos de cabeçalho. Ao ser usado, o mecanismo retorna o código de erro <code>isc_info_error</code> (3).</p>
 <p style="font-size:20px;"><strong>isc_info_allocation</strong> (21): Número de páginas alocadas para o banco de dados, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_attachment_id</strong> (22): ID interno da conexão (attachment) como valor inteiro com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>isc_info_read_seq_count</strong> (23): Número de linhas lidas sequencialmente. Valor cumulativo para a conexão ao banco de dados desde sua criação. A saída é mais complexa porque contém valores para cada tabela na qual foi registrado um valor diferente de zero. Os dois primeiros bytes após o código info contêm o tamanho total dos dados em bytes (múltiplos de 6), seguidos pelo número correspondente de blocos de dados: uma identificação de tabela de dois bytes mais um contador de 4 bytes. A identificação da tabela corresponde ao valor da coluna <code>RDB$RELATION_ID</code> na tabela de sistema <code>RDB$RELATIONS</code> . O mesmo se aplica aos outros contadores de tabela.</p>
+<p style="font-size:20px;"><strong>isc_info_read_seq_count</strong> (23): Número de linhas lidas sequencialmente. Valor cumulativo para a conexão ao banco de dados desde sua criação. A saída é mais complexa porque contém valores para cada tabela na qual foi registrado um valor diferente de zero. Os dois primeiros bytes após o código info contêm o tamanho total dos dados em bytes (múltiplos de 6), seguidos pelo número correspondente de blocos de dados: uma identificação de tabela de dois bytes mais um contador de 4 bytes. A identificação da tabela corresponde ao valor da coluna <code>RDB$RELATION_ID</code> na tabela de sistema <code>RDB$RELATIONS</code>. O mesmo se aplica aos outros contadores de tabela.</p>
 <p style="font-size:20px;"><strong>isc_info_read_idx_count</strong> (24): Número de linhas lidas com uso de índice. O formato é o mesmo de <strong>isc_info_read_seq_count</strong>.</p>
 <p style="font-size:20px;"><strong>isc_info_insert_count</strong> (25): Número de linhas inseridas. O formato é o mesmo de <strong>isc_info_read_seq_count</strong>.</p>
 <p style="font-size:20px;"><strong>isc_info_update_count</strong> (26): Número de linhas atualizadas. O formato é o mesmo de <strong>isc_info_read_seq_count</strong>.</p>
@@ -181,9 +181,9 @@ source_sha256: "ce81893824e1b50bcb6849cfd51a2861b3815393fd657f1e07530d53e77abfb1
 <p style="font-size:20px;"><strong>isc_info_db_read_only</strong> (63): Flag READ ONLY do banco de dados como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_db_size_in_pages</strong> (64): Número de páginas usadas do banco de dados como valor inteiro com tamanho prefixado. O valor é igual ou menor que o número de páginas alocadas para o banco de dados.</p>
 <p style="font-size:20px;">Os valores 65 a 100 não são usados para evitar conflito com o InterBase.</p>
-<p style="font-size:20px;"><strong>frb_info_att_charset</strong> (101): Conjunto de caracteres (character set) da conexão como valor inteiro com tamanho prefixado. O ID do conjunto de caracteres corresponde ao valor da coluna <code>RDB$CHARACTER_SET_ID</code> na tabela de sistema <code>RDB$CHARACTER_SETS</code> .</p>
-<p style="font-size:20px;"><strong>isc_info_db_class</strong> (102): A classe de acesso ao banco de dados como valor inteiro com tamanho prefixado. O código de classe corresponde a um item da enumeração <code>info_db_class</code> . É um pouco esotérico, mas pode ajudar a diferenciar entre acesso local e remoto.</p>
-<p style="font-size:20px;"><strong>isc_info_firebird_version</strong> (103): Retorna uma ou mais strings identificando a versão do Firebird, semelhante à saída do comando do isql <code>SHOW VERSION</code> .</p>
+<p style="font-size:20px;"><strong>frb_info_att_charset</strong> (101): Conjunto de caracteres (character set) da conexão como valor inteiro com tamanho prefixado. O ID do conjunto de caracteres corresponde ao valor da coluna <code>RDB$CHARACTER_SET_ID</code> na tabela de sistema <code>RDB$CHARACTER_SETS</code>.</p>
+<p style="font-size:20px;"><strong>isc_info_db_class</strong> (102): A classe de acesso ao banco de dados como valor inteiro com tamanho prefixado. O código de classe corresponde a um item da enumeração <code>info_db_class</code>. É um pouco esotérico, mas pode ajudar a diferenciar entre acesso local e remoto.</p>
+<p style="font-size:20px;"><strong>isc_info_firebird_version</strong> (103): Retorna uma ou mais strings identificando a versão do Firebird, semelhante à saída do comando do isql <code>SHOW VERSION</code>.</p>
 <p style="font-size:20px;">Retorna uma string quando acessado localmente e três strings quando acessado remotamente. Teoricamente, pode haver mais se um gateway estiver envolvido. O bloco de dados (após o código info) consiste no comprimento total dos dados armazenado em 2 bytes, o número de strings em um byte, seguido pelo número especificado de strings em formato Pascal. Exemplo de saída para acesso remoto:</p>
 <pre style="font-size:20px;">LI-V5.0.1.1469 Firebird 5.0
 LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C
@@ -195,7 +195,7 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;"><strong>isc_info_db_provider</strong> (108): Provedor de banco de dados (Database Provider) como valor inteiro com tamanho prefixado. Para o Firebird é sempre 4; o InterBase tem valor 3.</p>
 <p style="font-size:20px;"><strong>isc_info_active_transactions</strong> (109): IDs das transações ativas. Se não houver nenhuma, a resposta fica vazia e o código info nem aparece na resposta. Caso contrário, a resposta é composta por um ou mais blocos consistindo em um código info seguido por um valor inteiro com tamanho prefixado contendo o ID da transação.</p>
 <p style="font-size:20px;"><strong>isc_info_active_tran_count</strong> (110): Número de transações ativas como valor inteiro com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>isc_info_creation_date</strong> (111): Timestamp de criação do banco de dados (sem fuso horário). O bloco de dados é formado por seu comprimento em 2 bytes, seguido pelo número adequado de bytes, neste caso sempre 8. Os primeiros 4 bytes são a data (<code>ISC_DATE</code> ), os próximos 4 bytes são a hora (estrutura<code>ISC_TIME</code> ). A função isc_decode_timestamp pode ser usada para conversão na API legada, e IUtil.decodeDate/decodeTime na API OO.</p>
+<p style="font-size:20px;"><strong>isc_info_creation_date</strong> (111): Timestamp de criação do banco de dados (sem fuso horário). O bloco de dados é formado por seu comprimento em 2 bytes, seguido pelo número adequado de bytes, neste caso sempre 8. Os primeiros 4 bytes são a data (<code>ISC_DATE</code>), os próximos 4 bytes são a hora (estrutura <code>ISC_TIME</code>). A função isc_decode_timestamp pode ser usada para conversão na API legada, e IUtil.decodeDate/decodeTime na API OO.</p>
 <p style="font-size:20px;"><strong>isc_info_db_file_size</strong> (112): Valor inteiro com tamanho prefixado usado internamente pelo NBACKUP, sem utilidade prática para desenvolvedores de aplicações.</p>
 <p style="font-size:20px;"><strong>fb_info_page_contents</strong> (113): Este código info retorna o conteúdo da página especificada do banco de dados se o usuário for SYSDBA. Para outros usuários, retorna <code>isc_info_error</code> (3). Na requisição, o código info deve ser seguido por um valor inteiro com tamanho prefixado contendo o número de sequência da página a ser retornada. O bloco de dados da resposta contém 2 bytes de comprimento, seguidos pelo número adequado de bytes do conteúdo da página.</p>
 <p style="font-size:20px;"><strong>fb_info_implementation</strong> (114): Informações de implementação mais detalhadas do que o antigo <code>isc_info_implementation</code>. A resposta consiste em 2 bytes de comprimento total dos dados, seguidos por um byte com o número de sequências de seis bytes: ID da CPU, ID do SO, ID do compilador, flags, classe de implementação e profundidade atual da pilha de implementação (quando várias versões são combinadas).</p>
@@ -209,13 +209,13 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;"><strong>fb_info_ses_idle_timeout_run</strong> (131): Valor efetivo de timeout de conexão ociosa para a conexão dada, considerando os valores definidos na configuração e no nível da conexão, armazenado como valor inteiro com tamanho prefixado. O "valor efetivo" é avaliado toda vez que uma chamada de API do usuário sai do mecanismo.</p>
 <p style="font-size:20px;"><strong>fb_info_conn_flags</strong> (132): Flags de conexão como valor inteiro com tamanho prefixado. As flags individuais são codificadas como bits: <code>COMPRESSED = 0x01</code>, <code>ENCRYPTED = 0x02</code>.</p>
 <p style="font-size:20px;"><strong>fb_info_crypt_key</strong> (133): Nome da chave de criptografia, como string com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>fb_info_crypt_state</strong> (134): Flags de criptografia do banco de dados como valor inteiro com tamanho prefixado. As flags individuais são codificadas como bits (da enumeração <code>db_info_crypt</code> ):</p>
+<p style="font-size:20px;"><strong>fb_info_crypt_state</strong> (134): Flags de criptografia do banco de dados como valor inteiro com tamanho prefixado. As flags individuais são codificadas como bits (da enumeração <code>db_info_crypt</code>):</p>
 <p style="font-size:20px;"><code>fb_info_crypt_encrypted = 0x01</code>, <code>fb_info_crypt_process = 0x02</code></p>
 <p style="font-size:20px;"><strong>fb_info_statement_timeout_db</strong> (135): Valor de timeout de instrução ociosa conforme definido na configuração, armazenado como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>fb_info_statement_timeout_att</strong> (136): Valor de timeout de instrução ociosa conforme definido no nível da conexão, armazenado como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>fb_info_protocol_version</strong> (137): Versão do protocolo de rede, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>fb_info_crypt_plugin</strong> (138): Nome do plugin de criptografia, como string com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>fb_info_creation_timestamp_tz</strong> (139): Timestamp de criação do banco de dados com fuso horário. O bloco de dados é formado por seu comprimento em 2 bytes, seguido pelo número adequado de bytes correspondentes à estrutura <code>ISC_TIMESTAMP_TZ</code> . A função <code>IUtil.decodeTimeStampTz</code> na API OO pode ser usada para conversão.</p>
+<p style="font-size:20px;"><strong>fb_info_creation_timestamp_tz</strong> (139): Timestamp de criação do banco de dados com fuso horário. O bloco de dados é formado por seu comprimento em 2 bytes, seguido pelo número adequado de bytes correspondentes à estrutura <code>ISC_TIMESTAMP_TZ</code>. A função <code>IUtil.decodeTimeStampTz</code> na API OO pode ser usada para conversão.</p>
 <p style="font-size:20px;"><strong>fb_info_wire_crypt</strong> (140): Nome do plugin de criptografia de rede (wire encryption), como string com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>fb_info_features</strong> (141): Lista de recursos suportados pelo provedor de conexão atual. O bloco de dados é formado por seu comprimento em 2 bytes, seguido pelo número adequado de bytes. Cada byte no array é um valor da enumeração <code>info_features</code> :</p>
 <ul style="">
@@ -235,7 +235,7 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;"><strong>fb_info_username</strong> (147): Nome do usuário como string com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>fb_info_sqlrole</strong> (148): Role (papel) do usuário como string com tamanho prefixado.</p>
 <p style="font-size:28px;">Transação</p>
-<p style="font-size:20px;">Informações de transação podem ser obtidas usando a função <code>isc_transaction_info</code> na API legada, ou o método <code>ITransaction.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_tra_*</code> e <code>fb_info_tra_*</code> , e são listados em ordem de valor.</p>
+<p style="font-size:20px;">Informações de transação podem ser obtidas usando a função <code>isc_transaction_info</code> na API legada, ou o método <code>ITransaction.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_tra_*</code> e <code>fb_info_tra_*</code>, e são listados em ordem de valor.</p>
 <p style="font-size:20px;"><strong>isc_info_tra_id</strong> (4): ID da transação, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_tra_oldest_interesting</strong> (5): Transação interessante mais antiga (OIT) vista por esta transação, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_tra_oldest_snapshot</strong> (6): Transação snapshot mais antiga (OST) vista por esta transação, como valor inteiro com tamanho prefixado.</p>
@@ -248,30 +248,30 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;"><strong>fb_info_tra_dbpath</strong> (11): O DSN da conexão pai ao banco de dados. Você está se perguntando qual a utilidade disso no nível da transação se informação semelhante está disponível no nível da conexão? Bem, este código é usado pelo gerenciador de transações distribuídas.</p>
 <p style="font-size:20px;"><strong>fb_info_tra_snapshot_number</strong> (12): Número do snapshot da transação como valor inteiro com tamanho prefixado. Informação importante ao criar processos paralelos que trabalham com um estado consistente do banco de dados.</p>
 <p style="font-size:28px;">Instrução</p>
-<p style="font-size:20px;">Informações de instrução DSQL podem ser obtidas usando a função <code>isc_dsql_sql_info</code> na API legada, ou o método <code>IStatement.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_sql_*</code> , e são listados em ordem de valor.</p>
+<p style="font-size:20px;">Informações de instrução DSQL podem ser obtidas usando a função <code>isc_dsql_sql_info</code> na API legada, ou o método <code>IStatement.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_sql_*</code>, e são listados em ordem de valor.</p>
 <p style="font-size:20px;">Os códigos 4 a 20 e 25 são usados internamente para descrever parâmetros de entrada e saída da consulta.</p>
-<p style="font-size:20px;"><strong>isc_info_sql_stmt_type</strong> (21): Tipo de instrução como valor inteiro com tamanho prefixado. O tipo de comando (por exemplo, INSERT, UPDATE, EXECUTE PROCEDURE etc.) permite identificar suas propriedades e características comportamentais. O Firebird 5 define um total de 12 tipos de comandos DSQL. Os valores são definidos como constantes <code>isc_info_sql_stmt_*</code> .</p>
+<p style="font-size:20px;"><strong>isc_info_sql_stmt_type</strong> (21): Tipo de instrução como valor inteiro com tamanho prefixado. O tipo de comando (por exemplo, INSERT, UPDATE, EXECUTE PROCEDURE etc.) permite identificar suas propriedades e características comportamentais. O Firebird 5 define um total de 12 tipos de comandos DSQL. Os valores são definidos como constantes <code>isc_info_sql_stmt_*</code>.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_get_plan</strong> (22): Plano de execução na forma clássica como string com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_records</strong> (23): O número de linhas afetadas pela instrução SQL. Os valores só ficam disponíveis após a execução da instrução e, para SELECTs, refletem apenas as linhas recuperadas. O suporte do próprio mecanismo de banco de dados para determinar linhas afetadas tem peculiaridades: ele suporta a contagem de linhas apenas para instruções INSERT, UPDATE, DELETE e SELECT. Quando stored procedures estão envolvidas, os números de contagem de linhas geralmente não ficam disponíveis para o cliente.</p>
 <p style="font-size:20px;">Os dois primeiros bytes indicam o comprimento do conjunto de dados seguinte, que consiste em vários blocos formados por um código de operação de um byte seguido pelo número de linhas como valor inteiro com tamanho prefixado. Os códigos de operação são: <code>isc_info_req_select_count</code> (13), <code>isc_info_req_insert_count</code> (14), <code>isc_info_req_update_count</code> (15)</p>
 <p style="font-size:20px;">e <code>isc_info_req_delete_count</code> (16).</p>
 <p style="font-size:20px;"><strong>isc_info_sql_batch_fetch</strong> (24): Flag de busca em lote (batch fetch) como valor inteiro com tamanho prefixado. O valor <code>1</code> significa que os dados são recuperados em lotes.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_explain_plan</strong> (26): Plano de execução na forma explicada (EXPLAIN) como string com tamanho prefixado.</p>
-<p style="font-size:20px;"><strong>isc_info_sql_stmt_flags</strong> (27): Flags da instrução como valor inteiro com tamanho prefixado. Os valores das flags não são definidos no arquivo <code>inf_pub.h</code> , mas em <code>IdlFbInterfaces.h</code> como constantes na interface <code>IStatement</code> : <code>FLAG_HAS_CURSOR</code> = 0x1 e <code>FLAG_REPEAT_EXECUTE</code> = 0x2.</p>
+<p style="font-size:20px;"><strong>isc_info_sql_stmt_flags</strong> (27): Flags da instrução como valor inteiro com tamanho prefixado. Os valores das flags não são definidos no arquivo <code>inf_pub.h</code>, mas em <code>IdlFbInterfaces.h</code> como constantes na interface <code>IStatement</code> : <code>FLAG_HAS_CURSOR</code> = 0x1 e <code>FLAG_REPEAT_EXECUTE</code> = 0x2.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_stmt_timeout_user</strong> (28): Valor de timeout para a instrução dada como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_stmt_timeout_run</strong> (29): Valor inteiro com tamanho prefixado com o valor efetivo de timeout para a instrução dada, avaliado considerando os valores definidos na configuração, na conexão e na instrução. Só é válido enquanto o temporizador de timeout estiver ativo, ou seja, para instruções atualmente em execução.</p>
 <p style="font-size:20px;"><strong>isc_info_sql_stmt_blob_align</strong> (30): Alinhamento de stream de BLOB como valor inteiro com tamanho prefixado. Usado internamente com protocolos de rede anteriores à versão 17 (o Firebird 5 usa a versão 18). Não tem utilidade para desenvolvedores de aplicações.</p>
 <p style="font-size:20px;">Códigos <strong>isc_info_sql_exec_path_blr_bytes</strong> (31) e <strong>isc_info_sql_exec_path_blr_text</strong> (32): Representação BLR da instrução em formato binário e texto, como array de bytes ou string com tamanho prefixado. Essa informação só pode ser obtida com a configuração apropriada de SET DEBUG OPTIONS (comando SQL disponível desde o Firebird 4.0.1). Tem pouco valor para desenvolvedores comuns de aplicações, mas é importante para desenvolvedores de ferramentas e bibliotecas.</p>
 <p style="font-size:28px;">Blobs</p>
-<p style="font-size:20px;">Informações sobre um BLOB recuperado podem ser obtidas usando a função <code>isc_blob_info</code> na API legada, ou o método <code>IBlob.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_blob_*</code> , e são listados em ordem de valor.</p>
+<p style="font-size:20px;">Informações sobre um BLOB recuperado podem ser obtidas usando a função <code>isc_blob_info</code> na API legada, ou o método <code>IBlob.getInfo</code> na API OO. Os códigos são definidos como constantes <code>isc_info_blob_*</code>, e são listados em ordem de valor.</p>
 <p style="font-size:20px;"><strong>isc_info_blob_num_segments</strong> (4): O número total de segmentos que compõem este BLOB segmentado, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_blob_max_segment</strong> (5): O tamanho máximo de um segmento que compõe um objeto BLOB segmentado, como valor inteiro com tamanho prefixado. É usado para determinar o tamanho do buffer ao trabalhar com um valor BLOB.</p>
 <p style="font-size:20px;"><strong>isc_info_blob_total_length</strong> (6): Comprimento total do BLOB em bytes, como valor inteiro com tamanho prefixado.</p>
 <p style="font-size:20px;"><strong>isc_info_blob_type</strong> (7): Tipo de BLOB como valor inteiro com tamanho prefixado. Os valores são definidos como as constantes <code>isc_bpb_type_segmented</code> (0) e <code>isc_bpb_type_stream</code> (1).</p>
 <p style="font-size:28px;">Conjunto de resultados (Result set)</p>
-<p style="font-size:20px;">O Firebird 5 adicionou o método <code>getInfo</code> à interface <code>IResultSet</code> . Até o momento, ele suporta apenas um código info, <code>INF_RECORD_COUNT</code> (10), definido na interface, que retorna o número de linhas em cache para cursores roláveis (scrollable cursors), como valor inteiro com tamanho prefixado. Para cursores não roláveis, retorna -1.</p>
+<p style="font-size:20px;">O Firebird 5 adicionou o método <code>getInfo</code> à interface <code>IResultSet</code>. Até o momento, ele suporta apenas um código info, <code>INF_RECORD_COUNT</code> (10), definido na interface, que retorna o número de linhas em cache para cursores roláveis (scrollable cursors), como valor inteiro com tamanho prefixado. Para cursores não roláveis, retorna -1.</p>
 <p style="font-size:28px;">Todos os demais</p>
-<p style="font-size:20px;">Há métodos <code>getInfo</code> adicionais definidos nas interfaces <code>IBatch</code>, <code>IRequest</code> e <code>IExternalContext</code> . Os códigos info para <code>IBatch</code> são definidos como constantes <code>INF_*</code> na interface e podem interessar apenas a quem constrói lotes em nível tão baixo (isto é, desenvolvedores de drivers). A interface <code>IRequest</code> é usada apenas para trabalhar com requisições BLR, que não são usadas por desenvolvedores de aplicações, pois estes utilizam a interface DSQL de nível mais alto. E, por fim, a interface <code>IExternalContext</code> , que interessa apenas a desenvolvedores de extensões do Firebird, já fornece métodos diretos para obter todas as informações essenciais de que eles precisam.</p>
+<p style="font-size:20px;">Há métodos <code>getInfo</code> adicionais definidos nas interfaces <code>IBatch</code>, <code>IRequest</code> e <code>IExternalContext</code>. Os códigos info para <code>IBatch</code> são definidos como constantes <code>INF_*</code> na interface e podem interessar apenas a quem constrói lotes em nível tão baixo (isto é, desenvolvedores de drivers). A interface <code>IRequest</code> é usada apenas para trabalhar com requisições BLR, que não são usadas por desenvolvedores de aplicações, pois estes utilizam a interface DSQL de nível mais alto. E, por fim, a interface <code>IExternalContext</code>, que interessa apenas a desenvolvedores de extensões do Firebird, já fornece métodos diretos para obter todas as informações essenciais de que eles precisam.</p>
 <p style="font-size:30px;">Chamadas info em drivers e bibliotecas de acesso do Firebird</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:28px;">Driver Java Jaybird</p>
@@ -307,8 +307,8 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:28px;">Provedor .NET</p>
 <p style="font-size:20px;">A situação com o provedor .NET é semelhante à do Jaybird. Todas as principais informações importantes são fornecidas diretamente no nível dos objetos, mas não se trata de um conjunto completo. O acesso a níveis mais baixos é mais complicado do que no Jaybird e, se estiver faltando acesso a alguma informação, você deve abrir uma solicitação de recurso no rastreador de issues no GitHub.</p>
 <p style="font-size:28px;">Drivers Python</p>
-<p style="font-size:20px;">Como Python é usado para testes no desenvolvimento do Firebird, o suporte a chamadas info nos drivers oficiais de Python é tradicionalmente acima do padrão e, sempre que possível, completo. Como o conceito de acesso às informações difere entre os dois drivers, focaremos apenas no novo <code>firebird-driver</code> em sua versão mais recente e omitiremos o driver legado <code>FDB</code> .</p>
-<p style="font-size:20px;">Como o repertório de códigos info se expande a cada versão do Firebird, o tratamento dessas chamadas é encapsulado em uma hierarquia separada de classes derivadas da classe <code>InfoProvider</code> . A propriedade "info" é então definida nas classes <code>Connection</code>, <code>Transaction</code>, e <code>Statement</code> , fornecendo acesso à instância de <code>InforProvider</code> correspondente à versão conectada do Firebird.</p>
+<p style="font-size:20px;">Como Python é usado para testes no desenvolvimento do Firebird, o suporte a chamadas info nos drivers oficiais de Python é tradicionalmente acima do padrão e, sempre que possível, completo. Como o conceito de acesso às informações difere entre os dois drivers, focaremos apenas no novo <code>firebird-driver</code> em sua versão mais recente e omitiremos o driver legado <code>FDB</code>.</p>
+<p style="font-size:20px;">Como o repertório de códigos info se expande a cada versão do Firebird, o tratamento dessas chamadas é encapsulado em uma hierarquia separada de classes derivadas da classe <code>InfoProvider</code>. A propriedade "info" é então definida nas classes <code>Connection</code>, <code>Transaction</code>, e <code>Statement</code>, fornecendo acesso à instância de <code>InforProvider</code> correspondente à versão conectada do Firebird.</p>
 <p style="font-size:20px;">Os códigos info para áreas individuais são definidos como tipos enum separados, por exemplo, <code>DbInfoCode</code> para conexões ou <code>TraInfoCode</code> para transações. Cada <code>InfoProvider</code> fornece duas funções: <code>supports()</code> e <code>get_info()</code>, às quais é passado o código info desejado. A primeira retorna um valor booleano indicando se o código info especificado é suportado, e a segunda retorna o valor devolvido pela chamada info.</p>
 <p style="font-size:20px;">Por conveniência, os InfoProviders também disponibilizam as informações usadas com mais frequência como propriedades ou métodos separados que executam a chamada <code>get_info()</code></p>
 <p style="font-size:20px;">correspondente em segundo plano. Para informações de natureza estática, como versão da ODS, tamanho de página do banco de dados etc., o valor retornado fica em cache.</p>
@@ -361,7 +361,7 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;">Dexter aprendeu que, embora o Firebird desse conta de sua paixão por joins, a otimização era fundamental. "Os índices são o melhor amigo de um banco de dados!", disse ele, agora um autor de consultas mais sábio.</p>
 <div class="ew-article-start" id="development-update-2024-q4">
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-04/img-011.jpg" alt="" loading="lazy" style="width:816px">
-<h1 style="font-size:35px;color:#7d3c98;">Atualização de desenvolvimento: 4º tri de 2024</h1>
+<h1 style="font-size:35px;color:#7d3c98;">Atualização de desenvolvimento: 2024/Q4</h1>
 </div>
 <p style="font-size:20px;">Um panorama regular dos novos desenvolvimentos e lançamentos no Projeto Firebird</p>
 <p style="font-size:27px;">Lançamentos:</p>
@@ -383,15 +383,15 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">Desde a última discussão, decidiu-se adicionar as seguintes funcionalidades:</p>
 <ul style="">
-<li style="font-size:20px;">Adicionar o arquivo principal do banco de dados à tabela <code>RDB$TABLESPACES</code> , designado como <code>PRIMARY</code>.</li>
+<li style="font-size:20px;">Adicionar o arquivo principal do banco de dados à tabela <code>RDB$TABLESPACES</code>, designado como <code>PRIMARY</code>.</li>
 <li style="font-size:20px;">Adicionar opção para transferir tablespace para o banco de dados principal durante o restore.</li>
 <li style="font-size:20px;">Adicionar <code>TEMPORARY</code> (tablespaces predefinidos).</li>
 </ul>
 <p style="font-size:20px;">O <a href="https://github.com/FirebirdSQL/firebird/pull/8314">Pull Request</a> está agora em revisão.</p>
 <p style="font-size:30px;">Suporte a schemas (documentação preliminar)</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
-<p style="font-size:20px;">O Firebird 6.0 introduz suporte a schemas no banco de dados. Schemas não são um recurso opcional; portanto, todo banco de dados do Firebird 6 possui pelo menos um schema <code>SYSTEM</code> , reservado para objetos de sistema do Firebird (<strong><code>RDB$</code> e <code>MON$</code></strong>).</p>
-<p style="font-size:20px;">Os objetos do usuário residem em diferentes schemas, que podem ser o schema criado automaticamente <code>PUBLIC</code> ou schemas definidos pelo usuário. Não é permitido (com exceção de índices) criar ou alterar objetos no schema <code>SYSTEM</code> .</p>
+<p style="font-size:20px;">O Firebird 6.0 introduz suporte a schemas no banco de dados. Schemas não são um recurso opcional; portanto, todo banco de dados do Firebird 6 possui pelo menos um schema <code>SYSTEM</code>, reservado para objetos de sistema do Firebird (<strong><code>RDB$</code> e <code>MON$</code></strong>).</p>
+<p style="font-size:20px;">Os objetos do usuário residem em diferentes schemas, que podem ser o schema criado automaticamente <code>PUBLIC</code> ou schemas definidos pelo usuário. Não é permitido (com exceção de índices) criar ou alterar objetos no schema <code>SYSTEM</code>.</p>
 <p style="font-size:20px;">Esta documentação explica como os schemas funcionam no Firebird, como usá-los e o que pode mudar ao migrar um banco de dados de versões anteriores para o Firebird 6.</p>
 <p style="font-size:30px;">Por que usar schemas</p>
 <p style="font-size:20px;">Os schemas permitem o agrupamento lógico de objetos de banco de dados (como tabelas, views e índices), fornecendo uma estrutura clara ao banco de dados. Na maioria das vezes, são usados para duas finalidades distintas.</p>
@@ -410,13 +410,13 @@ LI-V5.0.1.1469 Firebird 5.0/tcp (MyHost)/P18:C</pre>
 <p style="font-size:20px;">Alguns objetos dependem fortemente de seus pais, como triggers baseadas em tabela e índices dependentes da tabela. Nesse caso, o objeto filho sempre reside no mesmo schema de seu pai.</p>
 <p style="font-size:30px;">Caminho de busca (Search path)</p>
 <p style="font-size:20px;">Cada sessão do Firebird possui um caminho de busca (search path), que é uma lista de schemas usada para resolver nomes de objetos não qualificados. Por padrão, o caminho de busca inicial é <code>PUBLIC,</code> <code>SYSTEM</code>.</p>
-<p style="font-size:20px;">Esse padrão pode ser alterado usando <code>isc_dpb_search_path</code> na API ou alterado posteriormente usando a instrução <code>SET SEARCH_PATH TO</code> .</p>
+<p style="font-size:20px;">Esse padrão pode ser alterado usando <code>isc_dpb_search_path</code> na API ou alterado posteriormente usando a instrução <code>SET SEARCH_PATH TO</code>.</p>
 <p style="font-size:20px;"><code>ALTER SESSION RESET</code> redefine o caminho de busca para o caminho de busca inicial, isto é, aquele passado em <code>isc_dpb_search_path</code> ou o padrão (<code>PUBLIC, SYSTEM</code>).</p>
 <p style="font-size:20px;">Schemas inexistentes podem constar no caminho de busca e, nesse caso, não são considerados.</p>
 <p style="font-size:20px;">O primeiro schema existente no caminho de busca é chamado de <code>current schema</code> e é usado exclusivamente em algumas operações.</p>
 <p style="font-size:20px;">A vinculação de objetos não qualificados a um schema geralmente ocorre no momento do prepare da instrução. Uma exceção a essa regra é a função <code>MAKE_DBKEY</code> com uma expressão (e não um literal simples) como primeiro argumento, fazendo com que a tabela seja resolvida em tempo de execução.</p>
 <p style="font-size:20px;">Os nomes de objetos agora podem ser qualificados com o nome do schema, por exemplo, <code>SCHEMA_NAME.TABLE_NAME</code>, <code>SCHEMA_NAME.TABLE_NAME.COLUMN_NAME</code>, <code>SCHEMA_NAME.PACKAGE_NAME.PROCEDURE_NAME</code>. Porém, o qualificador de schema é opcional. É aí que entra o caminho de busca, usado de maneiras diferentes dependendo de onde o nome não qualificado aparece.</p>
-<p style="font-size:20px;">Com <code>CREATE</code>, <code>CREATE OR ALTER</code> e <code>RECREATE</code> , um objeto existente é procurado apenas no <code>current schema</code> (o primeiro schema válido presente no caminho de busca) e o novo objeto é criado nesse mesmo schema. Essa mesma regra também é usada nas instruções <code>GRANT</code> e <code>REVOKE</code> relacionadas a operações DDL sem o uso da subcláusula <code>ON SCHEMA</code> . Se não houver <code>current schema</code> (nenhum schema válido no caminho de busca), um erro será gerado.</p>
+<p style="font-size:20px;">Com <code>CREATE</code>, <code>CREATE OR ALTER</code> e <code>RECREATE</code>, um objeto existente é procurado apenas no <code>current schema</code> (o primeiro schema válido presente no caminho de busca) e o novo objeto é criado nesse mesmo schema. Essa mesma regra também é usada nas instruções <code>GRANT</code> e <code>REVOKE</code> relacionadas a operações DDL sem o uso da subcláusula <code>ON SCHEMA</code>. Se não houver <code>current schema</code> (nenhum schema válido no caminho de busca), um erro será gerado.</p>
 <p style="font-size:20px;">Exemplos usando esta regra:</p>
 <div class="ew-box" style="background:#f9f8f8;">
 <pre style="font-size:16px;">create table TABLE1 (ID integer);
@@ -442,7 +442,7 @@ begin    select val from TABLE2 into out;
 end;</pre>
 </div>
 <p style="font-size:20px;">Nesse caso, o caminho de busca é usado para encontrar <code>TABLE1</code>, <code>DOMAIN1</code> e <code>TABLE2</code>.</p>
-<p style="font-size:20px;">Em instruções DDL, a busca funciona da mesma forma, mas o caminho de busca é alterado implicitamente de modo temporário logo após o objeto que está sendo criado/alterado ser vinculado a um schema durante o prepare da instrução. A mudança faz o caminho de busca ficar igual ao schema do objeto seguido pelo schema <code>SYSTEM</code> .</p>
+<p style="font-size:20px;">Em instruções DDL, a busca funciona da mesma forma, mas o caminho de busca é alterado implicitamente de modo temporário logo após o objeto que está sendo criado/alterado ser vinculado a um schema durante o prepare da instrução. A mudança faz o caminho de busca ficar igual ao schema do objeto seguido pelo schema <code>SYSTEM</code>.</p>
 <p style="font-size:20px;">Por exemplo:</p>
 <div class="ew-box" style="background:#f9f8f8;">
 <pre style="font-size:16px;">create schema SCHEMA1;
@@ -497,7 +497,7 @@ grant select on table SCHEMA1.TABLE1 to user USER2;</pre>
 <p style="font-size:20px;">Com exceção da criação de índices e da manipulação desses índices criados, o schema <code>SYSTEM</code> é bloqueado para alterações. Contudo, não é recomendável manipular objetos ali.</p>
 <p style="font-size:30px;">O schema PUBLIC</p>
 <p style="font-size:20px;">Um schema chamado <code>PUBLIC</code> é criado automaticamente em novos bancos de dados, com permissão padrão <code>USAGE</code> concedida a <code>PUBLIC</code>. Apenas o proprietário do banco de dados/schema tem permissões padrão para manipular objetos nesse schema.</p>
-<p style="font-size:20px;">O <code>PUBLIC</code> não é um objeto de sistema e pode até ser removido pelo proprietário do banco de dados ou por um usuário com permissão <code>DROP ANY SCHEMA</code> . Ao restaurar um backup do Firebird &gt;= 6 com <code>gbak</code> em que o schema <code>PUBLIC</code> não estava presente, o banco de dados restaurado será criado sem ele.</p>
+<p style="font-size:20px;">O <code>PUBLIC</code> não é um objeto de sistema e pode até ser removido pelo proprietário do banco de dados ou por um usuário com permissão <code>DROP ANY SCHEMA</code>. Ao restaurar um backup do Firebird &gt;= 6 com <code>gbak</code> em que o schema <code>PUBLIC</code> não estava presente, o banco de dados restaurado será criado sem ele.</p>
 <p style="font-size:30px;">Novas instruções e expressões</p>
 <p style="font-size:25px;">CREATE SCHEMA</p>
 <div class="ew-box" style="background:#f9f8f8;">
@@ -506,7 +506,7 @@ grant select on table SCHEMA1.TABLE1 to user USER2;</pre>
 </div>
 <p style="font-size:20px;">Se <code>DEFAULT CHARACTER SET</code> não for especificado, novos schemas são criados com o conjunto de caracteres padrão igual ao conjunto de caracteres padrão do banco de dados.</p>
 <p style="font-size:20px;">O conjunto de caracteres padrão é granular, portanto cada schema pode ter um conjunto de caracteres padrão diferente. Onde versões anteriores do Firebird usavam o conjunto de caracteres padrão do banco de dados, agora usa-se o conjunto de caracteres padrão do schema do objeto contido.</p>
-<p style="font-size:20px;">Diferentemente do schema criado automaticamente <code>PUBLIC</code> , o schema recém-criado tem a permissão <code>USAGE</code> concedida apenas ao seu proprietário e não a <code>PUBLIC</code>.</p>
+<p style="font-size:20px;">Diferentemente do schema criado automaticamente <code>PUBLIC</code>, o schema recém-criado tem a permissão <code>USAGE</code> concedida apenas ao seu proprietário e não a <code>PUBLIC</code>.</p>
 <p style="font-size:20px;">Os nomes de schema <code>INFORMATION_SCHEMA</code> e <code>DEFINITION_SCHEMA</code> são reservados e não podem ser criados.</p>
 <p style="font-size:25px;">ALTER SCHEMA</p>
 <div class="ew-box" style="background:#f9f8f8;">
@@ -526,7 +526,7 @@ grant select on table SCHEMA1.TABLE1 to user USER2;</pre>
 </div>
 <p style="font-size:25px;">RDB$GET_CONTEXT</p>
 <p style="font-size:23px;">CURRENT_SCHEMA (SYSTEM)</p>
-<p style="font-size:20px;"><code>RDB$GET_CONTEXT('SYSTEM', 'CURRENT_SCHEMA')</code> retorna o mesmo valor que a expressão <code>CURRENT_SCHEMA</code> .</p>
+<p style="font-size:20px;"><code>RDB$GET_CONTEXT('SYSTEM', 'CURRENT_SCHEMA')</code> retorna o mesmo valor que a expressão <code>CURRENT_SCHEMA</code>.</p>
 <p style="font-size:23px;">SEARCH_PATH (SYSTEM)</p>
 <p style="font-size:20px;"><code>RDB$GET_CONTEXT('SYSTEM', 'SEARCH_PATH')</code> retorna o caminho de busca da sessão atual, incluindo schemas inválidos presentes na lista.</p>
 <p style="font-size:23px;">SCHEMA_NAME (DDL_TRIGGER)</p>
@@ -605,7 +605,7 @@ select RDB$GET_CONTEXT('SYSTEM', 'SEARCH_PATH') from system.rdb$database;
 -- Result: "x", "y"</pre>
 </div>
 <p style="font-size:25px;">gbak</p>
-<p style="font-size:20px;">Para usar bancos de dados criados em versões anteriores do Firebird no Firebird 6, é necessário restaurar um backup na nova versão usando o <code>gbak</code>do Firebird 6. O banco de dados restaurado terá todos os objetos de usuário no schema <code>PUBLIC</code> .</p>
+<p style="font-size:20px;">Para usar bancos de dados criados em versões anteriores do Firebird no Firebird 6, é necessário restaurar um backup na nova versão usando o <code>gbak</code> do Firebird 6. O banco de dados restaurado terá todos os objetos de usuário no schema <code>PUBLIC</code>.</p>
 <p style="font-size:20px;">AINDA NÃO DECIDIDO: Devemos adicionar uma opção para dar um nome personalizado ao schema <code>PUBLIC</code> ?</p>
 <p style="font-size:30px;">Alterações nos metadados de sistema</p>
 <p style="font-size:20px;">Os campos a seguir foram adicionados às tabelas de sistema. É importante que aplicações e ferramentas que leem metadados passem a usá-los quando apropriado, por exemplo considerando <code>RDB$SCHEMA_NAME</code> ao fazer join entre as tabelas.</p>
@@ -838,7 +838,7 @@ max dup:   119,722,141 &lt;- that's the longest chain of a single value.</pre>
 <p style="font-size:20px;">Meu caso específico é um calendário com eventos em alguns dias. Preciso selecionar os eventos pendentes. Eles serão sempre, digamos, menos de 100, enquanto a tabela, com o passar dos anos, crescerá muito com os eventos antigos (não pendentes)…</p>
 <h3 id="ann-w-harrison-answers-5" style="font-size:20px;"><strong>Ann W. Harrison responde:</strong></h3>
 <p style="font-size:20px;">Em versões bem antigas do Firebird, um índice assim teria causado problemas enormes durante a coleta de lixo (garbage collection). Hoje existe um algoritmo que torna a limpeza de entradas duplicadas antigas suficientemente rápida.</p>
-<p style="font-size:20px;">Um índice melhorará o desempenho quando você buscar aquele 1% de registros diferentes do restante, desde que consiga convencer o otimizador a usá-lo. O otimizador pode ser esperto o bastante para ignorar índices com seletividade péssima, caso em que você precisará adicionar um plano para forçar o uso do índice. Mas se você executar acidentalmente uma consulta que busca os 99% de registros com o mesmo valor (e o otimizador escolher usar esse índice), terá um desempenho ruim. Você pode evitar isso adicionando uma cláusula OR sem efeito — (pending = 0 OR 1 = 2) — que fará o otimizador ignorar o índice.</p>
+<p style="font-size:20px;">Um índice melhorará o desempenho quando você buscar aquele 1% de registros diferentes do restante, desde que consiga convencer o otimizador a usá-lo. O otimizador pode ser esperto o bastante para ignorar índices com seletividade péssima, caso em que talvez seja preciso especificar um plano para forçar o uso do índice. Mas se você executar acidentalmente uma consulta que busca os 99% de registros com o mesmo valor (e o otimizador escolher usar esse índice), terá um desempenho ruim. Você pode evitar isso adicionando uma cláusula OR sem efeito — (pending = 0 OR 1 = 2) — que fará o otimizador ignorar o índice.</p>
 <p style="font-size:20px;">Além disso, adicionar e remover um índice é bem simples. Teste: se gostar, mantenha; caso contrário, remova-o.</p>
 <p style="font-size:30px;">Por que CommitRetaining é ruim?</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
@@ -866,7 +866,7 @@ max dup:   119,722,141 &lt;- that's the longest chain of a single value.</pre>
 <p style="font-size:20px;">Os resultados ajudaram o Papai Noel a priorizar a produção de brinquedos para cada região. “As window functions me dão uma perspectiva totalmente nova!”, disse o Papai Noel, já planejando as análises do ano seguinte.</p>
 <div class="ew-article-start" id="planet-firebird">
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-04/img-029.jpg" alt="" loading="lazy" style="width:816px">
-<h1 style="font-size:36px;color:#7d3c98;">Planeta Firebird</h1>
+<h1 style="font-size:36px;color:#7d3c98;">Planet Firebird</h1>
 </div>
 <p style="font-size:20px;">Nesta nova seção regular, resumiremos as atividades e iniciativas recentes na comunidade do banco de dados Firebird. Isso incluirá cobertura de eventos, notícias, conquistas e projetos comunitários de destaque do trimestre anterior. Além disso, destacaremos planos e oportunidades de participação para o próximo período, como conferências, encontros e esforços colaborativos no ecossistema Firebird. Esta seção manterá você informado sobre os trabalhos em andamento tanto dentro quanto fora do projeto Firebird.</p>
 <p style="font-size:20px;">Incentivamos você a apoiar essa iniciativa compartilhando informações sobre quaisquer eventos relevantes, conquistas, projetos ou outras atividades que você acredite merecer destaque — tenham eles já ocorrido ou estejam planejados para o futuro. Sua contribuição nos ajudará a manter a comunidade conectada e informada.</p>
@@ -1294,7 +1294,7 @@ Fetches = 7775 &lt;--</pre>
 <p style="font-size:20px;">Fica claro que <code>ALTER INDEX … ACTIVE</code> reconstruirá o índice, tenha ele sido criado por uma constraint ou não.</p>
 <p style="font-size:20px;">Também fica claro que <code>ALTER INDEX … ACTIVE</code> deve ser executado para todos os índices de uma tabela a fim de obter todos os seus benefícios.</p>
 <p style="font-size:20px;">O desempenho vai melhorar.</p>
-<p style="font-size:20px;">Há, contudo, uma sobrecarga na execução de <code>ALTER INDEX … ACTIVE</code> . A primeira execução leva mais tempo se houver lixo (garbage) na tabela. Execuções subsequentes para reconstruir outros índices na tabela terminam muito mais rapidamente.</p>
+<p style="font-size:20px;">Há, contudo, uma sobrecarga na execução de <code>ALTER INDEX … ACTIVE</code>. A primeira execução leva mais tempo se houver lixo (garbage) na tabela. Execuções subsequentes para reconstruir outros índices na tabela terminam muito mais rapidamente.</p>
 <p style="font-size:20px;">Os índices não podem ser reconstruídos se os dados na tabela estiverem sendo alterados.</p>
 <p style="font-size:20px;">É provável que todo o banco de dados precise ser colocado em modo de manutenção monousuário para reconstruir todos os índices. Isso provavelmente é mais rápido e fácil do que tentar obter bloqueios exclusivos tabela por tabela.</p>
 <p style="font-size:20px;">Colocar o banco de dados em modo de manutenção para essa operação exigirá tempo de inatividade; no entanto, isso <em>será</em> mais barato do que um ciclo completo de backup/restore. Por outro lado, é menos eficaz que o backup/restore no preenchimento ideal das páginas, e tampouco recupera páginas perdidas.</p>
@@ -1309,7 +1309,7 @@ Fetches = 7775 &lt;--</pre>
 </ul>
 <div class="ew-article-start" id="and-now-for-something-completely-different">
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-04/img-032.jpg" alt="" loading="lazy" style="width:816px">
-<h1 style="font-size:33px;color:#7d3c98;">...E agora, algo completamente diferente</h1>
+<h1 style="font-size:33px;color:#7d3c98;">...E agora, uma coisa completamente diferente</h1>
 </div>
 <p style="font-size:30px;text-align:center;">Finn e os Doze</p>
 <p style="font-size:20px;">Era uma vez, em uma grande corporação, um jovem administrador chamado Finn que entrou para o departamento de TI. Entusiasmado e dedicado, Finn foi designado para gerenciar o servidor de banco de dados Firebird da empresa. Mas ele logo descobriu que o sistema estava desatualizado e cheio de problemas após anos de negligência. A alta e a média gerência não se importavam com o banco de dados nem com seu funcionamento interno; viam-no apenas como uma ferramenta para atender às suas necessidades.</p>

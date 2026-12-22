@@ -12,9 +12,9 @@ source_sha256: "5faf96ea82e2cfd2ebb72b36158ba791f8a23fa4746eedbbc6bb5745c5c9783f
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="/emberwings/magazine-v1.css">
 <section class="ew ew-nojs">
-<nav class="ew-nav" aria-label="Contents">
+<nav class="ew-nav" aria-label="Sumário">
 <p class="ew-issue">EmberWings 2024/01</p>
-<a class="ew-pdf" href="/file/emberwings/EmberWings-2024-01.pdf">Baixar PDF</a>
+<a class="ew-pdf" href="/file/emberwings/EmberWings-2024-01.pdf">Baixar o PDF</a>
 <ul>
 <li class="ew-art"><a href="#setting-the-blaze-introducing-emberwings-magazine">Acendendo a chama: apresentando a revista EmberWings</a><ul>
 </ul></li>
@@ -24,7 +24,7 @@ source_sha256: "5faf96ea82e2cfd2ebb72b36158ba791f8a23fa4746eedbbc6bb5745c5c9783f
 </ul></li>
 <li class="ew-art"><a href="#interview-with-ji-in-ura">Entrevista com Jiří Činčura</a><ul>
 </ul></li>
-<li class="ew-art"><a href="#development-update-2024-q1">Atualização do desenvolvimento: 2024/T1</a><ul>
+<li class="ew-art"><a href="#development-update-2024-q1">Atualização de desenvolvimento: 2024/Q1</a><ul>
 <li><a href="#road-to-firebird-6-0">Caminho para o Firebird 6.0</a></li>
 <li><a href="#what-was-discussed">O que foi discutido</a></li>
 </ul></li>
@@ -35,7 +35,7 @@ source_sha256: "5faf96ea82e2cfd2ebb72b36158ba791f8a23fa4746eedbbc6bb5745c5c9783f
 </ul></li>
 <li class="ew-art"><a href="#using-tools-written-in-python">Usando ferramentas escritas em Python</a><ul>
 </ul></li>
-<li class="ew-art"><a href="#and-now-for-something-completely-different">..E agora, algo completamente diferente</a><ul>
+<li class="ew-art"><a href="#and-now-for-something-completely-different">...E agora, uma coisa completamente diferente</a><ul>
 </ul></li>
 </ul>
 </nav>
@@ -236,7 +236,7 @@ database application: performance, functional and stress.</pre>
 <p style="font-size:20px;">O maior desafio é manter tudo junto. O projeto já tem um histórico, então é preciso haver alguma compatibilidade com versões anteriores, ainda que mínima. Além disso, infelizmente, algumas coisas no Firebird se apoiam em como o protocolo é tratado no código C++, mas isso nem sempre é igual do lado .NET. Então descobrir como fazer os dois lados se encontrarem às vezes é um desafio e tanto.</p>
 <h3 id="what-are-your-future-plans-for-the-net-provider-an" style="font-size:20px;"><strong>Quais são seus planos futuros para o provider .NET, e o que você está planejando para 2024?</strong></h3>
 <p style="font-size:20px;">Acabei de começar a preparar o suporte ao Entity Framework Core 8<a href="https://www.youtube.com/watch?v=-ogBawjywHY&amp;list=PLGaWmUMsKo9kT7Y1x4hGNDRdAVJx1IeQJ&amp;pp=iAQB"><sup>[3]</sup></a>. Isso provavelmente será a maior novidade do primeiro semestre de 2024. Fora isso, claro, suporte aos novos recursos do Firebird 5 (ou 4), dependendo do que me interessar ou de qual será a demanda. Ao mesmo tempo, também gostaria de limpar o codebase das coisas legadas, mas ainda estou deliberando onde exatamente traçar a linha do que será e do que não será suportado do ponto de vista dos ambientes mais antigos, especialmente o .NET.</p>
-<p style="font-size:20px;"><strong>Além do provider .NET, você também é coautor da biblioteca open-source <code>FirebirdDbComparer</code> e da ferramenta <code>FirebirdMonitorTool</code> . Ambos</strong> <strong>os projetos são interessantes, principalmente devido ao seu potencial. Especialmente a visualização dos eventos do trace log em forma de árvore, fornecida pelo <code>FirebirdMonitorTool</code></strong> <strong>é muito útil. No entanto, ambos os projetos estão lentamente ficando obsoletos (com as novas versões do Firebird, .NET etc.) e, a julgar pela inatividade no GitHub, parece que estão condenados a enferrujar gradualmente. Você pretende voltar a algum deles no</strong> <strong>futuro?</strong></p>
+<p style="font-size:20px;"><strong>Além do provider .NET, você também é coautor da biblioteca open-source <code>FirebirdDbComparer</code> e da ferramenta <code>FirebirdMonitorTool</code>. Ambos</strong> <strong>os projetos são interessantes, principalmente devido ao seu potencial. Especialmente a visualização dos eventos do trace log em forma de árvore, fornecida pelo <code>FirebirdMonitorTool</code></strong> <strong>é muito útil. No entanto, ambos os projetos estão lentamente ficando obsoletos (com as novas versões do Firebird, .NET etc.) e, a julgar pela inatividade no GitHub, parece que estão condenados a enferrujar gradualmente. Você pretende voltar a algum deles no</strong> <strong>futuro?</strong></p>
 <p style="font-size:20px;">Eu gostaria de mantê-los ativamente, mas infelizmente não tenho tanto tempo, e o tempo que tenho dedico principalmente ao driver .NET. Ambos os projetos surgiram como resposta à necessidade de ter bibliotecas assim em um projeto em que participei. Então eu poderia dedicar mais tempo a isso. Hoje não é mais o caso, então os projetos provavelmente acabarão no abismo da história.</p>
 <p style="font-size:20px;"><strong>Você proferiu palestras regularmente em conferências internacionais do Firebird. Infelizmente, a última foi em 2019 (em Berlim). Sente falta de participar de conferências?</strong></p>
 <p style="font-size:20px;">Eu ainda dou palestras ativamente, sobretudo em conferências de desenvolvedores (já que as de banco de dados são poucas). Então minha necessidade de espalhar sabedoria por aí está satisfeita. Mas, claro, é uma pena que não haja uma conferência de Firebird há tanto tempo.</p>
@@ -252,7 +252,7 @@ database application: performance, functional and stress.</pre>
 <p style="font-size:20px;">4. <a href="https://www.youtube.com/@firebirddatabase">Canal do YouTube do projeto Firebird</a></p>
 <div class="ew-article-start" id="development-update-2024-q1">
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-01/img-009.jpg" alt="" loading="lazy" style="width:816px">
-<h1 style="font-size:35px;color:#7d3c98;">Atualização do desenvolvimento: 2024/T1</h1>
+<h1 style="font-size:35px;color:#7d3c98;">Atualização de desenvolvimento: 2024/Q1</h1>
 </div>
 <p style="font-size:20px;">Um panorama regular das novidades e lançamentos no Firebird Project</p>
 <p style="font-size:27px;">Lançamentos:</p>
@@ -339,12 +339,12 @@ DROP SCHEMA &lt;schema name&gt; &lt;drop behavior&gt;
 &lt;drop behavior&gt; ::=
 CASCADE
 | RESTRICT</pre>
-<p style="font-size:20px;">Não existe a instrução <code>ALTER SCHEMA</code> , por isso o conjunto de caracteres padrão e o caminho de schemas não podem ser alterados. Contudo, dado que o Firebird suporta alterar o conjunto de caracteres padrão do banco de dados, deveria fazer o mesmo para schemas.</p>
+<p style="font-size:20px;">Não existe a instrução <code>ALTER SCHEMA</code>, por isso o conjunto de caracteres padrão e o caminho de schemas não podem ser alterados. Contudo, dado que o Firebird suporta alterar o conjunto de caracteres padrão do banco de dados, deveria fazer o mesmo para schemas.</p>
 <p style="font-size:20px;">Uma sessão tem um schema padrão (nome de schema não qualificado padrão) e um SQL-path padrão.</p>
-<p style="font-size:20px;">O schema padrão da sessão pode ser lido com a <code>CURRENT_SCHEMA</code> variável de contexto e pode ser alterado com a instrução <code>SET SCHEMA &lt;name&gt;</code> (deveria também ser suportada via DPB). Quando uma rotina é invocada, fica a critério da implementação se seu valor é alterado durante a chamada.</p>
+<p style="font-size:20px;">O schema padrão da sessão pode ser lido com a variável de contexto <code>CURRENT_SCHEMA</code> e pode ser alterado com a instrução <code>SET SCHEMA &lt;name&gt;</code> (deveria também ser suportada via DPB). Quando uma rotina é invocada, fica a critério da implementação se seu valor é alterado durante a chamada.</p>
 <p style="font-size:20px;">O schema padrão da sessão é usado para buscar nomes de objetos não qualificados (exceto na invocação de rotinas) em <code>DSQL</code> ou <code>EXECUTE STATEMENT</code> consultas.</p>
 <p style="font-size:20px;">Nomes de objetos não qualificados (exceto na invocação de rotinas e no <code>EXECUTE</code> <code>STATEMENT</code>) presentes em rotinas armazenadas sempre buscam no mesmo schema.</p>
-<p style="font-size:20px;">O SQL-path é uma lista de um ou mais nomes de schemas e está presente tanto em um descritor de schema quanto em uma sessão. O SQL-path da sessão pode ser lido com a <code>CURRENT_PATH</code> variável de contexto e pode ser alterado com a instrução <code>SET PATH &lt;names&gt;</code>.</p>
+<p style="font-size:20px;">O SQL-path é uma lista de um ou mais nomes de schemas e está presente tanto em um descritor de schema quanto em uma sessão. O SQL-path da sessão pode ser lido com a variável de contexto <code>CURRENT_PATH</code> e pode ser alterado com a instrução <code>SET PATH &lt;names&gt;</code>.</p>
 <p style="font-size:20px;">O SQL-path da sessão é usado para buscar invocações de rotinas não qualificadas em <code>DSQL</code> ou <code>EXECUTE STATEMENT</code> consultas.</p>
 <p style="font-size:20px;">O SQL-path do schema é usado para buscar invocações de rotinas não qualificadas diretamente presentes (sem <code>EXECUTE STATEMENT</code>) em rotinas armazenadas.</p>
 <p style="font-size:20px;">A discussão sobre metadados rapidamente se transformou em uma discussão sobre a propriedade de objetos.</p>
@@ -412,9 +412,9 @@ CASCADE
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-01/img-011.jpg" alt="" loading="lazy" style="width:816px">
 <h1 style="font-size:36px;color:#7d3c98;">Caixa de ferramentas: Firebird Editor Pro</h1>
 </div>
-<p style="font-size:20px;"><strong>Firebird Editor Pro</strong><a href="https://www.texteditor.pro/firebird"><sup>[1]</sup></a> é uma <strong>freeware</strong> ferramenta simples e elegante para trabalhar com bancos de dados Firebird na plataforma Windows. Foi construído em Delphi (RAD Studio) e usa os componentes IBDAC da DevArt para trabalhar com o Firebird. Está disponível em versões de 32 bits e de 64 bits. Além de <code>.exe</code> e <code>.msi</code>, uma distribuição <code>.zip</code> também está disponível para quem quiser carregá-lo consigo, por exemplo em uma chave USB. Toda a instalação tem menos de 25 MB.</p>
+<p style="font-size:20px;"><strong>Firebird Editor Pro</strong><a href="https://www.texteditor.pro/firebird"><sup>[1]</sup></a> é uma ferramenta <strong>freeware</strong> simples e elegante para trabalhar com bancos de dados Firebird na plataforma Windows. Foi construído em Delphi (RAD Studio) e usa os componentes IBDAC da DevArt para trabalhar com o Firebird. Está disponível em versões de 32 bits e de 64 bits. Além de <code>.exe</code> e <code>.msi</code>, uma distribuição <code>.zip</code> também está disponível para quem quiser carregá-lo consigo, por exemplo em uma chave USB. Toda a instalação tem menos de 25 MB.</p>
 <p style="font-size:20px;">Como o nome e o tamanho da distribuição sugerem, o Firebird Editor Pro basicamente não oferece muito mais do que trabalhar com SQL e com os dados armazenados no banco de dados. No entanto, oferece essa funcionalidade com estilo, com certa dose de elegância cuidadosa, e acrescenta algumas cerejas sobre o bolo. Seu maior defeito é a ausência de qualquer documentação ou ajuda, mas isso é compensado pela simplicidade e pela sólida intuitividade dos controles.</p>
-<p style="font-size:20px;">À primeira vista, o estilo visual implementado com os componentes AlphaSkins<a href="https://www.alphaskins.com/"><sup>[2]</sup></a> salta aos olhos. O Firebird Editor Pro oferece ao todo três skins claras e três escuras. Mas você pode escolher outra na galeria do AlphaSkins<a href="https://www.alphaskins.com/asdwnld.php"><sup>[3]</sup></a>, e depois de baixar, copie o <code>.asz</code> para o subdiretório <code>Skins</code> da instalação do editor , para que ela apareça no menu de configuração.</p>
+<p style="font-size:20px;">À primeira vista, o estilo visual implementado com os componentes AlphaSkins<a href="https://www.alphaskins.com/"><sup>[2]</sup></a> salta aos olhos. O Firebird Editor Pro oferece ao todo três skins claras e três escuras. Mas você pode escolher outra na galeria do AlphaSkins<a href="https://www.alphaskins.com/asdwnld.php"><sup>[3]</sup></a>, e depois de baixar, copie o <code>.asz</code> para o subdiretório <code>Skins</code> da instalação do editor, para que ela apareça no menu de configuração.</p>
 <p style="font-size:20px;">Ao iniciar o editor, você deve primeiro selecionar ou definir a conexão com a qual quer trabalhar. Embora a lista de conexões definidas não seja organizada hierarquicamente, por exemplo por servidor, como em outras ferramentas, há a opção de filtragem dinâmica por nome, para facilitar o trabalho com um número maior de conexões definidas.</p>
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-01/img-012.jpg" alt="" loading="lazy" style="width:716px">
 <p style="font-size:20px;text-align:center;"><em>Diálogo de conexão</em></p>
@@ -535,12 +535,12 @@ CASCADE
 <p style="font-size:20px;">O ambiente virtual precisa primeiro ser criado, o que cria a estrutura de diretórios necessária com os arquivos necessários, incluindo scripts para vários shells usados para ativá-lo e desativá-lo no ambiente de linha de comando. A ativação altera principalmente as configurações do caminho de arquivos (e a desativação restaura tudo), de modo que chamadas ao <code>python</code>, <code>pip</code>, etc. na linha de comando usarão os programas do ambiente virtual correspondente e usarão os módulos adicionais instalados nele.</p>
 <p style="font-size:20px;">Até aqui, tudo é relativamente simples. O problema é que não há uma única maneira de criar e gerenciar um ambiente virtual desse tipo. Desde o Python 3.5, o <code>venv</code> da biblioteca padrão é a ferramenta recomendada, mas há uma série inteira de ferramentas que criam e gerenciam ambientes virtuais. Para começar, será suficiente você se familiarizar com as duas que cobrem os dois cenários principais de uso de ambientes virtuais.</p>
 <p style="font-size:20px;">O primeiro é o <code>venv</code>, que você pode usar para criar um ambiente virtual para executar nossos exemplos e para suas próprias experiências. Quando você não precisar mais desse ambiente virtual, basta simplesmente excluir sua estrutura de diretórios.</p>
-<p style="font-size:20px;">O segundo é o <code>pipx</code> , que, em princípio, é uma variante do instalador <code>pip</code> que instala aplicações em seus próprios ambientes virtuais. Recomendamos usá-lo para instalar aplicações escritas em Python que você queira usar com regularidade.</p>
+<p style="font-size:20px;">O segundo é o <code>pipx</code>, que, em princípio, é uma variante do instalador <code>pip</code> que instala aplicações em seus próprios ambientes virtuais. Recomendamos usá-lo para instalar aplicações escritas em Python que você queira usar com regularidade.</p>
 <p style="font-size:28px;">O módulo venv</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">O <code>venv</code><a href="https://docs.python.org/3/library/venv"><sup>[5]</sup></a> é o módulo usado para criar ambientes virtuais e, além de ser usado para esse fim programaticamente a partir de aplicações, também oferece uma interface simples pela linha de comando, que você ativa com o comando:</p>
 <pre style="font-size:20px;">  python -m venv</pre>
-<p style="font-size:20px;">Se você adicionar o parâmetro <code>-h</code> , é exibida a ajuda habitual.</p>
+<p style="font-size:20px;">Se você adicionar o parâmetro <code>-h</code>, é exibida a ajuda habitual.</p>
 <p style="font-size:20px;">Para criar um ambiente virtual, use o comando:</p>
 <pre style="font-size:20px;">  python -m venv myenv</pre>
 <p style="font-size:20px;">O segundo argumento é o local onde o ambiente virtual será criado. O comando acima criará um ambiente virtual na pasta <code>myenv</code> no diretório atual.</p>
@@ -577,10 +577,10 @@ PowerShell myvenv/bin/Activate.ps1</pre>
 <pre style="font-size:20px;">  pipx install PACKAGE</pre>
 <p style="font-size:20px;">Isso cria automaticamente um ambiente virtual, instala o pacote e adiciona as aplicações associadas ao pacote (entry points) a um local do seu <code>PATH</code>.</p>
 <p style="font-size:20px;">Por padrão, o <code>pipx</code> usa o mesmo índice de pacotes que o pip, o PyPI. <code>pipx</code> também pode instalar de todas as outras fontes que o pip suporta, como um diretório local, wheel, URL do git etc.</p>
-<p style="font-size:20px;">Se você tem várias versões do Python instaladas, o ambiente virtual é criado para a versão definida como padrão. Se quiser usar outra versão instalada para a aplicação, você precisa usar a opção <code>--python</code> , por exemplo:</p>
+<p style="font-size:20px;">Se você tem várias versões do Python instaladas, o ambiente virtual é criado para a versão definida como padrão. Se quiser usar outra versão instalada para a aplicação, você precisa usar a opção <code>--python</code>, por exemplo:</p>
 <pre style="font-size:20px;">  pipx install --python 3.9 PACKAGE</pre>
 <p style="font-size:20px;">instalará a aplicação com o Python 3.9.</p>
-<p style="font-size:20px;">Para listar todos os comandos do <code>pipx</code> , use:</p>
+<p style="font-size:20px;">Para listar todos os comandos do <code>pipx</code>, use:</p>
 <pre style="font-size:20px;">  pipx --help</pre>
 <p style="font-size:20px;">Para a ajuda específica de um comando:</p>
 <pre style="font-size:20px;">  pipx command --help</pre>
@@ -608,11 +608,11 @@ PowerShell myvenv/bin/Activate.ps1</pre>
 <p style="font-size:20px;">Para experimentar os scripts de demonstração apresentados nesta revista, certifique-se de ter o seguinte:</p>
 <p style="font-size:20px;"><strong>Instalação do Python:</strong> É necessária a versão 3.8 ou superior do Python, salvo indicação em contrário. É crucial que a arquitetura do Python (64 ou 32 bits) corresponda à versão do Firebird que você está usando.</p>
 <p style="font-size:20px;"><strong>Configuração do ambiente virtual:</strong> Crie e ative um ambiente virtual para manter as dependências isoladas.</p>
-<p style="font-size:20px;"><strong>Exemplos de scripts simples:</strong> Se o exemplo for fornecido como um script com a extensão <code>.py</code> e requer bibliotecas adicionais, verifique as especificações no arquivo <code>requirements.txt</code> . Instale essas bibliotecas no ambiente usando:</p>
+<p style="font-size:20px;"><strong>Exemplos de scripts simples:</strong> Se o exemplo for fornecido como um script com a extensão <code>.py</code> e requer bibliotecas adicionais, verifique as especificações no arquivo <code>requirements.txt</code>. Instale essas bibliotecas no ambiente usando:</p>
 <pre style="font-size:20px;">  pip install -r requirements.txt</pre>
 <p style="font-size:20px;">Você pode então executar o exemplo com:</p>
 <pre style="font-size:20px;">  python SCRIPT-FILE</pre>
-<p style="font-size:20px;"><strong>Exemplos como pacotes de distribuição:</strong> Se o exemplo for distribuído como um pacote (normalmente com a extensão <code>.whl</code> ), instale-o usando:</p>
+<p style="font-size:20px;"><strong>Exemplos como pacotes de distribuição:</strong> Se o exemplo for distribuído como um pacote (normalmente com a extensão <code>.whl</code>), instale-o usando:</p>
 <pre style="font-size:20px;">  pip install PACKAGE-FILENAME</pre>
 <p style="font-size:20px;">Esses exemplos geralmente exportam um ou mais entry points, acessíveis pela linha de comando no ambiente virtual ativado. Detalhes sobre sua disponibilidade e uso são fornecidos no artigo.</p>
 <p style="font-size:20px;">Se você achar algum exemplo particularmente útil e quiser usá-lo com frequência, considere instalá-lo usando o <code>pipx</code>.</p>
@@ -622,7 +622,7 @@ PowerShell myvenv/bin/Activate.ps1</pre>
 <p style="font-size:20px;">5. <a href="https://docs.python.org/3/library/venv">documentação do venv</a> 6. <a href="https://pipx.pypa.io/stable/">documentação do pipx</a></p>
 <div class="ew-article-start" id="and-now-for-something-completely-different">
 <img class="ew-img" src="/file/emberwings/EmberWings-2024-01/img-023.jpg" alt="" loading="lazy" style="width:816px">
-<h1 style="font-size:33px;color:#7d3c98;">..E agora, algo completamente diferente</h1>
+<h1 style="font-size:33px;color:#7d3c98;">...E agora, uma coisa completamente diferente</h1>
 </div>
 <p style="font-size:20px;">Pessoal, como vocês sabem, nós tínhamos <a href="https://www.youtube.com/results?search_query=jeff+dunham+achmed+the+dead+terrorist"><em>Jeff Dunham</em></a><strong> e seu </strong><em><strong>Achmed the Dead Terrorist</strong></em> aqui esta noite, mas ele não chegou a tempo por causa de uma detonação prematura; então, em vez dele, temos o orgulho de apresentar <em><strong>Averege IT Joe</strong></em> a vocês. Deem-lhe um caloroso aplauso!</p>
 <p style="font-size:20px;"><em>..Joe pega o microfone durante os aplausos...</em></p>
