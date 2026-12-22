@@ -61,6 +61,21 @@ one issue with another.
   the entire automatic selection. Use this for exceptional layouts after
   checking the PDF. Text rendered as an image loses native text selection.
 
+### Internal links
+
+For inline links and image overlays, the converter turns recognized page URLs
+on `firebirdsql.org` and `www.firebirdsql.org` into root-relative paths with a
+trailing slash. For example, `https://www.firebirdsql.org/donate` becomes
+`/en/donate/`. Keep the same attributes in translations. Hugo selects the
+translated page when available and otherwise keeps the English destination.
+
+The route rules in `magazine_url()` need no site build or translation inventory.
+They preserve query strings and fragments and leave existing root-relative
+links, shared files and unrecognized routes alone. Check explicit language
+choices in the rendered magazine. An absolute article URL can intentionally
+select one language. Extend the recognized routes only after checking the
+destination and adding a regression test.
+
 ## Shared presentation
 
 Generated editions link to `/emberwings/magazine-v1.css` and load

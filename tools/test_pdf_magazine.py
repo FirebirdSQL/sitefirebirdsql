@@ -1,12 +1,75 @@
 """Run with the converter's Python environment: python tools/test_pdf_magazine.py."""
 import unittest
+from argparse import Namespace
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from pdf_magazine import RIGHT, body_text_lines, merge
+import pymupdf as fitz
+
+from pdf_magazine import RIGHT, body_text_lines, build, magazine_url, merge
 
 OUTER = (30, 20, 550, 690, None, None)
 INNER = (40, 30, 280, 680, "#ffffff", None)
 COLUMNS = ("columns", 1, INNER, (300, 30, 540, 680, "#ffffff", None))
 GRID = ("image-text", 1, (380, 40, 500, 140), "right", 120, 10, False, False)
+
+
+class MagazineUrlTest(unittest.TestCase):
+    def test_website_pages(self):
+        for origin in ("http://www.firebirdsql.org", "https://firebirdsql.org",
+                       "//firebirdsql.org", "HTTPS://WWW.FirebirdSQL.org"):
+            for path, target in [
+                ("", "/"), ("/", "/"), ("/en/start/", "/"), ("/en/", "/"),
+                ("/donate", "/en/donate/"), ("/en/donate", "/en/donate/"),
+                ("/shop", "/en/shop/"), ("/certification", "/en/certification/"),
+                ("/firebird-foundation/", "/en/firebird-foundation/"),
+                ("/en/jdbc-driver/", "/en/jdbc-driver/"),
+                ("/en/firebird-4-0", "/en/firebird-4-0/"),
+                ("/en/news/new-release", "/en/news/new-release/"),
+                ("/en/community-news/beta/", "/en/community-news/beta/"),
+                ("/writing-custom-providers-for-firebird", "/writing-custom-providers-for-firebird/"),
+                ("/en/donate?a=%2F&b=2#A?B", "/en/donate/?a=%2F&b=2#A?B"),
+                ("/en/donate?#", "/en/donate/?#"),
+            ]:
+                with self.subTest(origin=origin, path=path):
+                    self.assertEqual(magazine_url(origin + path), target)
+                    self.assertEqual(magazine_url(target), target)
+
+    def test_preserved_links(self):
+        for uri in [
+            "#part", "/en/donate/", "/donate", "relative/path", "mailto:user@firebirdsql.org",
+            "ftp://firebirdsql.org/en/donate", "//store.firebirdsql.org/en/donate",
+            "https://example.org/en/donate", "https://firebirdsql.org.example.org/en/donate",
+            "//notfirebirdsql.org/", "//firebirdsql.org@other.org/", "//user@firebirdsql.org/",
+            "//firebirdsql.org:8080/", "https://[broken/", "//firebirdsql.org//other.org/",
+            "//firebirdsql.org/file/documentation/html/en/manual.html#part",
+            "//firebirdsql.org/file/emberwings/issue.pdf", "//firebirdsql.org/img/example.jpg",
+            "//firebirdsql.org/en/news/archive.zip", "//firebirdsql.org/downloads/file",
+            "//firebirdsql.org/unknown", "//firebirdsql.org/en/unknown",
+            "https://firebirdsql.org/migrating-from-firebird-to-postgresql-what-can-go-wrong",
+            "https://firebirdsql.org/migration-von-firebird-zu-postgresql-was-kann-schiefgehen",
+            "https://firebirdsql.org/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong",
+        ]:
+            with self.subTest(uri=uri):
+                self.assertEqual(magazine_url(uri), uri)
+
+    def test_inline_and_overlay(self):
+        with TemporaryDirectory() as tmp:
+            pdf = Path(tmp, "sample.pdf")
+            out = pdf.with_suffix(".html")
+            with fitz.open() as doc:
+                for _ in range(2):
+                    page = doc.new_page(width=400, height=400)
+                    page.insert_text((40, 65), "Support")
+                    page.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(40, 40, 120, 80),
+                                      "uri": "https://firebirdsql.org/donate?a=1&b=2#top"})
+                doc.save(pdf)
+            build(Namespace(pdf=str(pdf), out=str(out), img_dir=str(Path(tmp, "images")),
+                            url=None, img_url=None, title=None, description=None, toc=0, full="1"))
+            text = out.read_text(encoding="utf-8")
+            link = '<a href="/en/donate/?a=1&amp;b=2#top"'
+            self.assertIn(link + '>Support</a>', text)
+            self.assertIn(link + ' style="left:10.00%;top:10.00%;width:20.00%;height:10.00%"></a>', text)
 
 
 class FooterLineTest(unittest.TestCase):

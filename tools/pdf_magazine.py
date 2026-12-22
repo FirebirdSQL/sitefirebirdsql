@@ -24,6 +24,7 @@ import html
 import math
 import os
 import re
+from urllib.parse import urlsplit
 
 import pymupdf as fitz
 
@@ -196,6 +197,38 @@ class Page:
                      for r, f, border in found)
 
 
+def magazine_url(uri):
+    """Make website page links eligible for Hugo's language lookup."""
+    try:
+        url = urlsplit(uri)
+    except ValueError:
+        return uri
+    # Match the entire authority to exclude credentials, ports and other subdomains.
+    if (url.scheme not in ("", "http", "https")
+            or url.netloc.lower() not in ("firebirdsql.org", "www.firebirdsql.org")):
+        return uri
+
+    path = url.path or "/"
+    aliases = ("/donate", "/shop", "/certification", "/firebird-foundation")
+    if path in ("/", "/en/", "/en/start/"):
+        path = "/"
+    elif path in aliases or path == "/firebird-foundation/":
+        path = "/en" + path
+    elif not (re.fullmatch(r"/en/[a-z0-9-]+/", path)
+              or re.fullmatch(r"/en/(?:news|community-news)/[a-z0-9-]+/?", path)
+              or re.fullmatch(r"/en/firebird-\d+(?:-\d+)+", path)
+              or path.removeprefix("/en") in aliases
+              or path in ("/en/jdbc-driver", "/en/roadmap-v6", "/en/downloads",
+                          "/secrets-of-firebird-query-performance",
+                          "/writing-custom-providers-for-firebird")):
+        # Unknown routes, including explicit article language choices, stay absolute.
+        return uri
+
+    # Preserve the exact query and fragment, even empty delimiters.
+    suffix = re.search(r"[?#].*", uri)
+    return path.rstrip("/") + "/" + (suffix[0] if suffix else "")
+
+
 def inline(spans, page, base_size):
     out, cur_uri, buf = [], None, []
 
@@ -203,7 +236,7 @@ def inline(spans, page, base_size):
         if not buf:
             return
         text = "".join(buf)
-        out.append('<a href="%s">%s</a>' % (html.escape(cur_uri), text) if cur_uri else text)
+        out.append('<a href="%s">%s</a>' % (html.escape(magazine_url(cur_uri)), text) if cur_uri else text)
         buf.clear()
 
     for s in spans:
@@ -1192,7 +1225,7 @@ def build(args):
             body.append('<div class="ew-page"><img src="%s" alt="Page %d" loading="lazy">' % (e["src"], e["pno"]))
             for href, x, y, w, h in e["links"]:
                 body.append('<a href="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></a>'
-                            % (html.escape(href), x * 100, y * 100, w * 100, h * 100))
+                            % (html.escape(magazine_url(href)), x * 100, y * 100, w * 100, h * 100))
             body.append("</div>")
         else:
             body.append(element_html(e, anchors))
