@@ -61,6 +61,58 @@ one issue with another.
   the entire automatic selection. Use this for exceptional layouts after
   checking the PDF. Text rendered as an image loses native text selection.
 
+### Check page endings
+
+Use one PDF and fresh, separate output directories. With the variables above,
+run the following command and open `$review/endings/report.md` alongside its
+PNG crops and `findings.json`. Keep diagnostic files out of Git.
+
+```sh
+uv run tools/pdf_magazine.py --diagnostics "$review/endings" --out "$review/issue.html" --img-dir "$review/images" "$pdf"
+```
+
+Beacon can place justification padding or real text under the footer. Compare
+the exact extraction with the crop, the next page and the editor's original.
+A clipped descender can still have the correct character identity. Check mixed
+prose and periods, guarded admissions, excluded text and possible repeated
+phrases. The report checks text near the footer after table extraction. It
+skips image-only pages, terminal images and ordinary centered page numbers.
+Repetition detection looks for at least three matching words at a page break.
+Diagnostics alone leave conversion unchanged.
+
+### Apply an editor-approved correction
+
+For exceptional issues commit `tools/emberwings/corrections/<PDF stem>.toml`
+with the regenerated edition. Keep the original PDF filename. If that file
+exists, every conversion, including diagnostics, requires the matching
+`--corrections FILE`. Ordinary editions need no file. For example, add
+`--corrections tools/emberwings/corrections/EmberWings-2026-02.toml` only if
+that issue has registered corrections.
+
+Copy the report header once and one entry per selected line. This example
+uses illustrative values. Use the actual report's SHA-256, one-based page,
+line fingerprint and exact extracted text, including invisible characters.
+
+```toml
+pdf_sha256 = "<64 hexadecimal digits>"
+
+[[correction]]
+page = 1
+id = "<24 hexadecimal digits>"
+expected = "Mapping the query plan ......"
+action = "replace"
+text = "Mapping the query plan"
+```
+
+Use `keep` to admit the extracted line or `drop` to exclude it. Omit `text`
+for both. Use `replace` with one line of plain text, even for an excluded
+line. Replacement retains the original span's formatting and link geometry.
+Mixed-span replacements, code, superscript references and unsupported layouts
+are rejected. Overrides run before paragraph and page joins. Check the logged
+actions, regenerated diff and paragraph boundaries. Changes to PDF bytes or
+extraction geometry can invalidate a target. Recheck the source with the editor
+before updating a fingerprint or checksum.
+
 ### Internal links
 
 For inline links and image overlays, the converter turns recognized page URLs

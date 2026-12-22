@@ -1,17 +1,145 @@
 """Run with the converter's Python environment: python tools/test_pdf_magazine.py."""
+import hashlib
+import json
 import unittest
 from argparse import Namespace
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import pymupdf as fitz
 
-from pdf_magazine import RIGHT, body_text_lines, build, magazine_url, merge
+from pdf_magazine import (RIGHT, Page, body_text_lines, build, line_id, magazine_url, merge,
+                          page_layout, review_footer)
 
 OUTER = (30, 20, 550, 690, None, None)
 INNER = (40, 30, 280, 680, "#ffffff", None)
 COLUMNS = ("columns", 1, INNER, (300, 30, 540, 680, "#ffffff", None))
 GRID = ("image-text", 1, (380, 40, 500, 140), "right", 120, 10, False, False)
+
+
+class FooterReviewTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.pdf = self.root / "sample.pdf"
+        self.report = self.root / "report"
+        self.file = self.root / "edits.toml"
+        with fitz.open() as doc:
+            p = doc.new_page(width=612, height=792)
+            p.insert_text((38, 730), "Previous paragraph.")
+            p.insert_text((38, 761), "Clipped glyphs p g y ......", fontsize=12)
+            p.insert_text((38, 779), "Hidden prose")
+            p.insert_text((305, 782), "1")
+            p.draw_rect((0, 762, 612, 792), fill=(1, 1, 1), color=None)
+            p = doc.new_page(width=612, height=792)
+            p.insert_text((38, 45), "continues here.")
+            p.insert_text((38, 761), "check this repeated phrase")
+            p = doc.new_page(width=612, height=792)
+            p.insert_text((38, 45), "this repeated phrase starts again.")
+            p.insert_text((38, 765), ".............")
+            doc.save(self.pdf)
+        self.header = f'pdf_sha256 = "{hashlib.sha256(self.pdf.read_bytes()).hexdigest()}"\n'
+        self.original = self.convert()
+        self.rows = json.loads((self.report / "findings.json").read_text())["findings"]
+
+    def convert(self, corrections=None, diagnostics=True):
+        out = self.root / "sample.html"
+        with redirect_stdout(StringIO()):
+            build(Namespace(pdf=str(self.pdf), out=str(out), img_dir=str(self.root / "images"),
+                            url=None, img_url=None, title=None, description=None, toc=0, full="",
+                            corrections=corrections, diagnostics=self.report if diagnostics else None))
+        return out.read_text(encoding="utf-8")
+
+    def entry(self, n, action, **fields):
+        row = self.rows[n]
+        values = dict(page=row["page"], id=row["id"], expected=row["text"], action=action)
+        values.update(fields)
+        return "[[correction]]\n" + "".join(f"{k} = {json.dumps(v)}\n" for k, v in values.items())
+
+    def apply(self, entries):
+        self.file.write_text(self.header + entries, encoding="utf-8")
+        return self.convert(self.file)
+
+    def test_findings_and_no_output_change(self):
+        self.assertEqual(self.original, self.convert(diagnostics=False))
+        mixed, hidden, repeated, dots = self.rows
+        self.assertTrue(mixed["overlap"] and mixed["included"])
+        self.assertIn("mixed dot padding", mixed["flags"])
+        self.assertEqual(mixed["previous"], "Previous paragraph.")
+        self.assertIn("block starts", hidden["reason"])
+        self.assertFalse(hidden["included"])
+        self.assertIn("possible next-page repetition", repeated["flags"])
+        self.assertIn("dot padding", dots["flags"])
+        self.assertFalse(dots["included"])
+        self.assertEqual(len(list(self.report.glob("*.png"))), 4)
+
+    def test_operations_before_page_join(self):
+        self.assertIn("Hidden prose", self.apply(self.entry(1, "keep")))
+        self.assertNotIn("Clipped glyphs", self.apply(self.entry(0, "drop")))
+        text = self.apply(self.entry(1, "replace", text="A <b> & B"))
+        self.assertIn("A &lt;b&gt; &amp; B continues here.", text)
+        self.assertNotIn("Hidden prose", text)
+
+    def test_preserve_link_and_style(self):
+        with fitz.open() as doc:
+            p = doc.new_page(width=612, height=792)
+            p.insert_text((38, 761), "Linked text", fontname="heit")
+            p.insert_link({"kind": fitz.LINK_URI, "from": fitz.Rect(36, 745, 110, 766),
+                           "uri": "https://firebirdsql.org/en/donate"})
+            doc.save(self.pdf)
+        self.header = f'pdf_sha256 = "{hashlib.sha256(self.pdf.read_bytes()).hexdigest()}"\n'
+        self.convert()
+        self.rows = json.loads((self.report / "findings.json").read_text())["findings"]
+        text = self.apply(self.entry(0, "replace", text="New <title>"))
+        self.assertIn('<a href="/en/donate/"><em>New &lt;title&gt;</em></a>', text)
+
+    def test_registered_file_required(self):
+        registered = self.root / "emberwings/corrections/sample.toml"
+        registered.parent.mkdir(parents=True)
+        registered.write_text(self.header + self.entry(1, "keep"), encoding="utf-8")
+        with patch("pdf_magazine.__file__", str(self.root / "pdf_magazine.py")):
+            with self.assertRaisesRegex(ValueError, "requires --corrections"):
+                self.convert()
+            self.assertIn("Hidden prose", self.convert(registered, diagnostics=False))
+
+    def test_invalid_edits_preserve_existing_output(self):
+        keep = self.entry(1, "keep")
+        sentinel = self.root / "images" / "existing"
+        sentinel.touch()
+        for value in ("[invalid", "", keep + keep, keep + self.entry(1, "drop"),
+                      self.entry(1, "unknown"), self.entry(1, "replace"), self.entry(1, "keep", text="x"),
+                      self.entry(1, "drop", page=True), self.entry(1, "drop", page=99),
+                      self.entry(1, "keep", expected="other"), self.entry(1, "keep", id="0"*24),
+                      self.entry(0, "replace", text="@@PAGE1@@"), self.entry(0, "replace", text="a\nb")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.apply(value)
+        self.header = 'pdf_sha256 = "' + "0"*64 + '"\n'
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            self.apply(keep)
+        self.assertTrue(sentinel.exists())
+
+    def test_ambiguous_and_protected_lines(self):
+        with fitz.open(self.pdf) as doc:
+            page = Page(doc[0])
+            blocks, images, tables, regions = page_layout(page, 1)
+            block = blocks[0]
+            line = block["lines"][0]
+            def attempt(lines):
+                uid = line_id(1, lines[0])
+                edit = dict(expected="".join(s["text"] for s in lines[0]["spans"]), action="replace", text="new")
+                review_footer(page, 1, ([dict(block, lines=lines)], images, tables, regions), {uid: edit}, None)
+
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                attempt([line, line])
+            self.assertNotEqual(line_id(1, line), line_id(1, dict(line, bbox=(38, 720, 190, 735))))
+            span = line["spans"][0]
+            for spans in ([span, span], [dict(span, font="Courier")], [dict(span, reference=True)]):
+                with self.assertRaisesRegex(ValueError, "unsafe"):
+                    attempt([dict(line, spans=spans)])
 
 
 class MagazineUrlTest(unittest.TestCase):

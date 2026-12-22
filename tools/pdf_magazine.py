@@ -20,10 +20,14 @@ and its pictures to site/static/file/emberwings/EmberWings-2025-02/.
 start pages and the menu names.
 """
 import argparse
+import hashlib
 import html
+import json
 import math
 import os
 import re
+import tomllib
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import pymupdf as fitz
@@ -406,7 +410,7 @@ def body_text_lines(lines):
 
 def convert_block(b, page, pno, images=()):
     """Return a list of elements (dicts) for one text block."""
-    body_lines = body_text_lines(b["lines"])
+    body_lines = b["selected"] if "selected" in b else body_text_lines(b["lines"])
     if not body_lines:
         return []
     if len(body_lines) != len(b["lines"]):
@@ -780,13 +784,186 @@ def borderless_tables(blocks, page, pno, images):
     return tables, consumed
 
 
-def page_elements(page, pno, img_dir, img_url, counter):
-    els = []
+def read_corrections(path, digest):
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    if data.get("pdf_sha256") != digest:
+        raise ValueError(f"{path}: PDF SHA-256 mismatch")
+    entries = data.get("correction")
+    if set(data) != {"pdf_sha256", "correction"} or not isinstance(entries, list) or not entries:
+        raise ValueError(f"{path}: expected pdf_sha256 and one or more [[correction]] entries")
+    result = {}
+    for n, entry in enumerate(entries, 1):
+        if not isinstance(entry, dict) or entry.get("action") not in ("keep", "drop", "replace"):
+            raise ValueError(f"correction {n}: expected action keep, drop or replace")
+        keys = {"page", "id", "expected", "action"}
+        if entry["action"] == "replace":
+            keys.add("text")
+        if (set(entry) != keys or type(entry["page"]) is not int or entry["page"] < 1
+                or any(not isinstance(entry[k], str) or not entry[k].strip() for k in keys - {"page"})
+                or not re.fullmatch(r"[a-f0-9]{24}", entry["id"])):
+            raise ValueError(f"correction {n}: invalid fields, expected {sorted(keys)}")
+        text = entry.get("text", "")
+        if ((text and text.splitlines() != [text]) or any(ord(c) < 32 for c in text) or clean(text) != text
+                or re.search(r"@@PAGE\d+@@|\{\{[<%]", text)):
+            raise ValueError(f"correction {n}: expected one plain text line without template markers")
+        edits = result.setdefault(entry["page"], {})
+        if entry["id"] in edits:
+            raise ValueError(f"duplicate correction {entry['id']}")
+        edits[entry["id"]] = entry
+    return result
+
+
+def line_id(pno, line):
+    # Identical text at different positions has different IDs. Coincident copies are ambiguous.
+    key = json.dumps([pno, line["bbox"], line["dir"], line["spans"]], sort_keys=True)
+    return hashlib.sha256(key.encode()).hexdigest()[:24]
+
+
+def terminal_region(block, regions):
+    c = fitz.Rect(block["bbox"])
+    return any(q.contains(fitz.Point((c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2)) for q in regions)
+
+
+def review_footer(page, pno, layout, edits, findings):
+    """Inspect text after table and reference handling, before paragraphs are built."""
+    blocks, _, _, regions = layout
+    rows = []
+    seen = set()
+    for b in blocks:
+        if b["type"] or terminal_region(b, regions):
+            continue
+        below = b["bbox"][1] >= FOOTER_Y
+        normal = set() if below else {id(l) for l in body_text_lines(b["lines"])}
+        selected = []
+        changed = False
+        for line in b["lines"]:
+            spans = line["spans"]
+            text = "".join(s["text"] for s in spans)
+            box = line["bbox"]
+            included = id(line) in normal
+            number = (text.strip() == str(pno) and box[1] >= FOOTER_Y
+                      and abs((box[0] + box[2] - page.p.rect.width) / 2) < 30)
+            readable = clean(text).strip() and any(s["size"] >= 3 for s in spans)
+            if box[3] < BODY_BOTTOM - 60 or number or not readable:
+                if included:
+                    selected.append(line)
+                    if readable and not number:
+                        rows.append(dict(text=text, included=True, bbox=box))
+                continue
+            uid = line_id(pno, line)
+            baseline = min(s["origin"][1] for s in spans)
+            guarded = included and baseline > BODY_BOTTOM + 0.1
+            reason = ("block starts in footer" if below else "baseline rejected" if not included
+                      else "guarded continuation" if guarded else "ordinary body line")
+            edit = edits.get(uid)
+            protected = (line["dir"] != (1, 0) or any(
+                s.get("reference") or s["size"] < 3 or is_code(s["font"])
+                or s["font"].startswith(TITLE_FONT) for s in spans))
+            if edit:
+                if uid in seen:
+                    raise ValueError(f"page {pno}: ambiguous target {uid}")
+                seen.add(uid)
+                if text != edit["expected"]:
+                    raise ValueError(f"page {pno}: expected text mismatch for {uid}")
+                if protected or (edit["action"] == "replace" and len(spans) != 1):
+                    raise ValueError(f"page {pno}: unsafe protected or mixed-span correction {uid}")
+                if edit["action"] == "replace":
+                    # Preserve the span's font, color and link hit box. inline() escapes text.
+                    line = dict(line, spans=[dict(spans[0], text=edit["text"])])
+                included = edit["action"] != "drop"
+                changed = True
+                reason += " → explicit " + edit["action"]
+            if included:
+                selected.append(line)
+            rows.append(dict(page=pno, id=uid, text=text, bbox=box, baseline=baseline,
+                             fonts=[[s["font"], s["size"]] for s in spans], included=included,
+                             reason=reason, guarded=guarded, overlap=box[3] > BODY_BOTTOM,
+                             protected=protected, edit=edit))
+        if changed:
+            b["selected"] = selected
+    if missing := edits.keys() - seen:
+        raise ValueError(f"page {pno}: missing or unused correction targets {sorted(missing)}")
+    if findings is None:
+        return
+    rows.sort(key=lambda r: (r["bbox"][1], r["bbox"][0]))
+    following = ""
+    if any("id" in r for r in rows) and pno < len(page.p.parent):
+        following = page.p.parent[pno].get_text(sort=True).strip()[:300]
+    for i, row in enumerate(rows):
+        if "id" not in row:
+            continue
+        text = row["text"]
+        flags = []
+        if row["guarded"]:
+            flags.append("guarded admission")
+        if not row["included"]:
+            flags.append("excluded")
+        if row["overlap"]:
+            flags.append("box crosses footer")
+        padding = re.search(r"\.{6,}", text)
+        mixed = padding and any(c.isalnum() for c in text)
+        if padding:
+            flags.append("mixed dot padding" if mixed else "dot padding")
+        if following and not any(x["included"] for x in rows[i+1:]):
+            words = text.split()
+            start = following.split()
+            if any(words[-n:] == start[:n] for n in range(3, min(len(words), len(start)) + 1)):
+                flags.append("possible next-page repetition")
+        if row["edit"]:
+            flags.append("editor override")
+        if not flags:
+            continue
+        row.update(flags=flags, previous=next((x["text"] for x in reversed(rows[:i]) if x["included"]), ""),
+                   following=rows[i+1]["text"] if i+1 < len(rows) else "", next_page=following,
+                   review=bool(row["edit"] or row["guarded"] or mixed or "possible next-page repetition" in flags
+                               or (not row["included"] and len(re.findall(r"\w", text)) >= 3)))
+        findings.append(row)
+
+
+def write_diagnostics(doc, directory, name, digest, findings):
+    directory.mkdir(parents=True, exist_ok=True)
+    count = sum(r["review"] for r in findings)
+    report = [f"# {name} — PDF page endings", f"{count} review items, {len(findings)-count} observations.",
+              "Coordinates are points from the top left. The footer begins at y = 762. "
+              "Span boxes can cross it even when the extracted characters are correct. "
+              "Inspect the rendered crops for clipping. Decisions describe admission to paragraph assembly.",
+              "Text is shown as a JSON string. Previous means the preceding admitted source line. "
+              "The next page excerpt is raw extraction. No spelling or visibility is inferred.",
+              "For an approved override use this header once. Suggested entries preserve the decision. "
+              "Use replace with editor-supplied text only for a single ordinary span.",
+              f'```toml\npdf_sha256 = "{digest}"\n```']
+    for r in findings:
+        pno, uid = r["page"], r["id"]
+        page = doc[pno-1]
+        box = r["bbox"]
+        clip = fitz.Rect(0, box[1]-45, page.rect.width, box[3]+30) & page.rect
+        image = f"p{pno}-{uid}.png"
+        page.get_pixmap(clip=clip, matrix=fitz.Matrix(2, 2)).save(directory / image)
+        level = "Review" if r["review"] else "Info"
+        report.extend([f"## {level} · page {pno} · {uid}", ", ".join(r["flags"]),
+                       ("Included" if r["included"] else "Excluded") + " — " + r["reason"],
+                       f"Box {[round(x, 2) for x in box]}, baseline {r['baseline']:.2f}, fonts {r['fonts']}",
+                       f"![Page {pno} footer]({image})"])
+        for label in ("previous", "text", "following", "next_page"):
+            report.append(f"**{label}**\n\n    " + json.dumps(r[label], ensure_ascii=False))
+        if r["protected"]:
+            report.append("Protected layout. Manual investigation required.")
+        elif r["review"]:
+            entry = r["edit"] or dict(page=pno, id=uid, expected=r["text"],
+                                      action="keep" if r["included"] else "drop")
+            fields = "\n".join(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in entry.items())
+            report.append("```toml\n[[correction]]\n" + fields.replace("\u200b", r"\u200b") + "\n```")
+    data = dict(edition=name, pdf_sha256=digest, review=count, findings=findings)
+    (directory / "findings.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (directory / "report.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
+    print(f"{directory}/report.md: {count} review, {len(findings)-count} informational")
+
+
+def page_layout(page, pno):
     d = page.p.get_text("dict")
     d["blocks"] = attach_inline_references(d["blocks"])
     images = [fitz.Rect(b["bbox"]) & page.p.rect for b in d["blocks"] if b["type"] == 1]
     tables, consumed = borderless_tables(d["blocks"], page, pno, images)
-    els.extend(tables)
     if consumed:
         remaining = []
         for b in d["blocks"]:
@@ -819,15 +996,17 @@ def page_elements(page, pno, img_dir, img_url, counter):
                     break
             else:
                 regions.append(r + (-3, -3, 3, 3))
+    return d["blocks"], images, tables, regions
+
+
+def page_elements(page, pno, img_dir, img_url, counter, layout=None):
+    blocks, images, els, regions = layout or page_layout(page, pno)
     for r in regions:
         counter[0] += 1
         src, rr = render_image(page.p, r, img_dir, img_url, "img", counter[0])
         els.append(dict(kind="img", src=src, bbox=tuple(rr), x0=rr.x0, pno=pno, box=(), size=0, term=True))
-    for b in d["blocks"]:
-        if b["bbox"][1] >= FOOTER_Y:
-            continue
-        c = fitz.Rect(b["bbox"])
-        if any(q.contains(fitz.Point((c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2)) for q in regions):
+    for b in blocks:
+        if (b["bbox"][1] >= FOOTER_Y and not b.get("selected")) or terminal_region(b, regions):
             continue
         if b["type"] == 1:
             counter[0] += 1
@@ -836,11 +1015,11 @@ def page_elements(page, pno, img_dir, img_url, counter):
                 src, r = res
                 els.append(dict(kind="img", src=src, bbox=tuple(r), x0=r.x0, pno=pno,
                                 box=(), source_box=page.box_chain(r), size=0,
-                                float_side=image_float_side(r, d["blocks"])))
+                                float_side=image_float_side(r, blocks)))
         else:
             els.extend(convert_block(b, page, pno, images))
     for r, color in page.separators:
-        if any(r.intersects(fitz.Rect(b["bbox"])) for b in d["blocks"]) or any(r.intersects(q) for q in regions):
+        if any(r.intersects(fitz.Rect(b["bbox"])) for b in blocks) or any(r.intersects(q) for q in regions):
             continue
         els.append(dict(kind="separator", bbox=tuple(r), x0=r.x0, pno=pno,
                         box=page.box_chain(r), size=0, color=color))
@@ -1099,7 +1278,14 @@ def auto_full(doc, toc):
 
 
 def build(args):
-    doc = fitz.open(args.pdf)
+    diagnostics = getattr(args, "diagnostics", None)
+    corrections = getattr(args, "corrections", None)
+    if diagnostics or corrections:
+        source = Path(args.pdf).read_bytes()
+        digest = hashlib.sha256(source).hexdigest()
+        doc = fitz.open(stream=source, filetype="pdf")
+    else:
+        doc = fitz.open(args.pdf)
     name = os.path.splitext(os.path.basename(args.pdf))[0]          # EmberWings-2025-02
     m = re.search(r"(\d{4})-0?(\d+)$", name)
     args.url = args.url or "/file/emberwings/%s.html" % name
@@ -1113,6 +1299,19 @@ def build(args):
         args.toc = links.index(max(links)) + 1 if max(links) >= 5 else 0
     full = auto_full(doc, args.toc) if args.full == "auto" else {int(x) for x in args.full.split(",") if x}
     print("%s: contents page %s, pages as pictures %s" % (name, args.toc, sorted(full)))
+    standard = Path(__file__).resolve().parent / "emberwings" / "corrections" / (name + ".toml")
+    if standard.exists() and (not corrections or Path(corrections).resolve() != standard):
+        raise ValueError(f"{name} requires --corrections {standard}")
+    findings = [] if diagnostics else None
+    prepared = {}
+    changes = read_corrections(Path(corrections), digest) if corrections else {}
+    # Validate all overrides before clearing the image directory.
+    for number, edits in changes.items():
+        if number > len(doc) or number in full:
+            raise ValueError(f"page {number}: missing or image-only page, unused corrections")
+        page = Page(doc[number - 1])
+        prepared[number] = page_layout(page, number)
+        review_footer(page, number, prepared[number], edits, findings)
     if os.path.isdir(args.img_dir):
         for f in os.listdir(args.img_dir):
             os.remove(os.path.join(args.img_dir, f))
@@ -1143,7 +1342,12 @@ def build(args):
             els.append(dict(kind="img", src=src, bbox=tuple(r), x0=0, pno=pno, box=(), size=0, full=True,
                             links=links))
             continue
-        pe = page_elements(Page(p), pno, args.img_dir, args.img_url, counter)
+        page = Page(p)
+        layout = prepared.get(pno)
+        if diagnostics and layout is None:
+            layout = page_layout(page, pno)
+            review_footer(page, pno, layout, {}, findings)
+        pe = page_elements(page, pno, args.img_dir, args.img_url, counter, layout)
         # A big title in two text blocks is one title.
         k = 0
         while k < len(pe) - 1:
@@ -1245,13 +1449,13 @@ def build(args):
         if e["kind"] == "h1":
             if open_sub:
                 menu.append("</ul></li>")
-            name = esc(e.get("menu") or html.unescape(re.sub(r"<[^>]+>", "", e["text"])))
-            menu.append('<li class="ew-art"><a href="#%s">%s</a><ul>' % (e["id"], name))
+            label = esc(e.get("menu") or html.unescape(re.sub(r"<[^>]+>", "", e["text"])))
+            menu.append('<li class="ew-art"><a href="#%s">%s</a><ul>' % (e["id"], label))
             open_sub = True
         elif e["kind"] == "h2" and open_sub:
-            name = html.unescape(re.sub(r"<[^>]+>", "", e["text"])).strip()
-            name = esc(name if len(name) < 70 else name[:67] + "...")
-            menu.append('<li><a href="#%s">%s</a></li>' % (e["id"], name))
+            label = html.unescape(re.sub(r"<[^>]+>", "", e["text"])).strip()
+            label = esc(label if len(label) < 70 else label[:67] + "...")
+            menu.append('<li><a href="#%s">%s</a></li>' % (e["id"], label))
     if open_sub:
         menu.append("</ul></li>")
 
@@ -1272,6 +1476,11 @@ def build(args):
                            menu="\n".join(menu), body="\n".join(body))
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
+    for number, edits in changes.items():
+        for uid, entry in edits.items():
+            print(f"{name} page {number} {uid}: applied {entry['action']}")
+    if diagnostics:
+        write_diagnostics(doc, Path(diagnostics), name, digest, sorted(findings, key=lambda x: x["page"]))
     print("wrote %s (%d bytes), %d images" % (args.out, len(page), len(os.listdir(args.img_dir))))
 
 
@@ -1306,6 +1515,13 @@ if __name__ == "__main__":
     ap.add_argument("--toc", type=int, default=0, help="contents page; default: the page with most links")
     ap.add_argument("--title", help="default EmberWings YYYY/N")
     ap.add_argument("--description")
+    ap.add_argument("--diagnostics", type=Path, help="write a private page-ending report here")
+    ap.add_argument("--corrections", type=Path, help="apply the editor's PDF-bound TOML file")
     a = ap.parse_args()
+    if (a.diagnostics or a.corrections) and len(a.pdf) != 1:
+        ap.error("diagnostics and corrections require exactly one input PDF")
     for pdf in a.pdf:
-        build(argparse.Namespace(**dict(vars(a), pdf=pdf)))
+        try:
+            build(argparse.Namespace(**dict(vars(a), pdf=pdf)))
+        except (ValueError, OSError) as exc:
+            ap.error(str(exc))
