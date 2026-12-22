@@ -57,6 +57,40 @@ class FontTest(unittest.TestCase):
         self.assertEqual(convert_block(b, self.page, 1)[0]["html"], "Use <code>name</code>")
         self.assertEqual(convert_block(self.block(mono), self.page, 1)[0]["kind"], "code")
 
+    def test_isolated_monospaced_list_label(self):
+        self.page.bullets = [fitz.Rect(24, 42, 28, 46)]
+        for font, flags, text in [("CourierNewPSMT", 12, "Client.getInfo"),
+                                  ("DejaVuSansMono", 12, "package-name")]:
+            item, = convert_block(self.block(self.span(font, text, flags)), self.page, 1)
+            self.assertEqual(item["kind"], "li")
+            self.assertEqual(item["html"], f"<code>{text}</code>")
+            self.assertEqual((item["end"], item["end_x"]), (text, 140))
+        mixed = self.block(self.span("Courier", "name"), self.span("Lato", " description"))
+        item, = convert_block(mixed, self.page, 1)
+        self.assertEqual((item["kind"], item["html"]), ("li", "<code>name</code> description"))
+
+    def test_monospaced_label_needs_nearby_dot(self):
+        block = self.block(self.span("Courier", "name"))
+        for marker in (None, (1, 42, 5, 46), (24, 49, 28, 53), (40, 42, 44, 46),
+                       (24, 43, 28, 44), (27, 43, 28, 44)):
+            self.page.bullets = [] if marker is None else [fitz.Rect(marker)]
+            with self.subTest(marker=marker):
+                self.assertEqual(convert_block(block, self.page, 1)[0]["kind"], "code")
+
+    def test_printed_mark_does_not_override_code_layout(self):
+        self.page.bullets = [fitz.Rect(24, 42, 28, 46)]
+        for text in ("  indented", "run command", "x = 1"):
+            code, = convert_block(self.block(self.span("Courier", text)), self.page, 1)
+            self.assertEqual((code["kind"], code["lines"]), ("code", [text]))
+        block = self.block(self.span("Courier", "first"))
+        block["lines"].append(dict(block["lines"][0], spans=[
+            dict(self.span("Courier", "second"), origin=(52.4, 65), bbox=(52.4, 53, 140, 67))]))
+        code, = convert_block(block, self.page, 1)
+        self.assertEqual(code["lines"], ["first", "  second"])
+        self.page.box_chain.return_value = (OUTER,)
+        boxed = self.block(self.span("DejaVuSansMono", "command", 12))
+        self.assertEqual(convert_block(boxed, self.page, 1)[0]["kind"], "code")
+
     def test_descriptor_identity_and_split_italic(self):
         title = dict(self.span("Type3 (7 0 R)", "Printed title"), size=25)
         names = [self.span(f"Type3 ({i} 0 R)", t) for i, t in [(8, "Císa"), (9, "ř"), (8, " (By)")]]

@@ -452,6 +452,21 @@ def body_text_lines(lines):
     return kept
 
 
+def monospaced_bullet(lines, bullets):
+    """Only override preformatted text for an isolated label beside a printed dot."""
+    if len(lines) != 1 or len(lines[0]["spans"]) != 1 or lines[0]["dir"] != (1, 0):
+        return False
+    span = lines[0]["spans"][0]
+    if not re.fullmatch(r"\S+", clean(span["text"])):
+        return False
+    x, top, _, bottom = span["bbox"]
+    size = span["size"]
+    # Page.bullets includes other small fills, possibly in a different column.
+    return any(0 < x - r.x1 <= size and abs((top + bottom - r.y0 - r.y1) / 2) < size / 4
+               and size / 5 <= r.width <= size / 2 and abs(r.width - r.height) < 1
+               for r in bullets)
+
+
 def convert_block(b, page, pno, images=()):
     """Return a list of elements (dicts) for one text block."""
     body_lines = b["selected"] if "selected" in b else body_text_lines(b["lines"])
@@ -491,6 +506,9 @@ def convert_block(b, page, pno, images=()):
         align = "center"
 
     if all(is_code(s) for s in spans):
+        if spans and not base["box"] and monospaced_bullet(lines, page.bullets):
+            return [dict(base, kind="li", html=inline(spans, page, size), align=None,
+                         end=clean(spans[0]["text"]), y1=y1, end_x=spans[0]["bbox"][2])]
         cw = 0.6 * size
         bx = min(l["bbox"][0] for l in lines)
         text = [code_line(l, bx, cw) for l in lines]
