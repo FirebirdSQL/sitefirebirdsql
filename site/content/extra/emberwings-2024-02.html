@@ -212,14 +212,8 @@ url: "/file/emberwings/EmberWings-2024-02.html"
 <li style="font-size:20px;">Backup files that would be used to create test databases should be stored in <code>backups</code> directory.</li>
 <li style="font-size:20px;">Databases that will be either copied to test databases or used directly should be stored in <code>databases</code> directory.</li>
 <li style="font-size:20px;">Any data files used by tests should be stored in <code>files</code> directory</li>
-<li style="font-size:20px;">All tests should be stored in <code>tests</code> directory structure (you can organize them</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">freely in sub-directories there). Because tests are written in Python, the test suite directory is a Python package, so each directory MUST contain an empty <code>__init__.py</code> file.</p>
-<ul style="">
-<li style="font-size:20px;">The <code>firebird-driver.conf</code> file is mandatory, and must contain</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">configuration for at least one Firebird server. Package with examples for this article contains configuration file that defines server <code>local</code> with standard <code>SYSDBA/masterkey</code> credentials.</p>
-<ul style="">
+<li style="font-size:20px;">All tests should be stored in <code>tests</code> directory structure (you can organize them freely in sub-directories there). Because tests are written in Python, the test suite directory is a Python package, so each directory MUST contain an empty <code>__init__.py</code> file.</li>
+<li style="font-size:20px;">The <code>firebird-driver.conf</code> file is mandatory, and must contain configuration for at least one Firebird server. Package with examples for this article contains configuration file that defines server <code>local</code> with standard <code>SYSDBA/masterkey</code> credentials.</li>
 <li style="font-size:20px;">File <code>pytest.ini</code> is an optional <code>pytest</code> configuration.</li>
 </ul>
 <p style="font-size:20px;">To run your tests, you need to open the terminal window in this directory and run <code>pytest</code> from there.</p>
@@ -278,18 +272,9 @@ def test_1(act: Action):
 <p style="font-size:20px;">The <strong>db_factory()</strong> function creates fixture for temporary test databases, where function arguments specify how database is created, initialized and removed:</p>
 <ul style="">
 <li style="font-size:20px;">If not specified otherwise, the fixture creates new empty database.</li>
-<li style="font-size:20px;">To create database from backup file, use <code>from_backup</code> argument. File must be</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">located in <code>backups</code> directory.</p>
-<ul style="">
-<li style="font-size:20px;">To use copy of prepared database, use <code>copy_of</code> argument. File must be located</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">in <code>databases</code> directory.</p>
-<ul style="">
-<li style="font-size:20px;">The name of created temporary database could be specified with <code>filename</code></li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">argument. Default database name is <code>test.fdb</code>.</p>
-<ul style="">
+<li style="font-size:20px;">To create database from backup file, use <code>from_backup</code> argument. File must be located in <code>backups</code> directory.</li>
+<li style="font-size:20px;">To use copy of prepared database, use <code>copy_of</code> argument. File must be located in <code>databases</code> directory.</li>
+<li style="font-size:20px;">The name of created temporary database could be specified with <code>filename</code> argument. Default database name is <code>test.fdb</code>.</li>
 <li style="font-size:20px;">It’s possible to specify <code>page_size</code> and <code>sql_dialect</code> of created database.</li>
 </ul>
 <p style="font-size:20px;margin-left:19px;">These options are ignored if database is created as a copy, or from backup.</p>

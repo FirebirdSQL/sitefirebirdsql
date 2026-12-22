@@ -405,18 +405,11 @@ url: "/file/emberwings/EmberWings-2025-01.html"
 <p style="font-size:20px;">The Firebird Project currently maintains 9 key Python projects (+ two legacy ones), which support Python 3.8 that is no longer maintained. It was decided to move the full stack forward to Python 3.11 as oldest supported Python version. This will also allow us to starting using new Python features (for example Structural Pattern Matching).</p>
 <p style="font-size:20px;">During the upgrade, we also want to clear as much technological debt as possible, introduce improvements, optimizations and improve test coverage. We’ll also rewrite tests for these packages from UnitTest to pytest.</p>
 <ul style="">
-<li style="font-size:20px;">Packages <code>firebird-base</code>, <code>firebird-driver</code>, <code>firebird-lib</code> and</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;"><code>firebird-butler-protobuf</code> will be moved to new major version: 2.0.0.</p>
-<ul style="">
+<li style="font-size:20px;">Packages <code>firebird-base</code>, <code>firebird-driver</code>, <code>firebird-lib</code> and <code>firebird-butler-protobuf</code> will be moved to new major version: 2.0.0.</li>
 <li style="font-size:20px;">Package <code>firebird-qa</code> will be finally promoted to 1.0.0 (currently 0.20.0).</li>
-<li style="font-size:20px;">The <code>firebird-uuid</code> package is still in a beta stage (0.3.0), and will likely</li>
+<li style="font-size:20px;">The <code>firebird-uuid</code> package is still in a beta stage (0.3.0), and will likely undergo a significant rewrite, hence it will retain it’s 0.x versioning</li>
+<li style="font-size:20px;">Also Saturnin packages <code>saturnin</code>, <code>satirnin-sdk</code> and <code>saturnin-core</code> are still in beta, so they will be bumped to 0.10.0 from current version 0.9.0.</li>
 </ul>
-<p style="font-size:20px;margin-left:19px;">undergo a significant rewrite, hence it will retain it’s 0.x versioning</p>
-<ul style="">
-<li style="font-size:20px;">Also Saturnin packages <code>saturnin</code>, <code>satirnin-sdk</code> and <code>saturnin-core</code> are</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">still in beta, so they will be bumped to 0.10.0 from current version 0.9.0.</p>
 <p style="font-size:20px;">We also consider to make a maintenance release for legacy <code>fdb</code> driver with some fixes, mostly related to compatibility with Python 3.13. However, the final decision has not yet been made.</p>
 <p style="font-size:26px;">Firebird QA</p>
 <p style="font-size:20px;">We are planning to move the entire QA framework to a dedicated machine, separate from IBSurgeon’s daily test server, which is shared within our company. This will allow us to consolidate two key scheduled tasks on a single system:</p>

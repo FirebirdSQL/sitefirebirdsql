@@ -1001,9 +1001,8 @@ filename = stdout</pre>
 </ul>
 <p style="font-size:20px;margin-left:19px;">This container can run the service either in the main thread or (by default) in a separate thread. Running in the main thread is useful for debugging and testing. It’s also better for production use when the service involves heavy computation, but does not require extensive communication with other services and clients, or external control.</p>
 <ul style="">
-<li style="font-size:20px;"><strong><code>saturnin-bundle</code> executor:</strong> Runs multiple services, each in its own dedicated</li>
+<li style="font-size:20px;"><strong><code>saturnin-bundle</code> executor:</strong> Runs multiple services, each in its own dedicated thread.</li>
 </ul>
-<p style="font-size:20px;margin-left:19px;">thread.</p>
 <div class="ew-image-text" style="grid-template-columns:min(40%, 67px) minmax(0, 1fr);column-gap:32px;">
 <img class="ew-img" src="/file/emberwings/EmberWings-2025-02/img-032.png" alt="" loading="lazy" style="width:48px">
 <div class="ew-image-text-content" style="">

@@ -451,18 +451,14 @@ CASCADE
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">Ending support for various features or tools was discussed and several decisions were made:</p>
 <ul style="">
-<li style="font-size:20px;"><code>Multifile databases</code> should be deprecated in v6.0, and support removed in</li>
-</ul>
-<p style="font-size:20px;margin-left:19px;">v7.0</p>
-<ul style="">
+<li style="font-size:20px;"><code>Multifile databases</code> should be deprecated in v6.0, and support removed in v7.0</li>
 <li style="font-size:20px;"><code>gsec</code> will be removed (both tool and service) in v6.0</li>
 <li style="font-size:20px;"><code>UDF support</code> will be kept for v6.0. The overhead of UDR calls will be reduced</li>
 </ul>
 <p style="font-size:20px;margin-left:19px;">(already done in development tree), and migration to UDR will be encouraged.</p>
 <ul style="">
-<li style="font-size:20px;">The <code>SQL Dialect 1</code> will be retained for v6.0, developers will revisit and</li>
+<li style="font-size:20px;">The <code>SQL Dialect 1</code> will be retained for v6.0, developers will revisit and address (or declare as won’t fix) the remaining issues in v6, and encourage migration to Dialect 3. Then probably Dialect 1 will be removed in v7.</li>
 </ul>
-<p style="font-size:20px;margin-left:19px;">address (or declare as won’t fix) the remaining issues in v6, and encourage migration to Dialect 3. Then probably Dialect 1 will be removed in v7.</p>
 <p style="font-size:28px;">Triggers and standard compliance</p>
 <hr class="ew-separator" style="width:716px;height:2.00px;background-color:#808080">
 <p style="font-size:20px;">During research on statement-level triggers, Adriano discovered that current Firebird triggers are probably not compliant to SQL 2013 Standard.</p>

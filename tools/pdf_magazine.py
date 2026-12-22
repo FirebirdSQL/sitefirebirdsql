@@ -21,6 +21,7 @@ start pages and the menu names.
 """
 import argparse
 import html
+import math
 import os
 import re
 
@@ -865,7 +866,67 @@ def merge(els):
             prev["y1"] = e["y1"]
             continue
         out.append(e)
-    return out
+    # Resolve ordinary paragraphs first. A bullet's unmarked continuation
+    # can itself consist of several PDF text blocks.
+    joined = []
+    for e in out:
+        if joined and joined[-1]["kind"] == "li" and e["kind"] == "p":
+            item = joined[-1]
+            content = list_continuation(item, e)
+            if content is not None:
+                item.update(html=content, end=e["end"], y1=e["y1"], end_x=e["end_x"])
+                continue
+        joined.append(e)
+    return joined
+
+
+def list_right_edge(item):
+    """Use the text cell or innermost PDF rectangle, never a layout wrapper."""
+    if "image_text_right" in item:
+        edge = item["image_text_right"]
+        if type(edge) in (int, float) and math.isfinite(edge) and edge > item["x0"]:
+            return edge
+        return None
+    if item.get("image_text_row"):
+        return None  # The enclosing box can include the image.
+    if not item["box"]:
+        return None if item.get("column_row") else RIGHT
+
+    box = item["box"][-1]
+    # Page.box_chain() returns (x0, y0, x1, y1, fill, border).
+    if (isinstance(box, (tuple, list)) and len(box) == 6
+            and all(type(v) in (int, float) and math.isfinite(v) for v in box[:4])
+            and box[0] < box[2] and box[1] < box[3] and item["x0"] < box[2]):
+        return box[2]
+    return None
+
+
+def list_continuation(item, paragraph):
+    """Join only an adjacent, tightly wrapped line in the same list column."""
+    page = item["pno"]
+    if (paragraph["pno"] != page or item.get("end_page", page) != page
+            or paragraph.get("end_page", page) != page):
+        return None
+    if (item["box"] != paragraph["box"] or item.get("align") or paragraph.get("align")
+            or item.get("column_row") != paragraph.get("column_row")
+            or item.get("image_text_row") != paragraph.get("image_text_row")):
+        return None
+    edge = list_right_edge(item)
+    if edge is None:
+        return None
+    gap = paragraph["bbox"][1] - item["y1"]
+    if (abs(item["size"] - paragraph["size"]) >= 0.3 or abs(item["x0"] - paragraph["x0"]) >= 3
+            or not 0 <= gap < item["size"] / 2
+            or abs(item["end_x"] - edge) > 4):
+        return None
+
+    left, right = item["html"], paragraph["html"]
+    # Preserve the hyphen and remove only the markup splitting one code token.
+    if re.search(r"\w-</code>$", left) and re.match(r"<code>\w", right):
+        return left.removesuffix("</code>") + right.removeprefix("<code>")
+    if item["end"][-1:].isalnum() and (right[:1].islower() or re.match(r"<code>\w", right)):
+        return left.rstrip(" ") + " " + right
+    return None
 
 
 def box_style(box):
