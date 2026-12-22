@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.14"
-# dependencies = ["pymupdf>=1.24.3"]
+# dependencies = ["pymupdf==2.3"]
 # ///
 """Convert an EmberWings magazine PDF into a Hugo page with a left menu.
 
@@ -40,6 +40,7 @@ BODY_BOTTOM = 762     # last visible text baseline at the top of the Beacon foot
 DARK = {0x130101, 0x000000, 0x060606, 0x1f1e1c}
 TITLE_FONT = "Bitter"
 TITLE_COLOR = "#7d3c98"
+MONO_FONTS = {"DejaVuSansMono", "DejaVuSansMono-Bold"}
 TERMINAL = tuple('.!?:"”)’')
 
 
@@ -51,16 +52,57 @@ def clean(s):
     return s.replace("​", "").replace("﻿", "")
 
 
-def is_code(font):
-    return "Courier" in font
+def font_name(span):
+    """Keep the original span font for paint matching and diagnostics."""
+    return span.get("resolved_font", span["font"])
+
+
+def is_code(span):
+    name = font_name(span)
+    return "Courier" in name or (name in MONO_FONTS and bool(span["flags"] & 8))
+
+
+def type3_name(doc, xref, pno):
+    kind, value = doc.xref_get_key(xref, "FontDescriptor/FontName")
+    if (doc.xref_get_key(xref, "Subtype") != ("name", "/Type3")
+            or doc.xref_get_key(xref, "FontDescriptor/Type") != ("name", "/FontDescriptor")
+            or kind != "name" or not re.fullmatch(r"/(?:[A-Z]{6}\+)?[\w.-]+", value)):
+        raise ValueError(f"page {pno}: check the Type 3 font descriptor and FontName at xref {xref}")
+    return value[1:]
+
+
+def resolve_fonts(page, blocks, pno):
+    """Resolve article fonts by page resource and document xref, never by order."""
+    resources = {x for x, _, kind, *_ in page.get_fonts() if kind == "Type3"}
+    resolved = {}
+    for block in blocks:
+        for line in block.get("lines", ()):
+            for span in line["spans"]:
+                raw = span["font"]
+                name = raw
+                if raw.startswith(("Type3", "Unnamed-T3")):
+                    match = re.fullmatch(r"Type3 \(([1-9][0-9]*) 0 R\)", raw)
+                    if not match or (xref := int(match[1])) not in resources:
+                        raise ValueError(f"page {pno}: cannot associate {raw!r} with a Type 3 resource "
+                                         f"(PyMuPDF {fitz.VersionBind}). Run with uv and the pinned PyMuPDF.")
+                    if xref not in resolved:
+                        resolved[xref] = type3_name(page.parent, xref, pno)
+                    name = resolved[xref]
+                name = re.sub(r"^[A-Z]{6}\+", "", name)
+                if name != raw:
+                    span["resolved_font"] = name
+                if name in MONO_FONTS and not is_code(span):
+                    raise ValueError(f"page {pno}: {raw!r} lacks the fixed-pitch flag. "
+                                     "Check the PDF and run with the pinned PyMuPDF.")
+    return resolved
 
 
 def is_bold(span):
-    return "Bold" in span["font"] or bool(span["flags"] & 16)
+    return "Bold" in font_name(span) or bool(span["flags"] & 16)
 
 
 def is_italic(span):
-    return "Italic" in span["font"] or bool(span["flags"] & 2)
+    return "Italic" in font_name(span) or bool(span["flags"] & 2)
 
 
 def hexcolor(c):
@@ -248,7 +290,7 @@ def inline(spans, page, base_size):
         if not t or s["size"] < 3:
             continue
         h = esc(t)
-        if is_code(s["font"]) and t.strip():
+        if is_code(s) and t.strip():
             h = "<code>%s</code>" % h
         outline = page.outlined_color(s)
         # Beacon's outlined italic text is synthetic bold italic; the hidden
@@ -401,6 +443,8 @@ def body_text_lines(lines):
     gap = last["bbox"][1] - prev["bbox"][3]
     if (all(l["dir"] == (1, 0) and abs(l["bbox"][0] - LEFT) <= 4
             and abs(l["bbox"][2] - RIGHT) <= 4 for l in (prev, last))
+            and all(any(not is_code(s) and clean(s["text"]).strip() for s in l["spans"])
+                    for l in (prev, last))
             and 0 <= gap < size / 2 and abs(main_size(last["spans"]) - size) < 0.3
             and all(s["origin"][1] <= BODY_BOTTOM + 2 for s in last["spans"])
             and any(c.isalnum() for s in last["spans"] for c in s["text"])):
@@ -446,7 +490,7 @@ def convert_block(b, page, pno, images=()):
     elif abs((x0 + x1) / 2 - 306) < 12 and width < 440 and x0 > 70:
         align = "center"
 
-    if all(is_code(s["font"]) for s in spans):
+    if all(is_code(s) for s in spans):
         cw = 0.6 * size
         bx = min(l["bbox"][0] for l in lines)
         text = [code_line(l, bx, cw) for l in lines]
@@ -461,7 +505,7 @@ def convert_block(b, page, pno, images=()):
                      color=color, align="center" if centered else None)]
 
     full = " ".join(clean(s["text"]) for s in spans).strip()
-    if spans[0]["font"].startswith(TITLE_FONT) and size > 20:
+    if font_name(spans[0]).startswith(TITLE_FONT) and size > 20:
         return [dict(base, box=(), kind="h1", text=esc(full.split("In This Issue")[0] or full))]
     if all(is_bold(s) for s in spans) and len(full) < 120 and len(lines) <= 2 and spans[0]["color"] in DARK:
         lvl = "h2" if size >= 15.5 and size != 16.5 else "h3"
@@ -815,7 +859,8 @@ def read_corrections(path, digest):
 
 def line_id(pno, line):
     # Identical text at different positions has different IDs. Coincident copies are ambiguous.
-    key = json.dumps([pno, line["bbox"], line["dir"], line["spans"]], sort_keys=True)
+    spans = [{k: v for k, v in s.items() if k != "resolved_font"} for s in line["spans"]]
+    key = json.dumps([pno, line["bbox"], line["dir"], spans], sort_keys=True)
     return hashlib.sha256(key.encode()).hexdigest()[:24]
 
 
@@ -857,8 +902,8 @@ def review_footer(page, pno, layout, edits, findings):
                       else "guarded continuation" if guarded else "ordinary body line")
             edit = edits.get(uid)
             protected = (line["dir"] != (1, 0) or any(
-                s.get("reference") or s["size"] < 3 or is_code(s["font"])
-                or s["font"].startswith(TITLE_FONT) for s in spans))
+                s.get("reference") or s["size"] < 3 or is_code(s)
+                or font_name(s).startswith(TITLE_FONT) for s in spans))
             if edit:
                 if uid in seen:
                     raise ValueError(f"page {pno}: ambiguous target {uid}")
@@ -920,7 +965,7 @@ def review_footer(page, pno, layout, edits, findings):
         findings.append(row)
 
 
-def write_diagnostics(doc, directory, name, digest, findings):
+def write_diagnostics(doc, directory, name, digest, findings, fonts):
     directory.mkdir(parents=True, exist_ok=True)
     count = sum(r["review"] for r in findings)
     report = [f"# {name} — PDF page endings", f"{count} review items, {len(findings)-count} observations.",
@@ -954,13 +999,27 @@ def write_diagnostics(doc, directory, name, digest, findings):
             fields = "\n".join(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in entry.items())
             report.append("```toml\n[[correction]]\n" + fields.replace("\u200b", r"\u200b") + "\n```")
     data = dict(edition=name, pdf_sha256=digest, review=count, findings=findings)
+    if fonts:
+        data["type3_fonts"] = fonts
+        report.append("## Article Type 3 fonts")
+        report.append("Compare emphasis with the PDF. Italic descriptors may omit synthetic bold.")
+        for number, mapping in fonts.items():
+            report.append(f"Page {number} — " + ", ".join(f"{x} → {n}" for x, n in mapping.items()))
     (directory / "findings.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     (directory / "report.md").write_text("\n\n".join(report) + "\n", encoding="utf-8")
     print(f"{directory}/report.md: {count} review, {len(findings)-count} informational")
 
 
-def page_layout(page, pno):
+def page_layout(page, pno, fonts=None):
     d = page.p.get_text("dict")
+    resolved = resolve_fonts(page.p, d["blocks"], pno)
+    if resolved and fonts is not None:
+        fonts[pno] = resolved
+    # Preflight keeps layouts until rendering. Images are rendered from the page itself.
+    for block in d["blocks"]:
+        if block["type"] == 1:
+            block.pop("image", None)
+            block.pop("mask", None)
     d["blocks"] = attach_inline_references(d["blocks"])
     images = [fitz.Rect(b["bbox"]) & page.p.rect for b in d["blocks"] if b["type"] == 1]
     tables, consumed = borderless_tables(d["blocks"], page, pno, images)
@@ -983,7 +1042,7 @@ def page_layout(page, pno):
         if b["type"] or b["bbox"][1] >= FOOTER_Y:
             continue
         text = "".join(s["text"] for l in b["lines"] for s in l["spans"])
-        mono = sum(len(s["text"]) for l in b["lines"] for s in l["spans"] if is_code(s["font"]))
+        mono = sum(len(s["text"]) for l in b["lines"] for s in l["spans"] if is_code(s))
         if re.search("[─-╿]", text) and mono > 0.3 * len(text):
             r = fitz.Rect(b["bbox"])
             for br, _, _ in page.boxes:
@@ -1303,15 +1362,20 @@ def build(args):
     if standard.exists() and (not corrections or Path(corrections).resolve() != standard):
         raise ValueError(f"{name} requires --corrections {standard}")
     findings = [] if diagnostics else None
-    prepared = {}
+    prepared, fonts = {}, {}
     changes = read_corrections(Path(corrections), digest) if corrections else {}
-    # Validate all overrides before clearing the image directory.
-    for number, edits in changes.items():
+    # Validate fonts and overrides before clearing the image directory.
+    for number in changes:
         if number > len(doc) or number in full:
             raise ValueError(f"page {number}: missing or image-only page, unused corrections")
-        page = Page(doc[number - 1])
-        prepared[number] = page_layout(page, number)
-        review_footer(page, number, prepared[number], edits, findings)
+    for number, p in enumerate(doc, 1):
+        if number in full:
+            continue
+        page = Page(p)
+        layout = page_layout(page, number, fonts)
+        if diagnostics or number in changes:
+            review_footer(page, number, layout, changes.get(number, {}), findings)
+        prepared[number] = page, layout
     if os.path.isdir(args.img_dir):
         for f in os.listdir(args.img_dir):
             os.remove(os.path.join(args.img_dir, f))
@@ -1342,11 +1406,7 @@ def build(args):
             els.append(dict(kind="img", src=src, bbox=tuple(r), x0=0, pno=pno, box=(), size=0, full=True,
                             links=links))
             continue
-        page = Page(p)
-        layout = prepared.get(pno)
-        if diagnostics and layout is None:
-            layout = page_layout(page, pno)
-            review_footer(page, pno, layout, {}, findings)
+        page, layout = prepared.pop(pno)
         pe = page_elements(page, pno, args.img_dir, args.img_url, counter, layout)
         # A big title in two text blocks is one title.
         k = 0
@@ -1480,7 +1540,7 @@ def build(args):
         for uid, entry in edits.items():
             print(f"{name} page {number} {uid}: applied {entry['action']}")
     if diagnostics:
-        write_diagnostics(doc, Path(diagnostics), name, digest, sorted(findings, key=lambda x: x["page"]))
+        write_diagnostics(doc, Path(diagnostics), name, digest, findings, fonts)
     print("wrote %s (%d bytes), %d images" % (args.out, len(page), len(os.listdir(args.img_dir))))
 
 

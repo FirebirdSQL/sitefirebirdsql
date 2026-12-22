@@ -7,17 +7,87 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pymupdf as fitz
 
-from pdf_magazine import (RIGHT, Page, body_text_lines, build, line_id, magazine_url, merge,
-                          page_layout, review_footer)
+from pdf_magazine import (RIGHT, Page, body_text_lines, build, convert_block, font_name, inline,
+                          is_code, line_id, magazine_url, merge, page_layout, resolve_fonts,
+                          review_footer)
 
 OUTER = (30, 20, 550, 690, None, None)
 INNER = (40, 30, 280, 680, "#ffffff", None)
 COLUMNS = ("columns", 1, INNER, (300, 30, 540, 680, "#ffffff", None))
 GRID = ("image-text", 1, (380, 40, 500, 140), "right", 120, 10, False, False)
+
+
+class FontTest(unittest.TestCase):
+    def setUp(self):
+        self.page = Mock(boxes=[], bullets=[])
+        self.page.link_of.return_value = self.page.outlined_color.return_value = None
+        self.page.box_chain.return_value = ()
+        p = self.page.p
+        p.get_fonts.return_value = [(i, "n/a", "Type3") for i in (7, 8, 9)]
+        self.names = {7: "/ABCDEF+BitterThin-Regular", 8: "/ABCDEF+Body-Italic", 9: "/Body-Italic"}
+        p.parent.xref_get_key.side_effect = lambda x, key: ("name", {
+            "Subtype": "/Type3", "FontDescriptor/Type": "/FontDescriptor",
+            "FontDescriptor/FontName": self.names[x]}[key])
+
+    @staticmethod
+    def span(font, text="word", flags=0):
+        return dict(text=text, font=font, size=12, flags=flags, color=0,
+                    origin=(38, 50), bbox=(38, 38, 140, 52))
+
+    def block(self, *spans):
+        line = dict(dir=(1, 0), bbox=spans[0]["bbox"], spans=list(spans))
+        return dict(type=0, bbox=line["bbox"], lines=[line])
+
+    def test_code_identity_and_mixed_text(self):
+        for font, flags, expected in [
+                ("CourierNewPSMT", 0, True), ("ABCDEF+DejaVuSansMono", 12, True),
+                ("DejaVuSansMono-Bold", 28, True), ("DejaVuSans", 4, False),
+                ("OtherMono", 8, False), ("abc+DejaVuSansMono", 8, False)]:
+            s = self.span(font, flags=flags)
+            resolve_fonts(self.page.p, [self.block(s)], 1)
+            self.assertEqual(is_code(s), expected, font)
+        with self.assertRaisesRegex(ValueError, "fixed-pitch"):
+            resolve_fonts(self.page.p, [self.block(self.span("DejaVuSansMono"))], 1)
+        mono = self.span("DejaVuSansMono", "name", 12)
+        b = self.block(self.span("Lato", "Use "), mono)
+        self.assertEqual(convert_block(b, self.page, 1)[0]["html"], "Use <code>name</code>")
+        self.assertEqual(convert_block(self.block(mono), self.page, 1)[0]["kind"], "code")
+
+    def test_descriptor_identity_and_split_italic(self):
+        title = dict(self.span("Type3 (7 0 R)", "Printed title"), size=25)
+        names = [self.span(f"Type3 ({i} 0 R)", t) for i, t in [(8, "Císa"), (9, "ř"), (8, " (By)")]]
+        block = self.block(title)
+        uid = line_id(2, block["lines"][0])
+        resolve_fonts(self.page.p, [block, self.block(*names)], 2)
+        self.assertEqual(title["font"], "Type3 (7 0 R)")
+        self.assertEqual(line_id(2, block["lines"][0]), uid)
+        self.assertEqual(convert_block(block, self.page, 2)[0]["kind"], "h1")
+        self.assertEqual(inline(names, self.page, 12), "<em>Císař (By)</em>")
+        self.names[7] = "/New-Italic"
+        other = self.span("Type3 (7 0 R)")
+        resolve_fonts(self.page.p, [self.block(other)], 3)
+        self.assertEqual(font_name(other), "New-Italic")
+
+    def test_unresolved_article_resource(self):
+        for name in ("Unnamed-T3", "Type3 (1 0 R)", "Type3 (7 1 R)", "Type3 (7 0 R) trailing"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "page 57"):
+                resolve_fonts(self.page.p, [self.block(self.span(name))], 57)
+        for bad in ("/", "/oops+Bitter", "Bitter", "/Body /Italic"):
+            self.names[7] = bad
+            with self.assertRaisesRegex(ValueError, "descriptor"):
+                resolve_fonts(self.page.p, [self.block(self.span("Type3 (7 0 R)"))], 1)
+
+    def test_terminal_requires_mono_and_box_drawing(self):
+        mono = self.span("DejaVuSansMono", "│abc│", 12)
+        for spans, expected in [([mono], 1), ([dict(mono, text="abc")], 0),
+                                ([self.span("DejaVuSans", "│abc│")], 0),
+                                ([self.span("Lato", "a long sentence"), mono], 0)]:
+            self.page.p.get_text.return_value = {"blocks": [self.block(*spans)]}
+            self.assertEqual(len(page_layout(self.page, 2)[3]), expected)
 
 
 class FooterReviewTest(unittest.TestCase):
@@ -46,13 +116,31 @@ class FooterReviewTest(unittest.TestCase):
         self.original = self.convert()
         self.rows = json.loads((self.report / "findings.json").read_text())["findings"]
 
-    def convert(self, corrections=None, diagnostics=True):
+    def convert(self, corrections=None, diagnostics=True, full=""):
         out = self.root / "sample.html"
         with redirect_stdout(StringIO()):
             build(Namespace(pdf=str(self.pdf), out=str(out), img_dir=str(self.root / "images"),
-                            url=None, img_url=None, title=None, description=None, toc=0, full="",
+                            url=None, img_url=None, title=None, description=None, toc=0, full=full,
                             corrections=corrections, diagnostics=self.report if diagnostics else None))
         return out.read_text(encoding="utf-8")
+
+    def test_unnamed_cover_is_safe_but_article_fails_before_output(self):
+        extract = fitz.Page.get_text
+
+        def unnamed(page, *args, **kwargs):
+            result = extract(page, *args, **kwargs)
+            if page.number == 0 and isinstance(result, dict):
+                result["blocks"][0]["lines"][0]["spans"][0]["font"] = "Unnamed-T3"
+            return result
+
+        with patch.object(fitz.Page, "get_text", unnamed):
+            cover = self.convert(full="1")
+            image = self.root / "images/page-001.jpg"
+            before = image.read_bytes()
+            with self.assertRaisesRegex(ValueError, "page 1.*Unnamed-T3"):
+                self.convert(diagnostics=False)
+            self.assertEqual(image.read_bytes(), before)
+            self.assertEqual((self.root / "sample.html").read_text(encoding="utf-8"), cover)
 
     def entry(self, n, action, **fields):
         row = self.rows[n]
@@ -137,7 +225,8 @@ class FooterReviewTest(unittest.TestCase):
                 attempt([line, line])
             self.assertNotEqual(line_id(1, line), line_id(1, dict(line, bbox=(38, 720, 190, 735))))
             span = line["spans"][0]
-            for spans in ([span, span], [dict(span, font="Courier")], [dict(span, reference=True)]):
+            for spans in ([span, span], [dict(span, font="Courier")], [dict(span, reference=True)],
+                          [dict(span, font="DejaVuSansMono", flags=12)]):
                 with self.assertRaisesRegex(ValueError, "unsafe"):
                     attempt([dict(line, spans=spans)])
 
@@ -204,7 +293,14 @@ class FooterLineTest(unittest.TestCase):
     @staticmethod
     def line(y, text="continued prose", left=37.5, right=574.5, size=11.25):
         return dict(dir=(1, 0), bbox=(left, y - 0.987 * size, right, y + 0.213 * size),
-                    spans=[dict(origin=(left, y), size=size, text=text)])
+                    spans=[dict(origin=(left, y), size=size, text=text, font="Lato", flags=0)])
+
+    def test_code_is_not_clipped_prose(self):
+        first = self.line(747)
+        for font in ("Courier", "DejaVuSansMono"):
+            last = self.line(762.75)
+            last["spans"][0].update(font=font, flags=12)
+            self.assertEqual(body_text_lines([first, last]), [first])
 
     def test_wrapped_line_overlapping_footer(self):
         first = self.line(747)

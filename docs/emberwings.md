@@ -10,7 +10,10 @@ Fix recurring extraction problems in the converter and regenerate the edition.
 ## Convert a public issue
 
 Run from the repository root with [uv](https://docs.astral.sh/uv/). The script
-declares Python 3.14 or newer and PyMuPDF 1.24.3 or newer. uv can provision both.
+requires Python 3.14 or newer and pins PyMuPDF 2.3. The reference environment
+is Python 3.14.0 with PyMuPDF 2.3 and MuPDF 1.28.7. Use the script's uv
+environment for regeneration. Check both versions before comparing exports
+with `uv run --python 3.14 --with pymupdf==2.3 python -c "import pymupdf; print(pymupdf.version)"`.
 For local preview, follow the [site setup](../README.md#run-the-site-locally)
 with Hugo Extended and the external theme assets.
 
@@ -46,6 +49,23 @@ Once both default destinations are safe to replace, run
 `uv run tools/pdf_magazine.py "$pdf"`. Multiple PDF arguments are supported.
 Use one PDF per invocation with explicit output paths to avoid overwriting
 one issue with another.
+
+### Font compatibility
+
+Some Beacon exports use Type 3 glyphs for article titles and italic credits.
+The extractor must identify the font object of each span on the page. PyMuPDF
+1.26.6 reports `Unnamed-T3` even in text traces. A page can mix several such
+fonts, so their order cannot identify the correct title or byline. An unresolved
+article resource stops conversion before the image directory is cleared.
+Use the pinned environment and inspect the indicated page and descriptor.
+Image-only covers need no font resolution.
+
+`--diagnostics` lists recovered Type 3 font names by page and object number.
+Compare italic credits visually because a descriptor can omit synthetic bold.
+Courier and fixed-pitch DejaVu Sans Mono are used for code and terminal frames.
+Check printed bullets next to isolated monospaced labels, which can become
+standalone code blocks. Rebuilt PDFs can also group wrapped identifiers or
+paragraphs differently. Compare the wording, whitespace and links.
 
 ### Overrides
 
@@ -151,7 +171,7 @@ checksum and tool versions when investigating differences.
 1. Compare text with the PDF, especially column and page transitions, list
    continuations, meaningful hyphens, code indentation, tables and quotations.
    For converter changes run
-   `uv run --python 3.14 --with "pymupdf>=1.24.3" tools/test_pdf_magazine.py`
+   `uv run --python 3.14 --with pymupdf==2.3 tools/test_pdf_magazine.py`
    and regenerate affected historical issues in temporary storage.
 2. Compare image names and bytes, dimensions, references, page overlays, heading
    IDs and menu destinations. Check existing inbound fragments as well as new
