@@ -21,6 +21,7 @@ start pages and the menu names.
 """
 import argparse
 import html
+import math
 import os
 import re
 
@@ -865,7 +866,67 @@ def merge(els):
             prev["y1"] = e["y1"]
             continue
         out.append(e)
-    return out
+    # Resolve ordinary paragraphs first. A bullet's unmarked continuation
+    # can itself consist of several PDF text blocks.
+    joined = []
+    for e in out:
+        if joined and joined[-1]["kind"] == "li" and e["kind"] == "p":
+            item = joined[-1]
+            content = list_continuation(item, e)
+            if content is not None:
+                item.update(html=content, end=e["end"], y1=e["y1"], end_x=e["end_x"])
+                continue
+        joined.append(e)
+    return joined
+
+
+def list_right_edge(item):
+    """Use the text cell or innermost PDF rectangle, never a layout wrapper."""
+    if "image_text_right" in item:
+        edge = item["image_text_right"]
+        if type(edge) in (int, float) and math.isfinite(edge) and edge > item["x0"]:
+            return edge
+        return None
+    if item.get("image_text_row"):
+        return None  # The enclosing box can include the image.
+    if not item["box"]:
+        return None if item.get("column_row") else RIGHT
+
+    box = item["box"][-1]
+    # Page.box_chain() returns (x0, y0, x1, y1, fill, border).
+    if (isinstance(box, (tuple, list)) and len(box) == 6
+            and all(type(v) in (int, float) and math.isfinite(v) for v in box[:4])
+            and box[0] < box[2] and box[1] < box[3] and item["x0"] < box[2]):
+        return box[2]
+    return None
+
+
+def list_continuation(item, paragraph):
+    """Join only an adjacent, tightly wrapped line in the same list column."""
+    page = item["pno"]
+    if (paragraph["pno"] != page or item.get("end_page", page) != page
+            or paragraph.get("end_page", page) != page):
+        return None
+    if (item["box"] != paragraph["box"] or item.get("align") or paragraph.get("align")
+            or item.get("column_row") != paragraph.get("column_row")
+            or item.get("image_text_row") != paragraph.get("image_text_row")):
+        return None
+    edge = list_right_edge(item)
+    if edge is None:
+        return None
+    gap = paragraph["bbox"][1] - item["y1"]
+    if (abs(item["size"] - paragraph["size"]) >= 0.3 or abs(item["x0"] - paragraph["x0"]) >= 3
+            or not 0 <= gap < item["size"] / 2
+            or abs(item["end_x"] - edge) > 4):
+        return None
+
+    left, right = item["html"], paragraph["html"]
+    # Preserve the hyphen and remove only the markup splitting one code token.
+    if re.search(r"\w-</code>$", left) and re.match(r"<code>\w", right):
+        return left.removesuffix("</code>") + right.removeprefix("<code>")
+    if item["end"][-1:].isalnum() and (right[:1].islower() or re.match(r"<code>\w", right)):
+        return left.rstrip(" ") + " " + right
+    return None
 
 
 def box_style(box):
@@ -965,7 +1026,7 @@ def element_html(e, anchors):
     style = fs
     if e.get("align"):
         style += "text-align:%s;" % e["align"]
-    if k == "p" and e.get("align") != "center" and indent(e):
+    if k == "p" and e.get("align") not in ("center", "right") and indent(e):
         style += "margin-left:%.0fpx;" % indent(e)
     tag = "li" if k == "li" else "p"
     return '<%s style="%s">%s</%s>' % (tag, style, e["html"], tag)
@@ -1157,119 +1218,16 @@ def build(args):
         "---",
     ])
     page = TEMPLATE % dict(fm=fm, url=args.url, title=esc(title), pdf=pdf_url,
-                           menu="\n".join(menu), body="\n".join(body), css=CSS, js=JS)
+                           menu="\n".join(menu), body="\n".join(body))
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     print("wrote %s (%d bytes), %d images" % (args.out, len(page), len(os.listdir(args.img_dir))))
 
 
-CSS = """
-.ew { display: flex; gap: 32px; max-width: 1080px; margin: 0 auto; padding: 32px 16px 80px;
-  align-items: flex-start; font-family: Lato, "Segoe UI", Arial, sans-serif; color: #130101; }
-.ew-nav { flex: 0 0 270px; position: sticky; top: 16px; max-height: calc(100vh - 32px);
-  overflow-y: auto; font-size: 15px; line-height: 1.35; border-right: 1px solid #e6e3db; padding-right: 12px; }
-.ew-nav .ew-issue { font-family: "Bitter", Georgia, serif; font-size: 22px; color: #7d3c98; margin: 0 0 4px; }
-.ew-nav .ew-pdf { display: inline-block; margin: 0 0 14px; font-size: 14px; }
-.ew-nav ul { list-style: none; margin: 0; padding: 0; }
-.ew-nav li { margin: 0; }
-.ew-nav a { display: block; color: #130101; text-decoration: none; padding: 4px 8px; border-radius: 4px; }
-.ew-nav a:hover { background: #f3efe6; }
-.ew-nav .ew-art > a { font-weight: 700; margin-top: 6px; }
-.ew-nav .ew-art ul { display: none; padding-left: 10px; font-size: 13.5px; }
-.ew-nav .ew-art.open ul, .ew-nojs .ew-nav .ew-art ul { display: block; }
-.ew-nav a.active { background: #93223a; color: #fff; }
-.ew-main { flex: 1 1 auto; min-width: 0; max-width: 730px; line-height: 1.45; }
-.ew-main p { margin: 0 0 10px; text-align: justify; hyphens: auto; }
-.ew-main hr.ew-separator { clear: both; margin: 22px auto; border: 0; max-width: 100%; opacity: 1; }
-.ew-main h1 { font-family: "Bitter", Georgia, serif; font-weight: 700; line-height: 1.2; }
-.ew-main h1, .ew-article-start { margin: 48px 0 18px; clear: both;
-  padding-top: 24px; border-top: 3px solid #93223a; }
-.ew-article-start { scroll-margin-top: 16px; }
-.ew-article-start > .ew-img:first-child { margin-top: 0; }
-.ew-article-start > h1 { margin: 14px 0 0; padding: 0; border: 0; }
-.ew-main h2 { font-weight: 700; margin: 26px 0 10px; clear: both; line-height: 1.25; }
-.ew-main h3 { font-weight: 700; margin: 16px 0 6px; line-height: 1.3; }
-.ew-main h1, .ew-main h2, .ew-main h3 { scroll-margin-top: 16px; color: #130101; }
-.ew-main h2, .ew-main h3, .ew-main p, .ew-main li { font-family: Lato, "Segoe UI", Arial, sans-serif; }
-.ew-main p, .ew-main li { font-weight: 400; }
-.ew-main strong, .ew-main b { font-weight: 700; }
-.ew-main a { color: #2b6cc4; }
-.ew-main ul { margin: 0 0 10px 22px; padding: 0; }
-.ew-main li { margin: 0 0 4px; text-align: justify; hyphens: auto; }
-.ew-main pre { background: #f8f8f8; border: 1px solid #e6e3db; padding: 10px 12px; overflow-x: auto;
-  font-family: "Courier New", Consolas, monospace; line-height: 1.3; clear: both; white-space: pre; }
-.ew-main code { font-family: "Courier New", Consolas, monospace; }
-.ew-main pre code { font-size: inherit; }
-.ew-img { max-width: 100%; height: auto; display: block; margin: 8px auto 14px; }
-.ew-left { float: left; margin: 4px 18px 10px 0; max-width: 55%; }
-.ew-right { float: right; margin: 4px 0 10px 18px; max-width: 55%; }
-.ew-image-text { display: grid; align-items: center; clear: both; margin: 10px 0 14px; }
-.ew-image-text-top { align-items: start; }
-.ew-image-text > .ew-img { justify-self: center; margin: 0; }
-.ew-image-text-content { min-width: 0; }
-.ew-image-text-top .ew-image-text-content > :first-child { margin-top: 0; }
-.ew-image-text-content > :last-child { margin-bottom: 0; }
-.ew-page { position: relative; max-width: 730px; margin: 0 0 24px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
-.ew-page img { display: block; width: 100%; height: auto; }
-.ew-page a { position: absolute; display: block; }
-.ew-page a:hover { outline: 2px solid rgba(255,255,255,.7); background: rgba(255,255,255,.12); }
-.ew-box { padding: 14px 18px; margin: 10px 0 14px; border-radius: 4px; overflow: hidden; }
-.ew-columns { display: flex; flex-wrap: wrap; gap: 22px; margin: 10px 0 14px; clear: both; }
-.ew-columns > .ew-box { flex: 1 1 300px; min-width: 0; margin: 0; padding: 10px; }
-.ew-table-wrap { overflow-x: auto; margin: 8px 0 18px; clear: both; }
-.ew-main .ew-table { width: 100%; min-width: 440px; table-layout: fixed; border-collapse: collapse;
-  border: 0; background: transparent; margin: 0; }
-.ew-main .ew-table th, .ew-main .ew-table td { background: transparent; border: 0; padding: 9px 10px;
-  text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
-.ew-main .ew-table th { text-align: center; }
-.ew-quote { padding: 10px 0 14px; border-radius: 0; }
-.ew-main .ew-quote p, .ew-main .ew-quote li { text-align: left; }
-.ew-box pre { background: transparent; border: 0; padding: 0; margin: 0; }
-.ew-box p:last-child { margin-bottom: 0; }
-.ew-btn { display: block; width: fit-content; margin: 10px auto; padding: 6px 18px; border-radius: 18px; }
-.ew-btn p { margin: 0; text-align: center !important; }
-.ew-btn a { color: inherit; text-decoration: none; }
-.ew-box a { color: inherit; }
-@media (max-width: 860px) {
-  .ew { flex-direction: column; }
-  .ew-nav { position: static; flex: none; width: 100%; max-height: none; border-right: 0;
-    border-bottom: 1px solid #e6e3db; padding: 0 0 10px; }
-  .ew-nav .ew-art ul { display: none !important; }
-  .ew-left, .ew-right { float: none; max-width: 100%; margin: 8px auto; }
-  .ew-main p, .ew-main li { text-align: left; }
-}
-"""
-
-JS = """
-(function () {
-  var root = document.querySelector('.ew');
-  root.classList.remove('ew-nojs');
-  var links = Array.prototype.slice.call(document.querySelectorAll('.ew-nav a[href^="#"]'));
-  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  function update() {
-    var cur = 0;
-    for (var i = 0; i < heads.length; i++) {
-      if (heads[i] && heads[i].getBoundingClientRect().top < 120) cur = i;
-    }
-    links.forEach(function (a, i) {
-      a.classList.toggle('active', i === cur);
-    });
-    var art = links[cur].closest('.ew-art');
-    document.querySelectorAll('.ew-art').forEach(function (li) { li.classList.toggle('open', li === art); });
-    var nav = document.querySelector('.ew-nav'), a = links[cur];
-    if (a.offsetTop < nav.scrollTop || a.offsetTop > nav.scrollTop + nav.clientHeight - 40)
-      nav.scrollTop = a.offsetTop - 80;
-  }
-  var t;
-  window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); });
-  update();
-})();
-"""
-
 TEMPLATE = """%(fm)s
 <!-- Generated by tools/pdf_magazine.py from %(pdf)s. Do not edit; run the tool again. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@300;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
-<style>%(css)s</style>
+<link rel="stylesheet" href="/emberwings/magazine-v1.css">
 <section class="ew ew-nojs">
 <nav class="ew-nav" aria-label="Contents">
 <p class="ew-issue">%(title)s</p>
@@ -1282,7 +1240,7 @@ TEMPLATE = """%(fm)s
 %(body)s
 </article>
 </section>
-<script>%(js)s</script>
+<script defer src="/emberwings/magazine-v1.js"></script>
 """
 
 
