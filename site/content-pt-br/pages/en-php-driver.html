@@ -12,7 +12,7 @@ source_url: "/pt-br/php-driver/"
 source_format: new
 url: "/pt-br/php-driver/"
 translation_of: "pages/en-php-driver.html"
-source_sha256: "8569329957720b15d101b4374c03772856b4a17bdf2ab7f3b1bfd13f02b05c11"
+source_sha256: "ad756916dedaf159375490a00f7871940ad991a0979ed0c8399c72e4b6781637"
 ---
 
 
@@ -56,15 +56,30 @@ source_sha256: "8569329957720b15d101b4374c03772856b4a17bdf2ab7f3b1bfd13f02b05c11
 	<li><a href="/file/documentation/html/en/refdocs/fbdevgd30/firebird-30-developers-guide.html#fbdevgd30-php">Desenvolvendo aplicações web com PHP e Firebird</a></li>
 	<li><a href="https://ib-aid.com/articles/php-8-4-improvements-when-working-with-modern-firebird-versions">Melhorias do PHP 8.4 ao trabalhar com versões modernas do Firebird</a></li>
 	<li>Driver alternativo orientado a objetos:<a href="https://github.com/mlazdans/firebird-php" target="_blank">https://github.com/mlazdans/firebird-php</a></li>
+	<li>Driver PDO incluído no PHP: <a href="https://www.php.net/manual/en/ref.pdo-firebird.php" target="_blank">pdo_firebird</a></li>
+	<li>Driver escrito apenas em PHP, sem extensão e sem a biblioteca cliente do Firebird (novo, ainda não usado em produção): <a href="https://github.com/mariuz/php-firebird-pure" target="_blank">https://github.com/mariuz/php-firebird-pure</a></li>
 </ul>
 
 <h3>Mais informações</h3>
 
 <p>Para as últimas notícias de desenvolvimento, veja a <a href="/en/devel-php-driver/">Página de desenvolvimento desse driver.</a><br />
 <br />
-Você encontra as versões atuais no <a href="https://github.com/FirebirdSQL/php-firebird/releases" target="_blank">Github</a>.<br />
-<br />
-A tabela a seguir mostra apenas as versões arquivadas.<br />
+Você encontra as versões atuais no <a href="https://github.com/FirebirdSQL/php-firebird/releases" target="_blank">Github</a>.</p>
+
+<h3>Versão atual</h3>
+
+<p><a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1" target="_blank">PHP Firebird 6.1.1</a> foi lançado em 2026-12-01.</p>
+
+<ul>
+	<li>Windows: as DLLs para PHP 7.4 a 8.6 (x64 e x86, thread-safe e non-thread-safe) estão anexadas à versão.</li>
+	<li>Linux e outros sistemas: compile a extensão a partir do código-fonte, como descrito no <a href="https://github.com/FirebirdSQL/php-firebird#readme" target="_blank">README</a>.</li>
+	<li>Novidades desta versão: os tipos do Firebird 4 e 5 <code>INT128</code>, <code>DECFLOAT</code>, <code>TIME WITH TIME ZONE</code> e <code>TIMESTAMP WITH TIME ZONE</code>, e nomes longos de metadados.</li>
+	<li>A versão tem mudanças incompatíveis, entre elas novos formatos de data e hora. Leia as <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1" target="_blank">notas de versão</a> antes de atualizar.</li>
+</ul>
+
+<h3>Versões arquivadas</h3>
+
+<p>A tabela a seguir mostra apenas as versões arquivadas.<br />
 &nbsp;</p>
 
 <table border="0" cellpadding="1" cellspacing="1" class="Table" width="100%">

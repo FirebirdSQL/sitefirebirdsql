@@ -54,15 +54,30 @@ url: "/en/php-driver/"
 	<li><a href="/file/documentation/html/en/refdocs/fbdevgd30/firebird-30-developers-guide.html#fbdevgd30-php">Developing Web Applications with PHP and Firebird</a></li>
 	<li><a href="https://ib-aid.com/articles/php-8-4-improvements-when-working-with-modern-firebird-versions">PHP 8.4 Improvements when working with modern Firebird versions</a></li>
 	<li>Alternative object-oriented driver:&nbsp;<a href="https://github.com/mlazdans/firebird-php" target="_blank">https://github.com/mlazdans/firebird-php</a></li>
+	<li>PDO driver included with PHP: <a href="https://www.php.net/manual/en/ref.pdo-firebird.php" target="_blank">pdo_firebird</a></li>
+	<li>Driver written in PHP only, without an extension or the Firebird client library (new, not yet used in production): <a href="https://github.com/mariuz/php-firebird-pure" target="_blank">https://github.com/mariuz/php-firebird-pure</a></li>
 </ul>
 
 <h3>More information</h3>
 
 <p>For the latest development news, see the <a href="/en/devel-php-driver/">Development page for this driver.</a><br />
 <br />
-You can find current releases on <a href="https://github.com/FirebirdSQL/php-firebird/releases" target="_blank">Github</a>.<br />
-<br />
-Following table shows only archived versions.<br />
+You can find current releases on <a href="https://github.com/FirebirdSQL/php-firebird/releases" target="_blank">Github</a>.</p>
+
+<h3>Current release</h3>
+
+<p><a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1" target="_blank">PHP Firebird 6.1.1</a> was released on 2026-12-01.</p>
+
+<ul>
+	<li>Windows: DLLs for PHP 7.4 to 8.6 (x64 and x86, thread-safe and non-thread-safe) are attached to the release.</li>
+	<li>Linux and other systems: build the extension from source, as described in the <a href="https://github.com/FirebirdSQL/php-firebird#readme" target="_blank">README</a>.</li>
+	<li>New in this release: the Firebird 4 and 5 types <code>INT128</code>, <code>DECFLOAT</code>, <code>TIME WITH TIME ZONE</code> and <code>TIMESTAMP WITH TIME ZONE</code>, and long metadata names.</li>
+	<li>The release has breaking changes, among them new date and time formats. Read the <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1" target="_blank">release notes</a> before upgrading.</li>
+</ul>
+
+<h3>Archived versions</h3>
+
+<p>The following table shows only archived versions.<br />
 &nbsp;</p>
 
 <table border="0" cellpadding="1" cellspacing="1" class="Table" width="100%">
