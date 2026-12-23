@@ -162,3 +162,9 @@ iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"], ifr
 .post-text a { overflow-wrap:anywhere; }
 /* Conference 2019 talks table (en-firebird-conference-2019-...html): on phones, speaker above the talk and its video. */
 @media (max-width: 575px) { .conf-talks td { display:block; width:100%; } }
+/* Tables with 8 or more columns (SQL Conformance): small cell padding, so the table fits the text column on desktop;
+   on smaller screens the table scrolls inside the column and does not cover the side menu.
+   Some cells hold a one-cell table from the old CMS: show only its text. */
+table.Table:has(> tbody > tr > td:nth-child(8)) { display:block; max-width:100%; overflow-x:auto; }
+table.Table:has(> tbody > tr > td:nth-child(8)) td { padding-left:6px; padding-right:6px; }
+table.Table:has(> tbody > tr > td:nth-child(8)) td td { padding:0; border:0; }
