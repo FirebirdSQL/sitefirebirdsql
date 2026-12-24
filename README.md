@@ -59,6 +59,8 @@ The result is in `public/`. nginx serves it, then the asset folders (see `deploy
 
 See [docs/adding-content.md](docs/adding-content.md): news in Markdown, a new Jaybird version, a new Firebird release.
 
+For magazine issues, see [EmberWings PDF conversion and publication](docs/emberwings.md).
+
 ## Two modes: now and after the final conversion
 
 The site works in two modes. The rules for editing pages are different.
