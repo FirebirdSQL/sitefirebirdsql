@@ -1140,3 +1140,4 @@ firebird-driver 2.0.3
 firebird-lib 2.0.1
 firebird-base 2.0.3
 Firebird ODBC Driver v3.5.0-rc1
+Build from sources
