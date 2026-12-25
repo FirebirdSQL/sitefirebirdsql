@@ -1,0 +1,408 @@
+---
+title: "Firebird: Aprimoramentos do Firebird 2.0"
+html_title: "Firebird: Aprimoramentos do Firebird 2.0"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Aprimoramentos do Firebird 2.0"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/firebird-2-0-enhancements"
+source_format: new
+url: "/pt-br/firebird-2-0-enhancements"
+translation_of: "pages/en-firebird-2-0-enhancements.html"
+source_sha256: "0dccd63378c30ba1eae27aa9f53415a4ef51d5bde32d15a631e2708a46d2cdea"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Aprimoramentos do Firebird 2.0</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    Lançado em 12 de novembro de 2006<br /><br /><strong>O Firebird 2.0 traz uma grande coleção de aprimoramentos aguardados há muito tempo, que melhoram significativamente o desempenho, a segurança e o suporte a idiomas internacionais, além de concretizar alguns novos e desejáveis recursos da linguagem SQL. Por baixo dos panos, ele também fornece uma plataforma de código muito mais robusta, a partir da qual a rearquitetura planejada para o Firebird 3.0 está prosseguindo.<br /></strong><br />Várias limitações herdadas do código legado agora se foram, como o limite de 252 bytes no tamanho do índice e o uso abaixo do ideal das estatísticas de índice, que podia sufocar o desempenho. O tamanho das tabelas não está mais limitado a 30 Gb.<br /><br />A indexação passou por uma reformulação completa para elevar o desempenho e reduzir ou eliminar os efeitos da baixa seletividade.<br /><br />Um recurso importante é a introdução de uma nova interface para conectar conjuntos de caracteres internacionais, incluindo suporte a Unicode aprimorado, junto com uma série de collations novos e corrigidos.<br /><br />O Firebird 2.0 agora suporta plataformas de 64 bits, com binários lançados disponíveis para AMD64 e Intel EM64T no Linux. As compilações de 64 bits para Windows estão prontas para testes e virão em um sub-lançamento.<br /><br />Vários aspectos da segurança do servidor receberam uma reforma intensa, com um grande número de vulnerabilidades conhecidas na API sendo fechadas ao longo do caminho.<br /><br />O porte da Services API para a arquitetura Classic está agora completo. Todas as funções da Services API estão agora disponíveis tanto nos servidores Classic do Linux quanto nos do Windows, sem limitações.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Aprimoramentos da linguagem<br /></span></strong><br />Muitas novas adições foram feitas à linguagem SQL, incluindo suporte a tabelas derivadas (SELECT ... FROM ( SELECT ... FROM)) com múltiplos níveis de aninhamento e a capacidade de fazer join de conjuntos aninhados, conforme definido pelo SQL200X.<br /><br />Uma nova capacidade foi adicionada para executar blocos de SQL procedural (PSQL) em instruções SQL dinâmicas, por meio da nova sintaxe EXECUTE BLOCK.<br /><br />Uma cláusula opcional RETAIN foi adicionada à instrução ROLLBACK do DSQL para torná-la consistente com COMMIT [RETAIN].<br /><br />Todas as versões do Firebird fornecem dois modos de espera de transação: NO WAIT (não bloqueante, gera uma exceção imediatamente em caso de conflito) e WAIT (bloqueante, espera até que a transação conflitante termine). Um novo recurso estende o modo WAIT ao permitir um intervalo finito de espera e, então, reportar um erro (isc_lock_timeout). Os intervalos de timeout são especificados por transação e estão disponíveis tanto na API quanto por meio da cláusula LOCK TIMEOUT da instrução SET TRANSACTION.<br /><br />Uma reformulação foi feita para resolver problemas com views implicitamente atualizáveis, mas que ainda têm triggers de atualização. Esta é uma mudança importante que afetará sistemas escritos para tirar vantagem do [mal]comportamento não documentado das versões anteriores.<br /><br />Os operadores de busca em strings foram reimplementados e agora funcionam corretamente com BLOBs de qualquer tamanho. A introdução de um algoritmo Knuth-Morris-Pratt de passagem única para correspondência de padrões melhora o desempenho quando padrões complexos são usados.<br /><br />Do Firebird 1.0 em diante, as operações de concatenação eram verificadas quanto a possível overflow no tempo de preparação e geravam uma exceção se um overflow fosse possível de acordo com os tamanhos definidos ou declarados dos operandos. Assim, uma expressão como "CAST('qwe' AS VARCHAR(30000)) || CAST('rty' AS VARCHAR(30000))" causaria uma exceção porque 60000 bytes excedem o limite de string. Agora, ela causará apenas um aviso no tempo de preparação e terá sucesso se a verificação em tempo de execução, introduzida sobre os dados reais, detectar um overflow.<br /><br />Algumas extensões novas e úteis foram adicionadas ao próprio PSQL, incluindo múltiplos cursores explícitos, que também estão disponíveis dentro de instruções EXECUTE BLOCK do DSQL.<br /><br />O rastreamento de invariantes no PSQL e a lógica de clonagem de requisições foram reformulados para corrigir vários problemas de desempenho e de precisão com procedimentos recursivos.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Security<br /></span></strong><br />A criptografia de senhas agora usa um algoritmo de cálculo de hash de senha mais seguro (SHA-1), a criptografia se torna inteiramente baseada no servidor e o login por senha agora é exigido de qualquer cliente remoto, independentemente dos privilégios de plataforma do usuário. O acesso não servidor ao banco de dados de segurança é rejeitado: o servidor recusará qualquer acesso ao banco de dados de autenticação, mesmo pelo utilitário gsec do SYSDBA, exceto através da Services API.<br /><br />O SYSDBA continua sendo o guardião do banco de dados de segurança, mas os usuários agora podem modificar suas próprias senhas por meio de uma view sobre a (nova) tabela RDB$USERS subjacente e protegida.<br /><br />Tentativas de obter acesso ao servidor usando técnicas de força bruta sobre contas e senhas agora são detectadas e bloqueadas, com o suporte a essa proteção embutido tanto no banco de dados quanto nas APIs de serviços.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Rede e conexão<br /></span></strong><br />O recurso de redirecionamento do servidor ("multi-hop"), há muito desabilitado por causa da exposição a uso indevido, foi restaurado e disponibilizado por meio de um parâmetro de configuração, para uso cuidadoso por aqueles que entendem adequadamente suas implicações.<br /><br />O Firebird 2.0 substitui a antiga implementação do protocolo de transporte local no Windows (frequentemente referido como IPC ou IPServer) por uma nova mais robusta, chamada XNET. Ela serve exatamente ao mesmo objetivo: fornecer uma maneira eficiente de conectar-se a um servidor localizado na mesma máquina que o cliente conectante, sem um nome de nó remoto na string de conexão. A implementação XNET não sofre da instabilidade inerente à sua antecessora. Funciona com o servidor Classic, funciona para serviços não interativos e sessões de terminal e elimina travamentos quando várias conexões simultâneas são tentadas. Um desempenho ligeiramente mais rápido também pode ser esperado.<br /><br />Sob o protocolo WNET (também conhecido como NetBEUI), todas as versões anteriores do Firebird executavam requisições remotas no contexto do token de segurança do cliente. Como o servidor atende cada conexão de acordo com as credenciais de segurança do seu cliente, isso significa que, se a máquina cliente estiver executando algum usuário de SO de um domínio NT, esse usuário precisava das permissões apropriadas para acessar o arquivo físico do banco de dados, as bibliotecas UDF, etc., no sistema de arquivos do servidor. Essa situação — conhecida como personificação do cliente (client impersonation) — é contrária ao protocolo adequado para uma configuração cliente-servidor com um banco de dados protegido e não é mais suportada. No Firebird 2.0, as conexões WNET se comportam da mesma forma que as TCP, sem presumir nada com relação aos direitos dos usuários do SO.<br /><br />O tratamento de conexões no Superserver POSIX foi aprimorado e agora tratará SIGTERM e SIGINT para desligar todas as conexões graciosamente.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Internos do engine<br /></span></strong><br />O Firebird 2.0 introduz enumeradores de registro de 40 bits (64 bits internamente) para superar o limite de tamanho de tabela de ~30GB imposto pela enumeração de registros de 32 bits.<br /><br /><strong>Coleta de lixo (garbage collection):  </strong>Desde o Firebird 1.0 e anteriores, o engine Superserver executa a coleta de lixo em segundo plano, tendo abandonado o mecanismo "cooperativo" que conduz o GC no ambiente do servidor Classic. Há muito se reconhece que o GC cooperativo, se disponível, seria útil ao Superserver para algumas condições e configurações em que esperar que o GC em segundo plano termine um ciclo causa gargalos de desempenho.<br /><br />    No Firebird 2.0 Superserver, tanto a coleta de lixo cooperativa quanto a em segundo plano são executadas em combinação, por padrão. Para gerenciá-la, o novo parâmetro de configuração GCPolicy foi introduzido, tornando possível definir o GC como apenas cooperativo ou apenas em segundo plano. <br /><br />A contenção de locks no gerenciador de locks e no gerenciador do pool de threads do SuperServer foi reduzida significativamente e os memory dumps do gerenciador de locks agora fornecem melhores informações.<br /><br />Várias melhorias de depuração foram adicionadas, incluindo o nome do arquivo e o número da linha sendo reportados nas mensagens de log BUGCHECK, novos recursos de log de depuração thread-safe e signal-safe e a capacidade de copiar mensagens do syslog para o tty do usuário.<br /><br />O caminho de busca do diretório raiz mudou, de modo que os processos do servidor no Windows não usam mais o Registro, embora os utilitários de linha de comando ainda o verifiquem no Registro.<br /><br /><strong><span style="color: rgb(6, 134, 173); font-size: 16px;">UDFs, utilitários e ferramentas de linha de comando<br /></span></strong><br />As funções externas agora têm a capacidade de sinalizar SQL NULL por meio de um ponteiro NULL e a biblioteca de funções externas nativa ib_udf foi atualizada para permitir que as funções de string ASCII_CHAR, LOWER, LPAD, LTRIM, RPAD, RTIM, SUBSTR e SUBSTRLEN retornem NULL e que ele seja interpretado corretamente.<br /><br />Muitas das ferramentas de linha de comando foram reformadas e este lançamento introduz as totalmente novas ferramentas de backup incremental NBak e Nbackup.<br /><br />Os modos de usuário único e de desligamento completo são tornados possíveis pela introdução de novos parâmetros [state] para os comandos gfix -shut e gfix -online.<br /><br />Problemas conhecidos em versões anteriores do Firebird com o relatório de erros do gsec através da Services API foram eliminados.<br /><br /><br />
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

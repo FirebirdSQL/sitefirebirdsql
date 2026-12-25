@@ -1,0 +1,674 @@
+---
+title: "Firebird: O Firebird 4 é mais lento que o Firebird 3? Não, não é."
+html_title: "Firebird: O Firebird 4 é mais lento que o Firebird 3? Não, não é."
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "O Firebird 4 é mais lento que o Firebird 3? Não, não é."
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/is-firebird-4-slower-than-firebird-3-no-it-is-not/"
+source_format: new
+url: "/pt-br/is-firebird-4-slower-than-firebird-3-no-it-is-not/"
+translation_of: "pages/en-is-firebird-4-slower-than-firebird-3-no-it-is-not.html"
+source_sha256: "73987e647dbf31167f094cbe73f7aed6a1951c8968dc94f3bee37b5bb048bce2"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/white-papers-presentations/">White papers e apresentações</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">O Firebird 4 é mais lento que o Firebird 3? Não, não é.</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Como você sabe, o Projeto Firebird dedica muito esforço ao controle de qualidade (QA) e a testes de desempenho: temos vários servidores de teste para executar testes funcionais e de desempenho todos os dias, com resultados disponíveis publicamente em <a href="https://www.firebirdtest.com">www.firebirdtest.com</a>. O teste oficial de carga e desempenho do Firebird de código aberto, <a href="https://github.com/FirebirdSQL/oltp-emul">Firebird OLTP-EMUL</a>, também é executado como parte do conjunto de testes, e seus resultados também estão <a href="http://www.firebirdtest.com/oltp-emul/">disponíveis </a>para o público. Os testes de QA confirmam que o lançamento do Firebird 4 não apresenta problemas de desempenho, e qualquer problema desse tipo durante a fase de snapshot é tratado e resolvido o mais rápido possível.</p>
+
+<p>Alguns dias atrás, um dos fornecedores de ferramenta de gerenciamento para o Firebird divulgou o documento com resultados de testes de desempenho do Firebird, que indica que o desempenho do Firebird 4 é pior do que o do Firebird 3. Como foi um anúncio público, e não uma consulta à equipe de desenvolvimento, decidimos fazer a investigação e publicar seus resultados. A equipe de investigação incluiu Vlad Khorsun, desenvolvedor do núcleo do Firebird, Pavel Zotov, QA do Firebird, e o voluntário Alexey Kovyazin, da IBSurgeon.</p>
+
+<p>O resultado do teste foi o seguinte:</p>
+
+<p><img alt="wrong performance test results" src="/img/test/htest1.png" style="width: 620px; height: 219px;" /></p>
+
+<p>Como você pode ver, indica que o Firebird 4 é significativamente mais lento que o Firebird 3. <strong>Esses números (as unidades de medida não são importantes para o entendimento) contradizem os resultados da equipe de QA do Firebird e a experiência dos principais fornecedores de Firebird</strong>.</p>
+
+<p>Vamos descobrir o motivo.</p>
+
+<p>Baixamos o teste e verificamos seu conteúdo. Dentro do teste há arquivos do Firebird das seguintes versões:</p>
+
+<ul>
+	<li>Firebird 2.5.9.27139, 32 bit</li>
+	<li>Firebird 3.0.5.33220, 32 bit</li>
+	<li>Firebird 4.0.0.2496, 64 bit</li>
+</ul>
+
+<p>Como você pode ver, o Firebird 2.5 e o Firebird 3.0 são de 32 bits, enquanto o Firebird 4 é de 64 bits. Claramente, isso não está correto: para uma comparação precisa, é necessário usar a mesma quantização de bits (bitness). Além disso, vale notar, a versão do Firebird 3 é antiga.</p>
+
+<p>Essencialmente, a ferramenta cria um banco de dados e metadados nele, o popula com dados, faz algumas operações, mede o tempo para executar as operações e repete esse processo várias vezes.</p>
+
+<p>Iniciamos o teste e obtivemos os seguintes resultados – <be> para o Firebird 3.0.5 de 32 bits:</be></p>
+
+<p><img alt="wrong test result 305" src="/img/test/htest2_305.PNG" style="width: 551px; height: 875px;" /></p>
+
+<p>Para o Firebird 4 de 64 bits:</p>
+
+<p><img alt="wrong test result 400" src="/img/test/htest3_400.PNG" /></p>
+
+<p>Como você pode ver, de acordo com esse teste, o Firebird 4 mostra resultados menores que o Firebird 3.</p>
+
+<p>Como descobrir por que o desempenho está baixo? Os primeiros lugares para verificar problemas de desempenho são sempre o firebird.conf e o firebird.log.</p>
+
+<p>Podemos ver que, neste teste, a configuração do Firebird não está ajustada de forma alguma: apenas o número da porta foi alterado, todos os outros parâmetros estão comentados – ou seja, têm os valores padrão. Além disso, como você verá abaixo, o teste substitui o valor padrão de DBDefaultCachePages na página de cabeçalho do banco de dados.</p>
+
+<p>No Firebird 4, a configuração padrão significa que o valor do parâmetro ReadConsistency é definido como 1 (habilitado).</p>
+
+<p>Nesse modo, o Firebird tenta repetir a consulta a partir do conflito de atualização até 10 vezes (veja os detalhes abaixo).</p>
+
+<p>No firebird.log vimos a seguinte mensagem:</p>
+
+<pre>
+Update conflict: unable to get a stable set of rows in the source tables
+	after 10 attempts of restart.
+	Query:
+execute procedure CREATE_100_ORDERS(9)
+</pre>
+
+<p>Isso significa que algo está errado com a lógica de negócio do teste, de modo que o ReadConsistency não consegue processar os conflitos de atualização adequadamente.</p>
+
+<p>Para verificar rapidamente essa hipótese, definimos ReadConsistency=0 no firebird.conf, para usar a lógica antiga de resolução de conflitos de atualização, e iniciamos o teste novamente:</p>
+
+<p><img alt="test result corrected" src="/img/test/htest4_readconsistency0.png" /></p>
+
+<p>Como você pode ver, o resultado do teste para o Firebird 4 agora é maior que o do Firebird 3.</p>
+
+<h3>Por que o ReadConsistency mostrou resultados ruins nessa situação específica?</h3>
+
+<p>O ReadConsistency é a novidade mais recente do engine no Firebird 4. Entre outras coisas, ele diminui o número de conflitos de atualização – para isso, ele reinicia automaticamente a consulta que falhou para resolver o conflito (veja os detalhes em <a href="/file/documentation/release_notes/html/en/4_0/rlsnotes40.html#rnfb40-engine-trans-commit-order ">Notas de versão do Firebird 4)</a></p>
+
+<p>Para a maioria dos aplicativos do mundo real, esse algoritmo demonstra resultados muito bons, sendo 100% transparente para o usuário e diminuindo significativamente o número de conflitos de atualização.</p>
+
+<p>Verificamos os metadados do banco de dados de teste e descobrimos que o ReadConsistency não funciona bem neste teste devido ao fato de que a implementação das atualizações é feita de uma maneira incomum, puramente artificial.</p>
+
+<p>Em resumo – os IDs dos produtos vendidos dentro do pedido mudam aleatória e independentemente dos parâmetros de entrada a cada execução do procedimento de criação.</p>
+
+<p>Vamos dar uma olhada mais de perto no procedimento CREATE_100_ORDERS. Nesse procedimento, o novo pedido é criado (com INSERT INTO ORDERS) e, em seguida, várias linhas de pedido aleatórias (de 1 a 6) são inseridas em ORDERLINE.</p>
+
+<pre>
+ALTER PROCEDURE CREATE_100_ORDERS (THREAD_ID INTEGER)
+AS 
+declare variable I numeric(18,0);
+declare variable IX numeric(18,0);
+declare variable IZ double precision;
+declare variable PP numeric(18,2);
+declare variable XID numeric(18,0);
+declare variable XORDERDATE date;
+declare variable XCUSTOMER_ID numeric(18,0);
+declare variable XNETAMOUNT numeric(12,2);
+declare variable XTAX numeric(12,2);
+declare variable XTOTALAMOUNT numeric(12,2);
+declare variable YID numeric(18,0);
+declare variable YORDERS_ID numeric(18,0);
+declare variable YPRODUCT_ID numeric(18,0);
+declare variable YQUANTITY smallint;
+declare variable YORDERDATE date;
+declare variable CNT integer;
+declare variable MIN_CUSTOMER_ID numeric(18,0);
+declare variable MAX_CUSTOMER_ID numeric(18,0);
+declare variable MIN_PRODUCT_ID numeric(18,0);
+declare variable MAX_PRODUCT_ID numeric(18,0);
+declare variable STT time;
+declare variable STTX integer;
+begin
+ stt=current_timestamp;
+  cnt=gen_id(cnt,0);
+  i=100;
+  iz=cnt/730;
+  select min(id) from product into min_product_id;
+  select max(id) from product into max_product_id;
+  select min(id) from customer into min_customer_id;
+  select max(id) from customer into max_customer_id;
+
+  while (i&gt;0) do
+  begin
+    xid=gen_id(id,1);
+    xORDERDATE=current_date-(i/iz)-cast((rand()*3) as integer);
+    xcustomer_id
+=cast((rand()*(max_customer_id-min_customer_id)+min_customer_id) as integer);
+    xNETAMOUNT=0;
+    xtax=0;
+    xTOTALAMOUNT=0;
+ /*   UPDATE OR */ INSERT INTO 
+ORDERS(ID, ORDERDATE, CUSTOMER_ID, NETAMOUNT, TAX, TOTALAMOUNT, THREAD_ID) 
+VALUES (:XID, :XORDERDATE, :XCUSTOMER_ID, :XNETAMOUNT, :XTAX, :XTOTALAMOUNT, :THREAD_ID);
+
+    ix=cast((rand()*5)+1 as integer);
+    while (ix&gt;0) do
+    begin
+
+      yid=gen_id(id,1);
+      yorders_id=xid;
+
+      yproduct_id=cast((rand()*(max_product_id-min_product_id)+min_product_id) as integer);
+
+      yquantity=cast((rand()*3)+1 as integer);
+      yorderdate=xorderdate;
+
+      INSERT INTO 
+ORDERLINE(ID, ORDERS_ID, PRODUCT_ID, QUANTITY, ORDERDATE)
+      VALUES (:yID, :yORDERS_ID, :yPRODUCT_ID, :yQUANTITY, :yORDERDATE);
+
+      select product.price from product where product.id= :yproduct_id into pp;
+
+      xNETAMOUNT=xNETAMOUNT+(yquantity*pp);
+
+      ix=ix-1;
+    end
+    xTAX=xNETAMOUNT*.16;
+    xTOTALAMOUNT=xNETAMOUNT+xtax;
+    UPDATE ORDERS 
+SET NETAMOUNT = :xNETAMOUNT,TAX = :xTAX, TOTALAMOUNT = :xTOTALAMOUNT
+    WHERE (ID = :xID); 
+
+    i=i-1;  
+  end
+  sttx=(cast(current_timestamp as time)-stt)*1000; 
+end ^
+</pre>
+
+<p>O ID do produto para cada linha de pedido é gerado aleatoriamente com a seguinte instrução – como você pode ver, ele não depende dos parâmetros de entrada do procedimento e muda a cada execução do procedimento:</p>
+
+<p><strong>yproduct_id=cast((rand()*(max_product_id-min_product_id)+min_product_id) as integer);</strong></p>
+
+<p>A inserção em ORDERLINE dispara o trigger ORDERLINE_AI1. Esse trigger atualiza a tabela INVENTORY. A atualização (como qualquer atualização) às vezes pode causar o conflito de atualização ao alterar a quantidade em INVENTORY (quando a outra thread cria a linha de pedido para o mesmo produto).</p>
+
+<p>Com ReadConsistency=1, para as transações com Read Committed Read Consistency (que são o padrão nesse modo), o Firebird tenta repetir mais tarde a consulta que falha para resolver o conflito.</p>
+
+<p>Então, quando o Firebird encontra uma exceção do conflito de atualização, ele mantém todos os locks dos dados alterados e, após algumas repetições, a consulta que falhou – ou seja, o procedimento CREATE_100_ORDERS.</p>
+
+<p>Isso significa que criar 100 pedidos com 1..6 linhas de pedido em cada um produzirá, aproximadamente, ~300-350 atualizações de registros em INVENTORY e, se qualquer uma das atualizações produzir o conflito de atualização, todas as alterações no escopo da transação serão colocadas em espera e marcadas como bloqueadas para atualização devido à transação Read Committed Read Consistency não concluída.</p>
+
+<p>A ideia é simples – o Firebird espera um momento até que a transação conflitante termine seu trabalho e repete a tentativa de gravar as alterações da transação [ainda não] falhada.</p>
+
+<p>Estará 100% correto em um sistema do mundo real com lógica de negócio real, mas neste teste, a segunda repetição da stored procedure gera IDs diferentes para as linhas de pedido (para os mesmos parâmetros de entrada).</p>
+
+<p>Como resultado, mais e mais registros ficam bloqueados, e as chances de haver conflito de atualização crescem. Quando isso é feito por 10 threads, as chances de conflito de atualização são muito altas, e a velocidade geral diminui muito.</p>
+
+<p>Assim, devido às mudanças aleatórias dos IDs inseridos a cada execução desse procedimento, o modo ReadConsistency não funcionou bem.</p>
+
+<p>Como você pode supor, há várias maneiras de melhorar a situação (além de desligar o ReadConsistency para usar a lógica tradicional de resolução de conflitos de atualização) – usar os mesmos IDs dos produtos para as linhas de pedido, ou criar pedidos um por um, para reduzir a chance de potenciais conflitos de atualização, ou usar outras técnicas.</p>
+
+<h3>Conclusion</h3>
+
+<ol>
+	<li>O Firebird 4 não tem problemas de desempenho e, na verdade, demonstra resultados melhores que o Firebird 3. A equipe de QA do Firebird acompanha e publica todos os problemas e regressões de desempenho. O problema demonstrado é causado pela lógica de negócio artificial e não otimizada do teste e pela configuração imprópria do Firebird.</li>
+	<li>Sugerimos que o fornecedor revogue imediatamente os resultados incorretos de teste e os correspondentes “white papers”, porque estão errados e induzem ao engano.</li>
+	<li>Para realizar uma medição minuciosa do desempenho do Firebird, recomendamos usar o teste oficial Firebird-OLTPEMUL. Recomendamos evitar testes de desempenho que não sejam de código aberto.</li>
+</ol>
+
+<h2>Mais problemas foram encontrados com o teste</h2>
+
+<p>No entanto, essa não é a única preocupação com relação a esse teste; há outras coisas que sugerem que o teste não é confiável por design e não pode ser usado para medir e comparar o desempenho do Firebird:</p>
+
+<h3>1) O entendimento errado dos princípios de IO de disco no Firebird</h3>
+
+<p>Das descrições do teste na página do fornecedor (a seleção em negrito é nossa):</p>
+
+<p><i>Drive Test </i></p>
+
+<p><i>O Drive Test é simplesmente criar um banco de dados de benchmark a partir de um script. Dentro do Drive Test alteramos o valor dos chamados cache buffers (DefaultDBCachePages no firebird.conf) para 50, o menor valor possível. Em seguida, uma stored procedure é executada dentro do banco de dados para gerar muitos dados de teste. No Drive Test, aproximadamente 850.000 operações (ou seja, instruções INSERT, UPDATE, DELETE, SELECT) são realizadas. <b>Isso realmente mede a velocidade da unidade de disco, por causa do baixo nível de cache que está sendo usado</b>, é responsável por fazer muitas operações de I/O na unidade externa. </i></p>
+
+<p>A ideia de usar 50 Page Buffers para medir “a velocidade da unidade de disco” está errada.</p>
+
+<p>Com a configuração padrão do firebird.conf, o seguinte parâmetro está habilitado com os seguintes valores padrão:</p>
+
+<p>#FileSystemCacheThreshold = 64K&nbsp; # in firebird 3<br />
+#UseFileSystemCache = true&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; # in firebird 4</p>
+
+<p>Se FileSystemCacheThreshold>PageBuffers (no Firebird 3) ou UseFileSystemCache = true, o cache de arquivos do sistema operacional será usado para todas as operações de IO, de modo que a medição neste teste é feita no nível de IO lógico. O IO lógico toca o subsistema de disco apenas quando o SO decidir fazê-lo (e isso depende do SO e das configurações da unidade, como nobarrier no Linux). Assim, na verdade, o teste mede a velocidade de intercâmbio com o cache do sistema de arquivos.</p>
+
+<p>No entanto, você pode ver que o desempenho com um número baixo de páginas no cache do Firebird é realmente baixo: devido ao cache extremamente baixo, o número de leituras e escritas de sincronização do cache se torna muito alto.<br />
+O Firebird precisa, para seu desempenho, do seguinte conjunto mínimo de páginas no cache: a página de cabeçalho, as páginas de transações com números de transação de OIT até Next (no mínimo 1 página), páginas de ponteiros e páginas raiz de índices para as tabelas do sistema, e para as tabelas de usuários que estão em uso.</p>
+
+<p>A falta de espaço no page cache do Firebird leva à troca intensiva entre os Page Buffers do Firebird e o cache do File System: isso aumenta o overhead devido à cópia constante de páginas entre o cache do Firebird e o cache de arquivos do sistema operacional, mas não demonstra as capacidades do disco.</p>
+
+<h4>Qual é a maneira válida de medir o desempenho do disco para o Firebird?</h4>
+
+<p>Antes de tudo, é necessário desabilitar o uso do cache de arquivos do sistema operacional; para isso, é necessário definir FileSystemCacheThreshold=1 (no Firebird 3) ou UseFileSystemCache=false (no Firebird 4).</p>
+
+<p>Segundo, é necessário definir alguns valores razoáveis para os Page Buffers, começando por 256 para Classic/SuperClassic e 8192 para SuperServer 3+ (sim, esses são os valores padrão para o Firebird 3+, e foram definidos assim intencionalmente).</p>
+
+<p>Terceiro, o banco de dados deve ser grande o suficiente para carregar completamente o cache do subsistema de disco, para ter páginas diferentes no cache. Mesmo um RAID barato pode ter 1-2 Gb de cache interno.</p>
+
+<p>Idealmente, o tamanho do banco de dados deve ser maior que o tamanho da RAM e deve ser 2-3 vezes maior que os Page Buffers; a quantidade ótima é ~50Gb para 32Gb de RAM.</p>
+
+<p>É possível carregar o hardware moderno com um banco de dados de 55Mb desse teste? Definitivamente, não, porque o tamanho total de páginas únicas dentro do cache do dispositivo deve ser maior que o tamanho do cache do dispositivo.</p>
+
+<p>Se o teste atualiza o mesmo pequeno conjunto de páginas várias vezes, gerando um tráfego visualmente grande, isso será tratado principalmente como atividade dentro do cache do próprio dispositivo e, como resultado, o IO real do dispositivo será muito menor que o IO gerado pelo aplicativo.</p>
+
+<p><i>Os resultados de desempenho sem o cache de arquivos do sistema operacional são muito piores, portanto não há razão prática para usar o Firebird sem o cache de arquivos.<br />
+Em geral, para testar a velocidade pura do disco, é necessário usar ferramentas especializadas como o CrystalDiskMark. </i></p>
+
+<p>A maneira oficial do Firebird de medir o desempenho é executar o teste Firebird-OLTPEMUL (de código aberto, disponível no <a href="https://github.com/FirebirdSQL/oltp-emul">GitHub do Firebird</a>), mas ele tem uma configuração um pouco complexa, exige um banco de dados pré-construído (a partir de 50Gb) e exige um longo tempo (3h30min) para carregar totalmente o sistema a ser medido. Como resultado, ele dá muitos detalhes sobre o desempenho, assim como uma pontuação geral. Veja os resultados atuais do <a href="https://www.firebirdtest.com/oltp-emul/">OLTP-EMUL</a> here.</p>
+
+<p>Se alguém estiver realmente interessado em investigar o desempenho do disco do ponto de vista do Firebird, execute o teste OLTP-EMUL com o cache de arquivos habilitado/desabilitado (com os parâmetros apropriados no firebird.conf).</p>
+
+<p>A estimativa rápida e prática das capacidades de leitura do subsistema de disco com o cache de arquivos pode ser feita com o gstat – a ferramenta de linha de comando padrão da distribuição do Firebird.</p>
+
+<p>O gstat sempre usa o cache de arquivos: para ver o desempenho do disco do ponto de vista do Firebird, execute a ferramenta gstat com a opção -r e meça o tempo para coletar as estatísticas; depois, divida o tamanho do banco de dados pelos segundos. Essa abordagem faz sentido para bancos de dados maiores que a RAM.</p>
+
+<p>A estimativa rápida das capacidades de escrita pode ser feita com um simples <a href="https://ib-aid.com/en/simple-insert-update-delete-test-for-firebird/">INSERT/UPDATE/DELETE test</a> da IBSurgeon (é um script SQL de código aberto e vem com a tabela de resultados detalhados). Observe que os resultados desse teste também dependem das configurações do cache de arquivos do sistema operacional.</p>
+
+<h3>2) Configuração errada do Firebird</h3>
+
+<p>Da descrição do teste:</p>
+
+<p><i>CPU Test </i></p>
+
+<p><i>Esta categoria calcula o valor percentual para os testes de CPU multithread com resultado de cache de 5000 páginas para ver melhor as vantagens ao usar o Firebird 3. Isso significa que não precisa mais de nenhuma operação no disco. Você verá um resultado muito mais rápido. O Thread Test, a linha multithread – com ele, 10 threads paralelas são sempre executadas, o que significa que ele gera vários milhares de novos pedidos dentro do banco de dados Demo simultaneamente. O valor de Threads aqui é o valor mais importante, quando depois você tiver que verificar se o servidor é realmente rápido. Apenas esse valor de Threads é recalculado para o Thread Test. </i></p>
+
+<p>A escolha de 5000 buffers para testar as capacidades de CPU à maneira do Firebird é ruim.</p>
+
+<p>Para o SuperServer 3.0: 5000 page buffers * 16K de page size = ~77 Mb<br />
+Para o SuperServer 4.0: 5000 page buffers * 32K de page size = ~155 Mb</p>
+
+<p>Para o banco de dados de 55Mb do teste, deveria ser suficiente para colocar todas as páginas no cache, então essa configuração está ok, mas é definitivamente enganosa – espero que ninguém tenha usado 5000 como configuração de produção, porque esse tamanho de cache é baixo para o SuperServer: mesmo o valor padrão é de 8192 page buffers, e os valores otimizados para servidores reais modernos podem ser 1...5 milhões.</p>
+
+<p>Para o Classic/SuperClassic, o valor de 5000 para os Page Buffers é ruim – depois de 2048 buffers por conexão, o custo de sincronização de páginas em caches separados das conexões cresce rapidamente.</p>
+
+<p>O Classic/SuperClassic usa uma estratégia de alocação de memória completamente diferente, e 5000 de cache por conexão reduzem muito o desempenho.</p>
+
+<h4>3) Tamanhos de página diferentes</h4>
+
+<p>Da descrição do teste:</p>
+
+<p><i>Desde setembro de 2021, o benchmark agora usa as versões mais recentes do Firebird, 2.5.9 e 3.0.7, e também pode usar o Firebird 4.0.0 com o tamanho de página de 32K. </i></p>
+
+<p>É errado usar tamanhos de página diferentes para o Firebird 3 e o Firebird 4. O tamanho da página deve ser o mesmo para uma comparação correta, porque ele afeta a profundidade dos índices, a distribuição dos dados nas páginas de dados e – o tamanho do cache do Firebird será duas vezes maior para o Firebird 4.</p>
+
+<p><b>Como breve resumo, acreditamos que o teste não é confiável e não merece mais nenhuma atenção da equipe de desenvolvimento e de QA do Firebird.</b></p>
+
+<p>&nbsp;</p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

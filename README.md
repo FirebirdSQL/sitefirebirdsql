@@ -59,6 +59,8 @@ The result is in `public/`. nginx serves it, then the asset folders (see `deploy
 
 See [docs/adding-content.md](docs/adding-content.md): news in Markdown, a new Jaybird version, a new Firebird release.
 
+For magazine issues, see [EmberWings PDF conversion and publication](docs/emberwings.md).
+
 ## Two modes: now and after the final conversion
 
 The site works in two modes. The rules for editing pages are different.
@@ -145,10 +147,11 @@ Reports (broken links, orphan files and pages) are copied to `reports/verify/`.
 | Folder | Content |
 |---|---|
 | `site/` | Hugo site: content, layouts, static files |
+| `site/content-pt-br/` | the Portuguese (Brazil) pages, see [docs/pt-br-translation.md](docs/pt-br-translation.md) |
 | `converter/` | CMS to Hugo converter, hand-edited pages in `manual/` (transition period only) |
 | `scraper/` | CMS crawler (transition period only) |
 | `deploy/` | deploy and sync scripts, nginx config, droplet setup |
-| `tools/` | link check, theme download |
+| `tools/` | link check, theme download, `tools/pt_br/` — the translation tools |
 | `docs/` | how to add news, driver versions, releases |
 | `reports/verify/` | last link check reports |
 

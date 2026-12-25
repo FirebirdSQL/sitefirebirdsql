@@ -1,0 +1,619 @@
+---
+title: "Firebird: Turnê Firebird 2017: Otimização de Desempenho"
+html_title: "Firebird: Turnê Firebird 2017: Otimização de Desempenho"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Turnê Firebird 2017: Otimização de Desempenho"
+menu_active: "/pt-br/community/"
+source_url: "/pt-br/firebird-tour-2017-optimization/"
+source_format: new
+url: "/pt-br/firebird-tour-2017-optimization/"
+translation_of: "pages/en-firebird-tour-2017-optimization.html"
+source_sha256: "da627ad6664aad2b7db523678db3469b9251fa95ef7d65540d30e4e043388f13"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/community/">Comunidade</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/events/">Eventos</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Turnê Firebird 2017: Otimização de Desempenho</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <h2>Turnê Firebird 2017: seminários de desempenho</h2>
+Firebird Project, <a href="https://ib-aid.com">IBSurgeon</a>,<a href="https://ib-aid.com"> </a>and <a href="http://www.ibphoenix.com">IBPhoenix</a> têm o prazer de anunciar a Turnê Firebird 2017: uma série de seminários ao redor do mundo, dedicados à otimização de desempenho de bancos de dados Firebird. Os palestrantes serão Vlad Khorsun e Dmitry Yemanov (Firebird Project), Dmitry Kuzmenko (IBSurgeon), Alexey Kovyazin (IBSurgeon) e Pavel Cizar (IBPhoenix).
+
+<p>Aqui está o programa detalhado para Praga e Bad Sassendorf (note que ele pode mudar ligeiramente nas próximas 2 semanas):</p>
+
+<ol>
+	<li>Melhorias de desempenho no Firebird 3 e 4 – Vlad Khorsun, desenvolvedor do núcleo do Firebird
+	<ul>
+		<li>Uso de CPU no Firebird (detalhes do escalonamento no 3.0, cache DSQL de statements preparados, pool de conexões externas)</li>
+		<li>Mudanças no On Disk Structure para desempenho (páginas de dados primárias/secundárias, flag swept, SCN para nbackup)</li>
+		<li>Melhorias de SQL</li>
+	</ul>
+	</li>
+	<li>Como usar as estatísticas e os planos avançados do Firebird 3.0 para otimizar consultas SQL – Vlad Khorsun, equipe do núcleo do Firebird, e Dmitry Kuzmenko, IBSurgeon
+	<ul>
+		<li>Entendendo os novos elementos de estatísticas de tabelas e índices (Tabelas - formatos, fragmentos, empacotamento, páginas, blobs, níveis de blob; Índices - Node, comprimento de chave e de prefixo, taxa de compressão, fator de clustering, e como e quando tudo isso afeta o desempenho)</li>
+		<li>Saída de estatísticas detalhadas do gstat e sua interpretação</li>
+		<li>Elementos do plano, em resumo
+		<ul>
+			<li>natural, busca por índice, ordem por índice, ordenação, joins etc.</li>
+			<li>Saída de planos antiga e nova</li>
+			<li>Estimativa de custo</li>
+			<li>Exemplos de planos explicados</li>
+		</ul>
+		</li>
+		<li>Melhorias do otimizador SQL e seu impacto no desempenho</li>
+	</ul>
+	</li>
+	<li>Ajuste de Linux, Windows e Firebird para carga pesada: exemplos práticos baseados em um ERP com mais de 1000 usuários diários e banco de dados de 460 Gb – Alexey Kovyazin, IBSurgeon
+	<ul>
+		<li>Como monitorar a carga real e o que ela significa em termos do Firebird</li>
+		<li>Ajuste de CPU</li>
+		<li>Configurações ótimas de memória</li>
+		<li>Ajuste de rede</li>
+		<li>Configurações de desempenho de disco</li>
+		<li>Dicas para a escolha de hardware</li>
+	</ul>
+	</li>
+	<li>Trace API avançada - Vlad Khorsun, desenvolvedor do núcleo do Firebird
+	<ul>
+		<li>Detalhes da implementação interna da Trace API</li>
+		<li>Configuração em sistemas com carga pesada para evitar supressão de desempenho</li>
+		<li>Como obter informações úteis de logs de trace grandes: consultas mais lentas, consultas mais frequentes e mais</li>
+	</ul>
+	</li>
+	<li>Monitoramento automático de desempenho com HQBird, Alexey Kovyazin, IBSurgeon
+	<ul>
+		<li>Abordagem complexa MON$ + TraceAPI</li>
+		<li>Identificação de transações problemáticas e aplicações relacionadas</li>
+		<li>Identificação e captura de consultas problemáticas</li>
+		<li>Arquivos temporários: ordenação e outros</li>
+	</ul>
+	</li>
+	<li>Otimização da estrutura interna de armazenamento do banco de dados – Pavel Cizar, Firebird QA, IBPhoenix (esta sessão será apenas em Praga)
+	<ul>
+		<li>O desempenho do Firebird é afetado por muitos fatores. Um deles é como os dados e os índices são fisicamente armazenados e distribuídos no banco de dados. Atualmente, os administradores de bancos de dados Firebird não podem influenciar significativamente o armazenamento físico e a distribuição dos dados, de forma que correspondam melhor ao perfil de uso dos dados. Esta sessão apresentará uma das possíveis formas de corrigir isso.</li>
+	</ul>
+	</li>
+</ol>
+
+<h3>Apresentações (PDF)</h3>
+
+<ul>
+<li><a href="/file/community/tour-2017/firebird.performance.2017.english.pdf">Melhorias de desempenho no Firebird 3 e 4 – Vlad Khorsun, Firebird Project</a></li>
+<li><a href="/file/community/tour-2017/firebird2017.performance.preview.pdf">Desempenho do Firebird: versão resumida – Vlad Khorsun, Firebird Project</a></li>
+<li><a href="/file/community/tour-2017/fb.2017.firebird3.stats_and_plans.pdf">Estatísticas e planos do Firebird 3.0 – Dmitry Kuzmenko, IBSurgeon</a></li>
+<li><a href="/file/community/tour-2017/firebird.tuning.2017.english.pdf">Ajuste de Linux, Windows e Firebird para carga pesada – Alexey Kovyazin, IBSurgeon</a></li>
+<li><a href="/file/community/tour-2017/fb.2017.trace.english.pdf">Trace API avançada – Vlad Khorsun, Firebird Project</a></li>
+</ul>
+
+
+<p>Os seminários ocorrerão:<br />
+1) in <a href="http://extolinn.cz">Hotel Extoll Inn</a>, Praga (República Tcheca), em 3 de outubro, das 9-30 às 17-00<br />
+2) em Haus Düsse (Bad Sassendorf) (Alemanha), em 5 de outubro - <a href="https://ib-aid.com/download/conferences/firebird_tour_2017_seminar_dusse.pdf">veja todos os detalhes aqui</a>,<br />
+3) em Moscou (Rússia), em 3 de novembro, Technopark "Slava" - <a href="http://www.ibase.ru/firebird-tour-2017-performance-optimization">veja todos os detalhes aqui</a>.<br />
+&nbsp;</p>
+
+<p>As vagas são limitadas! Reserve aqui:</p>
+
+<ul>
+	<li>Seminário em Praga (República Tcheca), 3 de outubro de 2017 - inscrições encerradas.</li>
+	<li>Seminário em Bad Sassendorf (Alemanha), 5 de outubro de 2017 - inscrições encerradas.</li>
+	<li>Seminário em Moscou - <a href="http://www.ibase.ru/firebird-tour-2017-performance-optimization">inscreva-se aqui</a>.
+	<ul>
+	</ul>
+	</li>
+</ul>
+
+<p>O pacote da conferência inclui a participação na conferência, os materiais (downloads) e as refeições apropriadas durante o seminário.<br />
+Observe que a hospedagem em hotel não está incluída!<br />
+<br />
+Sinta-se à vontade para nos contatar: <a href="mailto:case@firebirdsql.org?subject=Firebird%20Tour%202017%20questions">case@firebirdsql.org</a></p>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                    
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Comunidade</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-foundation/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Foundation</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/articles-of-association/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Articles of Association</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sponsors/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Patrocinadores</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/how-to-become-a-sponsor/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Como se tornar um patrocinador</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/donors/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Doadores e patrocinadores anteriores</a>          
+      
+   </div> 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/public-reports-documents/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Public Reports &amp; Documents</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-foundation-retrospective/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Firebird Foundation: uma retrospectiva</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-protection/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Protegendo a marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+    
+ 
+ 
+    
+   <div class="menu-tree  bgLVL_4">   
+      <a href="/en/branding-blacklist/" class="menulvl_4" ><i class="fa fa-arrow-right"></i> Lista negra da marca</a>          
+      
+   </div> 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/emberwings-magazine/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Revista EmberWings</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/news-portals/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Portais de notícias</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/blogs/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Blogs</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/regional-sites/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Sites regionais</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/mailing-lists/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Listas de discussão</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/events/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Eventos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2019</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-tour-2019/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Desempenho Firebird 2018</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree bgLVL_3_sel bgLVL_3">
+      <a href="/en/firebird-tour-2017-optimization/" class="menulvl_3_sel"><i class="fa fa-arrow-right"></i> Turnê Firebird 2017: Otimização de Desempenho</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2016/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2016</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-2016-tour-big-databases/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2015: Grandes bancos de dados</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-tour-2015/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê de Primavera Firebird 2015</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2014/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2014</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-tour-2013/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Turnê Firebird 2013</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2012/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2012</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-conference-2011/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conferência Firebird 2011</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-performance-webinar-26-nov-2024/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Webinar de Desempenho Firebird (26-NOV-2024)</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+
+</div> 
+
+
+                    <div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+
+                    
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

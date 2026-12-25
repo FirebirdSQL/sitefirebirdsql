@@ -46,7 +46,7 @@ url: "/en/sql-conformance/"
 </div>
             <div class="col-lg-9">
                 <div class="post-layout-top-content post-layout-top-content-3">
-                    Assembled by Dmitry Yemanov. Last updated: November 5, 2016.<br />
+                    Assembled by Dmitry Yemanov. Last updated: November 5, 2016. The v4.0 and v5.0 columns were added in December 2026 from the Firebird 4.0 and 5.0 release notes and language reference. The last table lists the features added from SQL:2008 to SQL:2023.<br />
 <br />
 This document outlines how much Firebird conforms to the current SQL standard. Please note that the following information is not a full statement of conformance, but just information for those interested in the subject.<br />
 <br />
@@ -80,11 +80,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>v2.1</td>
 			<td>v2.5</td>
 			<td>v3.0</td>
+			<td>v4.0</td>
+			<td>v5.0</td>
 			<td>Comments</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E011</td>
 			<td>Numeric data types</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -100,11 +104,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E011-02</td>
 			<td>REAL, DOUBLE PRECISON, and FLOAT data types</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -120,11 +128,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>NUMERIC is not compliant and represents almost the same semantics as DECIMAL</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E011-04</td>
 			<td>Arithmetic operators</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -140,11 +152,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E011-06</td>
 			<td>Implicit casting among the numeric data types</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -160,11 +176,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E021-01</td>
 			<td>CHARACTER data type (including all its spellings)</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -180,11 +200,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E021-03</td>
 			<td>Character literals</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -200,12 +224,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E021-05</td>
 			<td>OCTET_LENGTH function</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -220,11 +248,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>In Firebird 1.5, SUBSTRING does not accept value expressions as its arguments</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E021-07</td>
 			<td>Character concatenation</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -240,6 +272,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>In Firebird 1.5, LOWER is not supported</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -250,11 +284,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E021-10</td>
 			<td>Implicit casting among the fixed-length and variable-length character string types</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -270,11 +308,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E021-12</td>
 			<td>Character comparison</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -290,11 +332,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E031-01</td>
 			<td>Delimited identifiers</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -310,11 +356,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E031-03</td>
 			<td>Trailing underscore</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -330,11 +380,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E051-01</td>
 			<td>SELECT DISTINCT</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -350,11 +404,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E051-04</td>
 			<td>GROUP BY can contain columns not in <select list=""></select></td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -370,11 +428,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E051-06</td>
 			<td>HAVING clause</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -390,11 +452,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E051-08</td>
 			<td>Correlation names in the FROM clause</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -410,11 +476,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Supported only for derived tables</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E061</td>
 			<td>Basic predicates and search conditions</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -430,11 +500,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-02</td>
 			<td>BETWEEN predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -450,11 +524,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-04</td>
 			<td>LIKE predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -470,11 +548,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-06</td>
 			<td>NULL predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -490,11 +572,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-08</td>
 			<td>EXISTS predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -510,11 +596,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-11</td>
 			<td>Subqueries in IN predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -530,11 +620,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E061-13</td>
 			<td>Correlated subqueries</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -550,11 +644,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E071</td>
 			<td>Basic query expressions</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -570,11 +668,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>In Firebird 1.5, keyword DISTINCT is not supported, but the default behaviour conforms</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E071-02</td>
 			<td>UNION ALL table operator</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -590,12 +692,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E071-05</td>
 			<td>Columns combined via table operators need not have exactly the same data type</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -610,6 +716,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -619,12 +727,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>+</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E081-01</td>
 			<td>SELECT privilege at the table level</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -640,11 +752,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E081-03</td>
 			<td>INSERT privilege at the table level</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -660,11 +776,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E081-05</td>
 			<td>UPDATE privilege at the column level</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -680,6 +800,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -690,11 +812,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E081-08</td>
 			<td>WITH GRANT OPTION</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -725,12 +851,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 				</tbody>
 			</table>
 			</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Only on sequences and exceptions; not on domains, character sets or collations</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E081-10</td>
 			<td>EXECUTE privilege</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -746,11 +876,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E091-01</td>
 			<td>AVG</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -766,11 +900,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E091-03</td>
 			<td>MAX</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -786,11 +924,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E091-05</td>
 			<td>SUM</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -806,11 +948,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E091-07</td>
 			<td>DISTINCT quantifier</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -826,11 +972,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E101-01</td>
 			<td>INSERT statement</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -846,11 +996,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E101-04</td>
 			<td>Searched DELETE statement</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -866,11 +1020,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E121</td>
 			<td>Basic cursor support</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -886,11 +1044,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E121-02</td>
 			<td>ORDER BY columns need not be in select list</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -906,12 +1068,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E121-04</td>
 			<td>OPEN statement</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -926,12 +1092,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>In Firebird 1.5, only non-standard FOR SELECT cursors support positioned updates/deletes</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E121-07</td>
 			<td>Positioned DELETE statement</td>
 			<td>*</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -946,6 +1116,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -956,11 +1128,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E121-17</td>
 			<td>WITH HOLD cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -976,11 +1152,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E141</td>
 			<td>Basic integrity constraints</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -996,11 +1176,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E141-02</td>
 			<td>UNIQUE constraints of NOT NULL columns</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1016,11 +1200,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E141-04</td>
 			<td>Basic FOREIGN KEY constraint with the NO ACTION default for both referential delete action and referential update action</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1036,11 +1224,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E141-07</td>
 			<td>Column defaults</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1056,11 +1248,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E141-10</td>
 			<td>Names in a foreign key can be specified in any order</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1076,11 +1272,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>E151-01</td>
 			<td>COMMIT statement</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1096,11 +1296,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E152</td>
 			<td>Basic SET TRANSACTION statement</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -1117,12 +1321,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>E152-02</td>
 			<td>SET TRANSACTION statement:<br />
 			READ ONLY and READ WRITE clauses</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1138,11 +1346,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E161</td>
 			<td>SQL comments using leading double minus</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1158,11 +1370,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>E182</td>
 			<td>Module language</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1178,11 +1394,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F031-01</td>
 			<td>CREATE TABLE statement to create persistent base tables</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1198,11 +1418,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F031-03</td>
 			<td>GRANT statement</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1219,12 +1443,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F031-13</td>
 			<td>DROP TABLE statement:<br />
 			RESTRICT clause</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -1241,11 +1469,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>(same as above)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F041</td>
 			<td>Basic joined table</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1261,11 +1493,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F041-02</td>
 			<td>INNER keyword</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1281,11 +1517,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F041-04</td>
 			<td>RIGHT OUTER JOIN</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1301,11 +1541,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F041-07</td>
 			<td>The inner table in a left or right outer join can also be used in an inner join</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1321,11 +1565,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F051</td>
 			<td>Basic date and time</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -1341,6 +1589,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -1351,21 +1601,27 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F051-03</td>
 			<td>TIMESTAMP data type (including support of TIMESTAMP literal) with fractional seconds precision of at least 0 and 6</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Fractional seconds precision is 4 digits at most; precision in the type declaration is not supported</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F051-04</td>
 			<td>Comparison predicate on DATE, TIME, and TIMESTAMP data types</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1381,11 +1637,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F051-06</td>
 			<td>CURRENT_DATE</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1401,7 +1661,9 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Supported as CURRENT_TIME instead</td>
+			<td>+</td>
+			<td>+</td>
+			<td>LOCALTIME is supported since v3.0.4; before that as CURRENT_TIME instead</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F051-08</td>
@@ -1411,7 +1673,9 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Supported as CURRENT_TIMESTAMP instead</td>
+			<td>+</td>
+			<td>+</td>
+			<td>LOCALTIMESTAMP is supported since v3.0.4; before that as CURRENT_TIMESTAMP instead</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F081</td>
@@ -1421,11 +1685,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>EXCEPT is not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F131</td>
 			<td>Grouped operations</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1441,11 +1709,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F131-02</td>
 			<td>Multiple tables supported in queries with grouped views</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1461,11 +1733,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F131-04</td>
 			<td>Subqueries with GROUP BY and HAVING clauses and grouped views</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1481,11 +1757,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F181</td>
 			<td>Multiple module support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1498,9 +1778,11 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>CAST function</td>
 			<td>+</td>
 			<td>+</td>
-			<td>&nbsp;</td>
-			<td>&nbsp;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -1511,11 +1793,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Supported only as DEFAULT VALUES in INSERT statements</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Before v4.0, supported only as DEFAULT VALUES in INSERT statements</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F261</td>
 			<td>CASE expression</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1531,11 +1817,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F261-02</td>
 			<td>Searched CASE</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1551,11 +1841,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F261-04</td>
 			<td>COALESCE</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1571,11 +1865,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F311-01</td>
 			<td>CREATE SCHEMA</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1591,11 +1889,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F311-03</td>
 			<td>CREATE VIEW</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1611,11 +1913,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F311-05</td>
 			<td>GRANT statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1631,11 +1937,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F481</td>
 			<td>Expanded NULL predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1675,11 +1985,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 				</tbody>
 			</table>
 			</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S011</td>
 			<td>Distinct data types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1695,6 +2009,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -1704,6 +2020,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>Priot to Firebird 3.0, only external (non-SQL) functions were supported</td>
 		</tr>
@@ -1715,11 +2033,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Priot to Firebird 3.0, only SQL procedures were supported</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>T321-03</td>
 			<td>Function invocation</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1735,6 +2057,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Available as EXECUTE PROCEDURE instead</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -1745,11 +2069,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Available as EXIT in SQL procedures</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T631</td>
 			<td>IN predicate with one list element</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1772,11 +2100,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>v2.1</td>
 			<td>v2.5</td>
 			<td>v3.0</td>
+			<td>v4.0</td>
+			<td>v5.0</td>
 			<td>Comments</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B011</td>
 			<td>Embedded Ada</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1792,11 +2124,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B013</td>
 			<td>Embedded COBOL</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -1812,11 +2148,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B015</td>
 			<td>Embedded MUMPS</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1832,11 +2172,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B017</td>
 			<td>Embedded PL/I</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1852,11 +2196,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B031</td>
 			<td>Basic dynamic SQL</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -1872,6 +2220,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -1879,14 +2229,18 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td><describe input="" statement=""></describe></td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&nbsp;</td>
-			<td>&nbsp;</td>
-			<td>&nbsp;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B033</td>
 			<td>Untyped SQL-invoked function arguments</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1902,11 +2256,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B041</td>
 			<td>Extensions to embedded SQL exception declarations</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1922,11 +2280,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B111</td>
 			<td>Module language Ada</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1942,11 +2304,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B113</td>
 			<td>Module language COBOL</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1962,11 +2328,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B115</td>
 			<td>Module language MUMPS</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -1982,11 +2352,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B117</td>
 			<td>Module language PL/I</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2002,11 +2376,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B122</td>
 			<td>Routine language C</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2022,6 +2400,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2031,6 +2411,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -2042,11 +2424,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>B126</td>
 			<td>Routine language Pascal</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2062,6 +2448,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2072,11 +2460,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F032</td>
 			<td>CASCADE drop behavior</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2093,6 +2485,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2103,11 +2497,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>REVOKE CASCADE is not supported</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F034-01</td>
 			<td>REVOKE statement performed by other than the owner of a schema object</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2124,21 +2522,27 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F034-03</td>
 			<td>REVOKE statement to revoke a privilege that the grantee has WITH GRANT OPTION</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F052</td>
 			<td>Intervals and datetime arithmetic</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -2154,31 +2558,39 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F111</td>
 			<td>Isolation levels other than SERIALIZABLE</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
-			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F111-01</td>
 			<td>READ UNCOMMITTED isolation level</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Accepted; runs as READ COMMITTED</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F111-02</td>
 			<td>READ COMMITTED isolation level</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2194,11 +2606,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Available as SNAPSHOT</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F121</td>
 			<td>Basic diagnostics management</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2214,11 +2630,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F121-02</td>
 			<td>SET TRANSACTION statement: DIAGNOSTICS SIZE clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2234,11 +2654,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F191</td>
 			<td>Referential delete actions</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2255,11 +2679,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F231</td>
 			<td>Privilege tables</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2275,11 +2703,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F231-02</td>
 			<td>COLUMN_PRIVILEGES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2295,11 +2727,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F251</td>
 			<td>Domain support</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2315,11 +2751,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F263</td>
 			<td>Comma-separated predicates in simple CASE expression</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2335,11 +2775,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F281</td>
 			<td>LIKE enhancements</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2363,11 +2807,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F301</td>
 			<td>CORRESPONDING in query expressions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2383,11 +2831,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F302-01</td>
 			<td>INTERSECT DISTINCT table operator</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2403,11 +2855,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F304</td>
 			<td>EXCEPT ALL table operator</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2423,6 +2879,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2433,16 +2891,20 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Only CURRENT_USER is supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F341</td>
 			<td>Usage tables</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
-			<td>?</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2453,11 +2915,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>?</td>
 			<td>?</td>
 			<td>?</td>
+			<td>?</td>
+			<td>?</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F381</td>
 			<td>Extended schema manipulation</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2474,12 +2940,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F381-02</td>
 			<td>ALTER TABLE statement:<br />
 			ADD CONSTRAINT clause</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2496,6 +2966,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2506,11 +2978,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Maximum identifier length is equal to 31</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Maximum identifier length is equal to 31 (63 since v4.0)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F392</td>
 			<td>Unicode escapes in identifiers</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2526,6 +3002,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2533,6 +3011,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Extended joined table</td>
 			<td>*</td>
 			<td>*</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2546,11 +3026,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F401-02</td>
 			<td>FULL OUTER JOIN</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2566,6 +3050,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2573,10 +3059,12 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Named column joins for LOBs, arrays, and multisets</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>BLOB columns only</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F411</td>
@@ -2586,7 +3074,9 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>The time zone displacement is given as a string, because intervals are not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F421</td>
@@ -2596,7 +3086,9 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
-			<td>Neither national string literals nor NCHAR VARYING datatype are supported</td>
+			<td>*</td>
+			<td>*</td>
+			<td>National string literals (N'...') are not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F431</td>
@@ -2605,6 +3097,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -2616,6 +3110,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -2625,6 +3121,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -2636,6 +3134,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -2645,6 +3145,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -2656,6 +3158,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -2666,11 +3170,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F441</td>
 			<td>Extended set function support</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2686,11 +3194,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F451</td>
 			<td>Character set definition</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2706,11 +3218,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F491</td>
 			<td>Constraint management</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2726,11 +3242,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F502-01</td>
 			<td>SQL_SIZING_PROFILES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2746,11 +3266,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>F502-03</td>
 			<td>SQL_PACKAGES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2766,6 +3290,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2776,11 +3302,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Only global temporary tables are supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F555</td>
 			<td>Enhanced seconds precision</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -2796,6 +3326,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2805,6 +3337,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -2816,11 +3350,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F611</td>
 			<td>Indicator data types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2836,11 +3374,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F651</td>
 			<td>Catalog name qualifiers</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2856,11 +3398,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F671</td>
 			<td>Subqueries in CHECK</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2876,6 +3422,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2886,11 +3434,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Prior to Firebird 2.5, CREATE/DROP COLLATION was not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F692</td>
 			<td>Enhanced collation support</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2906,11 +3458,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F695</td>
 			<td>Translation support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2926,11 +3482,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F701</td>
 			<td>Referential update actions</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -2946,6 +3506,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -2956,10 +3518,14 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F731</td>
 			<td>INSERT column privileges</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2975,11 +3541,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F751</td>
 			<td>View CHECK enhancements</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -2995,11 +3565,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F771</td>
 			<td>Connection management</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3015,11 +3589,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F791</td>
 			<td>Insensitive cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3035,11 +3613,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F813</td>
 			<td>Extended flagging</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3055,11 +3637,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>F831</td>
 			<td>Full cursor update</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3075,11 +3661,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>F831-02</td>
 			<td>Updateable ordered cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3095,11 +3685,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S024</td>
 			<td>Enhanced structured types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3115,11 +3709,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S026</td>
 			<td>Self-referencing structured types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3135,11 +3733,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S028</td>
 			<td>Permutable UDT options list</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3155,11 +3757,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S043</td>
 			<td>Enhanced reference types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3175,11 +3781,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S071</td>
 			<td>SQL paths in function and type name resolution</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3195,11 +3805,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S091</td>
 			<td>Basic array support</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -3215,11 +3829,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Implementation is non-standard and limited to DSQL only</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>S091-02</td>
 			<td>Arrays of distinct types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3235,11 +3853,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S092</td>
 			<td>Arrays of user-defined types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3255,11 +3877,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S095</td>
 			<td>Array constructors by query</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3275,11 +3901,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S097</td>
 			<td>Array element assignment</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3295,11 +3925,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S151</td>
 			<td>Type predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3315,11 +3949,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S162</td>
 			<td>Subtype treatment for references</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3335,11 +3973,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>S201-01</td>
 			<td>Array parameters</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3355,11 +3997,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S202</td>
 			<td>SQL-invoked routines on multisets</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3375,11 +4021,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S231</td>
 			<td>Structured type locators</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3395,11 +4045,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S233</td>
 			<td>Multiset locators</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3415,11 +4069,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S242</td>
 			<td>Alter transform statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3435,11 +4093,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S261</td>
 			<td>Specific type method</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3455,11 +4117,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S272</td>
 			<td>Multisets of user-defined types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3475,11 +4141,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S275</td>
 			<td>Advanced multiset support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3495,11 +4165,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>S291</td>
 			<td>Unique constraint on entire row</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3515,6 +4189,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3525,11 +4201,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T041</td>
 			<td>Basic LOB data type support</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -3545,11 +4225,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>T041-02</td>
 			<td>CLOB data type</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -3565,6 +4249,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Partially supported</td>
 		</tr>
 		<tr class="Table_Row_Grey">
@@ -3572,13 +4258,18 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Concatenation of LOB data types</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>+</td>
+			<td>Since v2.1 for text BLOBs (BLOB SUB_TYPE TEXT)</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>T041-05</td>
 			<td>LOB locator: non-holdable</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3591,14 +4282,18 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Extended LOB data type support</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Since v2.1 for text BLOBs (BLOB SUB_TYPE TEXT)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T051</td>
 			<td>Row types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3614,11 +4309,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T053</td>
 			<td>Explicit aliases for all-fields reference</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3634,11 +4333,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T071</td>
 			<td>BIGINT data type</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -3654,6 +4357,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3664,6 +4369,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3671,15 +4378,20 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>WITH (excluding RECURSIVE) in subquery</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T131</td>
 			<td>Recursive query</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -3690,9 +4402,11 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Recursive query in subquery</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3703,12 +4417,16 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T151</td>
 			<td>DISTINCT predicate</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -3723,11 +4441,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T171</td>
 			<td>LIKE clause in table definition</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3743,11 +4465,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T173</td>
 			<td>Extended LIKE clause in table definition</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3763,6 +4489,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3770,34 +4498,42 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Generated columns</td>
 			<td>*</td>
 			<td>*</td>
-			<td>*</td>
-			<td>*</td>
 			<td>+</td>
-			<td>Supported as computed columns</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Before v2.1, available as COMPUTED BY instead</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T176</td>
 			<td>Sequence generator support</td>
+			<td>*</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
-			<td>&nbsp;</td>
+			<td>+</td>
+			<td>In Firebird 1.5, available as generators (CREATE GENERATOR, GEN_ID)</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T191</td>
 			<td>Referential action RESTRICT</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>RESTRICT keyword is not supported; use NO ACTION</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T201</td>
 			<td>Comparable data types for referential constraints</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -3813,11 +4549,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>T211-01</td>
 			<td>Triggers activated on UPDATE, INSERT, or DELETE of one base table</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -3833,6 +4573,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
@@ -3843,21 +4585,27 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_Grey">
 			<td>T211-04</td>
 			<td>FOR EACH ROW triggers</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Triggers always fire for each row; the FOR EACH ROW clause is not accepted</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>T211-05</td>
 			<td>Ability to specify a search condition that shall be True before the trigger is invoked</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3873,11 +4621,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>?</td>
 			<td>?</td>
 			<td>?</td>
+			<td>?</td>
+			<td>?</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Row_White">
 			<td>T211-07</td>
 			<td>TRIGGER privilege</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3894,11 +4646,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
+			<td>*</td>
+			<td>*</td>
 			<td>Execution order is specified by the developer</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T212</td>
 			<td>Enhanced trigger capability</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3914,21 +4670,27 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T241</td>
 			<td>START TRANSACTION statement</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>Available as SET TRANSACTION</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>START TRANSACTION is not supported; available as SET TRANSACTION</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T251</td>
 			<td>SET TRANSACTION statement: LOCAL option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -3944,11 +4706,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T271</td>
 			<td>Savepoints</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -3964,6 +4730,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3974,16 +4742,20 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T301</td>
 			<td>Functional dependencies</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
-			<td>+</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -3991,14 +4763,18 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>OVERLAY function</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T322</td>
 			<td>Overloading of SQL-invoked functions and procedures</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4014,6 +4790,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4024,11 +4802,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T325</td>
 			<td>Qualified SQL parameter references</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4044,6 +4826,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4054,11 +4838,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>*</td>
 			<td>*</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>Prior to Firebird 3.0, SET ROLE was not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T332</td>
 			<td>Extended roles</td>
+			<td>*</td>
+			<td>*</td>
 			<td>*</td>
 			<td>*</td>
 			<td>*</td>
@@ -4074,11 +4862,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T431</td>
 			<td>Extended grouping capabilities</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4094,11 +4886,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T433</td>
 			<td>Multi-argument GROUPING function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4114,6 +4910,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4124,11 +4922,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T461</td>
 			<td>Symmetric BETWEEN predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4144,6 +4946,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4154,11 +4958,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T501</td>
 			<td>Enhanced EXISTS predicate</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4174,11 +4982,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T551</td>
 			<td>Optional keywords for default syntax</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4194,11 +5006,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T571</td>
 			<td>Array-returning external SQL-invoked functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4214,6 +5030,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4224,11 +5042,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T591</td>
 			<td>UNIQUE constraints of possibly null columns</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4244,6 +5066,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4253,8 +5077,10 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>In v3.0, window frames are not supported</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T612</td>
@@ -4264,11 +5090,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>PERCENT_RANK and CUME_DIST are supported; WITHIN GROUP functions and frame exclusion are not</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T613</td>
 			<td>Sampling</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4281,14 +5111,18 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>Enhanced numeric functions</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&minus;</td>
-			<td>&nbsp;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>WIDTH_BUCKET is not supported; the statistical aggregate functions are supported since v3.0</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T641</td>
 			<td>Multiple column assignment</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
@@ -4304,11 +5138,15 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
 			<td>T652</td>
 			<td>SQL-dynamic statements in SQL routines</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
@@ -4324,6 +5162,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 		<tr class="Table_Subtitle">
@@ -4333,6 +5173,8 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>&minus;</td>
 			<td>&minus;</td>
 			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
 			<td>+</td>
 			<td>&nbsp;</td>
 		</tr>
@@ -4344,6 +5186,2728 @@ The document is subject to periodic updates, so please feed back if you disagree
 			<td>+</td>
 			<td>+</td>
 			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+	</tbody>
+</table>
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Features added from SQL:2008 to SQL:2023</span></strong><br />
+This table lists the features of ISO/IEC 9075-2:2023 that the SQL:2003 tables above do not have: the features added in SQL:2008, SQL:2011, SQL:2016 and SQL:2023, and those that got a new identifier. Features of SQL/MED and SQL/XML are not listed. A few of them are mandatory in SQL:2023; the table does not mark which.<br />
+&nbsp;
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="70">Feature ID</td>
+			<td width="300">Feature Name</td>
+			<td>v1.5</td>
+			<td>v2.0</td>
+			<td>v2.1</td>
+			<td>v2.5</td>
+			<td>v3.0</td>
+			<td>v4.0</td>
+			<td>v5.0</td>
+			<td>Comments</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B030</td>
+			<td>Enhanced dynamic SQL</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B035</td>
+			<td>Non-extended descriptor names</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B036</td>
+			<td>Describe input statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B200</td>
+			<td>Polymorphic table functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B201</td>
+			<td>More than one PTF generic table parameter</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B202</td>
+			<td>PTF copartitioning</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B203</td>
+			<td>More than one copartition specification</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B204</td>
+			<td>PRUNE WHEN EMPTY</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B205</td>
+			<td>Pass-through columns</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B206</td>
+			<td>PTF descriptor parameters</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B207</td>
+			<td>Cross products of partitionings</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B208</td>
+			<td>PTF component procedure interface</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B209</td>
+			<td>PTF extended names</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B211</td>
+			<td>Module language Ada: VARCHAR and NUMERIC support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>B221</td>
+			<td>Routine language Ada: VARCHAR and NUMERIC support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F021</td>
+			<td>Basic information schema</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>F021-01</td>
+			<td>COLUMNS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>F021-02</td>
+			<td>TABLES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>F021-03</td>
+			<td>VIEWS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>F021-04</td>
+			<td>TABLE_CONSTRAINTS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>F021-05</td>
+			<td>REFERENTIAL_CONSTRAINTS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>F021-06</td>
+			<td>CHECK_CONSTRAINTS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>F031-16</td>
+			<td>DROP VIEW statement: RESTRICT clause</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>RESTRICT keyword is not supported, but the default behaviour conforms</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F035</td>
+			<td>REVOKE with CASCADE</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F036</td>
+			<td>REVOKE statement performed by non-owner</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F037</td>
+			<td>REVOKE statement: GRANT OPTION FOR clause</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F038</td>
+			<td>REVOKE of a WITH GRANT OPTION privilege</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F054</td>
+			<td>TIMESTAMP in DATE type precedence list</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F112</td>
+			<td>Isolation level READ UNCOMMITTED</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Accepted; runs as READ COMMITTED</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F113</td>
+			<td>Isolation level READ COMMITTED</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F114</td>
+			<td>Isolation level REPEATABLE READ</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Available as SNAPSHOT</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F120</td>
+			<td>Get diagnostics statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F122</td>
+			<td>Enhanced diagnostics management</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F123</td>
+			<td>All diagnostics</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F124</td>
+			<td>SET TRANSACTION statement: DIAGNOSTICS SIZE clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F200</td>
+			<td>TRUNCATE TABLE statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F202</td>
+			<td>TRUNCATE TABLE: identity column restart option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F292</td>
+			<td>UNIQUE null treatment</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F303</td>
+			<td>INTERSECT DISTINCT table operator</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F305</td>
+			<td>INTERSECT ALL table operator</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F313</td>
+			<td>Enhanced MERGE statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F314</td>
+			<td>MERGE statement with DELETE branch</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F382</td>
+			<td>Alter column data type</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Available as ALTER COLUMN ... TYPE instead</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F383</td>
+			<td>Set column not null clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F384</td>
+			<td>Drop identity property clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F385</td>
+			<td>Drop column generation expression clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F386</td>
+			<td>Set identity column generation clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F387</td>
+			<td>ALTER TABLE statement: ALTER COLUMN clause</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F388</td>
+			<td>ALTER TABLE statement: ADD/DROP CONSTRAINT clause</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F394</td>
+			<td>Optional normal form specification</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F403</td>
+			<td>Partitioned join tables</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F404</td>
+			<td>Range variable for common column names</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F405</td>
+			<td>NATURAL JOIN</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F406</td>
+			<td>FULL OUTER JOIN</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F407</td>
+			<td>CROSS JOIN</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F432</td>
+			<td>FETCH with explicit NEXT</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F433</td>
+			<td>FETCH FIRST</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F434</td>
+			<td>FETCH LAST</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F435</td>
+			<td>FETCH PRIOR</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F436</td>
+			<td>FETCH ABSOLUTE</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F437</td>
+			<td>FETCH RELATIVE</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F438</td>
+			<td>Scrollable cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>In PSQL only</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F492</td>
+			<td>Optional table constraint enforcement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F501</td>
+			<td>Features and conformance views</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>F501-01</td>
+			<td>SQL_FEATURES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>F501-02</td>
+			<td>SQL_SIZING view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F673</td>
+			<td>Reads SQL-data routine invocations in CHECK constraints</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F690</td>
+			<td>Collation support</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Prior to Firebird 2.5, CREATE/DROP COLLATION was not supported</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F762</td>
+			<td>CURRENT_CATALOG</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F763</td>
+			<td>CURRENT_SCHEMA</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F832</td>
+			<td>Updatable scrollable cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F833</td>
+			<td>Updatable ordered cursors</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F841</td>
+			<td>LIKE_REGEX predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F842</td>
+			<td>OCCURRENCES_REGEX function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F843</td>
+			<td>POSITION_REGEX function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F844</td>
+			<td>SUBSTRING_REGEX function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F845</td>
+			<td>TRANSLATE_REGEX function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F846</td>
+			<td>Octet support in regular expression operators</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F847</td>
+			<td>Non-constant regular expressions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F850</td>
+			<td>Top-level ORDER BY in query expression</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F851</td>
+			<td>ORDER BY in subqueries</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F852</td>
+			<td>Top-level ORDER BY in views</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F855</td>
+			<td>Nested ORDER BY in query expression</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F856</td>
+			<td>Nested FETCH FIRST in query expression</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F857</td>
+			<td>Top-level FETCH FIRST in query expression</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F858</td>
+			<td>FETCH FIRST in subqueries</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F859</td>
+			<td>Top-level FETCH FIRST in views</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F860</td>
+			<td>Dynamic FETCH FIRST row count</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F861</td>
+			<td>Top-level OFFSET in query expression</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F862</td>
+			<td>OFFSET in subqueries</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F863</td>
+			<td>Nested OFFSET in query expression</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F864</td>
+			<td>Top-level OFFSET in views</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F865</td>
+			<td>Dynamic offset row count in OFFSET</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F866</td>
+			<td>FETCH FIRST clause: PERCENT option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F867</td>
+			<td>FETCH FIRST clause: WITH TIES option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F868</td>
+			<td>ORDER BY in grouped table</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>F869</td>
+			<td>SQL implementation info population</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>R010</td>
+			<td>Row pattern recognition: FROM clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>R020</td>
+			<td>Row pattern recognition: WINDOW clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>R030</td>
+			<td>Row pattern recognition: full aggregate support</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>S011-01</td>
+			<td>USER_DEFINED_TYPES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S090</td>
+			<td>Minimal array support</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Implementation is non-standard and limited to DSQL only</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S093</td>
+			<td>Arrays of distinct types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S098</td>
+			<td>ARRAY_AGG</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S099</td>
+			<td>Array expressions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S203</td>
+			<td>Array parameters</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S204</td>
+			<td>Array as result type of functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S301</td>
+			<td>Enhanced UNNEST</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S401</td>
+			<td>Distinct types based on array types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S402</td>
+			<td>Distinct types based on multiset types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S403</td>
+			<td>ARRAY_MAX_CARDINALITY</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>S404</td>
+			<td>TRIM_ARRAY</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T021</td>
+			<td>BINARY and VARBINARY data types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T022</td>
+			<td>Advanced support for BINARY and VARBINARY data types</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T023</td>
+			<td>Compound binary literals</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T024</td>
+			<td>Spaces in binary literals</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T039</td>
+			<td>CLOB locator: non-holdable</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T040</td>
+			<td>Concatenation of CLOBs</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>As concatenation of BLOB SUB_TYPE TEXT values</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T043</td>
+			<td>Multiplier T</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T044</td>
+			<td>Multiplier P</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T045</td>
+			<td>BLOB data type</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T046</td>
+			<td>CLOB data type</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Available as BLOB SUB_TYPE TEXT</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T047</td>
+			<td>POSITION, OCTET_LENGTH, TRIM, and SUBSTRING for BLOBs</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T048</td>
+			<td>Concatenation of BLOBs</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T049</td>
+			<td>BLOB locator: non-holdable</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T050</td>
+			<td>POSITION, CHAR_LENGTH, OCTET_LENGTH, LOWER, TRIM, UPPER, and SUBSTRING for CLOBs</td>
+			<td>*</td>
+			<td>*</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>Partially supported</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T054</td>
+			<td>GREATEST and LEAST</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>Available as MAXVALUE and MINVALUE instead</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T055</td>
+			<td>String padding functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T056</td>
+			<td>Multi-character TRIM functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T062</td>
+			<td>Character length units</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T076</td>
+			<td>DECFLOAT data type</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T081</td>
+			<td>Optional string types maximum length</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T101</td>
+			<td>Enhanced nullability determination</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T133</td>
+			<td>Enhanced cycle mark values</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T177</td>
+			<td>Sequence generator support: simple restart option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T178</td>
+			<td>Identity columns: simple restart option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T180</td>
+			<td>System-versioned tables</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T181</td>
+			<td>Application-time period tables</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T200</td>
+			<td>Trigger DDL</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T213</td>
+			<td>INSTEAD OF triggers</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T214</td>
+			<td>BEFORE triggers</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T215</td>
+			<td>AFTER triggers</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T216</td>
+			<td>Ability to require true search condition before trigger is invoked</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T217</td>
+			<td>TRIGGER privilege</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T218</td>
+			<td>Multiple triggers for the same event executed in the order created</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Execution order is specified by the developer</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T262</td>
+			<td>Multiple server transactions</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>?</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T285</td>
+			<td>Enhanced derived column names</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>T321-06</td>
+			<td>ROUTINES view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>T321-07</td>
+			<td>PARAMETERS view</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T341</td>
+			<td>Overloading of SQL-invoked functions and SQL-invoked procedures</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T472</td>
+			<td>DESCRIBE CURSOR</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T495</td>
+			<td>Combined data change and retrieval</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T502</td>
+			<td>Period predicates</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T521</td>
+			<td>Named arguments in CALL statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T522</td>
+			<td>Default values for IN parameters of SQL-invoked procedures</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T523</td>
+			<td>Default values for INOUT parameters of SQL-invoked procedures</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T524</td>
+			<td>Named arguments in routine invocations other than a CALL statement</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T525</td>
+			<td>Default values for parameters of SQL-invoked functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T614</td>
+			<td>NTILE function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T615</td>
+			<td>LEAD and LAG functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T616</td>
+			<td>Null treatment option for LEAD and LAG functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T617</td>
+			<td>FIRST_VALUE and LAST_VALUE functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T618</td>
+			<td>NTH_VALUE function</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>IGNORE NULLS is not supported</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T619</td>
+			<td>Nested window functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T620</td>
+			<td>WINDOW clause: GROUPS option</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T622</td>
+			<td>Trigonometric functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T623</td>
+			<td>General logarithm functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T624</td>
+			<td>Common logarithm functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T625</td>
+			<td>LISTAGG</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>Available as LIST instead</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T626</td>
+			<td>ANY_VALUE</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T627</td>
+			<td>Window framed COUNT DISTINCT</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T661</td>
+			<td>Non-decimal integer literals</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>*</td>
+			<td>Only hexadecimal literals (0x)</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T662</td>
+			<td>Underscores in numeric literals</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T670</td>
+			<td>Schema and data statement mixing</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>+</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T801</td>
+			<td>JSON data type</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T802</td>
+			<td>Enhanced JSON data type</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T803</td>
+			<td>String-based JSON</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T811</td>
+			<td>Basic SQL/JSON constructor functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T812</td>
+			<td>SQL/JSON: JSON_OBJECTAGG</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T813</td>
+			<td>SQL/JSON: JSON_ARRAYAGG with ORDER BY</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T814</td>
+			<td>Colon in JSON_OBJECT or JSON_OBJECTAGG</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T821</td>
+			<td>Basic SQL/JSON query operators</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T822</td>
+			<td>SQL/JSON: IS JSON WITH UNIQUE KEYS predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T823</td>
+			<td>SQL/JSON: PASSING clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T824</td>
+			<td>JSON_TABLE: specific PLAN clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T825</td>
+			<td>SQL/JSON: ON EMPTY and ON ERROR clauses</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T826</td>
+			<td>General value expression in ON ERROR or ON EMPTY clauses</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T827</td>
+			<td>JSON_TABLE: sibling NESTED COLUMNS clauses</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T828</td>
+			<td>JSON_QUERY</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T829</td>
+			<td>JSON_QUERY: array wrapper options</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T830</td>
+			<td>Enforcing unique keys in SQL/JSON constructor functions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T831</td>
+			<td>SQL/JSON path language: strict mode</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T832</td>
+			<td>SQL/JSON path language: item method</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T833</td>
+			<td>SQL/JSON path language: multiple subscripts</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T834</td>
+			<td>SQL/JSON path language: wildcard member accessor</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T835</td>
+			<td>SQL/JSON path language: filter expressions</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T836</td>
+			<td>SQL/JSON path language: starts with predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T837</td>
+			<td>SQL/JSON path language: regex_like predicate</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T838</td>
+			<td>JSON_TABLE: PLAN DEFAULT clause</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T839</td>
+			<td>Formatted cast of datetimes to/from character strings</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T840</td>
+			<td>Hex integer literals in SQL/JSON path language</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T851</td>
+			<td>SQL/JSON: optional keywords for default syntax</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T860</td>
+			<td>SQL/JSON simplified accessor: column reference only</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T861</td>
+			<td>SQL/JSON simplified accessor: case-sensitive JSON member accessor</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T862</td>
+			<td>SQL/JSON simplified accessor: wildcard member accessor</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T863</td>
+			<td>SQL/JSON simplified accessor: single-quoted string literal as member accessor</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T864</td>
+			<td>SQL/JSON simplified accessor</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T865</td>
+			<td>SQL/JSON item method: bigint()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T866</td>
+			<td>SQL/JSON item method: boolean()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T867</td>
+			<td>SQL/JSON item method: date()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T868</td>
+			<td>SQL/JSON item method: decimal()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T869</td>
+			<td>SQL/JSON item method: decimal() with precision and scale</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T870</td>
+			<td>SQL/JSON item method: integer()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T871</td>
+			<td>SQL/JSON item method: number()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T872</td>
+			<td>SQL/JSON item method: string()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T873</td>
+			<td>SQL/JSON item method: time()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T874</td>
+			<td>SQL/JSON item method: time_tz()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T875</td>
+			<td>SQL/JSON item method: time precision</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T876</td>
+			<td>SQL/JSON item method: timestamp()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T877</td>
+			<td>SQL/JSON item method: timestamp_tz()</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T878</td>
+			<td>SQL/JSON item method: timestamp precision</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T879</td>
+			<td>JSON in equality operations</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T880</td>
+			<td>JSON in grouping operations</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T881</td>
+			<td>JSON in ordering operations</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&nbsp;</td>
+		</tr>
+		<tr class="Table_Subtitle">
+			<td>T882</td>
+			<td>JSON in multiset element grouping operations</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
+			<td>&minus;</td>
 			<td>&nbsp;</td>
 		</tr>
 	</tbody>

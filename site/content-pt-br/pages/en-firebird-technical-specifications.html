@@ -1,0 +1,621 @@
+---
+title: "Firebird: Especificações técnicas do Firebird"
+html_title: "Firebird: Especificações técnicas do Firebird"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Especificações técnicas do Firebird"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt-br/firebird-technical-specifications"
+source_format: new
+url: "/pt-br/firebird-technical-specifications"
+translation_of: "pages/en-firebird-technical-specifications.html"
+source_sha256: "da3e6fb712f488fd34961ad3504c3ebf9eb6a400553c20fd3d70e90197de88c0"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-rdbms/">Firebird RDBMS</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/reference-manuals/">Todos os manuais de referência</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Especificações técnicas do Firebird</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-9">
+                <div class="post-layout-top-content post-layout-top-content-3">
+                    <p>Atualizado em 27 de junho de 2023.<br />
+<br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Limites do banco de dados</span></strong><br />
+&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="250">Item</td>
+			<td>Válido para o Firebird 4.0</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Tamanho máximo do banco de dados</td>
+			<td>128 TB (2<sup>32</sup> x <em>tamanho da página</em>)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Número máximo de tabelas</td>
+			<td>32,768</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Tamanho máximo de uma tabela</td>
+			<td>~18 TB</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Tamanho máximo do arquivo de tabela externa</td>
+			<td>Unlimited</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Número máximo de linhas por tabela</td>
+			<td>&lt; 2<sup>40</sup></td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Tamanho máximo da linha</td>
+			<td>64 KB</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Tamanho máximo da página do banco de dados</td>
+			<td>32 KB</td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="2">NOTA: O tamanho da página (PAGE_SIZE) pode ser 4096, 8192, 16384 ou 32768.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Número máximo de colunas por tabela</td>
+			<td>Depende dos tipos de dados usados. (Exemplo: 16.384 valores INTEGER (4 bytes) por linha.)</td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="2">NOTA: Um ID de 8 bytes é armazenado para cada referência a BLOB ou ARRAY; o tamanho dos dados de BLOB ou ARRAY não é contado no tamanho da linha.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Número máximo de índices por tabela</td>
+			<td>Algumas centenas. Depende do tamanho da página do banco de dados e dos tipos de índice (de segmento único ou compostos).</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Tamanho máximo (largura total) da chave de índice</td>
+			<td>~8 KB (1/4 do <em>tamanho da página</em>)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Número máximo de índices por banco de dados</td>
+			<td>Unlimited</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Id máximo de transação</td>
+			<td>48-bit (~2.8 * 10<sup>14</sup>)</td>
+		</tr>
+		<tr class="Table_Note">
+			<td colspan="2">NOTA: Quando o id máximo de transação é alcançado, o banco de dados deve ser marcado como somente leitura e um <em>gbak</em> backup e restore é necessário.</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><br />
+<strong><span style="color: rgb(6, 134, 173); font-size: 16px;">Especificidades dos tipos de dados</span></strong><br />
+&nbsp;</p>
+
+<table border="0" cellpadding="0" cellspacing="0" class="Table" width="100%">
+	<tbody>
+		<tr class="Table_Header">
+			<td width="100">Nome</td>
+			<td width="70">Tamanho</td>
+			<td width="150">Faixa/Precisão</td>
+			<td>Descrição</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Varchar(n)</td>
+			<td>1 a 32765 bytes</td>
+			<td>n caracteres</td>
+			<td>String de caracteres ou de texto de comprimento variável. Obs.: conjuntos de caracteres multibyte reduzem proporcionalmente o número de caracteres possíveis.</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Char(n)</td>
+			<td>1 a 32767 bytes</td>
+			<td>n caracteres</td>
+			<td>String de caracteres ou de texto de comprimento fixo, preenchida com espaços. Obs.: conjuntos de caracteres multibyte reduzem proporcionalmente o número de caracteres possíveis.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Boolean</td>
+			<td>8 bits</td>
+			<td>--</td>
+			<td>Boolean</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>SmallInt</td>
+			<td>16 bits</td>
+			<td>-2<sup>15</sup> to 2<sup>15</sup>-1</td>
+			<td>Short com sinal (word)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Integer</td>
+			<td>32 bits</td>
+			<td>-2<sup>31</sup> to 2<sup>31</sup>-1</td>
+			<td>Long com sinal (longword)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>BigInt</td>
+			<td>64 bits</td>
+			<td>-2<sup>63</sup> to 2<sup>63</sup>-1</td>
+			<td>Long long com sinal (quadword)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Int128</td>
+			<td>128 bits</td>
+			<td>-2<sup>127</sup> to 2<sup>127</sup>-1</td>
+			<td>Int128</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Float (Real)</td>
+			<td>32 bits</td>
+			<td>3.4 x 10<sup>-38</sup> a 3.4 x 10<sup>38</sup></td>
+			<td>Preciso com 7 dígitos decimais</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Double Precision</td>
+			<td>64 bits</td>
+			<td>1.7 x 10<sup>-308</sup> a 1.7 x 10<sup>308</sup></td>
+			<td>Preciso com 15 dígitos decimais</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Timestamp</td>
+			<td>&nbsp;64 bits<br />
+			(2 X 32 bits)</td>
+			<td>1 Jan 1 d.C. a 31 Dez 9999 d.C.</td>
+			<td>Inclui hora e data como duas estruturas de 32 bits</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Timestamp With Time Zone</td>
+			<td>96 bits</td>
+			<td>1 Jan 1 d.C. a 31 Dez 9999 d.C. com deslocamento em minutos</td>
+			<td>Inclui hora e data como duas estruturas de 32 bits, e deslocamento ou id de fuso horário como estrutura de 16 bits (e preenchimento de 16 bits)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Date</td>
+			<td>32 bits</td>
+			<td>1 Jan 1 d.C. a 31 Dez 9999 d.C.</td>
+			<td>Apenas data. A parte de hora não é armazenada.</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Time</td>
+			<td>32 bits</td>
+			<td>0:00 a 23:59.9999</td>
+			<td>Número de frações (100 microssegundos) desde a meia-noite</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Time With Time Zone</td>
+			<td>64 bits</td>
+			<td>0:00 a 23:59.9999 com deslocamento em minutos</td>
+			<td>Número de frações (100 microssegundos) desde a meia-noite, e deslocamento ou id de fuso horário como estrutura de 16 bits (e preenchimento de 16 bits)</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>BLOB</td>
+			<td>Variable</td>
+			<td>--</td>
+			<td>Armazena dados de tamanho variável e indeterminado; alguma funcionalidade não está disponível para blobs de 4GB ou maiores; o tamanho máximo depende do tamanho da página (menos de 4GB para tamanho de página 4096, mais de 128GB para tamanho de página 16384)</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Numeric (<em>precisão, escala</em>)</td>
+			<td>Variable<br />
+			(16, 32, 64 ou 128 bits)</td>
+			<td>especifica exatamente precision dígitos de precisão (máx. 38)</td>
+			<td>Exemplo: Numeric(10,3) armazena números com precisão no seguinte formato: ppppppp.sss</td>
+		</tr>
+		<tr class="Table_Row_White">
+			<td>Decimal (<em>precisão, escala</em>)</td>
+			<td>Variable<br />
+			(16, 32, 64 ou 128 bits)</td>
+			<td>especifica pelo menos precision dígitos de precisão (máx. 38)</td>
+			<td>Exemplo: Decimal(10,3) armazena números com precisão no seguinte formato: ppppppp.sss</td>
+		</tr>
+		<tr class="Table_Row_Grey">
+			<td>Decfloat (<em>precision</em>)</td>
+			<td>64 bits ou 128 bits</td>
+			<td>precisão 16: 1 x 10<sup>-398</sup> a 9.9..9 x 10<sup>384</sup><br />
+			precisão 34: 1 x 10<sup>-6176</sup> a 9.9..9 x 10<sup>6144</sup></td>
+			<td>Número de ponto flutuante decimal</td>
+		</tr>
+	</tbody>
+</table>
+
+                </div>
+            </div>
+            <div class="col-lg-3 mt-20">
+                <div class="all-post-sidebar">
+                  	<div class="most-share-post">
+  <div class="section-title">
+    <h5 class="title">Produtos em destaque</h5>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item" style="padding-left: 0;">
+      <h6 class="title"><a href="/en/featured-products/book-secrets-of-firebird-sql-optimizer/">Livro: Segredos do Otimizador SQL do Firebird</a></h6>
+      <p><a href="/en/featured-products/book-secrets-of-firebird-sql-optimizer/"><img src="/img/pages/2025/12/15/book-secrets-of-firebird-sql-optimizer/book-secrets-of-firebird-sql-optimizer.png" alt="Livro: Segredos do Otimizador SQL do Firebird"></a></p>
+      <p></p>
+    </div>
+      <div class="most-share-post-item" style="padding-left: 0;">
+      <h6 class="title"><a href="/en/featured-products/book-detailed-new-features-of-firebird-5-2nd-edition/">Livro: Recursos detalhados do Firebird 5, 2ª edição</a></h6>
+      <p><a href="/en/featured-products/book-detailed-new-features-of-firebird-5-2nd-edition/"><img src="/img/pages/2025/9/18/book-detailed-new-features-of-firebird-5-2nd-edition/book-detailed-new-features-of-firebird-5-2nd-edition.png" alt="Livro: Recursos detalhados do Firebird 5, 2ª edição"></a></p>
+      <p>A segunda edição do livro indispensável para desenvolvedores de bancos de dados Firebird SQL que desejam usar todo o potencial do Firebird 5.</p>
+    </div>
+  
+</div>
+
+<div class="bgMenuLeft">
+
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Documentação</h3>
+  </div>
+</div>
+
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-rdbms/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird RDBMS</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/release-notes/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Notas de versão</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/reference-manuals/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Todos os manuais de referência</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/white-papers-presentations/" class="menulvl_3"><i class="fa fa-arrow-right"></i> White papers e apresentações</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/books/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Livros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/drivers-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação de drivers</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/third-party-docs-and-articles/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação e artigos de terceiros</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/external-documentation/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Documentação externa</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/licensing/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Licenciamento</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/features/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Recursos</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/sql-conformance/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Conformidade com o padrão SQL</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/historical-reference/" class="menulvl_3"><i class="fa fa-arrow-right"></i> Referência histórica</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-butler-doc/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird Butler</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-brand-faq/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Política de marca</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+    
+ 
+ 
+  
+   <div class="menu-tree  bgLVL_3">
+      <a href="/en/firebird-brand-faq/" class="menulvl_3"><i class="fa fa-arrow-right"></i> FAQ da marca Firebird</a>
+      
+   </div>  
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/logos/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Logos</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+  
+  
+    <div class="menu-tree  bgLVL_2">   
+      <a href="/en/firebird-and-other-databases/" class="menulvl_2"><i class="fa fa-arrow-right"></i> Firebird e outros bancos de dados</a>
+      
+    </div>  
+    
+ 
+ 
+    
+ 
+ 
+    
+
+
+
+</div> 
+<div class="most-share-post">
+  <div class="section-title">
+    <h3 class="title">Populares</h3>
+  </div>
+</div>
+<div class="most-share-post-items">
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/shop-products/">Loja</a></h3>
+      
+      <div class="count">
+        <span>1</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/reference-manuals/">Todos os manuais de referência</a></h3>
+      
+      <div class="count">
+        <span>2</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/firebird-5-0-4/">Firebird 5.0.4</a></h3>
+      
+      <div class="count">
+        <span>3</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/emberwings-magazine/">Revista EmberWings</a></h3>
+      
+      <div class="count">
+        <span>4</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/roadmap/">Roadmap do Firebird</a></h3>
+      
+      <div class="count">
+        <span>5</span>
+      </div>
+    </div>
+      <div class="most-share-post-item">
+      <h3 class="title"><a href="/en/donate/">Apoie o Firebird</a></h3>
+      
+      <div class="count">
+        <span>6</span>
+      </div>
+    </div>
+  
+</div>
+<div class="banners-wrapper mt-45">
+  <div id="banners_PRIGHT">
+  </div>
+</div>
+<script type="text/javascript">
+  $(document).ready(function(){ GetBanners ('PRIGHT',0) });
+</script>
+                  
+                  
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

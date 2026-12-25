@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- /* nginx: error_page 404 /404.html (deploy/nginx/fb-site.conf). Status stays 404; head.html adds noindex. */ -}}
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="about-author-content">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/">Home</a></li>
+                            <li class="breadcrumb-item active">Page not found</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <h1 class="site-search-title">Page not found</h1>
+                <p>The page you are looking for does not exist. It may have moved, or the address may be wrong.</p>
+                <form action="/en/search/" method="get" role="search" class="site-search-box">
+                    <label for="q404" class="sr-only">Site search</label>
+                    <input id="q404" type="search" name="q" placeholder="Search firebirdsql.org">
+                </form>
+                <h2 class="mt-40 mb-15" style="font-size:1.4rem;">Popular pages</h2>
+                <ul class="list-unstyled" style="line-height:2;">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/en/server-packages/">Downloads</a></li>
+                    <li><a href="/en/firebird-rdbms/">Documentation</a></li>
+                    <li><a href="/en/reference-manuals/">Reference manuals</a></li>
+                    <li><a href="/en/news/">News</a></li>
+                    <li><a href="/en/support/">Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+// Put the words of the missing URL into the search box: /en/firebird-5-0-x -> "firebird 5 0 x".
+(function () {
+    var q = document.getElementById("q404");
+    var words = decodeURIComponent(location.pathname).replace(/\.[a-z0-9]+$/i, "")
+        .split(/[\/\-_.]+/).filter(function (w) { return w && w !== "en"; });
+    if (q && words.length) q.value = words.slice(-6).join(" ");
+})();
+</script>
+{{ end }}

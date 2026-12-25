@@ -4,6 +4,11 @@
 head.html / header.html / footer.html are cut from the original HTML, so the
 static site uses exactly the same markup, CSS and JS as the CMS.
 Usage: python converter/make_layouts.py [raw/pages/en/firebird-5-0/index.html] [site]
+
+WARNING: the layouts are language-aware now (English + Portuguese, docs/pt-br-translation.md):
+strings come from site/i18n, the menus from site/hugo.toml, the language selector from the
+page translations. This script overwrites six layout files with the one-language CMS markup
+and drops all of that. Do not run it.
 """
 import os
 import re

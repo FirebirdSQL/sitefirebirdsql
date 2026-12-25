@@ -37,6 +37,21 @@ Only pages that came from the CMS (`site/content/pages/`) are different:
 
 In the examples below, "edit the CMS page `<file>.html`" means the file from this table.
 
+## Translations (Portuguese)
+
+A page that exists in `site/content-pt-br/` with the same file name is its Portuguese
+version. If you change an English page, refresh and re-check the translation:
+
+```
+python tools/pt_br/prepare.py --refresh site/content-pt-br/<same file name>
+python tools/pt_br/check.py <same file name>
+```
+
+`check.py` reports `source: the English page changed` until the running text of the
+translation is updated. The rules, the glossary and the full tool reference are in
+[docs/pt-br-translation.md](pt-br-translation.md). Most pages are not translated (by scope);
+nothing needs to be done for them.
+
 A standalone HTML article (own `<html>`, `<style>`, no site menu) gets the site header, menu and footer this way.
 The URL stays the same:
 
@@ -48,12 +63,12 @@ Add `/articles/<name>.html` to `deploy/assets-exclude.txt`, so the sync does not
 Example: `/file/articles/firebird-qa-en.html`.
 
 An EmberWings PDF gets an HTML copy next to it (same name, `.html`), with a left menu of articles.
-Pictures go to `site/static/file/emberwings/<name>/`. Needs `pip install pymupdf`.
+Pictures go to `site/static/file/emberwings/<name>/`. uv installs PyMuPDF automatically.
 The contents page, the pages shown as one picture (cover, contents, adverts) and the title
 are found automatically; `--toc`, `--full` and `--title` change them.
 
 ```
-python tools/pdf_magazine.py EmberWings-2026-03.pdf
+uv run tools/pdf_magazine.py EmberWings-2026-03.pdf
 ```
 
 Large files (zip, pdf, images for `/file/...` and `/img/...`) are not in git.

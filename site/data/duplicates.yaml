@@ -1,0 +1,16 @@
+# Pages with the same text at two or more URLs (Search Console: "Crawled - currently not indexed").
+# duplicate URL: main URL. The duplicate keeps working, but its canonical tag points to the main URL,
+# and sitemap.xml lists only the main URL. Main = the URL with more internal links.
+# Not here on purpose: alias pages that follow the latest version (/en/firebird-3-0/, /en/roadmap/).
+"/en/shop-products/": "/en/shop/"
+"/en/drivers/": "/en/devel-jdbc-driver/"
+"/en/case-studies-catalog/": "/en/case-studies/"
+"/en/ibsurgeon/": "/en/ibsurgeon-firebirdsql/"
+"/secrets-of-firebird-query-performance/": "/en/featured-products/book-secrets-of-firebird-sql-optimizer/"
+"/en/downloads/": "/en/server-packages/"
+"/en/community-mailing-lists/": "/en/mailing-lists/"
+"/en/community-support/": "/en/mailing-lists/"
+"/en/branding-policy/": "/en/firebird-brand-faq/"
+"/en/devel-lab/": "/en/team-members/"
+"/en/featured-products/book-detailed-new-features-of-firebird-5-2nd-edition/": "/detailed-features-of-firebird-5-2nd-edition/"
+"/en/firebird-2-5-3-upd1/": "/en/firebird-2-5-3/"

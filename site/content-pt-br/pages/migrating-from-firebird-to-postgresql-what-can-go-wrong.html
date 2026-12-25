@@ -1,0 +1,1542 @@
+---
+title: "Firebird: Migrando do Firebird para o PostgreSQL. O que pode dar errado?"
+html_title: "Firebird: Migrando do Firebird para o PostgreSQL. O que pode dar errado?"
+description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+keywords: ""
+og_title: "Firebird: O verdadeiro banco de dados de código aberto para Windows, Linux, Mac OS X e mais"
+og_description: "Firebird SQL: O verdadeiro banco de dados relacional de código aberto"
+og_image: "//firebirdsql.org/img/site/fb.jpg"
+og_site_name: "Migrando do Firebird para o PostgreSQL. O que pode dar errado?"
+menu_active: "/pt-br/firebird-rdbms/"
+source_url: "/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong/"
+source_format: new
+url: "/pt/migrating-from-firebird-to-postgresql-what-can-go-wrong/"
+translation_of: "pages/migrating-from-firebird-to-postgresql-what-can-go-wrong.html"
+source_sha256: "19b98db1d2998f1a91300ff198936615dabc29768e44063ef8df989789defd2e"
+---
+
+
+
+
+
+    <script>
+    $(document).ready(function() {
+        $("#languageSelect").on('change',function(){
+            window.location.href = $(this).val();
+        });
+    });
+</script>
+
+
+
+<section class="post-layout-1-area post-layout-3-area pb-80">
+    <div class="container custom-container">
+        <div class="row">
+            <div class="col-lg-12">
+    <div class="about-author-content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/en/start/">Início</a></li>
+
+                                                                                        <li class="breadcrumb-item"><a href="/en/documentation/">Documentação</a></li>
+                                                                                                                                    <li class="breadcrumb-item"><a href="/en/firebird-and-other-databases/">Firebird e outros bancos de dados</a></li>
+                                                                                                                                    <li class="breadcrumb-item active">Migrando do Firebird para o PostgreSQL. O que pode dar errado?</li>
+                                                            
+            </ol>
+        </nav>
+    </div>
+</div>
+            <div class="col-lg-12">
+                <div class="post-layout-top-content post-layout-top-content-3">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+.mg { --accent: #93223a; --ink: #1d1a19; --muted: #6b6560; --line: #e6e3db; --soft: #faf8f4;
+  display: flex; gap: 40px; align-items: flex-start; max-width: 1160px; margin: 8px auto 0;
+  font-family: Lato, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+
+/* side menu */
+.mg-nav { flex: 0 0 280px; position: sticky; top: 16px; max-height: calc(100vh - 32px);
+  overflow-y: auto; font-size: 14.5px; line-height: 1.35; border-right: 1px solid var(--line);
+  padding: 4px 14px 16px 0; scrollbar-width: thin; }
+.mg-nav .mg-kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin: 0 0 4px; }
+.mg-nav .mg-ntitle { font-family: Bitter, Georgia, serif; font-size: 19px; font-weight: 600;
+  line-height: 1.25; margin: 0 0 12px; color: var(--ink); }
+.mg-progress { height: 3px; background: var(--line); border-radius: 2px; margin: 0 0 12px; overflow: hidden; }
+.mg-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.mg-nav summary { display: none; }
+.mg-nav ul { list-style: none; margin: 0; padding: 0; }
+.mg-nav li { margin: 0; }
+.mg-nav a { display: flex; gap: 8px; color: var(--ink); text-decoration: none; padding: 5px 8px;
+  border-radius: 5px; border-left: 3px solid transparent; }
+.mg-nav a:hover { background: #f3efe6; color: var(--ink); }
+.mg-nav a .n { flex: 0 0 auto; min-width: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mg-nav .sub { display: none; padding-left: 28px; font-size: 13.5px; }
+.mg-nav li.open > .sub, .mg-nojs .mg-nav .sub { display: block; }
+.mg-nav a.active { background: #f6ecee; border-left-color: var(--accent); color: var(--accent); font-weight: 700; }
+.mg-nav a.active .n { color: var(--accent); }
+
+/* article */
+.mg-main { flex: 1 1 auto; min-width: 0; max-width: 780px; font-size: 17px; line-height: 1.7; }
+.mg-main #header, .mg-main #content { margin: 0; padding: 0; }
+.mg-main h1 { font-family: Bitter, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.15;
+  margin: 0 0 12px; color: var(--ink); letter-spacing: -.01em; }
+.mg-main .details { color: var(--muted); font-size: 15px; padding: 0 0 16px; margin: 0 0 20px;
+  border-bottom: 3px solid var(--accent); }
+.mg-main .details { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.mg-langs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.mg-main .mg-langs a, .mg-langs span { display: inline-block; padding: 2px 10px; border-radius: 14px;
+  border: 1px solid var(--line); line-height: 1.6; }
+.mg-main .mg-langs a { color: var(--ink); text-decoration: none; }
+.mg-main .mg-langs a:hover { border-color: var(--accent); color: var(--accent); }
+.mg-langs span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.mg-main .dedication { background: var(--soft); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 16px; margin: 0 0 28px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.mg-main .dedication p { margin: 0 0 4px; }
+.mg-main .dedication p:last-child { margin: 0; }
+.mg-main h2, .mg-main h3 { font-family: Bitter, Georgia, serif; font-weight: 600; color: var(--ink);
+  scroll-margin-top: 16px; }
+.mg-main h2 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; }
+.mg-main .sect1 { padding-top: 28px; margin-top: 40px; border-top: 1px solid var(--line); }
+.mg-main #preamble + .sect1 { margin-top: 0; border-top: 0; padding-top: 0; }
+.mg-main h2 .n { color: var(--accent); margin-right: 6px; }
+.mg-main h3 { font-size: 21px; margin: 28px 0 10px; }
+.mg-main p { margin: 0 0 16px; overflow-wrap: break-word; }
+.mg-main a.bare { overflow-wrap: anywhere; }
+.mg-main a { color: #1f5fa8; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.mg-main a:hover { color: var(--accent); }
+.mg-main strong { font-weight: 700; }
+.mg-main ul, .mg-main ol { margin: 0 0 16px 24px; padding: 0; }
+.mg-main li { margin: 0 0 6px; }
+.mg-main li p { margin: 0; }
+.mg-main .line-through { text-decoration: line-through; }
+.mg-main .mg-note p { background: #fdf6e7; border-left: 4px solid #e0a526; border-radius: 0 6px 6px 0;
+  padding: 12px 16px; margin: 4px 0 20px; }
+.mg-main mark { background: linear-gradient(transparent 45%, #ffe08a 45%); color: inherit; font-weight: 700;
+  padding: 0 2px; }
+
+/* code */
+.mg-main code { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: .86em;
+  background: #f3efe6; color: #7a1f33; padding: .1em .35em; border-radius: 4px; }
+.mg-main .listingblock, .mg-main .literalblock { margin: 0 0 20px; }
+.mg-main .listingblock > .title, .mg-main .imageblock > .title, .mg-main .tableblock > caption {
+  font-size: 13.5px; font-weight: 700; color: var(--muted); margin: 0 0 6px; text-align: left; }
+.mg-main pre { margin: 0; background: #f7f7f5; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5;
+  white-space: pre; color: #24292f; }
+.mg-main pre code { background: none; color: inherit; padding: 0; font-size: inherit; border-radius: 0; }
+.mg-main .hljs-keyword { color: #cf222e; font-weight: 600; }
+.mg-main .hljs-built_in { color: #8250df; }
+.mg-main .hljs-number, .mg-main .hljs-literal { color: #0550ae; }
+.mg-main .hljs-string { color: #0a3069; }
+.mg-main .hljs-comment { color: #6e7781; font-style: italic; }
+
+/* tables */
+.mg-main table.tableblock { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 15px;
+  line-height: 1.5; table-layout: fixed; }
+.mg-main .tableblock th, .mg-main .tableblock td { border: 1px solid var(--line); padding: 10px 12px;
+  vertical-align: top; }
+.mg-main .tableblock thead th { background: #f4ede2; font-weight: 700; }
+.mg-main .tableblock .halign-center { text-align: center; }
+.mg-main .tableblock td p { margin: 0 0 8px; }
+.mg-main .tableblock td .listingblock { margin: 0 0 8px; }
+.mg-main .tableblock pre { font-size: 12.5px; padding: 10px 12px; }
+
+/* other blocks */
+.mg-main .imageblock { margin: 8px 0 24px; text-align: center; }
+.mg-main .imageblock img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.mg-main .quoteblock blockquote { margin: 0 0 20px; padding: 12px 18px; border-left: 4px solid var(--accent);
+  background: var(--soft); border-radius: 0 6px 6px 0; font-style: italic; color: #3d3836; }
+.mg-main .quoteblock blockquote p { margin: 0; }
+.mg-main .quoteblock .attribution { font-size: 14px; color: var(--muted); margin: -12px 0 20px 22px; }
+
+@media (max-width: 960px) {
+  .mg { flex-direction: column; align-items: stretch; gap: 16px; }
+  .mg-nav { position: static; flex: none; width: 100%; max-height: none; border-right: 0;
+    border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--soft); }
+  .mg-nav .mg-kicker, .mg-nav .mg-ntitle, .mg-progress { display: none; }
+  .mg-nav summary { display: list-item; cursor: pointer; font-weight: 700; }
+  .mg-nav details[open] summary { margin-bottom: 8px; }
+  .mg-nav .sub { display: block; }
+  .mg-main { max-width: none; }
+  .mg-table { overflow-x: auto; margin: 0 0 24px; }
+  .mg-table table.tableblock { min-width: 560px; margin: 0; }
+  .mg-main h1 { font-size: 30px; }
+  .mg-main h2 { font-size: 24px; }
+}
+</style>
+<div class="mg mg-nojs">
+<nav class="mg-nav" aria-label="Conte&uacute;do">
+<p class="mg-kicker">Artigo</p>
+<p class="mg-ntitle">Migrando do Firebird para o PostgreSQL. O que pode dar errado?</p>
+<div class="mg-progress"><span></span></div>
+<details open><summary>Conte&uacute;do</summary>
+<ul>
+<li><a href="#_prefácio"><span class="n"></span>Pref&aacute;cio</a></li>
+<li><a href="#_diferenças_na_implementação_mvcc"><span class="n">1</span>Diferen&ccedil;as na implementa&ccedil;&atilde;o MVCC</a><ul class="sub"><li><a href="#_teste_1"><span class="n">1.1</span>Teste 1</a></li><li><a href="#_teste_2"><span class="n">1.2</span>Teste 2</a></li></ul></li>
+<li><a href="#_suspend_e_return_next"><span class="n">2</span>SUSPEND e RETURN NEXT</a></li>
+<li><a href="#_usando_transações_autônomas"><span class="n">3</span>Usando Transa&ccedil;&otilde;es Aut&ocirc;nomas</a></li>
+<li><a href="#_funcionalidade_limitada_do_bloco_psql_anônimo_no_postgresql"><span class="n">4</span>Funcionalidade limitada do bloco PSQL an&ocirc;nimo no PostgreSQL</a></li>
+<li><a href="#_processos_e_threads"><span class="n">5</span>Processos e Threads</a></li>
+<li><a href="#_contador_de_transações"><span class="n">6</span>Contador de transa&ccedil;&otilde;es</a></li>
+<li><a href="#_trabalhando_com_sistemas_de_armazenamento"><span class="n">7</span>Trabalhando com sistemas de armazenamento</a></li>
+<li><a href="#_diferenças_de_backup"><span class="n">8</span>Diferen&ccedil;as de backup</a><ul class="sub"><li><a href="#_gbak_pg_dump"><span class="n">8.1</span>Gbak &amp; pg_dump</a></li><li><a href="#_nbackup_pg_basebackup"><span class="n">8.2</span>Nbackup &amp; pg_basebackup</a></li></ul></li>
+<li><a href="#_problemas_de_migração_de_código_envolvendo_tabelas_temporárias"><span class="n">9</span>Problemas de migra&ccedil;&atilde;o de c&oacute;digo envolvendo tabelas tempor&aacute;rias</a></li>
+<li><a href="#_comportamento_do_otimizador_de_consultas"><span class="n">10</span>Comportamento do otimizador de consultas</a></li>
+<li><a href="#_tamanhos_de_dados"><span class="n">11</span>Tamanhos de dados</a></li>
+<li><a href="#_consequências_de_transações_presas_vacuum_full_e_gfix_sweep"><span class="n">12</span>Consequ&ecirc;ncias de transa&ccedil;&otilde;es presas. VACUUM FULL e GFIX -sweep</a></li>
+<li><a href="#_uma_transação_por_conexão"><span class="n">13</span>Uma transa&ccedil;&atilde;o por conex&atilde;o</a></li>
+<li><a href="#_sem_implementação_de_packages"><span class="n">14</span>Sem implementa&ccedil;&atilde;o de packages</a></li>
+<li><a href="#_modificando_tabelas"><span class="n">15</span>Modificando tabelas</a></li>
+<li><a href="#_verificação_de_dependências_ao_compilar_procedimentos"><span class="n">16</span>Verifica&ccedil;&atilde;o de depend&ecirc;ncias ao compilar procedimentos</a></li>
+<li><a href="#_migração_de_código_sql"><span class="n">17</span>Migra&ccedil;&atilde;o de c&oacute;digo SQL</a></li>
+<li><a href="#_incompatibilidade_de_tipos"><span class="n">18</span>Incompatibilidade de tipos</a></li>
+<li><a href="#_diferentes_implementações_de_triggers"><span class="n">19</span>Diferentes implementa&ccedil;&otilde;es de triggers</a></li>
+<li><a href="#_ferramentas_de_banco_de_dados"><span class="n">20</span>Ferramentas de banco de dados</a></li>
+<li><a href="#_administração_mais_complexa"><span class="n">21</span>Administra&ccedil;&atilde;o mais complexa</a></li>
+<li><a href="#_o_hábito_é_uma_segunda_natureza"><span class="n">22</span>O h&aacute;bito &eacute; uma segunda natureza</a></li>
+<li><a href="#_conclusão"><span class="n">23</span>Conclus&atilde;o</a><ul class="sub"><li><a href="#_perguntas_chave_a_se_fazer_antes_da_migração"><span class="n">23.1</span>Perguntas-chave a se fazer antes da migra&ccedil;&atilde;o</a></li></ul></li>
+<li><a href="#_contatos"><span class="n">24</span>Contatos</a></li>
+</ul>
+</details>
+</nav>
+<article class="mg-main">
+<div id="header">
+<h1>Migrando do Firebird para o PostgreSQL. O que pode dar errado?</h1>
+
+<div class="details"><span class="author" id="author">por A. Shaposhnikov, 2025</span><span class="mg-langs"><a href="/migrating-from-firebird-to-postgresql-what-can-go-wrong/" hreflang="en" lang="en">English</a><a href="/migration-von-firebird-zu-postgresql-was-kann-schiefgehen/" hreflang="de" lang="de">Deutsch</a><span lang="pt">Portugu&ecirc;s</span></span></div>
+</div>
+
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="openblock dedication">
+<div class="content">
+<div class="paragraph">
+<p>(c) Alexandr Shaposhnikov, editado e ajustado por Alexey Kovyazin</p>
+</div>
+
+<div class="paragraph">
+<p>O material &eacute; protegido por lei de direitos autorais. A publica&ccedil;&atilde;o e tradu&ccedil;&atilde;o s&atilde;o permitidas com a condi&ccedil;&atilde;o de ter um backlink claramente vis&iacute;vel para a vers&atilde;o original e detalhes do autor original. Entre em contato com Alexey Kovyazin <a href="mailto:ak@firebirdsql.org">ak@firebirdsql.org</a> com qualquer d&uacute;vida.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="sect1">
+<h2 id="_prefácio">Pref&aacute;cio</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>N&atilde;o &eacute; segredo que, nos &uacute;ltimos anos, v&aacute;rias empresas decidiram com bastante frequ&ecirc;ncia migrar um sistema de informa&ccedil;&atilde;o em funcionamento do Firebird para o PostgreSQL.</p>
+</div>
+
+<div class="paragraph">
+<p>Uma situa&ccedil;&atilde;o t&iacute;pica se parece com isto:</p>
+</div>
+
+<div class="paragraph">
+<p>O projeto est&aacute; funcionando h&aacute; v&aacute;rios anos. O cliente acredita que os problemas do projeto (todo software tem alguns problemas) s&atilde;o causados pelo SGBD. <mark>Firebird &eacute; um SGBD &quot;ruim&quot;.</mark></p>
+</div>
+
+<div class="paragraph">
+<p>Em vez de:</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>contratar empresas externas como consultores</p>
+	</li>
+	<li>
+	<p>treinar e certificar seus pr&oacute;prios funcion&aacute;rios</p>
+	</li>
+	<li>
+	<p>melhorar seu n&iacute;vel profissional</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>&eacute; muito mais f&aacute;cil se convencer de que a causa raiz dos problemas &eacute; o Firebird, e decidir migrar para outro SGBD.</p>
+</div>
+
+<div class="paragraph">
+<p>Este problema n&atilde;o est&aacute; relacionado a um SGBD espec&iacute;fico e &eacute; puramente gerencial.</p>
+</div>
+
+<div class="paragraph mg-note">
+<p>N&atilde;o acredita em mim? A linha destacada (<mark>Firebird &eacute; um SGBD &quot;ruim&quot;.</mark>) &eacute; uma cita&ccedil;&atilde;o literal de uma das palestras dedicadas ao SGBD PostgreSQL, com uma mudan&ccedil;a - no original, PostgreSQL foi escrito em vez de Firebird.</p>
+</div>
+
+<div class="paragraph">
+<p>A situa&ccedil;&atilde;o &eacute; agravada porque os tomadores de decis&atilde;o frequentemente n&atilde;o entendem os problemas e dificuldades deste processo.</p>
+</div>
+
+<div class="paragraph">
+<p>Esta decis&atilde;o causar&aacute; s&eacute;rios problemas para o sistema de TI da empresa. Normalmente, as pessoas seguem a regra simples &quot;se algo funciona bem, deixe em paz.&quot; Esta regra teria impedido mudan&ccedil;as t&atilde;o grandes. Mas, em vez disso, as pessoas acreditaram na ideia falsa de uma &quot;bala de prata&quot; - uma solu&ccedil;&atilde;o perfeita que pode magicamente consertar tudo.</p>
+</div>
+
+<div class="paragraph">
+<p><strong>Quem deveria ler este artigo</strong></p>
+</div>
+
+<div class="paragraph">
+<p>Este documento &eacute; para gerentes t&eacute;cnicos e CTOs que s&atilde;o respons&aacute;veis por projetos de migra&ccedil;&atilde;o de banco de dados. Projetos de migra&ccedil;&atilde;o criam s&eacute;rios riscos para l&iacute;deres t&eacute;cnicos porque eles frequentemente s&atilde;o culpados quando os custos ficam muito mais altos do que planejado (&agrave;s vezes 2-3 vezes mais caros), quando os projetos demoram muito mais do que esperado, e quando os resultados finais n&atilde;o funcionam t&atilde;o bem quanto prometido. L&iacute;deres t&eacute;cnicos devem saber que projetos de migra&ccedil;&atilde;o frequentemente falham, e gerentes de projeto geralmente s&atilde;o responsabilizados quando or&ccedil;amentos crescem demais, cronogramas atrasam muito, e o novo sistema n&atilde;o performa t&atilde;o bem quanto o antigo.</p>
+</div>
+
+<div class="paragraph">
+<p>Lembre-se de que a dificuldade de migra&ccedil;&atilde;o depende de qu&atilde;o complexo &eacute; o seu banco de dados e quanto voc&ecirc; usa recursos especiais do Firebird. O tempo e dinheiro necess&aacute;rios para migra&ccedil;&atilde;o mudam baseado em v&aacute;rias coisas: quanto c&oacute;digo seu projeto tem e qu&atilde;o bom esse c&oacute;digo &eacute;, qu&atilde;o grande &eacute; o seu banco de dados, se voc&ecirc; precisa tornar o sistema mais r&aacute;pido, e outras quest&otilde;es que surgem durante o trabalho.</p>
+</div>
+
+<div class="paragraph">
+<p><strong>Este artigo n&atilde;o culpa o PostgreSQL! &Eacute; sobre migra&ccedil;&atilde;o e suas consequ&ecirc;ncias</strong></p>
+</div>
+
+<div class="paragraph">
+<p>PostgreSQL &eacute; um sistema de banco de dados maravilhoso com muitos recursos &uacute;teis, mas &eacute; diferente, e o comportamento do seu sistema mudar&aacute; logo ap&oacute;s a migra&ccedil;&atilde;o, e no in&iacute;cio - ficar&aacute; pior.</p>
+</div>
+
+<div class="paragraph">
+<p>Quando voc&ecirc; migra do Firebird para o PostgreSQL, voc&ecirc; n&atilde;o obter&aacute; nenhum benef&iacute;cio dos recursos do PostgreSQL que o Firebird n&atilde;o tem durante a migra&ccedil;&atilde;o, mas definitivamente ter&aacute; problemas com recursos ausentes do Firebird ou recursos que funcionam de forma diferente no PostgreSQL.</p>
+</div>
+
+<div class="paragraph">
+<p>Consultas que funcionam bem no Firebird com os mesmos dados n&atilde;o funcionar&atilde;o bem no PostgreSQL. O contr&aacute;rio tamb&eacute;m &eacute; verdade, mas ao migrar do Firebird para o PostgreSQL, voc&ecirc; primeiro experimentar&aacute; os problemas da primeira parte desta declara&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Vamos dar uma olhada r&aacute;pida nos problemas que voc&ecirc; pode enfrentar durante esta migra&ccedil;&atilde;o.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_diferenças_na_implementação_mvcc"><span class="n">1.</span>Diferen&ccedil;as na implementa&ccedil;&atilde;o MVCC</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Provavelmente a coisa mais desagrad&aacute;vel e inesperada para aqueles que est&atilde;o acostumados com o Firebird, ou melhor, com a forma como o Firebird implementa o versionamento de dados.</p>
+</div>
+
+<div class="paragraph">
+<p>Embora seria mais correto falar sobre a implementa&ccedil;&atilde;o espec&iacute;fica do MVCC no PostgreSQL: aqui o mecanismo de controle de vers&atilde;o &eacute; fundamentalmente diferente do Firebird, MS SQL, ORACLE.</p>
+</div>
+
+<div class="paragraph">
+<p>Voc&ecirc; pode ler sobre as diferen&ccedil;as neste <a href="https://franckpachot.medium.com/mvcc-in-oracle-vs-postgres-and-a-little-no-bloat-beauty-e3a04d6a8bd2">artigo</a>.</p>
+</div>
+
+<div class="paragraph">
+<p>Em resumo, a abordagem cl&aacute;ssica para implementar MVCC &eacute; implementar algum algoritmo &quot;otimista&quot;, que assume que as transa&ccedil;&otilde;es ser&atilde;o completadas com sucesso, e vers&otilde;es antigas n&atilde;o ser&atilde;o usadas. Portanto, a nova vers&atilde;o do registro &eacute; escrita sobre a antiga, e ou o delta ou todo o registro antigo &eacute; escrito no log de desfazer, para que a vers&atilde;o antiga possa ser extra&iacute;da quando necess&aacute;rio, o que deveria ocorrer raramente. Ou seja, a implementa&ccedil;&atilde;o cl&aacute;ssica convencional do MVCC &eacute; armazenar diferen&ccedil;as e ressuscitar a vers&atilde;o antiga dos dados subtraindo diferen&ccedil;as da vers&atilde;o atual/&uacute;ltima. &Eacute; assim que funciona no Firebird.</p>
+</div>
+
+<div class="paragraph">
+<p>N&atilde;o &eacute; que a implementa&ccedil;&atilde;o MVCC do PostgreSQL seja ruim&thinsp;&mdash;&thinsp;&eacute; apenas fundamentalmente diferente. A ideia aqui &eacute; &quot;copy-on-write&quot;, que cria vers&otilde;es de registro (c&oacute;pias completas de registros com informa&ccedil;&otilde;es do sistema) muito rapidamente e em grandes n&uacute;meros.</p>
+</div>
+
+<div class="paragraph">
+<p><strong>A implementa&ccedil;&atilde;o do MVCC no PostgreSQL n&atilde;o implica atualizar um registro; se uma atualiza&ccedil;&atilde;o for necess&aacute;ria, exclus&atilde;o e inser&ccedil;&atilde;o s&atilde;o executadas.</strong></p>
+</div>
+
+<div class="paragraph">
+<p>Cada vers&atilde;o de um registro no PostgreSQL (tupla) &eacute; uma c&oacute;pia completa do registro com alguns campos de servi&ccedil;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Por exemplo: o campo XMIN&thinsp;&mdash;&thinsp;ele cont&eacute;m o Id da transa&ccedil;&atilde;o que criou o registro, o que permite entender quais transa&ccedil;&otilde;es devem ver este registro. Ou o campo XMAX&thinsp;&mdash;&thinsp;ele cont&eacute;m o Id da transa&ccedil;&atilde;o que excluiu o registro.</p>
+</div>
+
+<div class="paragraph">
+<p>O que acontece quando voc&ecirc; atualiza um registro:</p>
+</div>
+
+<div class="paragraph">
+<p>Primeiro, preenchemos o campo XMAX na vers&atilde;o atual do registro - onde escrevemos o Id da transa&ccedil;&atilde;o que atualiza, ent&atilde;o criamos uma nova linha, na qual escrevemos o Id da transa&ccedil;&atilde;o que atualiza no XMIN. E um link para a nova &eacute; adicionado &agrave; vers&atilde;o antiga do registro.</p>
+</div>
+
+<div class="paragraph">
+<p>Ou seja, na implementa&ccedil;&atilde;o - literalmente - DELETE E INSERT.</p>
+</div>
+
+<div class="paragraph">
+<p>Quando voc&ecirc; atualiza uma coluna de uma linha, toda a linha &eacute; copiada para a nova vers&atilde;o, provavelmente em uma nova p&aacute;gina. (PostgreSQL tentar&aacute; colocar a nova vers&atilde;o na mesma p&aacute;gina onde a antiga estava, mas isso est&aacute; longe de ser sempre poss&iacute;vel), e a linha antiga tamb&eacute;m &eacute; alterada com um ponteiro para a nova vers&atilde;o. Registros de &iacute;ndice seguem o mesmo padr&atilde;o: como h&aacute; uma c&oacute;pia completamente nova, todos os &iacute;ndices devem ser atualizados para apontar para a nova localiza&ccedil;&atilde;o da p&aacute;gina. <strong>Todos os &iacute;ndices</strong> - mesmo aqueles que n&atilde;o est&atilde;o relacionados &agrave; coluna sendo alterada, s&atilde;o atualizados apenas porque toda a linha &eacute; movida.</p>
+</div>
+
+<div class="paragraph">
+<p>Mais tarde, uma opera&ccedil;&atilde;o para limpar tuplas antigas (VACUUM) ser&aacute; necess&aacute;ria. Outra consequ&ecirc;ncia desta abordagem &eacute; um grande volume de gera&ccedil;&atilde;o de WAL (log de refazer), porque muitos blocos s&atilde;o afetados quando uma tupla &eacute; movida para outra localiza&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>A consequ&ecirc;ncia &eacute; uma carga de disco mais alta ao executar atualiza&ccedil;&otilde;es, maior intensidade durante a replica&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Talvez a raz&atilde;o para a diferen&ccedil;a na implementa&ccedil;&atilde;o do MVCC seja que o PostgreSQL come&ccedil;ou e se desenvolveu como um projeto acad&ecirc;mico, ent&atilde;o a implementa&ccedil;&atilde;o do MVCC &eacute; honestamente acad&ecirc;mica. Em outros sistemas, a implementa&ccedil;&atilde;o no momento da cria&ccedil;&atilde;o foi focada na efici&ecirc;ncia, especialmente porque o desempenho dos computadores naquela &eacute;poca era significativamente menor do que agora.</p>
+</div>
+
+<div class="paragraph">
+<p>Aqui voc&ecirc; precisa mudar sua mentalidade. Depois de trabalhar com o Firebird, voc&ecirc; espera que atualizar um registro custe muito menos que &quot;excluir e inserir&quot;, mas lembre-se do velho ditado: &quot;a realidade tem um jeito de esmagar expectativas&quot;, e o PostgreSQL segue suas pr&oacute;prias regras, n&atilde;o as suas.</p>
+</div>
+
+<div class="paragraph">
+<p>Para ilustrar tudo o que foi dito acima, usando testes, criaremos uma tabela com a seguinte estrutura:</p>
+</div>
+
+<div class="listingblock">
+<div class="title">Tabela de Teste DAT (Sintaxe reduzida para legibilidade)</div>
+
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-comment">-- campos</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> DAT (
+    <span class="hljs-keyword">ID</span> <span class="hljs-built_in">BIGINT</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    I1..I8 <span class="hljs-built_in">BIGINT</span>,
+    N1..N8 <span class="hljs-keyword">DOUBLE</span> <span class="hljs-keyword">PRECISION</span>,
+    D1..D8 <span class="hljs-built_in">TIMESTAMP</span>,
+    S1..S8 <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">100</span>),
+    T1..T8 <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">1000</span>)
+);
+
+PK$DAT PRIMARY KEY (ID);
+
+<span class="hljs-comment">-- &iacute;ndices</span>
+X_I1 ON DAT (I1); X_I23 ON DAT (I2, I3); X_I456 ON DAT (I4, I5, I6);
+X_N1 ON DAT (N1); X_N23 ON DAT (N2, N3); X_N456 ON DAT (N4, N5, N6);
+X_D1 ON DAT (D1); X_D23 ON DAT (D2, D3); X_D456 ON DAT (D4, D5, D6);
+X_S1 ON DAT (S1); X_S23 ON DAT (S2, S3); X_S456 ON DAT (S4, S5, S6);
+X_F1 ON DAT (F1); X_F23 ON DAT (F2, F3); X_F456 ON DAT (F4, F5, F6);
+X_T1 ON DAT (T1);</code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>A tabela cont&eacute;m 10 milh&otilde;es de registros, o primeiro campo do grupo est&aacute; sempre preenchido, os campos restantes do grupo (No. 2-No. 8) s&atilde;o preenchidos com <code>NULL</code> com 50% de probabilidade.</p>
+</div>
+
+<div class="paragraph">
+<p>A tabela de dados &eacute; id&ecirc;ntica nos bancos de dados Firebird 5.0.2 e PostgreSQL 17.4.</p>
+</div>
+
+<div class="paragraph">
+<p>Os servidores de banco de dados est&atilde;o rodando no Linux Mint 22.1 (SSD, 32Gb RAM).</p>
+</div>
+
+<div class="paragraph">
+<p>Configura&ccedil;&atilde;o b&aacute;sica dos servidores de banco de dados foi realizada.</p>
+</div>
+
+<div class="sect2">
+<h3 id="_teste_1">1.1. Teste 1</h3>
+
+<div class="paragraph">
+<p>Ao atualizar um campo de tabela indexado no Firebird, apenas os &iacute;ndices que s&atilde;o constru&iacute;dos neste campo devem ser reconstru&iacute;dos; ao atualizar no PostgreSQL, todos os &iacute;ndices devem ser reconstru&iacute;dos, independentemente de a consulta <code>UPDATE</code> atualizar os campos nos quais esses &iacute;ndices s&atilde;o constru&iacute;dos ou n&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Vamos verificar isso:</p>
+</div>
+
+<div class="mg-table"><table class="tableblock frame-all grid-all stripes-none stretch">
+	<colgroup><col style="width: 60.0%"><col style="width: 20.0%"><col style="width: 20.0%"></colgroup>
+	<thead>
+		<tr>
+			<th class="tableblock halign-center valign-top">10 milh&otilde;es de registros atualizados</th>
+			<th class="tableblock halign-center valign-top">Firebird 5</th>
+			<th class="tableblock halign-center valign-top">PostgreSQL 17</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="tableblock halign-left valign-top">
+			<div class="content">
+			<div class="paragraph">
+			<p>por campo n&atilde;o-indexado</p>
+			</div>
+
+			<div class="listingblock">
+			<div class="content">
+			<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">update</span> dat <span class="hljs-keyword">set</span> n8 = <span class="hljs-number">0</span></code></pre>
+			</div>
+			</div>
+			</div>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">5 minutos 3 segundos</p>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">1 hora 27 minutos 23 segundos</p>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableblock halign-left valign-top">
+			<div class="content">
+			<div class="paragraph">
+			<p>por campo indexado</p>
+			</div>
+
+			<div class="listingblock">
+			<div class="content">
+			<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">update</span> dat <span class="hljs-keyword">set</span> i4 = -i4</code></pre>
+			</div>
+			</div>
+			</div>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">8 minutos 16 segundos</p>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">1 hora 27 minutos 42 segundos</p>
+			</td>
+		</tr>
+		<tr>
+			<td class="tableblock halign-left valign-top">
+			<div class="content">
+			<div class="paragraph">
+			<p>por grupo de campos indexados</p>
+			</div>
+
+			<div class="listingblock">
+			<div class="content">
+			<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">update</span> dat
+<span class="hljs-keyword">set</span> i1 = <span class="hljs-number">0</span>, f2 = <span class="hljs-literal">true</span>, n4 = <span class="hljs-number">4</span>,
+    d6 = <span class="hljs-string">&#39;1974-04-01&#39;</span>, s3 = <span class="hljs-string">&#39;FC Bayern&#39;</span>,
+    t1 = <span class="hljs-string">&#39;1{...}Z&#39;</span></code></pre>
+			</div>
+			</div>
+			</div>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">23 minutos 16 segundos</p>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">1 hora 26 minutos 29 segundos</p>
+			</td>
+		</tr>
+	</tbody>
+</table></div>
+
+<div class="imageblock">
+<div class="content"><img alt="01" src="/img/articles/pgfb/01.png"></div>
+</div>
+
+<div class="paragraph">
+<p>Vemos que os resultados pr&aacute;ticos se correlacionam totalmente com a parte te&oacute;rica: O tempo de atualiza&ccedil;&atilde;o no PostgreSQL n&atilde;o depende de quantos campos atualizamos e se eles s&atilde;o indexados, no Firebird depende.</p>
+</div>
+
+<div class="paragraph">
+<p>A diferen&ccedil;a no tempo de execu&ccedil;&atilde;o de tais atualiza&ccedil;&otilde;es em massa no Firebird e PostgreSQL &eacute; muito significativa.</p>
+</div>
+</div>
+
+<div class="sect2">
+<h3 id="_teste_2">1.2. Teste 2</h3>
+
+<div class="paragraph">
+<p>Vamos tamb&eacute;m comparar a velocidade de inser&ccedil;&atilde;o e exclus&atilde;o de registros:</p>
+</div>
+
+<div class="listingblock">
+<div class="title">Excluindo 1 milh&atilde;o de registros de 10 milh&otilde;es</div>
+
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">delete</span> <span class="hljs-keyword">from</span> dat <span class="hljs-keyword">where</span> <span class="hljs-keyword">id</span> <span class="hljs-keyword">between</span> <span class="hljs-number">3000000</span> <span class="hljs-keyword">and</span> <span class="hljs-number">3999999</span></code></pre>
+</div>
+</div>
+
+<div class="mg-table"><table class="tableblock frame-all grid-all stripes-none stretch">
+	<colgroup><col style="width: 50.0%"><col style="width: 50.0%"></colgroup>
+	<thead>
+		<tr>
+			<th class="tableblock halign-center valign-top">Firebird 5.0.2</th>
+			<th class="tableblock halign-center valign-top">PostgreSQL 17.4</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">2.4 segundos</p>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">2.2 segundos</p>
+			</td>
+		</tr>
+	</tbody>
+</table></div>
+
+<div class="paragraph">
+<p>Os dados m&eacute;dios para uma s&eacute;rie de 50 medi&ccedil;&otilde;es s&atilde;o apresentados; a diferen&ccedil;a &eacute; esperadamente insignificante.</p>
+</div>
+
+<div class="listingblock">
+<div class="title">INSERT 1 milh&atilde;o de registros</div>
+
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">insert</span> <span class="hljs-keyword">into</span> dat (<span class="hljs-keyword">id</span>, i1, i2, i3, i4, i5, i6, i7, i8, f1, f2, f3, f4, f5, f6, f7, f8, n1, n2, n3, n4, n5, n6, n7, n8, d1, d2, d3, d4, d5, d6, d7, d8, s1, s2, s3, s4, s5, s6, s7, s8, t1, t2, t3, t4, t5, t6, t7, t8)
+<span class="hljs-keyword">select</span> <span class="hljs-keyword">id</span>+<span class="hljs-number">10000000</span>,  i1, i2, i3, i4, i5, i6, i7, i8, f1, f2, f3, f4, f5, f6, f7, f8, n1, n2, n3, n4, n5, n6, n7, n8, d1, d2, d3, d4, d5, d6, d7, d8, s1, s2, s3, s4, s5, s6, s7, s8, t1, t2, t3, t4, t5, t6, t7, t8 <span class="hljs-keyword">from</span> dat <span class="hljs-keyword">where</span> <span class="hljs-keyword">id</span> <span class="hljs-keyword">between</span> <span class="hljs-number">1000000</span> <span class="hljs-keyword">and</span> <span class="hljs-number">1999999</span></code></pre>
+</div>
+</div>
+
+<div class="mg-table"><table class="tableblock frame-all grid-all stripes-none stretch">
+	<colgroup><col style="width: 50.0%"><col style="width: 50.0%"></colgroup>
+	<thead>
+		<tr>
+			<th class="tableblock halign-center valign-top">Firebird 5.0.2</th>
+			<th class="tableblock halign-center valign-top">PostgreSQL 17.4</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">10 minutos 36 segundos</p>
+			</td>
+			<td class="tableblock halign-left valign-top">
+			<p class="tableblock">4 minutos 38 segundos</p>
+			</td>
+		</tr>
+	</tbody>
+</table></div>
+
+<div class="paragraph">
+<p>Aqui o resultado &eacute; notavelmente melhor para o PostgreSQL.</p>
+</div>
+
+<div class="paragraph">
+<p>Conclus&atilde;o: Voc&ecirc; precisa analisar seu sistema de informa&ccedil;&atilde;o para identificar padr&otilde;es de processamento de dados com funcionalidade similar antes da migra&ccedil;&atilde;o, decidir se eles s&atilde;o necess&aacute;rios, se podem ser substitu&iacute;dos de alguma forma ou completamente abandonados.</p>
+</div>
+
+<div class="paragraph">
+<p>Adicionalmente, voc&ecirc; precisa considerar que no PostgreSQL voc&ecirc; come&ccedil;ar&aacute; a usar o dobro de espa&ccedil;o em disco por algum tempo ap&oacute;s tal atualiza&ccedil;&atilde;o e antes da coleta de lixo, que no Firebird tamb&eacute;m ter&aacute; um efeito negativo muito menor&thinsp;&mdash;&thinsp;afinal, o espa&ccedil;o necess&aacute;rio para criar um delta ao atualizar um campo espec&iacute;fico &eacute; significativamente menor do que criar uma c&oacute;pia completa de um registro.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_suspend_e_return_next"><span class="n">2.</span>SUSPEND e RETURN NEXT</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Trabalhando com Firebird, estamos acostumados com o fato de que ao executar um procedimento que retorna um n&uacute;mero muito grande de linhas para uma aplica&ccedil;&atilde;o cliente, o servidor Firebird dar&aacute; a esta aplica&ccedil;&atilde;o cliente alguma por&ccedil;&atilde;o destes dados e parar&aacute; at&eacute; receber um comando da aplica&ccedil;&atilde;o cliente sobre a necessidade de emitir uma nova por&ccedil;&atilde;o. O suporte para tal comportamento &eacute; explicitamente implementado no c&oacute;digo das partes cliente e servidor do Firebird. Em procedimentos armazenados, este comportamento &eacute; suportado usando o operador <code>SUSPEND</code>.</p>
+</div>
+
+<div class="paragraph">
+<p>No PostgreSQL, este n&atilde;o &eacute; o caso</p>
+</div>
+
+<div class="paragraph">
+<p>Da <a href="https://www.postgresql.org/docs/current/plpgsql-control-structures.html">documenta&ccedil;&atilde;o</a>:</p>
+</div>
+
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>A implementa&ccedil;&atilde;o atual de <code>RETURN NEXT</code> e <code>RETURN QUERY</code> armazena todo o conjunto de resultados antes de retornar da fun&ccedil;&atilde;o, como discutido acima. Isso significa que se uma fun&ccedil;&atilde;o PL/pgSQL produzir um conjunto de resultados muito grande, o desempenho pode ser ruim: os dados ser&atilde;o escritos no disco para evitar exaust&atilde;o de mem&oacute;ria, mas a fun&ccedil;&atilde;o em si n&atilde;o retornar&aacute; at&eacute; que todo o conjunto de resultados tenha sido gerado. Uma vers&atilde;o futura do PL/pgSQL pode permitir que os usu&aacute;rios definam fun&ccedil;&otilde;es que retornam conjuntos que n&atilde;o t&ecirc;m essa limita&ccedil;&atilde;o. Atualmente, o ponto em que os dados come&ccedil;am a ser escritos no disco &eacute; controlado pela vari&aacute;vel de configura&ccedil;&atilde;o work_mem. Administradores que t&ecirc;m mem&oacute;ria suficiente para armazenar conjuntos de resultados maiores na mem&oacute;ria devem considerar aumentar este par&acirc;metro.</p>
+</div>
+</blockquote>
+</div>
+
+<div class="paragraph">
+<p>Esteja preparado para o fato de que se o seu sistema tem procedimentos que atualmente n&atilde;o s&atilde;o totalmente buscados de acordo com a l&oacute;gica de neg&oacute;cio da aplica&ccedil;&atilde;o, ent&atilde;o ap&oacute;s a migra&ccedil;&atilde;o para PostgreSQL&thinsp;&mdash;&thinsp;eles come&ccedil;ar&atilde;o a ser. Isso pode levar &agrave; degrada&ccedil;&atilde;o do desempenho do sistema.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_usando_transações_autônomas"><span class="n">3.</span>Usando Transa&ccedil;&otilde;es Aut&ocirc;nomas</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>A principal (mas n&atilde;o a &uacute;nica) &aacute;rea de uso de transa&ccedil;&otilde;es aut&ocirc;nomas &eacute; auditoria que n&atilde;o pode ser revertida.</p>
+</div>
+
+<div class="paragraph">
+<p>Aqui est&aacute; um exemplo de uso de uma transa&ccedil;&atilde;o aut&ocirc;noma para Firebird em um trigger em um evento de conex&atilde;o de banco de dados para registrar todas as tentativas de conex&atilde;o, incluindo as mal-sucedidas (Retirado da fonte <a href="/file/documentation/pdf/en/refdocs/fblangref50/firebird-50-language-reference.pdf">Firebird 5.0 SQL Language Reference</a>).</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> TR_CONNECT <span class="hljs-keyword">ON</span> <span class="hljs-keyword">CONNECT</span> <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">BEGIN</span>
+  <span class="hljs-comment">-- Todas as tentativas de conectar ao banco de dados s&atilde;o salvas no log</span>
+  <span class="hljs-keyword">IN</span> AUTONOMOUS <span class="hljs-keyword">TRANSACTION</span> <span class="hljs-keyword">DO</span>
+    <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> <span class="hljs-keyword">LOG</span>(MSG) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#39;USER &#39;</span> || <span class="hljs-keyword">CURRENT_USER</span> || <span class="hljs-string">&#39; CONNECTS.&#39;</span>);
+  IF (CURRENT_USER IN (<span class="hljs-keyword">SELECT</span> USERNAME <span class="hljs-keyword">FROM</span> BLOCKED_USERS)) <span class="hljs-keyword">THEN</span>
+  <span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- salvar no log que a tentativa de conectar ao banco de dados foi malsucedida</span>
+    <span class="hljs-keyword">IN</span> AUTONOMOUS <span class="hljs-keyword">TRANSACTION</span> <span class="hljs-keyword">DO</span>
+    <span class="hljs-keyword">BEGIN</span>
+      <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> <span class="hljs-keyword">LOG</span>(MSG) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#39;USER &#39;</span> || <span class="hljs-keyword">CURRENT_USER</span> || <span class="hljs-string">&#39; REFUSED.&#39;</span>);
+      POST_EVENT &#39;CONNECTION ATTEMPT&#39; || &#39; BY BLOCKED USER!&#39;;
+    <span class="hljs-keyword">END</span>
+    <span class="hljs-comment">-- agora lan&ccedil;ar uma exce&ccedil;&atilde;o</span>
+    <span class="hljs-keyword">EXCEPTION</span> EX_BADUSER;
+  <span class="hljs-keyword">END</span>
+<span class="hljs-keyword">END</span></code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>PostgreSQL vanilla n&atilde;o tem transa&ccedil;&otilde;es aut&ocirc;nomas. Elas podem ser simuladas iniciando uma nova conex&atilde;o usando <code>dblink</code> ou <code>pg_background</code>, mas isso resulta em sobrecarga, afeta o desempenho, e &eacute; simplesmente inconveniente, mas &eacute; fact&iacute;vel. Aqui est&aacute; um exemplo de implementa&ccedil;&atilde;o de alguma fun&ccedil;&atilde;o de log usando a extens&atilde;o <code>dblink</code>:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">FUNCTION</span> log_dblink(msg <span class="hljs-built_in">text</span>) <span class="hljs-keyword">RETURNS</span> <span class="hljs-built_in">void</span> <span class="hljs-keyword">LANGUAGE</span> <span class="hljs-keyword">sql</span>
+<span class="hljs-keyword">AS</span> $<span class="hljs-keyword">function</span>$
+  <span class="hljs-keyword">select</span> dblink(<span class="hljs-string">&#39;host=/var/run/postgresql port=5432 user=postgres dbname=postgres&#39;</span>,
+                <span class="hljs-keyword">format</span>(<span class="hljs-string">&#39;insert into log select %L, %L&#39;</span>, msg, clock_timestamp()::<span class="hljs-built_in">text</span>))
+$<span class="hljs-keyword">function</span>$</code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Apenas o Postgres Pro (vers&atilde;o comercial do PostgreSQL), Enterprise Edition (nem mesmo Standard!) tem suporte completo para transa&ccedil;&otilde;es aut&ocirc;nomas com execu&ccedil;&atilde;o de uma transa&ccedil;&atilde;o aut&ocirc;noma dentro do mesmo processo do servidor.</p>
+</div>
+
+<div class="paragraph">
+<p>Apenas a &uacute;ltima solu&ccedil;&atilde;o evita degrada&ccedil;&atilde;o de desempenho, porque &eacute; a &uacute;nica abordagem que executa uma transa&ccedil;&atilde;o aut&ocirc;noma dentro do mesmo processo do servidor.</p>
+</div>
+
+<div class="imageblock">
+<div class="content"><img alt="02" src="/img/articles/pgfb/02.png"></div>
+</div>
+
+<div class="paragraph">
+<p>O diagrama mostra o desempenho de uma consulta SQL regular (corresponde a 100% no diagrama), uma consulta em uma transa&ccedil;&atilde;o aut&ocirc;noma da vers&atilde;o Postgres Pro Enterprise e usando v&aacute;rias extens&otilde;es (Dos materiais do Postgres Pro).</p>
+</div>
+
+<div class="paragraph">
+<p>Se voc&ecirc; usa ativamente transa&ccedil;&otilde;es aut&ocirc;nomas no seu projeto Firebird para auditoria, leve isso em considera&ccedil;&atilde;o.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_funcionalidade_limitada_do_bloco_psql_anônimo_no_postgresql"><span class="n">4.</span>Funcionalidade limitada do bloco PSQL an&ocirc;nimo no PostgreSQL</h2>
+
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><a href="https://www.postgresql.org/docs/current/plpython-do.html">Um bloco de c&oacute;digo an&ocirc;nimo n&atilde;o recebe argumentos, e qualquer valor que possa retornar &eacute; descartado. Caso contr&aacute;rio, funciona como c&oacute;digo de fun&ccedil;&atilde;o.</a></p>
+</div>
+</blockquote>
+
+<div class="attribution">&mdash; Documenta&ccedil;&atilde;o PostgreSQL [(44.4. Anonymous Code Blocks)]</div>
+</div>
+
+<div class="paragraph">
+<p>Claro, o problema com par&acirc;metros de entrada pode ser resolvido de alguma forma usando algumas macros e substituindo-as por valores antes de executar a fun&ccedil;&atilde;o, o conjunto resultante pode ser inserido em tabelas tempor&aacute;rias ou n&atilde;o logadas, mas primeiro, isso &eacute; inconveniente, e segundo, requer mudan&ccedil;as significativas no c&oacute;digo e l&oacute;gica da fun&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p><code>EXECUTE BLOCK</code> do Firebird n&atilde;o tem tais restri&ccedil;&otilde;es, aqui est&aacute; um exemplo desta constru&ccedil;&atilde;o sint&aacute;tica, calculando a m&eacute;dia geom&eacute;trica de dois n&uacute;meros e retornando-a ao usu&aacute;rio:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">EXECUTE</span> <span class="hljs-keyword">BLOCK</span>(x <span class="hljs-keyword">DOUBLE</span> <span class="hljs-keyword">PRECISION</span>=?, y <span class="hljs-keyword">DOUBLE</span> <span class="hljs-keyword">PRECISION</span>=?)
+<span class="hljs-keyword">RETURNS</span> (gmean <span class="hljs-keyword">DOUBLE</span> <span class="hljs-keyword">PRECISION</span>)
+<span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">BEGIN</span>
+  gmean = <span class="hljs-keyword">sqrt</span>(x*y);
+  SUSPEND;
+<span class="hljs-keyword">END</span></code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Como voc&ecirc; pode ver, o procedimento armazenado pode ser executado atrav&eacute;s desta constru&ccedil;&atilde;o com modifica&ccedil;&otilde;es m&iacute;nimas no c&oacute;digo fonte. Se a constru&ccedil;&atilde;o sint&aacute;tica <code>EXECUTE BLOCK</code> &eacute; usada com bastante frequ&ecirc;ncia no seu sistema, ent&atilde;o retrabalhar todo esse c&oacute;digo durante a migra&ccedil;&atilde;o pode se tornar um problema.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_processos_e_threads"><span class="n">5.</span>Processos e Threads</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>PostgreSQL cria um novo processo (n&atilde;o thread) para cada conex&atilde;o. Sem ajuste adequado e um servidor adequado, rajadas n&atilde;o planejadas de uso podem rapidamente sobrecarregar o banco de dados.</p>
+</div>
+
+<div class="paragraph">
+<p>PostgreSQL tem usado o modelo de processo desde o in&iacute;cio do projeto devido &agrave; sua simplicidade, e tem havido discuss&otilde;es cont&iacute;nuas sobre mudar para threads.</p>
+</div>
+
+<div class="paragraph">
+<p>O modelo atual tem uma s&eacute;rie de desvantagens: mem&oacute;ria compartilhada estaticamente alocada n&atilde;o permite redimensionamento din&acirc;mico de estruturas como o cache de buffer; algoritmos paralelos s&atilde;o dif&iacute;ceis de implementar e menos eficientes do que poderiam ser; sess&otilde;es s&atilde;o fortemente vinculadas a processos. Usar threads parece promissor, embora seja repleto de dificuldades em isolamento, compatibilidade com sistemas operacionais, gerenciamento de recursos. Sem mencionar o fato de que a transi&ccedil;&atilde;o exigiria mudan&ccedil;as radicais no c&oacute;digo e anos de trabalho. At&eacute; agora, a vis&atilde;o conservadora est&aacute; ganhando, e nenhuma mudan&ccedil;a &eacute; esperada no futuro pr&oacute;ximo.</p>
+</div>
+
+<div class="paragraph">
+<p>A implementa&ccedil;&atilde;o Linux de multitarefa &eacute; muito mais conducente a este comportamento, e &eacute; provavelmente a principal raz&atilde;o pela qual especialistas em PostgreSQL <span class="line-through">recomendam,</span> <span class="line-through">recomendam fortemente,</span> <strong>for&ccedil;am</strong> o uso do PostgreSQL no Linux. Postgres Pro (distribui&ccedil;&atilde;o comercial), por exemplo, abandonou completamente o suporte ao Windows nas vers&otilde;es recentes.</p>
+</div>
+
+<div class="paragraph">
+<p>Firebird n&atilde;o &eacute; particularmente sens&iacute;vel a um grande n&uacute;mero de conex&otilde;es inativas, baseado na minha pr&oacute;pria experi&ecirc;ncia de muitos anos operando um sistema de informa&ccedil;&atilde;o sob Firebird (e na arquitetura Classic Server, que &eacute; mais pr&oacute;xima &agrave; arquitetura PostgreSQL), posso dizer que nem 500, nem 1000, nem 1500 conex&otilde;es abertas causaram problemas de desempenho percept&iacute;veis. A arquitetura Classic &eacute; precisamente &quot;processo&quot;. As arquiteturas que fornecem trabalho com streams no Firebird s&atilde;o SuperClassic e SuperServer (esta arquitetura &eacute; recomendada nas vers&otilde;es modernas do Firebird).</p>
+</div>
+
+<div class="paragraph">
+<p>Mudar o sistema operacional sob o qual seu SGBD opera significa substituir ou retreinar sua equipe, ent&atilde;o se seu servidor Firebird est&aacute; atualmente rodando Windows, &eacute; importante planejar isso com anteced&ecirc;ncia.</p>
+</div>
+
+<div class="paragraph">
+<p>Se voc&ecirc; &eacute; um fabricante de software distribu&iacute;do, seus clientes ter&atilde;o que fazer uma transi&ccedil;&atilde;o similar, e &eacute; improv&aacute;vel que fiquem entusiasmados com isso.</p>
+</div>
+
+<div class="paragraph">
+<p>Tamb&eacute;m note que independentemente do sistema operacional, PostgreSQL &quot;n&atilde;o gosta&quot; de um grande n&uacute;mero de conex&otilde;es simultaneamente abertas. Da&iacute; o pacote pgbouncer separado (fortemente recomendado para uso) para gerenciar o pool de conex&otilde;es e o valor padr&atilde;o do par&acirc;metro <code>max_connections=100</code>.</p>
+</div>
+
+<div class="paragraph">
+<p>No entanto, ao usar <em>pgbouncer</em> ou poolers de conex&atilde;o similares, vari&aacute;veis de contexto em n&iacute;vel de conex&atilde;o n&atilde;o funcionar&atilde;o adequadamente, o que pode exigir grandes mudan&ccedil;as em suas solu&ccedil;&otilde;es que dependem deste recurso. Por exemplo, no Firebird voc&ecirc; pode definir uma vari&aacute;vel de conex&atilde;o com o ID do usu&aacute;rio atual, que permite evitar passar o par&acirc;metro de usu&aacute;rio para cada procedimento, mas no PostgreSQL voc&ecirc; precisar&aacute; usar uma abordagem diferente.</p>
+</div>
+
+<div class="paragraph">
+<p>Tamb&eacute;m se tornar&aacute; imposs&iacute;vel usar tabelas tempor&aacute;rias em n&iacute;vel de conex&atilde;o.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_contador_de_transações"><span class="n">6.</span>Contador de transa&ccedil;&otilde;es</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>O kernel do PostgreSQL tem um contador de transa&ccedil;&atilde;o de 32 bits, o que significa que n&atilde;o pode contar mais de 4 bilh&otilde;es. Isso leva a problemas que s&atilde;o resolvidos por &quot;congelamento&quot; - um procedimento especial de manuten&ccedil;&atilde;o de rotina chamado <code>VACUUM FREEZE</code></p>
+</div>
+
+<div class="paragraph">
+<p>Este &eacute; um &quot;congelamento&quot; agressivo de tuplas. Deve ser executado de tempos em tempos para todos os registros localizados longe no passado, e definir uma flag de que este registro est&aacute; &quot;congelado&quot;, ou seja, vis&iacute;vel para todas as transa&ccedil;&otilde;es e tem um <code>FrozenTransactionId</code> especial (menos infinito).</p>
+</div>
+
+<div class="paragraph">
+<p>O sistema entende que esta linha foi criada h&aacute; muito tempo e o n&uacute;mero da transa&ccedil;&atilde;o que a criou n&atilde;o importa mais. Isso significa que este n&uacute;mero de transa&ccedil;&atilde;o pode ser reutilizado. N&uacute;meros de transa&ccedil;&atilde;o congelados podem ser reutilizados.</p>
+</div>
+
+<div class="paragraph">
+<p>No entanto, se o contador transborda muito frequentemente, ou se transa&ccedil;&otilde;es congeladas impedem que o congelamento seja executado em tempo h&aacute;bil, os custos deste procedimento s&atilde;o muito altos e podem at&eacute; resultar na impossibilidade de escrever qualquer coisa no banco de dados.</p>
+</div>
+
+<div class="paragraph">
+<p>No entanto, se voc&ecirc; pode se dar ao luxo de parar seu cluster de BD a qualquer momento, inici&aacute;-lo em modo de usu&aacute;rio &uacute;nico para executar o comando <code>VACUUM FREEZE</code> e esperar algumas horas, ent&atilde;o este problema n&atilde;o te afeta.</p>
+</div>
+
+<div class="paragraph">
+<p>Contadores de transa&ccedil;&atilde;o de 64 bits s&atilde;o um retrabalho fundamental do kernel do SGBD, e tamb&eacute;m s&atilde;o necess&aacute;rios apenas para sistemas altamente carregados, mas para eles n&atilde;o &eacute; apenas desej&aacute;vel. &Eacute; necess&aacute;rio.</p>
+</div>
+
+<div class="paragraph">
+<p>&Eacute; por isso que TODAS as vers&otilde;es comerciais do PostgreSQL agora implementam um contador de transa&ccedil;&atilde;o de 64 bits.</p>
+</div>
+
+<div class="paragraph">
+<p>A implementa&ccedil;&atilde;o mais famosa e bem-sucedida &eacute; do Postgres Pro, que foram os primeiros no mundo a oferecer uma solu&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>H&aacute; 4 raz&otilde;es pelas quais esta solu&ccedil;&atilde;o n&atilde;o est&aacute; na vers&atilde;o vanilla:</p>
+</div>
+
+<div class="olist arabic">
+<ol class="arabic">
+	<li>
+	<p>Refatora&ccedil;&atilde;o de uma grande quantidade de c&oacute;digo&thinsp;&mdash;&thinsp;todo outro c&oacute;digo PostgreSQL espera que o contador seja um n&uacute;mero de 32 bits</p>
+	</li>
+	<li>
+	<p>Cada vers&atilde;o de linha tem um cabe&ccedil;alho. Se o contador for de 64 bits, haver&aacute; muita informa&ccedil;&atilde;o de servi&ccedil;o para cada vers&atilde;o de linha.</p>
+	</li>
+	<li>
+	<p>Fazer tal mudan&ccedil;a exigir&aacute; retrabalhar muitas extens&otilde;es PostgreSQL, que devem entender que o n&uacute;mero da transa&ccedil;&atilde;o agora &eacute; de 64 bits</p>
+	</li>
+	<li>
+	<p>&quot;In&eacute;rcia&quot; da comunidade. A solu&ccedil;&atilde;o da Postgres Professional foi rejeitada pela comunidade devido ao seu tamanho e complexidade. O status atual &eacute; misterioso&hellip;​ &quot;Retornado com feedback&quot;.</p>
+	</li>
+</ol>
+</div>
+
+<div class="paragraph">
+<p>Quanto ao Firebird, quando o contador de transa&ccedil;&atilde;o est&aacute; &quot;esgotado&quot;, uma manuten&ccedil;&atilde;o completa do BD ser&aacute; necess&aacute;ria, mas contadores de transa&ccedil;&atilde;o no Firebird desde a vers&atilde;o 3.0 (lan&ccedil;ada em 2016) s&atilde;o de 48 bits e o problema descrito &eacute; mais te&oacute;rico do que relacionado &agrave; vida real.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_trabalhando_com_sistemas_de_armazenamento"><span class="n">7.</span>Trabalhando com sistemas de armazenamento</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>O mercado de sistemas de armazenamento de dados (aka SAN) mostra crescimento constante, onde os principais investimentos s&atilde;o observados do segmento corporativo. Programas de transforma&ccedil;&atilde;o digital e novos servi&ccedil;os online requerem atualiza&ccedil;&otilde;es constantes de infraestrutura, o que aumenta a demanda por sistemas de alto desempenho.</p>
+</div>
+
+<div class="paragraph">
+<p>Se o seu sistema tem consultas que devem ser executadas muito rapidamente (dezenas de milissegundos), mas muito frequentemente, ent&atilde;o voc&ecirc; enfrentar&aacute; um aumento percept&iacute;vel no tempo total de execu&ccedil;&atilde;o de tais consultas ap&oacute;s a migra&ccedil;&atilde;o se o banco de dados estiver localizado no SDS.</p>
+</div>
+
+<div class="paragraph">
+<p>A raz&atilde;o &eacute; que o banco de dados PostgreSQL pode conter centenas de milhares de arquivos, e para cada arquivo, ao transferir informa&ccedil;&otilde;es entre o servidor e o SAN, custos adicionais surgir&atilde;o para transferir dados sobre o nome do arquivo, informa&ccedil;&otilde;es de servi&ccedil;o, etc.</p>
+</div>
+
+<div class="paragraph">
+<p>Muito grosseiramente, isso pode ser comparado &agrave; situa&ccedil;&atilde;o quando voc&ecirc; copia um arquivo de 10 GB pela rede ou 1000 arquivos de 10 MB. Espero que todos conhe&ccedil;am a diferen&ccedil;a de tempo entre essas opera&ccedil;&otilde;es.</p>
+</div>
+
+<div class="paragraph">
+<p>Voc&ecirc; pode ler mais sobre esta situa&ccedil;&atilde;o <a href="https://infostart-ru.translate.goog/1c/articles/1883272/?_x_tr_sl=ru&amp;_x_tr_tl=en&amp;_x_tr_hl=ru">aqui</a>.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_diferenças_de_backup"><span class="n">8.</span>Diferen&ccedil;as de backup</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>No PostgreSQL, backups funcionam completamente diferente de outros bancos de dados&thinsp;&mdash;&thinsp;t&atilde;o diferente que requer uma mudan&ccedil;a mental completa e abandonar tudo que voc&ecirc; aprendeu sobre backups trabalhando com outros sistemas de banco de dados.</p>
+</div>
+
+<div class="sect2">
+<h3 id="_gbak_pg_dump">8.1. Gbak &amp; pg_dump</h3>
+
+<div class="paragraph">
+<p>H&aacute; um an&aacute;logo do gbak para backup completo no PostgreSQL: pg_dump/pg_restore, e aqui tudo parece ser aproximadamente o mesmo:</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>Backup de um banco de dados</p>
+	</li>
+	<li>
+	<p>Voc&ecirc; pode selecionar as tabelas necess&aacute;rias</p>
+	</li>
+	<li>
+	<p>Multi-threaded (no PostgreSQL&thinsp;&mdash;&thinsp;com restri&ccedil;&otilde;es no formato do arquivo de sa&iacute;da)</p>
+	</li>
+	<li>
+	<p>sem incremento</p>
+	</li>
+	<li>
+	<p>Possibilidade de obter uma c&oacute;pia comprimida</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>Obtendo uma c&oacute;pia de backup usando o exemplo de um banco de dados com uma tabela <code>DAT</code>:</p>
+</div>
+
+<div class="imageblock">
+<div class="content"><img alt="03" src="/img/articles/pgfb/03.png"></div>
+</div>
+
+<div class="paragraph">
+<p>Mas <code>pg_dump</code> n&atilde;o &eacute; adequado para criar backups em tempo real de grandes bancos de dados, pois pode exigir recursos significativos e tempo de execu&ccedil;&atilde;o, o que pode afetar negativamente o desempenho do sistema. Com <code>gbak</code>, tal problema n&atilde;o foi observado desde o Firebird 2.5.</p>
+</div>
+</div>
+
+<div class="sect2">
+<h3 id="_nbackup_pg_basebackup">8.2. Nbackup &amp; pg_basebackup</h3>
+
+<div class="paragraph">
+<p>Para criar backups em tempo real, o Firebird tem <code>nbackup</code>, e o PostgreSQL tem <code>pg_basebackup</code></p>
+</div>
+
+<div class="paragraph">
+<p>E aqui, tudo &eacute; realmente diferente:</p>
+</div>
+
+<div class="paragraph">
+<p><code>pg_basebackup</code> sempre despeja todo o cluster, ao restaurar um banco de dados, todo o seu cluster PostgreSQL ser&aacute; restaurado, que conter&aacute; apenas um banco de dados. Os arquivos de todos os seus outros bancos de dados ter&atilde;o tamanho zero.</p>
+</div>
+
+<div class="paragraph">
+<p>Desvantagens: capacidades limitadas ao trabalhar em modo multi-thread, limitado na cria&ccedil;&atilde;o de backups incrementais, menos flexibilidade comparado ao pg_dump na escolha de objetos individuais para backup, baixa velocidade de c&oacute;pia.</p>
+</div>
+
+<div class="paragraph">
+<p><code>pg_probackup</code> da Postgres Professional tem muitas vantagens comparado ao <code>pg_basebackup</code>, mas a maioria delas est&aacute; na vers&atilde;o comercial desta utilidade.</p>
+</div>
+
+<div class="paragraph">
+<p>Na verdade, &eacute; bastante t&iacute;pico&thinsp;&mdash;&thinsp;quem pensaria em escrever uma vers&atilde;o comercial do nbackup do Firebird? Funciona perfeitamente!</p>
+</div>
+
+<div class="paragraph">
+<p>Para fazer backups r&aacute;pidos e confi&aacute;veis no PostgreSQL, voc&ecirc; precisa entender o principal: o termo &quot;banco de dados&quot; no backup do PostgreSQL &eacute; um engano. Chame como quiser, mas trabalhe apenas com um cluster. Divida grandes bancos de dados em clusters separados em outras portas. Acredite em mim, &eacute; um mal menor (se voc&ecirc; levar em conta o consumo de mem&oacute;ria) do que manter todas as &quot;bases&quot; em um cluster.</p>
+</div>
+
+<div class="paragraph">
+<p>Mesmo backup\restore frio n&atilde;o &eacute; t&atilde;o simples, e backup\restore online via <code>pg_basebackup</code> &eacute; ainda mais dif&iacute;cil, j&aacute; que &eacute; essencialmente levantar uma r&eacute;plica.</p>
+</div>
+
+<div class="paragraph">
+<p><code>Nbackup</code> no Firebird &eacute; mais simples, mais compreens&iacute;vel e mais importante&thinsp;&mdash;&thinsp;mais conveniente.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_problemas_de_migração_de_código_envolvendo_tabelas_temporárias"><span class="n">9.</span>Problemas de migra&ccedil;&atilde;o de c&oacute;digo envolvendo tabelas tempor&aacute;rias</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>H&aacute; um problema no PostgreSQL que encontramos com bastante frequ&ecirc;ncia. Infelizmente, a implementa&ccedil;&atilde;o da l&oacute;gica de tabela tempor&aacute;ria nele tem uma s&eacute;rie de defici&ecirc;ncias que afetam negativamente o desempenho do sistema.</p>
+</div>
+
+<div class="paragraph">
+<p>Este fato &eacute; bem conhecido, assim como o fato de que a pergunta &quot;Usamos tabelas tempor&aacute;rias no banco de dados SQL &lt;ALGUM&gt;, e n&atilde;o houve problemas. Por que isso acontece no PostgreSQL?&quot; &eacute; bastante comum em f&oacute;runs.</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>Cria&ccedil;&atilde;o ativa, modifica&ccedil;&atilde;o e exclus&atilde;o de tabelas tempor&aacute;rias (incluindo trabalho com &iacute;ndices) pode levar a degrada&ccedil;&atilde;o significativa de desempenho</p>
+	</li>
+	<li>
+	<p>AUTOVACUUM n&atilde;o v&ecirc; tabelas tempor&aacute;rias&thinsp;&mdash;&thinsp;as opera&ccedil;&otilde;es correspondentes de limpeza e an&aacute;lise devem ser executadas manualmente</p>
+	</li>
+	<li>
+	<p>Um padr&atilde;o t&iacute;pico de trabalho com tabelas tempor&aacute;rias leva a um transbordamento do cache do SO com lixo</p>
+	</li>
+	<li>
+	<p>pg_class (e outras tabelas do sistema) crescem durante a opera&ccedil;&atilde;o</p>
+	</li>
+	<li>
+	<p>Proibi&ccedil;&atilde;o de escrever em tabelas tempor&aacute;rias em uma r&eacute;plica ReadOnly (ao construir relat&oacute;rios)</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>Considerando o uso generalizado de tabelas tempor&aacute;rias em solu&ccedil;&otilde;es modernas, isso pode se tornar um problema.</p>
+</div>
+
+<div class="paragraph">
+<p>Solu&ccedil;&otilde;es poss&iacute;veis:</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>Colocar tabelas tempor&aacute;rias em um disco RAM</p>
+	</li>
+	<li>
+	<p>Usar tabelas n&atilde;o logadas (UNLOGGED) em vez de tempor&aacute;rias</p>
+	</li>
+	<li>
+	<p>Usar vers&otilde;es comerciais do PostgreSQL, onde o mecanismo de tabelas tempor&aacute;rias foi significativamente redesenhado</p>
+	</li>
+	<li>
+	<p>Limitar/evitar o uso de tabelas tempor&aacute;rias em suas aplica&ccedil;&otilde;es</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>No Firebird:</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>Tabelas tempor&aacute;rias s&atilde;o criadas fora do banco de dados em arquivos tempor&aacute;rios</p>
+	</li>
+	<li>
+	<p>Modo Forced Writes est&aacute; sempre OFF para elas</p>
+	</li>
+	<li>
+	<p>Elas s&atilde;o limpas instantaneamente</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>N&atilde;o h&aacute; problemas com o trabalho com tabelas tempor&aacute;rias, o que significa que durante a migra&ccedil;&atilde;o do sistema pode haver dificuldades causadas pelas especificidades acima mencionadas do PostgreSQL. Cuidado!</p>
+</div>
+
+<div class="paragraph">
+<p>Notamos mais uma vez que se <code>pg_bouncer</code> for usado, ent&atilde;o o c&oacute;digo que anteriormente usava GTT em n&iacute;vel de conex&atilde;o pode parar de funcionar.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_comportamento_do_otimizador_de_consultas"><span class="n">10.</span>Comportamento do otimizador de consultas</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>PostgreSQL tem um algoritmo de planejamento de consulta relativamente simples, mas r&aacute;pido. No entanto, este algoritmo tem um grande problema. Ele constr&oacute;i um plano, e ent&atilde;o se apega a ele, mesmo se revelar-se errado. No pior caso, uma situa&ccedil;&atilde;o pode surgir quando o PostgreSQL espera 1-2 registros em c&aacute;lculos intermedi&aacute;rios, mas na verdade h&aacute; milhares de vezes mais. Como resultado, executar um Nested Loop leva a enorme complexidade do algoritmo, que leva a um travamento do processo com alta carga de CPU. Infelizmente, por padr&atilde;o, o PostgreSQL vanilla n&atilde;o tem a capacidade de especificar hints, como em alguns outros SGBDs.</p>
+</div>
+
+<div class="paragraph">
+<p>Para o bem da objetividade, apontaremos a exist&ecirc;ncia de extens&otilde;es especiais para resolver este problema&thinsp;&mdash;&thinsp;por exemplo, pg_hint_plan.</p>
+</div>
+
+<div class="paragraph">
+<p>O argumento &eacute; que &quot;voc&ecirc; precisa escrever consultas corretas, n&atilde;o corrigi-las&quot;. Bem, voc&ecirc; pode ter que reescrever tais consultas problem&aacute;ticas como &quot;corretas&quot; do ponto de vista do planejador PostgreSQL durante a migra&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Aqueles de voc&ecirc;s que migraram de uma vers&atilde;o do Firebird para outra sabem que o comportamento do planejador de consulta pode mudar&thinsp;&mdash;&thinsp;sem mencionar mudar planos de consulta ao mudar SGBD.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_tamanhos_de_dados"><span class="n">11.</span>Tamanhos de dados</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>PostgreSQL n&atilde;o tem compress&atilde;o em n&iacute;vel de p&aacute;gina. Apenas dados TOAST s&atilde;o comprimidos. Se o banco de dados tem muitos registros com campos de texto relativamente pequenos, ent&atilde;o a compress&atilde;o poderia reduzir o tamanho do banco de dados v&aacute;rias vezes, o que n&atilde;o apenas economizaria em discos, mas tamb&eacute;m aumentaria o desempenho do SGBD. Consultas anal&iacute;ticas que leem muitos dados do disco e n&atilde;o os alteram com muita frequ&ecirc;ncia podem ser aceleradas especialmente efetivamente reduzindo opera&ccedil;&otilde;es de entrada/sa&iacute;da.</p>
+</div>
+
+<div class="paragraph">
+<p>Al&eacute;m disso, n&atilde;o podemos esquecer que em grandes bancos de dados de produ&ccedil;&atilde;o, o arquivo de transa&ccedil;&otilde;es do dia pode exceder o tamanho do banco de dados v&aacute;rias vezes.</p>
+</div>
+
+<div class="paragraph">
+<p>A comunidade PostgreSQL sugere usar sistemas de arquivos com suporte a compress&atilde;o para compress&atilde;o. Mas isso nem sempre &eacute; conveniente e poss&iacute;vel. Novamente, prepare-se para pagar v&aacute;rios milhares de USD por n&uacute;cleo para vers&otilde;es comerciais que t&ecirc;m compress&atilde;o de p&aacute;gina!</p>
+</div>
+
+<div class="paragraph">
+<p>Para testar esta tese, uma tabela de livros de refer&ecirc;ncia combinados foi tirada de um banco de dados Firebird 5 de uma certa empresa de transporte e log&iacute;stica. Ela continha cerca de 700.000 linhas e muitos campos. Esta tabela foi convertida para um banco de dados PostgreSQL 17. A tabela continha os seguintes tipos de dados: strings, datas, flags, inteiros e n&uacute;meros reais, uuids. A codifica&ccedil;&atilde;o de string &eacute; utf8.</p>
+</div>
+
+<div class="paragraph">
+<p>O tamanho dos dados da tabela foi medido antes e depois da convers&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Resultado: ap&oacute;s a convers&atilde;o, o tamanho ocupado pelos dados desta tabela no banco de dados aumentou exatamente uma vez e meia.</p>
+</div>
+
+<div class="paragraph">
+<p>Note que antes do lan&ccedil;amento do Firebird 5, empacotar dados de texto com codifica&ccedil;&atilde;o utf8 no Firebird era notavelmente menos eficiente do que &eacute; agora.</p>
+</div>
+
+<div class="paragraph">
+<p>Tamb&eacute;m deve ser lembrado que devido &agrave; implementa&ccedil;&atilde;o do MVCC, ao atualizar completamente um campo em toda a tabela, PostgreSQL exigir&aacute; espa&ccedil;o em disco igual ao tamanho de toda a tabela por algum tempo para executar a opera&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>D&ecirc; uma olhada neste artigo com estudo e compara&ccedil;&atilde;o mais detalhados: <a class="bare" href="/img/articles/fb_vs_pg_datafill/fb_vs_pg_datafill.html">https://firebirdsql.org/img/articles/fb_vs_pg_datafill/fb_vs_pg_datafill.html</a></p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_consequências_de_transações_presas_vacuum_full_e_gfix_sweep"><span class="n">12.</span>Consequ&ecirc;ncias de transa&ccedil;&otilde;es presas. VACUUM FULL e GFIX -sweep</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Alguns problemas no PostgreSQL que surgem devido a transa&ccedil;&otilde;es suspensas (incha&ccedil;o de tabela e &iacute;ndice) s&atilde;o corrigidos apenas por <code>VACUUM FULL</code>, e ele:</p>
+</div>
+
+<div class="ulist">
+<ul>
+	<li>
+	<p>demora muito mais para executar do que <code>VACUUM</code></p>
+	</li>
+	<li>
+	<p>solicita um lock exclusivo de tabela</p>
+	</li>
+	<li>
+	<p>requer espa&ccedil;o em disco (escreve uma nova c&oacute;pia da tabela e n&atilde;o libera a antiga at&eacute; que a opera&ccedil;&atilde;o seja completada)</p>
+	</li>
+</ul>
+</div>
+
+<div class="paragraph">
+<p>O comando do Firebird <code>gfix -sweep</code> corrige problemas similares, t&iacute;picos para arquitetura multi-vers&atilde;o, em modo online e &eacute; uma solu&ccedil;&atilde;o multi-thread e r&aacute;pida.</p>
+</div>
+
+<div class="paragraph">
+<p>Vale notar a extens&atilde;o <code>pg_repack</code> do Postgres Pro comercial que executa reorganiza&ccedil;&atilde;o de tabela sem um lock exclusivo.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_uma_transação_por_conexão"><span class="n">13.</span>Uma transa&ccedil;&atilde;o por conex&atilde;o</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Firebird suporta m&uacute;ltiplas transa&ccedil;&otilde;es por conex&atilde;o. Se o seu sistema de informa&ccedil;&atilde;o rodando sob Firebird usa esta funcionalidade, ela deve ser reescrita&thinsp;&mdash;&thinsp;PostgreSQL n&atilde;o tem este recurso.</p>
+</div>
+
+<div class="paragraph">
+<p>Tal funcionalidade permite executar m&uacute;ltiplas transa&ccedil;&otilde;es com diferentes n&iacute;veis de isolamento dentro de uma &uacute;nica conex&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>A aplica&ccedil;&atilde;o mais comum &eacute; ler dados em uma transa&ccedil;&atilde;o longa somente leitura, e alterar estes dados em transa&ccedil;&otilde;es curtas de escrita. Este comportamento sempre foi suportado por componentes de acesso Firebird populares, tanto desatualizados (FibPlus) quanto modernos (FireDac, UniDac). N&atilde;o esque&ccedil;a deste ponto ao migrar sua aplica&ccedil;&atilde;o do Firebird para PostgreSQL.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_sem_implementação_de_packages"><span class="n">14.</span>Sem implementa&ccedil;&atilde;o de packages</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Packages&hellip;​ Qu&atilde;o convenientes eles s&atilde;o durante o desenvolvimento. A capacidade de combinar procedimentos e fun&ccedil;&otilde;es por l&oacute;gica de neg&oacute;cio ou tipo, a capacidade de atualizar todo o package, ao inv&eacute;s de atualizar um conjunto de procedimentos e fun&ccedil;&otilde;es&hellip;​ Por exemplo, temos um documento &quot;Pedido ao Fornecedor&quot; em nosso sistema. Implementamos todas as fun&ccedil;&otilde;es e procedimentos que trabalham com este documento dentro do package.</p>
+</div>
+
+<div class="paragraph">
+<p>Atualizar o sistema ap&oacute;s fazer mudan&ccedil;as &eacute; f&aacute;cil&thinsp;&mdash;&thinsp;atualizamos este package inteiro no BD de destino, e n&atilde;o um conjunto de procedimentos e fun&ccedil;&otilde;es que mudamos ao lan&ccedil;ar uma nova vers&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Voc&ecirc; ter&aacute; que abandonar packages ap&oacute;s a migra&ccedil;&atilde;o&thinsp;&mdash;&thinsp;eles n&atilde;o est&atilde;o dispon&iacute;veis na vers&atilde;o vanilla do PostgreSQL, em vers&otilde;es comerciais eles s&atilde;o implementados atrav&eacute;s de esquemas e n&atilde;o s&atilde;o t&atilde;o convenientes. Se voc&ecirc; n&atilde;o usa packages no Firebird&thinsp;&mdash;&thinsp;&eacute; uma pena, porque &eacute; realmente muito conveniente. Se voc&ecirc; os usa e vai migrar para PostgreSQL&thinsp;&mdash;&thinsp;tamb&eacute;m &eacute; uma pena, n&atilde;o apenas ter&aacute; que reescrever tudo, mas tamb&eacute;m ter&aacute; que esquecer packages.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_modificando_tabelas"><span class="n">15.</span>Modificando tabelas</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Se voc&ecirc; quiser adicionar um campo a uma tabela ap&oacute;s a migra&ccedil;&atilde;o, sem problemas! Mas apenas no final da tabela. Se voc&ecirc; quiser que os campos na tabela estejam em uma certa ordem (ou seja, inserir um campo em algum lugar no meio da tabela), ent&atilde;o isso s&oacute; pode ser alcan&ccedil;ado recriando e re-carregando completamente a tabela. Na verdade, no Firebird, em n&iacute;vel de formato, campos tamb&eacute;m s&atilde;o adicionados ao final da tabela. &Eacute; s&oacute; que as tabelas do sistema t&ecirc;m um campo adicional que &eacute; respons&aacute;vel pela ordem de sa&iacute;da do campo na IDE ou ao executar uma consulta <code>SELECT</code> com <code>*</code>. Parece ser uma pequena melhoria para o SGBD. Mas PostgreSQL n&atilde;o tem isso.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_verificação_de_dependências_ao_compilar_procedimentos"><span class="n">16.</span>Verifica&ccedil;&atilde;o de depend&ecirc;ncias ao compilar procedimentos</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Se voc&ecirc; est&aacute; acostumado a verificar depend&ecirc;ncias e metadados ao compilar procedimentos armazenados e triggers, abandone o h&aacute;bito. No PostgreSQL, voc&ecirc; descobrir&aacute; que cometeu um erro no nome da tabela no c&oacute;digo do procedimento apenas quando ele for executado. N&atilde;o muito agrad&aacute;vel em produ&ccedil;&atilde;o.</p>
+</div>
+
+<div class="paragraph">
+<p>Voc&ecirc; simplesmente tem que aceitar esta realidade quando se move para PostgreSQL. Por exemplo, se consultas a tabelas espec&iacute;ficas s&oacute; rodam sob certas condi&ccedil;&otilde;es de neg&oacute;cio, quanto mais complexo o c&oacute;digo do seu procedimento ou fun&ccedil;&atilde;o se torna, maior a chance de conter um erro em nome de tabela ou view. Voc&ecirc; s&oacute; descobrir&aacute; este erro quando aquele caminho exato de c&oacute;digo (e provavelmente muito raro) for executado.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_migração_de_código_sql"><span class="n">17.</span>Migra&ccedil;&atilde;o de c&oacute;digo SQL</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Mesmo se voc&ecirc; n&atilde;o precisar reescrever muitos procedimentos armazenados, UDFs ou UDRs, voc&ecirc; encontrar&aacute; incompatibilidade de sintaxe SQL entre Firebird e PostgreSQL. Al&eacute;m disso, no est&aacute;gio de migra&ccedil;&atilde;o, voc&ecirc; n&atilde;o desfrutar&aacute; do a&ccedil;&uacute;car sint&aacute;tico que PostgreSQL tem mas Firebird n&atilde;o, mas encontrar&aacute; dificuldades porque PostgreSQL carece de algumas facilidades do Firebird ou a presen&ccedil;a de algumas constru&ccedil;&otilde;es sint&aacute;ticas espec&iacute;ficas do Firebird em consultas (por exemplo, <code>SELECT FIRST &hellip;​ SKIP</code>).</p>
+</div>
+
+<div class="paragraph">
+<p>O que mais sinto falta &eacute; a constru&ccedil;&atilde;o sint&aacute;tica muito conveniente do Firebird <code>UPDATE OR INSERT</code>, cuja implementa&ccedil;&atilde;o no PostgreSQL via <code>on conflict&hellip;​</code> &eacute;, na minha opini&atilde;o, longe de conveniente.</p>
+</div>
+
+<div class="paragraph">
+<p>Implementa&ccedil;&atilde;o de UPSERT no PostgreSQL:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> director
+  (<span class="hljs-keyword">id</span>, <span class="hljs-keyword">name</span>, fd1, fd2, fd3, fd4, fd5)
+  <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#39;director Name&#39;</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>)
+<span class="hljs-keyword">ON</span> CONFLICT (<span class="hljs-keyword">id</span>)
+<span class="hljs-keyword">DO</span> <span class="hljs-keyword">UPDATE</span>
+<span class="hljs-keyword">SET</span> <span class="hljs-keyword">name</span> = EXCLUDED.name
+  , fd1 = EXCLUDED.fd1
+  , fd2 = EXCLUDED.fd2
+  , fd3 = EXCLUDED.fd3
+  , fd4 = EXCLUDED.fd4
+  , fd5 = EXCLUDED.fd5;</code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Compare com a implementa&ccedil;&atilde;o Firebird:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">update</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">insert</span>
+<span class="hljs-keyword">into</span> director (<span class="hljs-keyword">id</span>, <span class="hljs-keyword">name</span>, fd1, fd2, fd3, fd4, fd5)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#39;director Name&#39;</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>)
+matching (<span class="hljs-keyword">Id</span>)</code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Ao adicionar a cl&aacute;usula <code>returning old.id, new.id into :old_id, :new_id</code> &agrave; constru&ccedil;&atilde;o especificada no procedimento, seremos capazes de determinar se a pr&oacute;xima linha foi inserida ou atualizada.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_incompatibilidade_de_tipos"><span class="n">18.</span>Incompatibilidade de tipos</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Postgres tem significativamente mais tipos de dados, mas isso &eacute; de pouca ajuda durante a migra&ccedil;&atilde;o. Mas a presen&ccedil;a de tipos Firebird, que no Postgres precisar&atilde;o ser declarados de forma diferente (BLOB, DECIMAL, INT128, DECFLOAT &hellip;​) pode causar algumas dificuldades.</p>
+</div>
+
+<div class="paragraph">
+<p>Particularmente digno de nota &eacute; o tipo DECFLOAT, que &eacute; um tipo num&eacute;rico do padr&atilde;o SQL:2016 e armazena com precis&atilde;o n&uacute;meros de ponto flutuante. Diferente do DECFLOAT, os tipos FLOAT ou DOUBLE PRECISION fornecem uma aproxima&ccedil;&atilde;o bin&aacute;ria da precis&atilde;o esperada. Pelo que eu sei, apenas Firebird e DB2 t&ecirc;m uma implementa&ccedil;&atilde;o deste tipo.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_diferentes_implementações_de_triggers"><span class="n">19.</span>Diferentes implementa&ccedil;&otilde;es de triggers</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Um trigger no PostgreSQL consiste de dois componentes: uma condi&ccedil;&atilde;o que determina quando o trigger deve disparar, e uma a&ccedil;&atilde;o (fun&ccedil;&atilde;o de trigger) que deve ser executada quando o trigger dispara. No Firebird, este &eacute; um componente-fun&ccedil;&atilde;o &uacute;nico. A implementa&ccedil;&atilde;o de triggers no PostgreSQL &eacute; mais ampla e funcional, mas durante a migra&ccedil;&atilde;o, &eacute; uma reescrita de c&oacute;digo. Se o seu sistema tem um grande n&uacute;mero de triggers, ent&atilde;o sua reescrita levando em conta as especificidades do PostgreSQL pode levar algum tempo.</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> orders (
+  order_id <span class="hljs-built_in">bigint</span>, <span class="hljs-keyword">name</span> <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">100</span>),
+  quantity <span class="hljs-built_in">INT</span>, updated_at <span class="hljs-built_in">TIMESTAMP</span>
+);</code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Trigger no Firebird:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> <span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">TRIGGER</span> ORDERS_TBI <span class="hljs-keyword">FOR</span> ORDERS
+ACTIVE <span class="hljs-keyword">BEFORE</span> <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">POSITION</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AS</span>
+<span class="hljs-keyword">begin</span>
+  new.updated_at = <span class="hljs-keyword">localTimestamp</span>;
+<span class="hljs-keyword">end</span></code></pre>
+</div>
+</div>
+
+<div class="paragraph">
+<p>Trigger no PostgreSQL:</p>
+</div>
+
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight">
+<code class="language-sql hljs" data-lang="sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">OR</span> <span class="hljs-keyword">REPLACE</span> <span class="hljs-keyword">FUNCTION</span> set_updated_at()
+<span class="hljs-keyword">RETURNS</span> <span class="hljs-keyword">TRIGGER</span> <span class="hljs-keyword">AS</span> $
+<span class="hljs-keyword">BEGIN</span>
+    NEW.updated_at := <span class="hljs-keyword">NOW</span>();
+    RETURN NEW;
+<span class="hljs-keyword">END</span>;
+$ LANGUAGE plpgsql;
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> before_update_orders
+<span class="hljs-keyword">BEFORE</span> <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">ON</span> orders
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-keyword">ROW</span>
+  <span class="hljs-keyword">EXECUTE</span> <span class="hljs-keyword">FUNCTION</span> set_updated_at();</code></pre>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_ferramentas_de_banco_de_dados"><span class="n">20.</span>Ferramentas de banco de dados</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Se voc&ecirc; precisar de um gerenciador para trabalhar com PostgreSQL, focado em desenvolver e debugar procedimentos armazenados, ent&atilde;o sua escolha: &quot;EMS SQL Manager for Postgres SQL&quot;, &quot;Postgres SQL Maestro&quot; ou &quot;Navicat Premium&quot;. Todas elas s&atilde;o muito inferiores &agrave;s ferramentas que estamos acostumados ao trabalhar com Firebird.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_administração_mais_complexa"><span class="n">21.</span>Administra&ccedil;&atilde;o mais complexa</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Esteja preparado para o fato de que voc&ecirc; precisar&aacute; de recursos humanos adicionais para a administra&ccedil;&atilde;o e suporte de seus bancos de dados ap&oacute;s a migra&ccedil;&atilde;o. PostgreSQL &eacute; mais dif&iacute;cil de administrar que Firebird e muito rapidamente se torna coberto com v&aacute;rios utilit&aacute;rios e complementos&thinsp;&mdash;&thinsp;<code>pgbouncer</code>, <code>pgpool</code>, <code>patroni</code> e dezenas de outros que tamb&eacute;m precisam de &quot;supervis&atilde;o&quot;.</p>
+</div>
+
+<div class="paragraph">
+<p>Como resultado, o or&ccedil;amento mensal para desenvolvimento e manuten&ccedil;&atilde;o do sistema pode aumentar significativamente.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_o_hábito_é_uma_segunda_natureza"><span class="n">22.</span>O h&aacute;bito &eacute; uma segunda natureza</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Diferente do Firebird, no c&oacute;digo de procedimentos e fun&ccedil;&otilde;es PostgreSQL, par&acirc;metros de entrada-sa&iacute;da n&atilde;o s&atilde;o marcados com &quot;:&quot;. Quando ambiguidade ocorre, isso leva ao erro &quot;column is ambiguous&quot; e no in&iacute;cio causa um leve estupor e desconforto - como lidar com isso?</p>
+</div>
+
+<div class="paragraph">
+<p>Como superar este desconforto pode ser encontrado neste <a href="https://databaserookies.wordpress.com/2024/04/10/pl-pgsql-conversion-gotchas-how-to-handle-conflicting-variables/">artigo</a>.</p>
+</div>
+
+<div class="paragraph">
+<p>Acostumar-se com o fato de que todo IF requer um END IF tamb&eacute;m levar&aacute; tempo. No in&iacute;cio, voc&ecirc; constantemente esquece disso, e o fato de que este erro &eacute; detectado em qualquer lugar, mas n&atilde;o onde voc&ecirc; esqueceu de colocar este <code>END IF</code>, n&atilde;o ajuda muito.</p>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_conclusão"><span class="n">23.</span>Conclus&atilde;o</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Aviso Importante: Este artigo n&atilde;o pretende criticar o PostgreSQL. PostgreSQL &eacute; um excelente sistema de gerenciamento de banco de dados com muitos recursos avan&ccedil;ados que o Firebird n&atilde;o tem (assim como o Firebird &eacute; muito bom e tem muitos recursos que o PostgreSQL n&atilde;o tem).</p>
+</div>
+
+<div class="paragraph">
+<p>Quando seu sistema de informa&ccedil;&atilde;o foi projetado e desenvolvido no ambiente Firebird, ele se torna parte daquele ecossistema. Pense nisso como uma planta que cresce em um clima espec&iacute;fico. Se voc&ecirc; de repente mover essa planta para um clima completamente diferente, ela enfrentar&aacute; s&eacute;rios desafios para sobreviver.</p>
+</div>
+
+<div class="paragraph">
+<p>A mesma coisa acontece com migra&ccedil;&atilde;o de banco de dados. Seu sistema se adaptou para trabalhar com recursos espec&iacute;ficos, comportamentos e caracter&iacute;sticas do Firebird. Uma mudan&ccedil;a s&uacute;bita para PostgreSQL (ou qualquer outro SGBD) definitivamente causar&aacute; problemas e complica&ccedil;&otilde;es.</p>
+</div>
+
+<div class="sect2">
+<h3 id="_perguntas_chave_a_se_fazer_antes_da_migração">23.1. Perguntas-chave a se fazer antes da migra&ccedil;&atilde;o</h3>
+
+<div class="paragraph">
+<p>Antes de iniciar qualquer projeto de migra&ccedil;&atilde;o, voc&ecirc; deve ter raz&otilde;es claras e fortes. Fa&ccedil;a a si mesmo estas perguntas importantes:</p>
+</div>
+
+<div class="paragraph">
+<p><strong>1. Qual &eacute; o Problema Real?</strong></p>
+</div>
+
+<div class="olist arabic">
+<ol class="arabic">
+	<li>
+	<p>Voc&ecirc; est&aacute; enfrentando limita&ccedil;&otilde;es t&eacute;cnicas reais com Firebird? Crie uma lista das limita&ccedil;&otilde;es e verifique-a contra a documenta&ccedil;&atilde;o. Descubra se outras empresas ou desenvolvedores enfrentaram as mesmas limita&ccedil;&otilde;es e como as resolveram.</p>
+	</li>
+	<li>
+	<p>Seu banco de dados atual est&aacute; falhando em atender requisitos de neg&oacute;cio? Determine o que exatamente est&aacute; falhando.</p>
+	</li>
+	<li>
+	<p>Voc&ecirc; est&aacute; experimentando problemas de desempenho que n&atilde;o podem ser resolvidos no Firebird? Certifique-se de ter estreitado os problemas ao n&iacute;vel do Firebird, exclua configura&ccedil;&otilde;es de hardware, VM e SO.</p>
+	</li>
+</ol>
+</div>
+
+<div class="paragraph">
+<p><strong>2. Quais s&atilde;o seus benef&iacute;cios esperados?</strong></p>
+</div>
+
+<div class="olist arabic">
+<ol class="arabic">
+	<li>
+	<p>A migra&ccedil;&atilde;o resolver&aacute; seus problemas atuais?</p>
+	</li>
+	<li>
+	<p>Que novas capacidades voc&ecirc; ganhar&aacute;?</p>
+	</li>
+	<li>
+	<p>Como isso melhorar&aacute; suas opera&ccedil;&otilde;es de neg&oacute;cio?</p>
+	</li>
+	<li>
+	<p>Voc&ecirc; pode medir o retorno esperado do investimento na migra&ccedil;&atilde;o?</p>
+	</li>
+</ol>
+</div>
+
+<div class="paragraph">
+<p><strong>3. Voc&ecirc; considerou todas as alternativas?</strong></p>
+</div>
+
+<div class="olist arabic">
+<ol class="arabic">
+	<li>
+	<p>Voc&ecirc; pode atualizar sua vers&atilde;o atual do Firebird?</p>
+	</li>
+	<li>
+	<p>Existem solu&ccedil;&otilde;es baseadas em Firebird para seus problemas?</p>
+	</li>
+	<li>
+	<p>Voc&ecirc; otimizou seu design atual de banco de dados?</p>
+	</li>
+	<li>
+	<p>Ferramentas de terceiros poderiam ajudar sem migra&ccedil;&atilde;o?</p>
+	</li>
+	<li>
+	<p>Voc&ecirc; pediu ajuda profissional?</p>
+	</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sect1">
+<h2 id="_contatos"><span class="n">24.</span>Contatos</h2>
+
+<div class="sectionbody">
+<div class="paragraph">
+<p>Sinta-se &agrave; vontade para contatar Alexey Kovyazin com todas as perguntas: <a href="mailto:ak@firebirdsql.org">ak@firebirdsql.org</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.mg');
+  root.classList.remove('mg-nojs');
+  var nav = root.querySelector('.mg-nav'), det = nav.querySelector('details');
+  var wide = window.matchMedia('(min-width: 961px)');
+  function syncDetails() { det.open = wide.matches; }
+  syncDetails();
+  wide.addEventListener('change', syncDetails);
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var bar = nav.querySelector('.mg-progress span'), main = root.querySelector('.mg-main');
+  function update() {
+    var cur = 0;
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i] && heads[i].getBoundingClientRect().top < 120) cur = i;
+    }
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+    var top = links[cur].closest('.mg-nav > details > ul > li');
+    nav.querySelectorAll('.mg-nav > details > ul > li').forEach(function (li) { li.classList.toggle('open', li === top); });
+    var r = main.getBoundingClientRect(), h = r.height - window.innerHeight;
+    bar.style.width = Math.max(0, Math.min(100, h > 0 ? -r.top / h * 100 : 100)) + '%';
+    if (wide.matches) {
+      var a = links[cur];
+      if (a.offsetTop < nav.scrollTop + 60 || a.offsetTop > nav.scrollTop + nav.clientHeight - 60)
+        nav.scrollTop = a.offsetTop - 120;
+    }
+  }
+  var t;
+  window.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 50); }, { passive: true });
+  update();
+})();
+</script>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
