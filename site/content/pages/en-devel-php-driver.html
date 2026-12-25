@@ -53,6 +53,19 @@ url: "/en/devel-php-driver/"
 	<li><a href="https://github.com/harrygulliford/laravel-firebird">Laravel Firebird</a></li>
 	<li><a href="/file/documentation/html/en/refdocs/fbdevgd30/firebird-30-developers-guide.html#fbdevgd30-php">Developing Web Applications with PHP and Firebird</a></li>
 	<li>Alternative object-oriented driver:&nbsp;<a href="https://github.com/mlazdans/firebird-php" target="_blank">https://github.com/mlazdans/firebird-php</a></li>
+	<li>PDO driver included with PHP:&nbsp;<a href="https://www.php.net/manual/en/ref.pdo-firebird.php" target="_blank">pdo_firebird</a></li>
+	<li>Bug reports and pull requests:&nbsp;<a href="https://github.com/FirebirdSQL/php-firebird/issues" target="_blank">https://github.com/FirebirdSQL/php-firebird/issues</a></li>
+</ul>
+
+<h2>Current state</h2>
+
+<p>The driver is developed at <a href="https://github.com/FirebirdSQL/php-firebird">https://github.com/FirebirdSQL/php-firebird</a>. It was removed from the PHP core in PHP 7.4 and is now a separate extension. The extension is still named <em>interbase</em> and provides the <em>ibase_*</em> and <em>fbird_*</em> functions.</p>
+
+<ul>
+	<li>The current release is PHP Firebird 6.1.1, released on 2026-12-01. See the <a href="/en/php-driver/">download</a> page.</li>
+	<li>It supports PHP 7.4 to 8.6.</li>
+	<li>It supports the Firebird 4 and 5 data types INT128, DECFLOAT, TIME WITH TIME ZONE and TIMESTAMP WITH TIME ZONE, and long metadata names.</li>
+	<li>It has breaking changes compared to the older versions, among them the date and time formats. Read the <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1">release notes</a> before you upgrade.</li>
 </ul>
 
 <h3>History</h3>
@@ -78,6 +91,22 @@ url: "/en/devel-php-driver/"
 
 <table border="0" cellpadding="3" cellspacing="1" height="29" width="639">
 	<tbody>
+		<tr>
+			<td style="vertical-align: top;">2026-12-01</td>
+			<td>PHP Firebird <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v6.1.1">6.1.1</a> released: Firebird 4 and 5 data types, long metadata names, support for PHP up to 8.6, and several breaking changes.</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2022-12-31</td>
+			<td>PHP Firebird <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v3.0.1">3.0.1</a> released: automated tests were added to the project.</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2022-09-06</td>
+			<td>PHP Firebird <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v3.0.0">3.0.0</a> released.</td>
+		</tr>
+		<tr>
+			<td style="vertical-align: top;">2021-01-09</td>
+			<td>PHP Firebird <a href="https://github.com/FirebirdSQL/php-firebird/releases/tag/v1.1.0">1.1.0</a> released: support for the boolean data type and for PHP 8.0.</td>
+		</tr>
 		<tr>
 			<td style="vertical-align: top;">2020-08-13</td>
 			<td>Added support for the boolean data type. Beta version is available at <a href="/en/php-driver/">download</a> section.</td>
@@ -112,7 +141,8 @@ url: "/en/devel-php-driver/"
 <h3>PHP Links</h3>
 
 <ul>
-	<li><a href="https://www.php.net/manual/en/book.ibase.php">Introduction to the PHP Firebird driver</a></li>
+	<li><a href="https://www.php.net/manual/extensions/book.ibase.php">Introduction to the PHP Firebird driver</a></li>
+	<li>The source of the manual pages for the extension:&nbsp;<a href="https://github.com/php/doc-extensions/tree/main/reference/ibase" target="_blank">https://github.com/php/doc-extensions</a></li>
 </ul>
 
 <h3>Articles</h3>
