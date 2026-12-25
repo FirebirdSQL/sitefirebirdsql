@@ -1140,4 +1140,81 @@ firebird-driver 2.0.3
 firebird-lib 2.0.1
 firebird-base 2.0.3
 Firebird ODBC Driver v3.5.0-rc1
+# SQL conformance: names of the features added from SQL:2008 to SQL:2023
+More than one PTF generic table parameter
+More than one copartition specification
+PRUNE WHEN EMPTY
+Cross products of partitionings
+Module language Ada: VARCHAR and NUMERIC support
+Routine language Ada: VARCHAR and NUMERIC support
+REVOKE with CASCADE
+REVOKE statement performed by non-owner
+REVOKE of a WITH GRANT OPTION privilege
+TIMESTAMP in DATE type precedence list
+All diagnostics
+MERGE statement with DELETE branch
+Set column not null clause
+Range variable for common column names
+Features and conformance views
+Reads SQL-data routine invocations in CHECK constraints
+Collation support
+Octet support in regular expression operators
+Top-level ORDER BY in query expression
+ORDER BY in subqueries
+Top-level ORDER BY in views
+Nested ORDER BY in query expression
+Nested FETCH FIRST in query expression
+Top-level FETCH FIRST in query expression
+FETCH FIRST in subqueries
+Top-level FETCH FIRST in views
+Top-level OFFSET in query expression
+OFFSET in subqueries
+Nested OFFSET in query expression
+Top-level OFFSET in views
+Dynamic offset row count in OFFSET
+FETCH FIRST clause: WITH TIES option
+ORDER BY in grouped table
+Row pattern recognition: FROM clause
+Distinct types based on array types
+Distinct types based on multiset types
+BINARY and VARBINARY data types
+Advanced support for BINARY and VARBINARY data types
+Spaces in binary literals
+Concatenation of CLOBs
+POSITION, OCTET_LENGTH, TRIM, and SUBSTRING for BLOBs
+Concatenation of BLOBs
+POSITION, CHAR_LENGTH, OCTET_LENGTH, LOWER, TRIM, UPPER, and SUBSTRING for CLOBs
+GREATEST and LEAST
+INSTEAD OF triggers
+Ability to require true search condition before trigger is invoked
+Multiple triggers for the same event executed in the order created
+Overloading of SQL-invoked functions and SQL-invoked procedures
+Combined data change and retrieval
+Named arguments in CALL statement
+Default values for IN parameters of SQL-invoked procedures
+Default values for INOUT parameters of SQL-invoked procedures
+Named arguments in routine invocations other than a CALL statement
+Default values for parameters of SQL-invoked functions
+LEAD and LAG functions
+Null treatment option for LEAD and LAG functions
+FIRST_VALUE and LAST_VALUE functions
+ANY_VALUE
+Underscores in numeric literals
+Schema and data statement mixing
+SQL/JSON: JSON_ARRAYAGG with ORDER BY
+Colon in JSON_OBJECT or JSON_OBJECTAGG
+SQL/JSON: IS JSON WITH UNIQUE KEYS predicate
+SQL/JSON: ON EMPTY and ON ERROR clauses
+General value expression in ON ERROR or ON EMPTY clauses
+Enforcing unique keys in SQL/JSON constructor functions
+SQL/JSON path language: starts with predicate
+Formatted cast of datetimes to/from character strings
+Hex integer literals in SQL/JSON path language
+SQL/JSON: optional keywords for default syntax
+SQL/JSON simplified accessor: column reference only
+SQL/JSON item method: decimal() with precision and scale
+JSON in equality operations
+JSON in grouping operations
+JSON in ordering operations
+JSON in multiset element grouping operations
 Build from sources
