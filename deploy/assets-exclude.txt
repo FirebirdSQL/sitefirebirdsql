@@ -12,7 +12,7 @@
 /fontawesome/
 /2nd_edition_Detailed_features_of_Firebird_5.pdf
 68854C93.zip
-# Duplicates and old versions of linked documents (deploy/removed-assets.tsv)
+# Duplicates and old versions of linked documents (site/static/_redirects.map)
 /ALLJARS.ZIP
 /docbook-dtd.zip
 /docbook-stylesheets.zip
@@ -975,7 +975,7 @@
 /documentation/release_notes/html/rnfb25-utils-gstat.html
 /documentation/release_notes/html/rnfb25-utils-isql.html
 /documentation/release_notes/html/rnfb25-utils-nbackup.html
-# papers_presentations: unused DocBook icons, junk txt, duplicate CSS; old/duplicate Security PDFs (deploy/removed-assets.tsv)
+# papers_presentations: unused DocBook icons, junk txt, duplicate CSS; old/duplicate Security PDFs (site/static/_redirects.map)
 /documentation/papers_presentations/html/de/firebirddocs.css
 /documentation/papers_presentations/html/de/images/1.gif
 /documentation/papers_presentations/html/de/images/1.png
@@ -3392,7 +3392,7 @@
 /images/video-play-thumb.jpg
 /images/video-post-thumb-dark.jpg
 /images/video-post-thumb.jpg
-# Old Python driver docs (KInterbasDB 3.3.0, FDB 0.9.9): deleted, redirects in deploy/removed-assets.tsv
+# Old Python driver docs (KInterbasDB 3.3.0, FDB 0.9.9): deleted, redirects in site/static/_redirects.map
 /documentation/drivers/python/
 # plugins/bootstrap: not used by the site (deleted)
 /bootstrap/

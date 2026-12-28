@@ -4,7 +4,7 @@
 content.html is the block for <div class="post-layout-top-content post-layout-top-content-3">:
 Bootstrap 4, Font Awesome 5 and site colours only. This script puts it into the site page with
 the breadcrumb, and copies the screenshots (img/*.png) to site/static/img/shop/hqbird/2027/.
-The result is written to converter/manual/hqbird.html and site/content/pages/hqbird.html.
+The result is written to site/content/pages/hqbird.html.
 Usage: python tools/hqbird_page.py E:/Projects_2026/dochqbird/website/firebirdsql-hqbird
 """
 import glob
@@ -15,7 +15,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG_URL = "/img/shop/hqbird/2027/"
-OUTS = ["converter/manual/hqbird.html", "site/content/pages/hqbird.html"]
+OUTS = ["site/content/pages/hqbird.html"]
 TITLE = "HQbird 2027: the enterprise distribution of Firebird"
 DESC = ("HQbird 2027: a faster Firebird server with extra engine features, and tools for backup, "
         "monitoring, maintenance, replication and many servers in one console. "
