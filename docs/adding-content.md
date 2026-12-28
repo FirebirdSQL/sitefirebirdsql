@@ -9,33 +9,26 @@ hugo server --config hugo.toml,hugo.local.toml
 ```
 
 ```
-python converter/convert.py          # transition period only
+bash tools/check_site.sh
 cd site && hugo --quiet -d ../public && cd ..
 HOST=$DROPLET_HOST ./deploy/deploy.sh
 ```
 
 ## Where to edit
 
-The site has two modes (see [README](../README.md#two-modes-now-and-after-the-final-conversion)):
-the **transition period** (now, the old CMS is still the source) and the time **after the final conversion**
-(git is the only source). Most files are the same in both modes:
+Git is the only source of the site. Edit the files directly:
 
-| Folder | What | In both modes |
-|---|---|---|
-| `site/content/news/*.md` | news in Markdown | edit directly |
-| `site/content/extra/*.html` | new HTML pages (not from the CMS) | edit directly |
-| `site/layouts/` | header, menu, footer | edit directly |
+| Folder | What |
+|---|---|
+| `site/content/pages/*.html` | pages that came from the old CMS |
+| `site/content/extra/*.html` | new HTML pages (not from the CMS) |
+| `site/content/news/*.md` | news in Markdown |
+| `site/data/popular.toml`, `site/data/menus.toml` | blocks that are the same on all pages (see [Common blocks](#common-blocks-markers)) |
+| `site/layouts/` | header, menu, footer |
+| `site/static/_redirects.map` | redirects of removed or moved pages and files |
 
-Only pages that came from the CMS (`site/content/pages/`) are different:
-
-| Task | Transition period (now) | After the final conversion |
-|---|---|---|
-| Change a CMS page `<file>.html` | edit `converter/manual/<file>.html` (first copy it from `site/content/pages/` if it is not there) | edit `site/content/pages/<file>.html` |
-| Change a text in all pages | add a row to `converter/global-replace.tsv` | search and replace in `site/content/pages/` |
-| Make the change active | run `python converter/convert.py` | nothing: Hugo reads the file |
-| `site/content/pages/` | **do not edit**: the converter writes it again on each run | normal content |
-
-In the examples below, "edit the CMS page `<file>.html`" means the file from this table.
+In the examples below, "edit the CMS page `<file>.html`" means `site/content/pages/<file>.html`.
+A text that is in many pages: search and replace in `site/content/pages/` and `site/content-pt-br/pages/`.
 
 ## Translations (Portuguese)
 
@@ -72,8 +65,8 @@ uv run tools/pdf_magazine.py EmberWings-2026-03.pdf
 ```
 
 Large files (zip, pdf, images for `/file/...` and `/img/...`) are not in git.
-In the transition period, put them on the origin server into the same folder; the daily sync copies them to the droplet.
-After the final conversion, put them directly on the droplet in `/srv/firebirdsql/assets/` (same folder).
+While the daily sync from the origin server runs, put them on the origin server into the same folder: the sync copies them to the droplet.
+When the sync is stopped, put them directly on the droplet in `/srv/firebirdsql/assets/` (same folder).
 Release downloads are usually links to GitHub, so they need no upload.
 
 ## 1. Add a news item (Markdown)
@@ -151,7 +144,7 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
 3. **Documentation (optional).** The release notes in `/docs/drivers/java/6.0.x/` are on the origin server
    (`file/documentation/drivers/java/6.0.x/`). Copy the new `release_notes.html` there, or link to GitHub as in the news above.
 
-4. Run the converter (transition period only), check locally, deploy.
+4. Check locally, deploy.
 
 ## 3. A new Firebird release (example: Firebird 5.0.5)
 
@@ -212,7 +205,7 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
 
 5. **News.** Create `site/content/news/firebird-5-0-5-released.md` as in example 1, with a link to `/en/firebird-5-0-5/`.
 
-6. Run the converter (transition period only), check locally, deploy.
+6. Check locally, deploy.
 
 ## 4. Crowdfunding page (/foundation/features/)
 
@@ -242,7 +235,7 @@ The page is made from the content block in the dochqbird project
 python tools/hqbird_page.py E:/Projects_2026/dochqbird/website/firebirdsql-hqbird
 ```
 
-It writes `converter/manual/hqbird.html` and `site/content/pages/hqbird.html` (both modes work), and copies the
+It writes `site/content/pages/hqbird.html`, and copies the
 screenshots to `site/static/img/shop/hqbird/2027/`.
 The user guide PDF (`/img/shop/hqbird/hqbird-2027-userguide.pdf`) is not in git: put it on the origin server.
 
@@ -293,8 +286,6 @@ Section menu:
 - A new page with the right column: put `<!-- fb:popular -->` inside `<div class="all-post-sidebar">`.
 - A page copied from an old source can have the full block. `python tools/sidebar_markers.py` puts the marker
   in its place. The PR check runs `python tools/sidebar_markers.py --check`.
-- After a run of `converter/convert.py` (transition period only), run `python tools/sidebar_markers.py`:
-  the converter writes the full blocks again.
 - A page with its own list or menu (different from the common one) keeps it: the tool does not change it.
   `python tools/sidebar_markers.py --sync` also replaces an old copy of a menu (other URLs or texts).
 - To prove that a change of a layout or of a partial does not change the site, build before and after and
@@ -306,12 +297,12 @@ Every page has one URL: `/en/x/` (with `/`). The canonical tag and `sitemap.xml`
 and nginx answers `/en/x` with a 301 to `/en/x/`. Write internal links to pages with the trailing slash.
 Files keep their name: `/file/emberwings/EmberWings-2026-02.html`, `/file/x.pdf`.
 
-Check and fix links in the files you edit by hand (`content/extra`, `content/news`, `layouts`, `converter/manual`):
+Check and fix links in the files you edit (`content`, `layouts`, `_redirects.map`):
 
 ```
 python tools/slash_links.py --check
 python tools/slash_links.py
 ```
 
-`converter/convert.py` fixes the pages it writes. `tools/verify_site.py` reports links without the slash
+`tools/verify_site.py` reports links without the slash
 (`no_slash_links.csv`) and pages whose canonical differs from `sitemap.xml` (`canonical_issues.csv`).

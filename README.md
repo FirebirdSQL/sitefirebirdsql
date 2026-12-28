@@ -1,7 +1,7 @@
 # firebirdsql.org static site
 
 Static copy of https://firebirdsql.org, built with [Hugo](https://gohugo.io/).
-Pages are converted from the old CMS (see [Two modes](#two-modes-now-and-after-the-final-conversion)). Large files (`/file`, `/img`, `/template`, `/js`)
+The pages came from the old CMS; git is now their only source (see [Sources](#sources)). Large files (`/file`, `/img`, `/template`, `/js`)
 are not in git: the server gets them from the origin by a daily rsync.
 
 ## Requirements
@@ -61,51 +61,34 @@ See [docs/adding-content.md](docs/adding-content.md): news in Markdown, a new Ja
 
 For magazine issues, see [EmberWings PDF conversion and publication](docs/emberwings.md).
 
-## Two modes: now and after the final conversion
+## Sources
 
-The site works in two modes. The rules for editing pages are different.
+Git is the only source of the pages. The CMS converter and crawler (`converter/`, `scraper/`) are removed;
+git history keeps them.
 
-| | **Transition period (now)** | **After the final conversion** |
+| What | Where | Notes |
 |---|---|---|
-| Source of the CMS pages | the old CMS, through `scraper/` + `converter/` | `site/content/` in git |
-| Edit a CMS page | `converter/manual/<file>.html`, then run the converter | `site/content/pages/<file>.html` directly |
-| `site/content/pages/` | written again on each converter run: **do not edit** | normal content: edit it |
-| Text change in all pages | a row in `converter/global-replace.tsv` | search and replace in `site/content/pages/` |
-| Large files (`/file/`, `/img/`) | put on the origin server, the daily sync copies them | put on the droplet (`/srv/firebirdsql/assets`) |
-| `converter/`, `scraper/`, `raw/` | used | not used; we remove them (git history keeps them) |
-
-In both modes, news in Markdown (`site/content/news/`), new HTML pages (`site/content/extra/`)
-and layouts (`site/layouts/`) are edited directly.
-
-The final conversion is stage R4 in [PLAN.md](PLAN.md): the last sync, then the CMS becomes read-only.
-After it, `site/content/pages/` keeps the converter output with all manual copies applied.
+| Pages from the old CMS | `site/content/pages/<file>.html` | normal content: edit it |
+| New HTML pages | `site/content/extra/` | |
+| News in Markdown | `site/content/news/` | |
+| Portuguese pages | `site/content-pt-br/` | [docs/pt-br-translation.md](docs/pt-br-translation.md) |
+| Blocks that are the same on all pages | `site/data/popular.toml`, `site/data/menus.toml` | the page files have markers, see [docs/adding-content.md](docs/adding-content.md#common-blocks-markers) |
+| Layouts (header, footer, head) | `site/layouts/` | |
+| Redirects (nginx 301 map) | `site/static/_redirects.map` | one row: `"/old/path" "/new/path/";` |
+| Large files (`/file/`, `/img/`) | not in git | [docs/adding-content.md](docs/adding-content.md) |
 
 ## Change a page
 
-Transition period:
-
-- To change a CMS page, copy it to `converter/manual/<same file name>.html` and edit the copy.
-  The converter uses the manual copy instead of the CMS version.
-- Run the converter after the change. It needs the CMS crawl in `raw/` (not in git):
-
-  ```
-  ORIGIN_URL=https://<origin host> go run ./scraper -out raw
-  python converter/convert.py
-  ```
-
-  The converter writes `site/content/pages/` and `site/static/_redirects.map` (nginx 301 map).
-
-After the final conversion: edit `site/content/pages/<file>.html`. Do not run the converter.
-
-Both modes:
-
-- Redirects for removed or moved files: add a row to `deploy/removed-assets.tsv`.
-- Layouts (header, footer, head): `site/layouts/`.
+- Edit `site/content/pages/<file>.html`. Hugo reads the file: no other step.
+- A text that is in many pages: search and replace in `site/content/pages/` and `site/content-pt-br/pages/`.
+  First check that it is not a common block (`site/data/`).
+- A removed or moved page or file: add a row to `site/static/_redirects.map`.
+- Before a commit: `bash tools/check_site.sh` (links, markers, redirect map). The PR check runs it too.
 
 ## Deploy
 
 ```
-python converter/convert.py          # transition period only
+bash tools/check_site.sh
 cd site && hugo --quiet -d ../public && cd ..
 HOST=$DROPLET_HOST ./deploy/deploy.sh
 ```
@@ -170,8 +153,6 @@ Reports (broken links, orphan files and pages) are copied to `reports/verify/`.
 |---|---|
 | `site/` | Hugo site: content, layouts, static files |
 | `site/content-pt-br/` | the Portuguese (Brazil) pages, see [docs/pt-br-translation.md](docs/pt-br-translation.md) |
-| `converter/` | CMS to Hugo converter, hand-edited pages in `manual/` (transition period only) |
-| `scraper/` | CMS crawler (transition period only) |
 | `deploy/` | deploy and sync scripts, nginx config, droplet setup |
 | `tools/` | link check, theme download, `tools/pt_br/` — the translation tools |
 | `docs/` | how to add news, driver versions, releases |

@@ -123,11 +123,3 @@ reports `source: the English page changed` until the running text is re-translat
 | `tools/pt_br/titles.tsv` | Portuguese titles of the pages: `English file <TAB> title <TAB> short title` (the short one is the breadcrumb, the side column and the link texts) |
 | `tools/pt_br/keep-en.txt` | text nodes that stay English (product names, document titles) |
 | `tools/pt_br/ptbr_scope.py` | the scope: categories and the list of the not-translated pages with reasons |
-
-## Do not run
-
-* `converter/make_layouts.py` — it would overwrite six layout files with the one-language
-  CMS markup and drop the multilingual setup.
-* `converter/convert.py` — it rewrites `site/content/pages/` and the redirect map (its pt
-  redirect logic already knows about `content-pt-br/`, but during the transition period a
-  run would still overwrite hand edits in `pages/`).

@@ -7,8 +7,7 @@ so a link without the slash costs one redirect. This tool adds the slash to link
 (href=, action=, Markdown "](...)") that point to a Hugo page. Absolute links to our own
 host (https://firebirdsql.org/x) become site-relative ("/x/").
 
-converter/convert.py calls fix() for the pages it writes. Run this tool by hand for the
-files it does not write (content/extra, content/news, layouts, converter/manual):
+Run this tool for the files you edit (content, layouts, _redirects.map):
 
   python tools/slash_links.py                     # default folders, change files in place
   python tools/slash_links.py --check             # only report, exit 1 if a link needs a fix
@@ -24,7 +23,7 @@ FM_URL = re.compile(r'^url:\s*"?([^"\n]*?)"?\s*$', re.M)
 LINK = re.compile(r'''(\b(?:href|action)\s*=\s*["']|\]\()((?:https?:)?//(?:www\.)?firebirdsql\.org)?(/[^"'#?\s)]*)''', re.I)
 NEWS_PREFIX = "/en/news/"  # site/hugo.toml: [permalinks] news = "/en/news/:contentbasename/"
 DEFAULT_PATHS = ("site/content/extra", "site/content/news", "site/content/_index.html",
-                 "site/content/pages", "site/static/_redirects.map", "site/layouts", "converter/manual")
+                 "site/content/pages", "site/static/_redirects.map", "site/layouts")
 TEXT_EXT = (".html", ".md")
 MAP_LINE = re.compile(r'^("(?:[^"\\]|\\.)*"\s+")(/[^"?#]*)', re.M)  # _redirects.map: "old" "target";
 

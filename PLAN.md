@@ -2,6 +2,10 @@
 
 Date: 2026-11-21 (version 2, after review). Source: origin `$ORIGIN_URL` (direct access to origin, without Cloudflare; the address is kept outside the repository).
 
+> **2026-12-28:** the final conversion is done. `scraper/` and `converter/` are removed; `site/content/` in git
+> is the only source of the pages. The text below about the crawler, the converter and the transition
+> period is history. Current rules: [README.md](README.md), [docs/adding-content.md](docs/adding-content.md).
+
 ## Status (2026-11-21)
 
 | What | State |
@@ -242,14 +246,13 @@ Each stage has a **result** — the condition that closes the stage.
 3. Instructions for authors: news, images, preview, PR → check → deploy.
 4. Run the converter one last time, so `site/content/pages/` has all `converter/manual/` copies applied. From then on, CMS pages are edited in `site/content/pages/` directly.
 5. Move `site/content/pages/` files into topic folders (news, report, community, firebird, newsletter, devel, ...). The `url:` front matter keeps the URLs the same.
-6. Remove `scraper/`, `converter/` and `raw/` from the repository (git history keeps them). Turn off the old server 1 month after R4.
+6. Remove `scraper/`, `converter/` and `raw/` from the repository (git history keeps them). **Done 2026-12-28.** Turn off the old server 1 month after R4.
 
 ## 5. Repository structure
 
 ```
 firebirdsql/
-  scraper/          crawler (Go), formats.yaml, selectors.yaml
-  converter/        HTML → Hugo content
+  (removed)         scraper/ and converter/: the CMS crawler and the HTML → Hugo converter; see git history
   site/             Hugo: hugo.toml, content/, layouts/ (+ _shell), data/ (menu, dynamic.yaml)
   dyn/
     common/         shell render, JSON, validation, SMTP, rate limit

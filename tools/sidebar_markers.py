@@ -158,7 +158,7 @@ def main():
 
 
 def run(args=None, check=False, sync=False):
-    """The work of main(). converter/convert.py calls run(sync=True) after it writes the pages."""
+    """The work of main(), for callers from Python: run(check=True) or run(sync=True)."""
     args = args or argparse.Namespace(check=check, sync=sync)
 
     n_pop = n_menu = n_sync = marked = menu_marked = 0

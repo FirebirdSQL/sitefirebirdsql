@@ -38,7 +38,7 @@ Build and deploy:
 - `public/` is not in git. No workflow exists. The deploy is manual: `deploy/deploy.sh`, to `newtest.firebirdsql.org` (direct DNS, no Cloudflare proxy).
 - Hugo: 0.164.0 extended.
 - The final CMS conversion was merged on 2026-12-25. PR #48 edited `site/content/pages` directly.
-- `converter/convert.py` needs `raw/` (not in git). It also writes `site/static/_redirects.map` (1194 rows, in git) from the CMS data and `deploy/removed-assets.tsv`.
+- `converter/convert.py` needed `raw/` (not in git). It also wrote `site/static/_redirects.map` (1194 rows, in git) from the CMS data and `deploy/removed-assets.tsv`. (Removed in stage 4.)
 - `tools/verify_site.py` needs the asset folder (`--assets` is required, about 1 GB, on the server only). It cannot run in a PR check.
 - `deploy.sh` switches the `current` link first, then runs `nginx -t`. A bad `_redirects.map` stops the script after the switch.
 
@@ -68,14 +68,15 @@ python tools/compare_public.py public-before public-after   # expected: 0 differ
 
 | Stage | Pull request | State |
 |---|---|---|
-| 1. PR check | #50 | ready, check passes |
-| 2. "Popular" list and banners | #51 | ready, check passes |
-| 3. Section menu | #52 | ready |
-| 4. Converter writes markers | #53 | ready; removal of the converter waits for a decision |
-| 5. Publication | #54 | ready, off until `DEPLOY_ENABLED` is set |
-| 6. Rules for authors | in #51–#54 | done, 1 item open |
+| 1. PR check | #50 | merged |
+| 2. "Popular" list and banners | #51 | merged |
+| 3. Section menu | #52 | merged |
+| 4. Converter | #53 (markers), then the removal of `converter/` and `scraper/` | #53 merged |
+| 5. Publication | #54 | merged, off until `DEPLOY_ENABLED` is set |
+| 6. Rules for authors | in #51–#54 and in the removal PR | done |
 
-Merge order: #50, #51, #52, #53, #54. Each PR is based on the previous one.
+Not done: turn on the publication (secrets, see `README.md`), test the rollback of `deploy.sh` on the server,
+move the pages into topic folders.
 
 ## 3. Stages
 
@@ -143,32 +144,26 @@ Result of the check:
 
 Result: a new release is `menus.toml` + `popular.toml` + the release page. **About 3 files, not 1480.**
 
-### Stage 4. Converter and redirects (part 1 done)
+### Stage 4. Converter and redirects (done)
 
 Part of stage C step 2 of the shutdown plan.
 
-Done:
+Test before the removal (2026-12-28): a converter run in a clean worktree, with the CMS copy.
+Only 25 files differed from git after the run, and all of them were changes that were made directly in git
+after the final conversion (20 pages, 3 deleted pages, the home page, 9 rows of `_redirects.map`).
+So a converter run removed work, and gave nothing new.
 
-- `converter/convert.py` runs `tools/sidebar_markers.py` at the end. A converter run does not bring the
-  full blocks back.
+Removed:
 
-Test (2026-12-28): a converter run in a clean worktree, with the CMS copy in `raw/`.
-Only 25 files differ from git after the run. **All of them are changes that were made directly in git
-after the final conversion.** A converter run now removes these changes:
+- `converter/` (`convert.py`, `make_layouts.py`, `global-replace.tsv`, `manual/`), `scraper/`, `go.mod`.
+- `converter/manual/` had 37 hand-edited copies. 35 are equal to the page in `site/content/pages/`
+  (after the link fix and the markers). 2 are older than the page (`en-emberwings-magazine`,
+  `en-firebird-conference-2019-detailed-descriptions-of-all-talks-and-workshops`). Nothing is lost.
+- `deploy/removed-assets.tsv`: only the converter read it. All its 182 rows are in
+  `site/static/_redirects.map`. The map is now the source of the redirects.
 
-- 20 pages edited in `site/content/pages/` (`en-shop`, `en-shop-products`, `en-donate`, `firebird-partner`,
-  `firebird-associate`, `en-map`, `en-devel-core`, `en-historical-reference`, `en-third-party-tools`, ...);
-- 3 pages that were deleted in git (`en-archives`, `en-ff-reports`, `en-ff-reports-archives`);
-- `site/content/_index.html` and 9 rows of `site/static/_redirects.map`.
+Open:
 
-So the converter is not safe to run any more. `site/content/pages/` and `_redirects.map` are the sources now.
-
-Open (needs a decision, see section 6):
-
-- Remove the converter steps from `README.md` and `docs/adding-content.md`, then remove `converter/`,
-  `scraper/` and `global-replace.tsv`. PR #35 still changes `converter/manual/`: agree with its author first.
-- `deploy/removed-assets.tsv` goes into `_redirects.map` only through the converter. Add `tools/redirects.py`
-  for these rows, or edit the map by hand and remove the TSV.
 - The move of pages into topic folders (shutdown plan) is a separate PR. Do not mix it with other
   changes of the pages: git must see the moves as renames.
 
@@ -190,7 +185,6 @@ Open (needs a decision, see section 6):
 
 - `docs/adding-content.md`: markers, `popular.toml`, `menus.toml`, the release example.
 - `README.md`: automatic publication.
-- Open: remove the converter text from `README.md` and `docs/adding-content.md` (with stage 4, part 2).
 - Open: `tools/wrap_article.py` and `tools/hqbird_page.py` write pages without the right column: no change needed.
   Check again when a tool starts to write a sidebar.
 - Rule: do not add built pages to a PR.
@@ -219,8 +213,6 @@ Open (needs a decision, see section 6):
 
 - Deploy to production: automatic, or with one approval?
 - Who adds the SSH key and the host to the repository secrets?
-- Is the case studies work in `converter/manual/` finished?
-- `removed-assets.tsv`: keep it with a small tool, or edit `_redirects.map` by hand?
 
 ## 7. Changes in revision 2
 
