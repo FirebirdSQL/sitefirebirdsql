@@ -4,7 +4,7 @@
   - 404 page: noindex, no canonical */ -}}
 {{- $u := .RelPermalink -}}
 {{- $canon := .Permalink -}}
-{{- with index (site.Data.duplicates | default dict) $u }}{{ $canon = absURL . }}{{ end -}}
+{{- with index (hugo.Data.duplicates | default dict) $u }}{{ $canon = absURL . }}{{ end -}}
 {{- $noindex := or (eq .Kind "404") (findRE `^/en/[a-z-]+/fx/[0-9]+/$` $u 1) -}}
 {{- if eq .Kind "404" }}{{ $canon = "" }}{{ end -}}
 {{- return dict "canonical" $canon "noindex" (not (not $noindex)) "insitemap" (and (not $noindex) (eq $canon .Permalink)) -}}
