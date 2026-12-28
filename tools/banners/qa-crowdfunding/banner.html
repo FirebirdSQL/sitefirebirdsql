@@ -2,7 +2,11 @@
 <!--
   Source of the home page banner "Firebird QA crowdfunding" (CMS banner join-firebird-team).
   base.png is the original banner. This page covers its goal box with a thermometer.
-  To update: change RAISED below, then run render.sh. It writes join-firebird-team.png
+  It also covers the lead paragraph, the chart heading, the 2026 bar of the chart and the chart caption
+  with the current number of pull requests opened in 2026.
+  The "expected" mark on the thermometer is the amount on the ASOF date if donations come
+  at an even pace from START to END. It is calculated.
+  To update: change RAISED, PRS_2026 and ASOF below, then run render.sh. It writes join-firebird-team.png
   and copies it to site/static/68854C93/join-firebird-team/.
   Then increase ?v= in site/static/68854C93/join-firebird-team/join-firebird-team.html:
   Cloudflare and browsers keep the PNG for 7 days, the banner HTML is loaded fresh.
@@ -31,15 +35,49 @@
           border: 4px solid #2e6474; border-left: 0; box-sizing: border-box; background: #eef1f3; overflow: hidden; }
   .fill { position: absolute; left: 0; top: 0; bottom: 0;
           background: linear-gradient(90deg, #f41b0b, #f4bf0f); }
+  .exp { position: absolute; top: 7px; width: 4px; height: 44px; background: #2e6474; z-index: 1; }
+  .exp-l { position: absolute; top: 13px; height: 32px; line-height: 32px; font-size: 18px; font-weight: 700;
+           color: #2e6474; white-space: nowrap; z-index: 1; }
   .ticks { position: relative; height: 30px; margin-left: 58px; }
   .tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 18px; color: #666; text-align: center; }
   .tick::before { content: ""; display: block; width: 2px; height: 8px; background: #9aa5ad; margin: 0 auto 2px; }
   .donate { margin-top: 12px; font-size: 22px; color: #333; }
   .donate b { color: #2e6474; }
+  /* Lead paragraph (original text: x 160..1060, 3 lines, baselines 383 / 425 / 467) */
+  .ppatch { position: absolute; left: 150px; top: 350px; width: 930px; height: 136px; background: #fff; }
+  .lead { position: absolute; left: 160px; top: 352px; width: 900px; margin: 0;
+          font-size: 28px; line-height: 42px; color: #2b3238; }
+  .lead b { font-weight: 700; color: #000; }
+  /* Chart: the 2026 bar (x 1703..1737, axis at y 402, 190 PRs = 124px) and the caption */
+  .cpatch { position: absolute; left: 1692px; top: 120px; width: 62px; height: 166px; background: #fff; }
+  .bar26 { position: absolute; left: 1703px; width: 35px; background: linear-gradient(to top, #f4120b, #f5dd10); }
+  .lbl26 { position: absolute; left: 1680px; width: 81px; text-align: center;
+           font: 700 25px/25px Roboto, Arial, sans-serif; color: #000; }
+  /* Chart heading (original: "x3.1" at x 1144..1263, baseline 191; small text at x 1297, baselines 157 / 190) */
+  .hpatch { position: absolute; left: 1135px; top: 126px; width: 470px; height: 74px; background: #fff; }
+  .hbig { position: absolute; left: 1142px; top: 129px; font: 900 72px/72px Roboto, Arial, sans-serif;
+          color: #000; letter-spacing: -2px; white-space: nowrap; }
+  .hsmall { position: absolute; left: 1296px; top: 132px; font-size: 25px; line-height: 33px;
+            color: #2b3238; white-space: nowrap; }
+  .cappatch { position: absolute; left: 1240px; top: 440px; width: 520px; height: 34px; background: #fff; }
+  .cap { position: absolute; right: 160px; top: 443px; font-size: 20px; line-height: 24px;
+         color: #66717a; white-space: nowrap; }
 </style>
 </head>
 <body>
 <div class="patch"></div>
+<div class="ppatch"></div>
+<p class="lead">Pull requests have <b>more than tripled since 2020</b>: <b><span class="prs26"></span> were opened</b>
+  in 2026, as of <span class="asof-long"></span>. Today the full test suite runs <b>after merge</b>, once a day.
+  The goal: test <b>every approved pull request before merge</b>.</p>
+<div class="hpatch"></div>
+<div class="hbig" id="hbig"></div>
+<div class="hsmall">pull requests a year,<br>61 in 2020 &rarr; <span class="prs26"></span> in 2026</div>
+<div class="cpatch"></div>
+<div class="bar26" id="bar26"></div>
+<div class="lbl26 prs26" id="lbl26"></div>
+<div class="cappatch"></div>
+<div class="cap">GitHub, as of <span class="asof-short"></span>, 2026</div>
 <div class="thermo">
   <div class="head">
     <span class="raised" id="raised"></span>
@@ -47,13 +85,29 @@
   </div>
   <div class="meter">
     <div class="tube"><div class="fill" id="fill"></div></div>
+    <div class="exp" id="exp"></div><div class="exp-l" id="expl"></div>
     <div class="bulb" id="pct"></div>
   </div>
   <div class="ticks" id="ticks"></div>
   <div class="donate">Donate any amount at <b>store.firebirdsql.org</b></div>
 </div>
 <script>
-  var RAISED = 1058, GOAL = 20000;               // US dollars
+  var RAISED = 2011, GOAL = 20000;               // US dollars
+  var PRS_2026 = 348;                            // pull requests opened in 2026 (GitHub, by creation date)
+  var ASOF = Date.UTC(2026, 11, 28);             // date of RAISED and PRS_2026; month is 0-based (11 = December)
+  var START = Date.UTC(2026, 9, 8), END = Date.UTC(2027, 3, 8);   // campaign: October 8, 2026 - April 8, 2027
+  var fmt = function (m) { return new Date(ASOF).toLocaleDateString("en-US", { timeZone: "UTC", month: m, day: "numeric" }); };
+  var AS_OF = [fmt("long"), fmt("short")];       // "December 28", "Dec 28"
+  var EXPECTED = Math.round(GOAL * Math.min(Math.max((ASOF - START) / (END - START), 0), 1));
+  var set = function (cls, text) {
+    var els = document.querySelectorAll("." + cls);
+    for (var k = 0; k < els.length; k++) els[k].textContent = text;
+  };
+  set("prs26", PRS_2026); set("asof-long", AS_OF[0]); set("asof-short", AS_OF[1]);
+  document.getElementById("hbig").textContent = "\u00d7" + (PRS_2026 / 61).toFixed(1);   // 61 PRs in 2020
+  var barH = Math.round(PRS_2026 * 124 / 190), bar = document.getElementById("bar26");
+  bar.style.height = barH + "px"; bar.style.top = (402 - barH) + "px";
+  document.getElementById("lbl26").style.top = (402 - barH - 32) + "px";
   var usd = function (n) { return "US$" + n.toLocaleString("en-US"); };
   var share = Math.min(RAISED / GOAL, 1);
   document.getElementById("raised").textContent = usd(RAISED);
@@ -62,6 +116,13 @@
   // The fill starts under the bulb (14px), so a small amount is still visible past the bulb edge.
   var tube = document.querySelector(".tube"), inner = tube.clientWidth - 14;
   document.getElementById("fill").style.width = (14 + inner * share) + "px";
+  // The "expected" mark, and its label on the side of the mark that has more free space.
+  var eshare = EXPECTED / GOAL, hi = Math.max(eshare, share), expl = document.getElementById("expl");
+  var x = function (s) { return 44 + 14 + inner * s; };          // px from the left edge of .meter
+  document.getElementById("exp").style.left = (x(eshare) - 2) + "px";
+  expl.textContent = "expected by " + AS_OF[1] + ": " + usd(EXPECTED);
+  if (1 - hi >= 0.5 || eshare <= share) expl.style.left = (x(hi) + 10) + "px";
+  else expl.style.right = (tube.offsetWidth + 44 - x(eshare) + 10) + "px";
   var ticks = document.getElementById("ticks");
   for (var i = 0; i <= 4; i++) {
     var t = document.createElement("div"); t.className = "tick";
