@@ -64,6 +64,19 @@ cd site && hugo --quiet -d ../public-after       # on the branch
 python tools/compare_public.py public-before public-after   # expected: 0 different files
 ```
 
+## Status (2026-12-28)
+
+| Stage | Pull request | State |
+|---|---|---|
+| 1. PR check | #50 | ready, check passes |
+| 2. "Popular" list and banners | #51 | ready, check passes |
+| 3. Section menu | #52 | ready |
+| 4. Converter writes markers | #53 | ready; removal of the converter waits for a decision |
+| 5. Publication | #54 | ready, off until `DEPLOY_ENABLED` is set |
+| 6. Rules for authors | in #51–#54 | done, 1 item open |
+
+Merge order: #50, #51, #52, #53, #54. Each PR is based on the previous one.
+
 ## 3. Stages
 
 Each stage is one PR. The check workflow comes first: it then checks all the next PRs.
@@ -159,25 +172,27 @@ Open (needs a decision, see section 6):
 - The move of pages into topic folders (shutdown plan) is a separate PR. Do not mix it with other
   changes of the pages: git must see the moves as renames.
 
-### Stage 5. Publication in GitHub Actions (1 day)
+### Stage 5. Publication in GitHub Actions (written, not turned on)
 
-File `.github/workflows/deploy.yml`, event `push` to `main`:
-
-- Build with the same Hugo version. Run the same checks as in stage 1.
-- Run `deploy/deploy.sh` with `HOST=newtest.firebirdsql.org`.
-- After the deploy: run `verify_site.py` on the server through SSH. Save the report as a workflow artifact.
-- Secrets: `DEPLOY_SSH_KEY`, `DROPLET_HOST`, the host key for `known_hosts`. Use a **new key for CI**, not the personal key. It can be removed without other effects.
+- `.github/workflows/deploy.yml`, event `push` to `main`: build, `tools/check_site.sh`, `deploy/deploy.sh`,
+  then `verify_site.py` on the server through SSH (report only).
+- It is off until the repository variable `DEPLOY_ENABLED` is `true`. The steps to turn it on are in
+  `README.md`, "Automatic publication": a new SSH key for CI, 3 secrets, the environment `production`.
 - `concurrency: deploy`: two deploys do not run at the same time.
-- GitHub environment `production`: an approval before the deploy is possible there.
 - PRs from forks get no secrets: the deploy runs only after the merge.
-- Change `deploy.sh`: if `nginx -t` fails, switch `current` back to the previous release.
-- Branch protection on `main`: PR and green checks are required (shutdown plan, stage C step 1).
-- Rollback stays manual: switch the `current` link to the previous release.
+- `deploy.sh`: if `nginx -t` fails, `current` goes back to the previous release.
+  **Not tested on the server**: test it with the first manual deploy.
+- `.github/actions/setup-hugo` and `tools/check_site.sh`: one copy of the Hugo install and of the checks
+  for both workflows.
+- Branch protection on `main` (PR and green checks): a repository setting, see `README.md`.
 
-### Stage 6. Rules for authors (0.5 day)
+### Stage 6. Rules for authors (done in the stages)
 
-- Update `docs/adding-content.md`, `docs/pt-br-translation.md` and `README.md`: markers, data files, no converter, no manual deploy.
-- New pages get the markers: update `tools/wrap_article.py` and `tools/hqbird_page.py` if they write a sidebar.
+- `docs/adding-content.md`: markers, `popular.toml`, `menus.toml`, the release example.
+- `README.md`: automatic publication.
+- Open: remove the converter text from `README.md` and `docs/adding-content.md` (with stage 4, part 2).
+- Open: `tools/wrap_article.py` and `tools/hqbird_page.py` write pages without the right column: no change needed.
+  Check again when a tool starts to write a sidebar.
 - Rule: do not add built pages to a PR.
 
 ## 4. Expected result

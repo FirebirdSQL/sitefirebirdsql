@@ -111,6 +111,28 @@ HOST=$DROPLET_HOST ./deploy/deploy.sh
 ```
 
 `deploy.sh` uploads `public/` as a new release and switches the `current` link. It keeps 5 releases.
+If nginx does not accept the new files, `deploy.sh` switches `current` back to the previous release.
+
+### Automatic publication
+
+`.github/workflows/deploy.yml` does the same steps after each merge to `main`: build, checks
+(`tools/check_site.sh`), `deploy/deploy.sh`, then `verify_site.py` on the server (report only).
+It is **off** until the repository variable `DEPLOY_ENABLED` is `true`. To turn it on:
+
+1. Make a new SSH key pair for CI (not a personal key): `ssh-keygen -t ed25519 -f fbweb-ci -N ""`.
+   Add `fbweb-ci.pub` to `/home/deploy/.ssh/authorized_keys` on the server.
+2. GitHub, repository **Settings > Secrets and variables > Actions**, secrets:
+   - `DEPLOY_SSH_KEY`: the content of `fbweb-ci`;
+   - `DROPLET_HOST`: `newtest.firebirdsql.org` (direct DNS record, no Cloudflare proxy);
+   - `DEPLOY_KNOWN_HOSTS`: the output of `ssh-keyscan newtest.firebirdsql.org`.
+3. **Settings > Environments**: create `production`. Add required reviewers there, if a person must
+   approve each deploy.
+4. **Settings > Secrets and variables > Actions > Variables**: `DEPLOY_ENABLED` = `true`.
+5. **Settings > Branches**: protect `main` (pull request and the `check` workflow are required).
+
+To stop the automatic publication: set `DEPLOY_ENABLED` to `false`. The manual deploy still works.
+Rollback: on the server, point `/srv/firebirdsql/current` to the previous folder in `/srv/firebirdsql/releases/`
+and reload nginx.
 
 ## Production server
 

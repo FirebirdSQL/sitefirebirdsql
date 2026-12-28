@@ -1,0 +1,68 @@
+# Publication: after a merge to main, build the site and upload it as a new release.
+# Off until the repository variable DEPLOY_ENABLED is "true". Setup: README.md, "Automatic publication".
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a new one waits for the running one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production   # an approval before the deploy can be set there
+    env:
+      HOST: ${{ secrets.DROPLET_HOST }}
+      KEY: /home/runner/.ssh/id_ed25519_fbweb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: ./.github/actions/setup-hugo
+
+      - name: Build the site (a warning is an error)
+        working-directory: site
+        run: hugo --panicOnWarning -d ../public
+
+      - name: Links, markers, redirect map
+        run: bash tools/check_site.sh
+
+      - name: SSH key and host key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$KEY"
+          chmod 600 "$KEY"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: bash deploy/deploy.sh
+
+      # Needs the asset folders, so it runs on the server. A report, not a gate: links inside
+      # copied files (old docs) can be broken on the origin too.
+      - name: Check links on the server (report only)
+        continue-on-error: true
+        run: |
+          ssh -i "$KEY" -o BatchMode=yes "deploy@$HOST" \
+            "python3 /usr/local/bin/verify_site.py --site /srv/firebirdsql/current --assets /srv/firebirdsql/assets \
+             --docs-redirects /etc/nginx/snippets/fb-docs-redirects.conf \
+             --manifest /srv/firebirdsql/assets-manifest.tsv --out /tmp/verify 2>&1 | tail -n 30"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$KEY"

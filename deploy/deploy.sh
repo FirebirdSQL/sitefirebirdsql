@@ -9,7 +9,13 @@ TS=$(date -u +%Y%m%d%H%M%S)
 SSH=(ssh -i "$KEY" -o BatchMode=yes "deploy@$HOST")
 
 [ -f public/index.html ] || { echo "public/index.html missing: run hugo first"; exit 1; }
-tar -C public -czf - . | "${SSH[@]}" "set -e; R=/srv/firebirdsql/releases/$TS; mkdir -p \$R; tar -C \$R -xzf -; \
-  ln -sfn \$R /srv/firebirdsql/current.new && mv -T /srv/firebirdsql/current.new /srv/firebirdsql/current; \
-  sudo /usr/sbin/nginx -t; sudo /usr/bin/systemctl reload nginx; \
+# If nginx does not accept the new files (a bad _redirects.map), "current" goes back to the old release.
+tar -C public -czf - . | "${SSH[@]}" "set -e; C=/srv/firebirdsql/current; R=/srv/firebirdsql/releases/$TS; \
+  P=\$(readlink \$C || true); mkdir -p \$R; tar -C \$R -xzf -; \
+  ln -sfn \$R \$C.new && mv -T \$C.new \$C; \
+  if ! sudo /usr/sbin/nginx -t; then \
+    if [ -n \"\$P\" ]; then ln -sfn \$P \$C.new && mv -T \$C.new \$C; fi; \
+    rm -rf \$R; echo \"nginx -t failed: current is \${P:-not set}, the new release is removed\"; exit 1; \
+  fi; \
+  sudo /usr/bin/systemctl reload nginx; \
   ls -1dt /srv/firebirdsql/releases/* | tail -n +$((KEEP+1)) | xargs -r rm -rf; echo deployed \$R"
