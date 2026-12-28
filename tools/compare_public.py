@@ -7,8 +7,9 @@ Use it to prove that a change of layouts, partials or page files does not change
   cd site && hugo --quiet -d ../public-after       # on the branch
   python tools/compare_public.py public-before public-after
 
-Text files (.html, .xml, .json, .txt, .map): white space between tags and runs of white
-space are ignored. Other files: byte compare.
+Text files (.html, .xml, .json, ...): runs of white space are one space, and white space next
+to block tags (div, p, li, ...) is ignored. White space next to inline tags (a, i, span) counts:
+a browser shows it. Other files: byte compare.
 Exit code 1 when a file differs or is missing. --show N prints the first difference of N files.
 """
 import argparse
@@ -19,10 +20,18 @@ import sys
 TEXT = (".html", ".xml", ".json", ".txt", ".map", ".css", ".js")
 
 
+# White space next to these tags is not visible. Next to other tags (a, i, span, b, ...) it can be.
+BLOCK = ("html|head|body|meta|link|title|script|style|div|section|nav|header|footer|main|article|aside|"
+         "h[1-6]|p|ul|ol|li|dl|dt|dd|table|thead|tbody|tr|td|th|form|select|option|br|hr|iframe|url|loc|urlset")
+BLOCK_WS = re.compile(r"\s*(</?(?:%s)\b[^>]*>)\s*" % BLOCK, re.I)
+
+
 def norm(b):
     s = b.decode("utf-8", "replace")
     s = re.sub(r"\s+", " ", s)
-    return re.sub(r"\s*([<>])\s*", r"\1", s).strip()
+    s = re.sub(r"\s*(<!--.*?-->)\s*", r"\1", s)
+    s = re.sub(r"(<[a-zA-Z][^<>]*?)\s+(/?>)", r"\1\2", s)  # <a href="x" > is <a href="x">
+    return BLOCK_WS.sub(r"\1", s).strip()
 
 
 def files(root):
