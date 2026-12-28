@@ -84,18 +84,25 @@ File `.github/workflows/check.yml`, event `pull_request`, no secrets:
 Done in the same PR, so that the checks pass on `main`: `hugo.Data` in `seo.html` (Hugo warning),
 7 links without the slash. A build from a clean worktree works without `assets/` and `raw/` (15–80 s).
 
-### Stage 2. "Popular" list and banners (1 day)
+### Stage 2. "Popular" list and banners (done)
 
-- Add `tools/compare_public.py`.
-- Add `site/data/popular.toml`: the 6 links. The texts stay in `i18n` (`sidebar.*`).
-- Add the partial `sidebar-popular.html`. `news-sidebar.html` uses it too: the second copy goes away.
-- Add `tools/sidebar_markers.py`. It replaces the block in the page files with `<!-- fb:popular -->`.
-  It works on all four content folders. A second run changes nothing.
-- `layouts/_default/single.html` replaces the marker with the partial. It does this **before** `lang-links.html`, so that pt-br links are correct.
-- The 3 pages with a different list keep their own block (no marker). `download-file.html`: decide after a look at the difference.
-- pt-br: remove the rows of `chrome.tsv` that are not used after this. Update `prepare.py` and `check.py` so that they accept the marker.
-- Add to `check.yml`: fail if a page has the old block in place of the marker.
-- This PR is large one last time (about 1440 files). It is mechanical. The proof is `compare_public.py`.
+- `site/data/popular.toml`: the 6 links. The texts are in `i18n` (`sidebar.*`).
+- Partial `sidebar-popular.html`. `news-sidebar.html` uses it too: the second copy is gone.
+- `tools/sidebar_markers.py` puts `<!-- fb:popular -->` in place of the block, in all content folders.
+  It replaces a block only when it is equal to the output of the partial. A second run changes nothing.
+- `partials/page-blocks.html` replaces the marker. It runs **after** `lang-links.html`: the partial
+  makes the links of the translation itself (`langurl.html`), and `lang-links.html` has less text to scan.
+- `tools/compare_public.py` compares two `public/` folders.
+- `check.yml` runs `python tools/sidebar_markers.py --check`.
+
+Result of the check:
+
+- 1442 page files have the marker (1214 + 5 English, 221 + 2 Portuguese). No page kept an own list.
+- `public/`: 1912 files, 6 differ. They are the Portuguese Markdown news: the list had the English text
+  "EmberWings Magazine", now it has "Revista EmberWings" as on the other Portuguese pages.
+- `tools/pt_br/check.py`: the same result as on `main` (65 pages with errors, not from this change).
+- All 226 translations already had the warning "the English page changed" before this change
+  (from the release commit). So no `source_sha256` was updated.
 
 Result: a change in the "Popular" list or in the banners is 1 file.
 
