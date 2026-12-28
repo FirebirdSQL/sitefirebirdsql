@@ -177,7 +177,7 @@ source_sha256: "c4a1f95fdf94139ad3e0fcd95c2f1662451712420faf946f9528cc96cf1492ff
 <h2 id="the-flow-of-changes-is-growing">O fluxo de mudanças está crescendo</h2>
 <p>Desde 2020, o número de pull requests no Firebird cresceu 3,1 vezes. Nos primeiros nove meses de 2026 houve quase tantos PRs quanto em todo o ano de 2025: 184 contra 190.</p>
 <figure class="widget"><div class="widget-mount" id="w-prs"></div><figcaption>GitHub Search API, FirebirdSQL/firebird · PRs por data de criação · dados de 9 de outubro de 2026</figcaption></figure>
-<p>Além dos PRs, o <a href="https://github.com/FirebirdSQL/firebird/issues" rel="noopener" target="_blank">tracker</a> recebe relatórios de bugs e solicitações de recursos. Em 9 de outubro de 2026, havia cerca de 1.800 issues e 92 PRs abertos. O número de autores também cresce: 19 pessoas abriram PRs em 2020, 30 em 2025 e já 32 em 2026. Cada relatório de bug precisa ser reproduzido. Cada PR precisa ser verificado e testado em seu próprio branch e nos branches para os quais a correção é portada.</p>
+<p>Além dos PRs, o <a href="https://github.com/FirebirdSQL/firebird/issues" rel="noopener" target="_blank">tracker</a> recebe relatórios de bugs e solicitações de recursos. Em 9 de outubro de 2026, havia cerca de 1.800 issues e 92 PRs abertos. Até 28 de dezembro de 2026, o número de PRs abertos subiu para 148, e o de issues abertas, para cerca de 1.900. O número de autores também cresce: 19 pessoas abriram PRs em 2020, 30 em 2025 e já 32 em 2026. Cada relatório de bug precisa ser reproduzido. Cada PR precisa ser verificado e testado em seu próprio branch e nos branches para os quais a correção é portada.</p>
 <figure class="widget"><div class="widget-mount" id="w-issues"></div><figcaption>GitHub Search API, FirebirdSQL/firebird · issues e PRs por data de criação · dados de 9 de outubro de 2026</figcaption></figure>
 <p>Os relatórios de bugs chegam a um ritmo estável: de 235 a 368 por ano, sem crescimento claro. O que cresce é o fluxo de mudanças de código: em 2026, os PRs ultrapassaram as issues pela primeira vez, 184 contra 173 até 9 de outubro. No total, são cerca de 440 itens de trabalho por ano, e cada um precisa ser verificado.</p>
 <h2 id="how-qa-works-today">Como o QA funciona hoje</h2>
@@ -266,7 +266,7 @@ source_sha256: "c4a1f95fdf94139ad3e0fcd95c2f1662451712420faf946f9528cc96cf1492ff
 <li><a href="https://www.bleepingcomputer.com/news/security/curl-ending-bug-bounty-program-after-flood-of-ai-slop-reports/" rel="noopener" target="_blank">O curl encerrou seu programa de bug bounty</a> em 1º de fevereiro de 2026, por causa de uma enxurrada de relatórios de baixa qualidade, frequentemente gerados por IA.</li>
 <li>Em fevereiro de 2026, os mantenedores do Godot <a href="https://www.devclass.com/ai-ml/2026/02/19/github-itself-to-blame-for-ai-slop-prs-say-devs/4091420" rel="noopener" target="_blank">pediram publicamente financiamento</a> para contratar mais pessoas para processar PRs gerados por IA. Nos mesmos dias, o GitHub começou a discutir ferramentas para filtrar esses PRs.</li>
 </ul>
-<p>O fluxo no Firebird cresceu da mesma forma: 134 PRs em 2024, 190 em 2025 (+42%) e 184 até 9 de outubro de 2026, o que dá cerca de 238 no ritmo anual. Recebemos bem os novos contribuidores e não queremos limitar as contribuições. O objetivo é escalar a verificação, não fechar a porta.</p>
+<p>O fluxo no Firebird cresceu da mesma forma: 134 PRs em 2024, 190 em 2025 (+42%) e 184 até 9 de outubro de 2026, o que dá cerca de 238 no ritmo anual. O número real é maior: até 28 de dezembro de 2026, foram abertos 348 PRs em 2026. Recebemos bem os novos contribuidores e não queremos limitar as contribuições. O objetivo é escalar a verificação, não fechar a porta.</p>
 <p>Mas a complexidade pesa mais do que os números. O Firebird 6.0 está em desenvolvimento, e cada vez mais PRs trazem recursos grandes. No primeiro semestre de 2025, 21 dos 104 PRs tinham mais de 200 linhas; no primeiro semestre de 2026, 40 dos 106. O número total de PRs quase não mudou, mas a participação dos PRs grandes cresceu de 20% para 38%.</p>
 <p>Tais mudanças exigem verificações em vários níveis: testes funcionais no Linux e no Windows nos dois modos de servidor, desempenho sob carga e portabilidade para outros branches. E não apenas uma vez: um PR grande é atualizado após os comentários da revisão, e PRs com mais de 1.000 linhas têm cerca de oito dessas iterações em média. Cada iteração precisa ser verificada de novo.</p>
 <h2 id="qa-reform-check-more-often-and-before-merge">Reforma do QA: verificar com mais frequência e antes do merge</h2>
@@ -623,7 +623,7 @@ source_sha256: "c4a1f95fdf94139ad3e0fcd95c2f1662451712420faf946f9528cc96cf1492ff
 <li>o tempo dos engenheiros de QA;</li>
 <li>máquinas virtuais para execuções de QA, principalmente para testes de desempenho.</li>
 </ul>
-<p>No início, em 8 de outubro de 2026, 93 pull requests abertos aguardavam verificações e testes de QA. A regra do projeto não muda: nenhuma mudança é mesclada sem revisão e testes. Doações de qualquer valor são aceitas na <a href="https://store.firebirdsql.org/p/donate-as-much-as-you-want-eur/" rel="noopener" target="_blank">página da campanha</a>.</p>
+<p>No início, em 8 de outubro de 2026, 93 pull requests abertos aguardavam verificações e testes de QA. Em 28 de dezembro de 2026, já são 148. A regra do projeto não muda: nenhuma mudança é mesclada sem revisão e testes. Doações de qualquer valor são aceitas na <a href="https://store.firebirdsql.org/p/donate-as-much-as-you-want-eur/" rel="noopener" target="_blank">página da campanha</a>.</p>
 <div class="qa-thermo"></div>
 <h3 id="become-a-firebird-supporter">Faça ainda mais: torne-se um Firebird Supporter</h3>
 <p>Uma doação única ajuda hoje. Uma doação mensal ajuda todos os meses: com dinheiro regular, o projeto pode planejar o trabalho de QA e pagar engenheiros de QA por muito tempo. Em vez de uma doação única, torne-se um <a href="/en/donate/">Firebird Supporter</a> e assine uma doação mensal:</p>
@@ -722,7 +722,7 @@ react-dom/cjs/react-dom.production.min.js:
 */
 
 </script>
-<script src="/file/crowdfunding/qa-thermo.js"></script>
+<script src="/file/crowdfunding/qa-thermo.js?v=3"></script>
 <script>
 (function () {
   var root = document.querySelector('.qa-layout');
