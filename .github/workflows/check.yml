@@ -45,6 +45,9 @@ jobs:
       - name: Internal links use the trailing slash
         run: python tools/slash_links.py --check
 
+      - name: Common blocks are markers, not copies (docs/adding-content.md)
+        run: python tools/sidebar_markers.py --check
+
       - name: Redirect map syntax (nginx map rows)
         run: |
           if grep -n -v -E '^"[^"]+" "[^"]+";$' site/static/_redirects.map; then

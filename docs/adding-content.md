@@ -187,28 +187,16 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
    Also update the **Latest Releases** banner: `site/static/68854C93/releases/releases.html`
    (see [6. Banners](#6-banners)).
 
-4. **"Popular" box on all pages.** It links to the latest release. Change this text in all pages:
+4. **"Popular" box on all pages.** It links to the latest release. Change one file, `site/data/popular.toml`:
 
    ```
-   old: href="/en/firebird-5-0-4">Firebird 5.0.4<
-   new: href="/en/firebird-5-0-5">Firebird 5.0.5<
+   [[item]]
+   url = "/en/firebird-5-0-5/"
+   title = "Firebird 5.0.5"
    ```
 
-   - Transition period: add a row to `converter/global-replace.tsv` (columns are separated by a TAB):
-
-     ```
-     old	new	note
-     href="/en/firebird-5-0-4">Firebird 5.0.4<	href="/en/firebird-5-0-5">Firebird 5.0.5<	latest release in Popular box
-     ```
-
-   - After the final conversion: replace the text in the files directly:
-
-     ```
-     grep -rl 'href="/en/firebird-5-0-4/">Firebird 5.0.4<' site/content | xargs sed -i 's|href="/en/firebird-5-0-4/">Firebird 5.0.4<|href="/en/firebird-5-0-5/">Firebird 5.0.5<|g'
-     ```
-
-     In `site/content/pages/` the links already end with `/` (see [Links](#links-trailing-slash)).
-     The rule in `global-replace.tsv` uses the CMS form without `/`: the converter adds the slash after the replace.
+   Hugo writes the list into all pages during the build (see [Common blocks](#common-blocks-markers)).
+   Do not change the page files for this.
 
 5. **News.** Create `site/content/news/firebird-5-0-5-released.md` as in example 1, with a link to `/en/firebird-5-0-5/`.
 
@@ -269,6 +257,25 @@ It takes the banners with this `group`. If there are several, it shows one at ra
 
 Check: `cd site && hugo server --config hugo.toml,hugo.local.toml`, open http://localhost:1313/.
 `performance-tour-2019/` is not a banner: the page `/en/firebird-performance-tour-2019/` uses its image.
+
+## Common blocks: markers
+
+Some blocks are the same on all pages. They are not in the page files. A page file has a marker
+(an HTML comment) in place of the block, and Hugo writes the block during the build
+(`site/layouts/partials/page-blocks.html`).
+
+| Marker | Block | Source |
+|---|---|---|
+| `<!-- fb:popular -->` | the "Popular" list and the banners of the right column | `site/data/popular.toml`, texts in `site/i18n/*.toml` (`sidebar.*`) |
+
+- A new page with the right column: put `<!-- fb:popular -->` inside `<div class="all-post-sidebar">`.
+- A page copied from an old source can have the full block. `python tools/sidebar_markers.py` puts the marker
+  in its place. The PR check runs `python tools/sidebar_markers.py --check`.
+- After a run of `converter/convert.py` (transition period only), run `python tools/sidebar_markers.py`:
+  the converter writes the full blocks again.
+- A page with its own list (different from the common one) keeps it: the tool does not change it.
+- To prove that a change of a layout or of a partial does not change the site, build before and after and
+  run `python tools/compare_public.py public-before public-after`.
 
 ## Links: trailing slash
 

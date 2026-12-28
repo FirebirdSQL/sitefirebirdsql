@@ -1,0 +1,30 @@
+# The "Popular" list in the right column of all pages (layouts/partials/sidebar-popular.html).
+# One [[item]] per row, in the order of the list:
+#   url    the English URL of the page; a translated page links to its translation when it exists
+#   label  a key of site/i18n/*.toml: the text is translated
+#   title  a fixed text, the same in all languages (use it in place of label)
+# A new Firebird release: change url and title of the release item. No page file changes.
+
+[[item]]
+url = "/en/shop-products/"
+label = "sidebar.shop"
+
+[[item]]
+url = "/en/reference-manuals/"
+label = "sidebar.manuals"
+
+[[item]]
+url = "/en/firebird-5-0-5/"
+title = "Firebird 5.0.5"
+
+[[item]]
+url = "/en/emberwings-magazine/"
+label = "sidebar.emberwings"
+
+[[item]]
+url = "/en/roadmap/"
+label = "sidebar.roadmap"
+
+[[item]]
+url = "/en/donate/"
+label = "sidebar.support"
