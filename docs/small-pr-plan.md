@@ -106,23 +106,29 @@ Result of the check:
 
 Result: a change in the "Popular" list or in the banners is 1 file.
 
-### Stage 3. Section menu (3–4 days)
+### Stage 3. Section menu (done)
 
-Two PRs.
+What the sources show (different from section 1): a menu is the **full tree of its section** on each page.
+Only the mark of the current row differs. So 6 menus are enough: `downloads`, `documentation`,
+`development`, `community`, `support`, `about`.
 
-**3a. Model, no page changes.**
-- Add `site/data/menu.toml`: the tree of sections and pages. A script builds it from the 89 variants.
-- Add the partial `sidebar-menu.html`: it opens the branch of the current page and marks the current item.
-- Test: the partial gives the same HTML as each of the 186 EN pages and the pt-br pages. List the exceptions.
-- pt-br: the item texts come from the page titles (`tools/pt_br/titles.tsv`) or from `i18n`. Decide in this step.
+- `site/data/menus.toml`: the rows of the 6 menus, with English and Portuguese texts.
+- Partial `sidebar-menu.html`. Marker `<!-- fb:menu NAME -->`; `sel=` says which row is the current one
+  when it is not the row with the URL of the page.
+- `tools/sidebar_markers.py` writes the marker. `--sync` also replaces old copies of a menu.
+- `tools/compare_public.py`: white space next to inline tags (`a`, `i`, `span`) now counts.
 
-**3b. Markers.**
-- `tools/sidebar_markers.py` replaces the menu with `<!-- fb:menu -->` in the pages where 3a gives equal HTML.
-- Pages with exceptions keep their own menu.
-- The 1028 pages with the empty menu do not change.
-- Optional later: breadcrumbs from the same tree.
+Result of the check:
 
-Result: a new release is `menu.toml` + `popular.toml` + the release page. **About 3 files, not 1480.**
+- 363 page files have the menu marker: 190 English, 173 Portuguese.
+- English: all 190 menus were equal to the data. In `public/`, 35 pages differ: `&nbsp;` before
+  "Issue Tracker" is now a normal space (no visible change).
+- Portuguese: 81 menus were equal. 92 were old copies: links to Firebird 5.0.4 / 4.0.7 / 3.0.14 in the
+  "Downloads" menu (63 pages), and different translations of 3 rows (29 pages). They now show the current menu.
+- In all 129 different pages, only the menu block differs.
+- `tools/pt_br/check.py`: **5 pages with errors, before 65.** The old menu copies were the cause.
+
+Result: a new release is `menus.toml` + `popular.toml` + the release page. **About 3 files, not 1480.**
 
 ### Stage 4. Converter and redirects (1 day)
 
