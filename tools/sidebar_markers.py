@@ -154,7 +154,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="only report; exit 1 if a page has an old block")
     ap.add_argument("--sync", action="store_true", help="also replace old copies of a menu (other URLs or texts)")
-    args = ap.parse_args()
+    return run(ap.parse_args())
+
+
+def run(args=None, check=False, sync=False):
+    """The work of main(). converter/convert.py calls run(sync=True) after it writes the pages."""
+    args = args or argparse.Namespace(check=check, sync=sync)
 
     n_pop = n_menu = n_sync = marked = menu_marked = 0
     old_sha, own, own_menu, notes = {}, [], [], []

@@ -8,6 +8,7 @@ Output:
 
 Body HTML is kept as is (between </header> and <footer>), so the page looks the same.
 A file in converter/manual/ with the same name replaces the generated page (hand edits).
+The common blocks of the pages become markers (tools/sidebar_markers.py runs at the end).
 Usage: python converter/convert.py [--raw raw] [--site site]
 """
 import argparse
@@ -22,6 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import slash_links  # noqa: E402
+import sidebar_markers  # noqa: E402
 
 SITE_HOSTS = r"(?:https?:)?//(?:www\.|cms(?:-[a-z0-9]+)?\.|new\.|dfp\.)?firebirdsql\.org"
 
@@ -301,6 +303,10 @@ def main():
         w.writerows(sorted(conv))
     n = sum(1 for c in conv if c[2] == "converted")
     print("pages converted: %d, redirects: %d, manual: %d" % (n, len(redirects), sum(1 for c in conv if c[2] == "manual")))
+
+    # The CMS pages carry the common blocks ("Popular" list, section menu) in their body. In git the
+    # pages have markers in their place (tools/sidebar_markers.py): write the markers again.
+    sidebar_markers.run(sync=True)
 
 
 if __name__ == "__main__":

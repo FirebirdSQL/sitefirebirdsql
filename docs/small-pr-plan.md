@@ -130,14 +130,34 @@ Result of the check:
 
 Result: a new release is `menus.toml` + `popular.toml` + the release page. **About 3 files, not 1480.**
 
-### Stage 4. Converter and redirects (1 day)
+### Stage 4. Converter and redirects (part 1 done)
 
 Part of stage C step 2 of the shutdown plan.
 
-- The converter must not run after stage 2: it writes the blocks back. Remove the converter steps from `README.md` and `docs/adding-content.md`.
-- First finish or move the work that still uses `converter/manual/` (case studies).
-- `_redirects.map` becomes a source file. Add `tools/redirects.py`: it adds the rows of `deploy/removed-assets.tsv`. Or edit the map by hand, and remove the TSV.
-- The move of pages into topic folders (shutdown plan) is a separate PR. Do not mix it with the marker PRs: git must see the moves as renames.
+Done:
+
+- `converter/convert.py` runs `tools/sidebar_markers.py` at the end. A converter run does not bring the
+  full blocks back.
+
+Test (2026-12-28): a converter run in a clean worktree, with the CMS copy in `raw/`.
+Only 25 files differ from git after the run. **All of them are changes that were made directly in git
+after the final conversion.** A converter run now removes these changes:
+
+- 20 pages edited in `site/content/pages/` (`en-shop`, `en-shop-products`, `en-donate`, `firebird-partner`,
+  `firebird-associate`, `en-map`, `en-devel-core`, `en-historical-reference`, `en-third-party-tools`, ...);
+- 3 pages that were deleted in git (`en-archives`, `en-ff-reports`, `en-ff-reports-archives`);
+- `site/content/_index.html` and 9 rows of `site/static/_redirects.map`.
+
+So the converter is not safe to run any more. `site/content/pages/` and `_redirects.map` are the sources now.
+
+Open (needs a decision, see section 6):
+
+- Remove the converter steps from `README.md` and `docs/adding-content.md`, then remove `converter/`,
+  `scraper/` and `global-replace.tsv`. PR #35 still changes `converter/manual/`: agree with its author first.
+- `deploy/removed-assets.tsv` goes into `_redirects.map` only through the converter. Add `tools/redirects.py`
+  for these rows, or edit the map by hand and remove the TSV.
+- The move of pages into topic folders (shutdown plan) is a separate PR. Do not mix it with other
+  changes of the pages: git must see the moves as renames.
 
 ### Stage 5. Publication in GitHub Actions (1 day)
 
