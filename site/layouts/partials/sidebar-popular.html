@@ -1,0 +1,18 @@
+{{- /* The "Popular" list and the banners of the right column. One source for all pages:
+       - the items: site/data/popular.toml; the labels: i18n "sidebar.*";
+       - the links: the English URL, changed to the translation when it exists (langurl.html).
+       Used by page-blocks.html (marker in the CMS pages) and news-sidebar.html (Markdown news).
+       The output depends only on the language: call it with partialCached. */ -}}
+<div class="most-share-post">
+	<div class="section-title"><h3 class="title">{{ i18n "sidebar.popular" }}</h3></div>
+</div>
+<div class="most-share-post-items">
+	{{- range $i, $p := hugo.Data.popular.item }}
+	<div class="most-share-post-item">
+		<h3 class="title"><a href="{{ partial "langurl.html" $p.url }}">{{ with $p.label }}{{ i18n . }}{{ else }}{{ $p.title }}{{ end }}</a></h3>
+		<div class="count"><span>{{ add $i 1 }}</span></div>
+	</div>
+	{{- end }}
+</div>
+<div class="banners-wrapper mt-45"><div id="banners_PRIGHT"></div></div>
+<script type="text/javascript">$(document).ready(function(){ GetBanners ('PRIGHT',0) });</script>

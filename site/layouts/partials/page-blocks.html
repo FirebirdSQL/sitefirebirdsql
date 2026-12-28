@@ -1,0 +1,10 @@
+{{- /* Common blocks of the page bodies. A page file has a marker (an HTML comment) in place of
+       the block; here the marker becomes the block. tools/sidebar_markers.py writes the markers.
+         <!-- fb:popular -->   the "Popular" list and the banners (sidebar-popular.html)
+       Input: dict "html" (the content, after lang-links.html). Returns HTML. */ -}}
+{{- $html := string .html -}}
+{{- $mark := "<!-- fb:popular -->" -}}
+{{- if in $html $mark -}}
+  {{- $html = replace $html $mark (string (partialCached "sidebar-popular.html" "" site.Language.Lang)) -}}
+{{- end -}}
+{{- return $html -}}
