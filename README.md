@@ -107,7 +107,11 @@ It is **off** until the repository variable `DEPLOY_ENABLED` is `true`. To turn 
 2. GitHub, repository **Settings > Secrets and variables > Actions**, secrets:
    - `DEPLOY_SSH_KEY`: the content of `fbweb-ci`;
    - `DROPLET_HOST`: `newtest.firebirdsql.org` (direct DNS record, no Cloudflare proxy);
-   - `DEPLOY_KNOWN_HOSTS`: the output of `ssh-keyscan newtest.firebirdsql.org`.
+   - `DEPLOY_KNOWN_HOSTS`: the `known_hosts` line of the server, for the same host name as in `DROPLET_HOST`.
+     Take it from your own `known_hosts` (you checked that key at your first connection):
+     `ssh-keygen -F newtest.firebirdsql.org` prints it; use the line that starts with the host name.
+     `ssh-keyscan newtest.firebirdsql.org` gives the same line, but an old `ssh-keyscan` (Windows) can fail
+     and print nothing: an empty secret gives "Host key verification failed".
 3. **Settings > Environments**: create `production`. Add required reviewers there, if a person must
    approve each deploy.
 4. **Settings > Secrets and variables > Actions > Variables**: `DEPLOY_ENABLED` = `true`.

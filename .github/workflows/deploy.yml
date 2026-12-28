@@ -46,9 +46,19 @@ jobs:
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > "$KEY"
+          # tr: a secret that was set on Windows can have CR at the line ends
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$KEY"
           chmod 600 "$KEY"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          # Fail here with a clear message, not later with "Host key verification failed".
+          if ! ssh-keygen -l -f ~/.ssh/known_hosts; then
+            echo "::error::The secret DEPLOY_KNOWN_HOSTS is empty or is not a known_hosts line (README.md, Automatic publication)"
+            exit 1
+          fi
+          if ! ssh-keygen -y -f "$KEY" > /dev/null; then
+            echo "::error::The secret DEPLOY_SSH_KEY is not a private key without a passphrase (README.md, Automatic publication)"
+            exit 1
+          fi
 
       - name: Deploy
         run: bash deploy/deploy.sh
