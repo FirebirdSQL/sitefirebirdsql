@@ -1,0 +1,593 @@
+# Section menus of the right column (layouts/partials/sidebar-menu.html).
+# A page shows a menu where its file has the marker <!-- fb:menu NAME --> (docs/adding-content.md).
+#
+#   [NAME]            title: the heading; "pt-br": the heading in Portuguese
+#   [[NAME.item]]     one row of the menu, in the order of the menu:
+#     level   2, 3 or 4: the depth of the row
+#     url     the English URL; a translated page links to its translation when it exists
+#     text    the English text, as HTML: write & as &amp;
+#     "pt-br" the Portuguese text (optional; without it the English text is used)
+#
+# The item of the current page is marked by its URL. A new release: change url of the release rows.
+
+[downloads]
+title = "Downloads"
+"pt-br" = "Downloads"
+
+[[downloads.item]]
+level = 2
+url = "/en/server-packages/"
+text = "Server Packages"
+"pt-br" = "Pacotes do servidor"
+
+[[downloads.item]]
+level = 3
+url = "/en/firebird-5-0-5/"
+text = "Firebird 5.0"
+
+[[downloads.item]]
+level = 3
+url = "/en/firebird-4-0-8/"
+text = "Firebird 4.0"
+
+[[downloads.item]]
+level = 3
+url = "/en/firebird-3-0-15/"
+text = "Firebird 3.0"
+
+[[downloads.item]]
+level = 3
+url = "/en/docker/"
+text = "Docker Images"
+"pt-br" = "Imagens Docker"
+
+[[downloads.item]]
+level = 3
+url = "/en/snapshot-builds/"
+text = "Snapshot Builds"
+"pt-br" = "Builds snapshot"
+
+[[downloads.item]]
+level = 3
+url = "/en/discontinued-versions/"
+text = "Discontinued Versions"
+"pt-br" = "Versões descontinuadas"
+
+[[downloads.item]]
+level = 2
+url = "/en/connectivity/"
+text = "Connectivity"
+"pt-br" = "Conectividade"
+
+[[downloads.item]]
+level = 3
+url = "/en/jdbc-driver/"
+text = "JDBC Driver"
+"pt-br" = "Driver JDBC"
+
+[[downloads.item]]
+level = 3
+url = "/en/net-provider/"
+text = ".NET Provider"
+"pt-br" = "Provedor .NET"
+
+[[downloads.item]]
+level = 4
+url = "/en/additional-downloads/"
+text = "Additional Downloads"
+"pt-br" = "Downloads adicionais"
+
+[[downloads.item]]
+level = 3
+url = "/en/python-driver/"
+text = "Python Driver"
+"pt-br" = "Driver Python"
+
+[[downloads.item]]
+level = 3
+url = "/en/odbc-driver/"
+text = "ODBC Driver"
+"pt-br" = "Driver ODBC"
+
+[[downloads.item]]
+level = 3
+url = "/en/php-driver/"
+text = "PHP Driver"
+"pt-br" = "Driver PHP"
+
+[[downloads.item]]
+level = 2
+url = "/en/firebird-butler-dwn/"
+text = "Firebird Butler"
+
+[[downloads.item]]
+level = 2
+url = "/en/sphinx-full-text-search/"
+text = "Other Downloads"
+"pt-br" = "Outros downloads"
+
+[[downloads.item]]
+level = 3
+url = "/en/full-text-search-udr/"
+text = "Full Text Search UDR"
+"pt-br" = "UDR de busca de texto completo"
+
+[[downloads.item]]
+level = 3
+url = "/en/sphinx-full-text-search/"
+text = "Sphinx Full Text Search"
+"pt-br" = "Busca de texto completo com Sphinx"
+
+[[downloads.item]]
+level = 3
+url = "/en/third-party-tools/"
+text = "Third-party Tools &amp; Drivers"
+"pt-br" = "Ferramentas e drivers de terceiros"
+
+[documentation]
+title = "Documentation"
+"pt-br" = "Documentação"
+
+[[documentation.item]]
+level = 2
+url = "/en/firebird-rdbms/"
+text = "Firebird RDBMS"
+
+[[documentation.item]]
+level = 3
+url = "/en/release-notes/"
+text = "Release Notes"
+"pt-br" = "Notas de versão"
+
+[[documentation.item]]
+level = 3
+url = "/en/reference-manuals/"
+text = "All Reference Manuals"
+"pt-br" = "Todos os manuais de referência"
+
+[[documentation.item]]
+level = 3
+url = "/en/white-papers-presentations/"
+text = "White Papers &amp; Presentations"
+"pt-br" = "White papers e apresentações"
+
+[[documentation.item]]
+level = 3
+url = "/en/faq/"
+text = "FAQ"
+
+[[documentation.item]]
+level = 3
+url = "/en/books/"
+text = "Books"
+"pt-br" = "Livros"
+
+[[documentation.item]]
+level = 3
+url = "/en/drivers-documentation/"
+text = "Drivers Documentation"
+"pt-br" = "Documentação de drivers"
+
+[[documentation.item]]
+level = 3
+url = "/en/third-party-docs-and-articles/"
+text = "Third-party Docs and Articles"
+"pt-br" = "Documentação e artigos de terceiros"
+
+[[documentation.item]]
+level = 3
+url = "/en/external-documentation/"
+text = "External Documentation"
+"pt-br" = "Documentação externa"
+
+[[documentation.item]]
+level = 3
+url = "/en/licensing/"
+text = "Licensing"
+"pt-br" = "Licenciamento"
+
+[[documentation.item]]
+level = 3
+url = "/en/features/"
+text = "Features"
+"pt-br" = "Recursos"
+
+[[documentation.item]]
+level = 3
+url = "/en/sql-conformance/"
+text = "SQL Conformance"
+"pt-br" = "Conformidade com o padrão SQL"
+
+[[documentation.item]]
+level = 3
+url = "/en/historical-reference/"
+text = "Historical Reference"
+"pt-br" = "Referência histórica"
+
+[[documentation.item]]
+level = 2
+url = "/en/firebird-butler-doc/"
+text = "Firebird Butler"
+
+[[documentation.item]]
+level = 2
+url = "/en/firebird-brand-faq/"
+text = "Branding Policy"
+"pt-br" = "Política de marca"
+
+[[documentation.item]]
+level = 3
+url = "/en/firebird-brand-faq/"
+text = "Firebird Brand FAQ"
+"pt-br" = "FAQ da marca Firebird"
+
+[[documentation.item]]
+level = 2
+url = "/en/logos/"
+text = "Logos"
+
+[[documentation.item]]
+level = 2
+url = "/en/firebird-and-other-databases/"
+text = "Firebird and other databases"
+"pt-br" = "Firebird e outros bancos de dados"
+
+[development]
+title = "Development"
+"pt-br" = "Desenvolvimento"
+
+[[development.item]]
+level = 2
+url = "/en/roadmap/"
+text = "Firebird Server"
+"pt-br" = "Servidor Firebird"
+
+[[development.item]]
+level = 3
+url = "/en/roadmap-v6/"
+text = "Firebird Roadmap"
+"pt-br" = "Roadmap do Firebird"
+
+[[development.item]]
+level = 3
+url = "/en/release-policy/"
+text = "Release Policy"
+"pt-br" = "Política de lançamento"
+
+[[development.item]]
+level = 3
+url = "/en/code-repository/"
+text = "Code Repository"
+"pt-br" = "Repositório de código"
+
+[[development.item]]
+level = 3
+url = "/en/get-involved/"
+text = "Get Involved"
+"pt-br" = "Participe"
+
+[[development.item]]
+level = 2
+url = "/en/devel-qa/"
+text = "Quality Assurance"
+"pt-br" = "Garantia de qualidade"
+
+[[development.item]]
+level = 2
+url = "/en/devel-docs/"
+text = "Documentation"
+"pt-br" = "Documentação"
+
+[[development.item]]
+level = 2
+url = "/en/devel-jdbc-driver/"
+text = "Drivers"
+
+[[development.item]]
+level = 3
+url = "/en/devel-jdbc-driver/"
+text = "JDBC Driver"
+"pt-br" = "Driver JDBC"
+
+[[development.item]]
+level = 3
+url = "/en/devel-net-provider/"
+text = ".NET Provider"
+"pt-br" = "Provedor .NET"
+
+[[development.item]]
+level = 3
+url = "/en/devel-python-driver/"
+text = "Python Drivers and Libraries"
+"pt-br" = "Drivers e bibliotecas Python"
+
+[[development.item]]
+level = 3
+url = "/en/devel-odbc-driver/"
+text = "ODBC Driver"
+"pt-br" = "Driver ODBC"
+
+[[development.item]]
+level = 3
+url = "/en/devel-php-driver/"
+text = "PHP Driver"
+"pt-br" = "Driver PHP"
+
+[[development.item]]
+level = 2
+url = "/en/firebird-butler-dev/"
+text = "Firebird Butler"
+
+[[development.item]]
+level = 3
+url = "/en/saturnin/"
+text = "Saturnin"
+
+[[development.item]]
+level = 3
+url = "/en/butlerjavasdk/"
+text = "ButlerJavaSDK"
+
+[[development.item]]
+level = 3
+url = "/en/butler-sdk-for-free-pascal/"
+text = "Butler SDK for Free Pascal"
+
+[[development.item]]
+level = 2
+url = "/en/team-members/"
+text = "Development Lab"
+"pt-br" = "Laboratório de desenvolvimento"
+
+[[development.item]]
+level = 3
+url = "/en/team-members/"
+text = "Team Members"
+"pt-br" = "Membros da equipe"
+
+[[development.item]]
+level = 3
+url = "/en/contributors/"
+text = "Contributors"
+"pt-br" = "Colaboradores"
+
+[[development.item]]
+level = 3
+url = "/en/developers-reports/"
+text = "Developers Reports"
+"pt-br" = "Relatórios dos desenvolvedores"
+
+[[development.item]]
+level = 3
+url = "/en/issue-tracker/"
+text = "Issue Tracker"
+"pt-br" = "Rastreador de problemas"
+
+[[development.item]]
+level = 3
+url = "/en/ai-skill-issues-prs/"
+text = "AI Skill for Issues and PRs"
+"pt-br" = "Skill de IA para issues e PRs"
+
+[[development.item]]
+level = 3
+url = "/en/devel-mailing-lists/"
+text = "Mailing Lists"
+"pt-br" = "Listas de discussão"
+
+[[development.item]]
+level = 2
+url = "/en/project-structure/"
+text = "Project Structure"
+"pt-br" = "Estrutura do projeto"
+
+[community]
+title = "Community"
+"pt-br" = "Comunidade"
+
+[[community.item]]
+level = 2
+url = "/en/firebird-foundation/"
+text = "Firebird Foundation"
+
+[[community.item]]
+level = 3
+url = "/en/articles-of-association/"
+text = "Articles of Association"
+"pt-br" = "Estatutos"
+
+[[community.item]]
+level = 3
+url = "/en/sponsors/"
+text = "Sponsors"
+"pt-br" = "Patrocinadores"
+
+[[community.item]]
+level = 4
+url = "/en/how-to-become-a-sponsor/"
+text = "How to Become a Sponsor"
+"pt-br" = "Como se tornar um patrocinador"
+
+[[community.item]]
+level = 4
+url = "/en/donors/"
+text = "Donors and Past Sponsors"
+"pt-br" = "Doadores e patrocinadores anteriores"
+
+[[community.item]]
+level = 3
+url = "/en/public-reports-documents/"
+text = "Public Reports &amp; Documents"
+"pt-br" = "Relatórios e documentos públicos"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-foundation-retrospective/"
+text = "Firebird Foundation: a Retrospective"
+"pt-br" = "Firebird Foundation: uma retrospectiva"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-brand-protection/"
+text = "Protecting the Firebird Brand"
+"pt-br" = "Protegendo a marca Firebird"
+
+[[community.item]]
+level = 4
+url = "/en/branding-blacklist/"
+text = "Branding Blacklist"
+"pt-br" = "Lista negra da marca"
+
+[[community.item]]
+level = 2
+url = "/en/emberwings-magazine/"
+text = "EmberWings Magazine"
+"pt-br" = "Revista EmberWings"
+
+[[community.item]]
+level = 2
+url = "/en/news-portals/"
+text = "News Portals"
+"pt-br" = "Portais de notícias"
+
+[[community.item]]
+level = 2
+url = "/en/blogs/"
+text = "Blogs"
+
+[[community.item]]
+level = 2
+url = "/en/regional-sites/"
+text = "Regional Sites"
+"pt-br" = "Sites regionais"
+
+[[community.item]]
+level = 2
+url = "/en/mailing-lists/"
+text = "Mailing Lists"
+"pt-br" = "Listas de discussão"
+
+[[community.item]]
+level = 2
+url = "/en/events/"
+text = "Events"
+"pt-br" = "Eventos"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-2019/"
+text = "Firebird Conference 2019"
+"pt-br" = "Conferência Firebird 2019"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-performance-tour-2019/"
+text = "Firebird Performance Tour 2018"
+"pt-br" = "Turnê de Desempenho Firebird 2018"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-tour-2017-optimization/"
+text = "Firebird Tour 2017: Performance Optimization"
+"pt-br" = "Turnê Firebird 2017: Otimização de Desempenho"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-2016/"
+text = "Firebird Conference 2016"
+"pt-br" = "Conferência Firebird 2016"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-2016-tour-big-databases/"
+text = "Firebird 2015 Tour: Big Databases"
+"pt-br" = "Turnê Firebird 2015: Grandes bancos de dados"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-tour-2015/"
+text = "Firebird 2015 Spring Tour"
+"pt-br" = "Turnê de Primavera Firebird 2015"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-2014/"
+text = "Firebird Conference 2014"
+"pt-br" = "Conferência Firebird 2014"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-tour-2013/"
+text = "Firebird 2013 Tour"
+"pt-br" = "Turnê Firebird 2013"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-2012/"
+text = "Firebird Conference 2012"
+"pt-br" = "Conferência Firebird 2012"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-conference-2011/"
+text = "Firebird Conference 2011"
+"pt-br" = "Conferência Firebird 2011"
+
+[[community.item]]
+level = 3
+url = "/en/firebird-performance-webinar-26-nov-2024/"
+text = "Firebird Performance Webinar (26-NOV-2024)"
+"pt-br" = "Webinar de Desempenho Firebird (26-NOV-2024)"
+
+[support]
+title = "Support"
+"pt-br" = "Suporte"
+
+[[support.item]]
+level = 2
+url = "/en/mailing-lists/"
+text = "Community Support"
+"pt-br" = "Suporte da comunidade"
+
+[[support.item]]
+level = 3
+url = "/en/get-help/"
+text = "Get Help"
+"pt-br" = "Obter ajuda"
+
+[[support.item]]
+level = 3
+url = "/en/mailing-lists/"
+text = "Mailing Lists"
+"pt-br" = "Listas de discussão"
+
+[[support.item]]
+level = 2
+url = "/en/professional-support/"
+text = "Professional Support"
+"pt-br" = "Suporte profissional"
+
+[[support.item]]
+level = 3
+url = "/en/ibphoenix/"
+text = "IBPhoenix"
+
+[[support.item]]
+level = 3
+url = "/en/ibsurgeon-firebirdsql/"
+text = "IBSurgeon"
+
+[[support.item]]
+level = 3
+url = "/en/redsoft-red-soft/"
+text = "RED SOFT"
+
+[about]
+title = "About Firebird"
+"pt-br" = "Sobre o Firebird"
+
+[[about.item]]
+level = 2
+url = "/en/news/"
+text = "News &amp; Events"
+"pt-br" = "Notícias e eventos"

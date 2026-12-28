@@ -198,6 +198,18 @@ The RSS feed (`/rss/en/news.xml`) comes from the origin server and does not incl
    Hugo writes the list into all pages during the build (see [Common blocks](#common-blocks-markers)).
    Do not change the page files for this.
 
+   **Section menu "Downloads".** Its rows "Firebird 5.0", "Firebird 4.0", "Firebird 3.0" link to the latest
+   release of each series. Change `url` of the row in `site/data/menus.toml`:
+
+   ```
+   [[downloads.item]]
+   level = 3
+   url = "/en/firebird-5-0-5/"
+   text = "Firebird 5.0"
+   ```
+
+   The new release page gets the marker `<!-- fb:menu downloads -->` (it is there if you copied the old page).
+
 5. **News.** Create `site/content/news/firebird-5-0-5-released.md` as in example 1, with a link to `/en/firebird-5-0-5/`.
 
 6. Run the converter (transition period only), check locally, deploy.
@@ -267,13 +279,24 @@ Some blocks are the same on all pages. They are not in the page files. A page fi
 | Marker | Block | Source |
 |---|---|---|
 | `<!-- fb:popular -->` | the "Popular" list and the banners of the right column | `site/data/popular.toml`, texts in `site/i18n/*.toml` (`sidebar.*`) |
+| `<!-- fb:menu NAME -->` | a section menu of the right column: `downloads`, `documentation`, `development`, `community`, `support`, `about` | `site/data/menus.toml` (rows, English and Portuguese texts) |
+
+Section menu:
+
+- The row of the current page is marked: the row whose `url` is the URL of the page.
+- A page that is not in the menu, but belongs to a row: `<!-- fb:menu community sel=/en/mailing-lists/ -->`.
+  Row by number: `sel=#3`. No row: `sel=-`.
+- A new page in a section: add a row to the menu in `site/data/menus.toml`, and put the marker into the new
+  page, before `<!-- fb:popular -->`. The other pages of the section do not change.
+- The Portuguese pages use the same marker. The Portuguese text of a row is the `"pt-br"` value of the row.
 
 - A new page with the right column: put `<!-- fb:popular -->` inside `<div class="all-post-sidebar">`.
 - A page copied from an old source can have the full block. `python tools/sidebar_markers.py` puts the marker
   in its place. The PR check runs `python tools/sidebar_markers.py --check`.
 - After a run of `converter/convert.py` (transition period only), run `python tools/sidebar_markers.py`:
   the converter writes the full blocks again.
-- A page with its own list (different from the common one) keeps it: the tool does not change it.
+- A page with its own list or menu (different from the common one) keeps it: the tool does not change it.
+  `python tools/sidebar_markers.py --sync` also replaces an old copy of a menu (other URLs or texts).
 - To prove that a change of a layout or of a partial does not change the site, build before and after and
   run `python tools/compare_public.py public-before public-after`.
 

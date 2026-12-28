@@ -1,0 +1,34 @@
+{{- /* A section menu of the right column. Source: site/data/menus.toml.
+       Input: dict "id" (the menu name), "sel" (which row is the current one), "page".
+         sel ""      the row with the URL of the page (the English URL for a translated page)
+         sel "/x/"   the row with this URL
+         sel "#3"    row number 3
+         sel "-"     no row
+       The links: the English URL, changed to the translation when it exists (langurl.html). */ -}}
+{{- $menu := index hugo.Data.menus .id -}}
+{{- if not $menu }}{{ errorf "page-blocks: no menu %q in site/data/menus.toml (%s)" .id .page.File.Path }}{{ end -}}
+{{- $lang := site.Language.Lang -}}
+{{- $self := .page.RelPermalink -}}
+{{- if ne $lang hugo.Sites.Default.Language.Lang -}}
+  {{- $self = replaceRE (printf "^/%s/" $lang) "/en/" $self -}}
+{{- end -}}
+{{- $sel := -1 -}}
+{{- $spec := .sel | default "" -}}
+{{- if eq $spec "-" -}}
+{{- else if hasPrefix $spec "#" -}}
+  {{- $sel = sub (int (strings.TrimPrefix "#" $spec)) 1 -}}
+{{- else -}}
+  {{- $want := strings.TrimSuffix "/" (default $self $spec) -}}
+  {{- range $i, $it := $menu.item -}}
+    {{- if and (eq $sel -1) (eq (strings.TrimSuffix "/" $it.url) $want) -}}{{- $sel = $i -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="bgMenuLeft">
+<div class="most-share-post">
+	<div class="section-title"><h3 class="title">{{ index $menu $lang | default $menu.title }}</h3></div>
+</div>
+{{- range $i, $it := $menu.item }}
+{{- $cur := eq $i $sel }}
+<div class="menu-tree {{ if $cur }}bgLVL_{{ $it.level }}_sel {{ end }}bgLVL_{{ $it.level }}"><a href="{{ partial "langurl.html" $it.url }}" class="menulvl_{{ $it.level }}{{ if $cur }}_sel{{ end }}"><i class="fa fa-arrow-right"></i> {{ index $it $lang | default $it.text | safeHTML }}</a></div>
+{{- end }}
+</div>
