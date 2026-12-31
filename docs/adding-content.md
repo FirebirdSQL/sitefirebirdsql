@@ -237,7 +237,8 @@ python tools/hqbird_page.py E:/Projects_2026/dochqbird/website/firebirdsql-hqbir
 
 It writes `site/content/pages/hqbird.html`, and copies the
 screenshots to `site/static/img/shop/hqbird/2027/`.
-The user guide PDF (`/img/shop/hqbird/hqbird-2027-userguide.pdf`) is not in git: put it on the origin server.
+The user guide and the installation guides are not on this site: the links go to `https://ib-aid.com/download/hqbird/v2027/docs/`.
+The Portuguese page `site/content-pt-br/pages/hqbird.html` is not generated: make the same change there by hand.
 
 ## 6. Banners
 
